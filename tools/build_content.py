@@ -320,8 +320,7 @@ def main():
     print(f"\nAll {total} questions valid.")
     if not args.check:
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps({"tracks": tracks_out}, ensure_ascii=False, indent=1), encoding="utf-8", newline="
-")
+        OUT.write_text(json.dumps({"tracks": tracks_out}, ensure_ascii=False, indent=1), encoding="utf-8", newline='\r\n')
         print(f"Wrote {OUT.relative_to(ROOT)}")
 
 
