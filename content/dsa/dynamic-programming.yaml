@@ -222,7 +222,7 @@ questions:
       **Goal:** O(n * len(steps)). This generalises "climbing stairs" from `{1, 2}`
       to any set of step sizes.
     topics:
-      syntax: ["dp = [1] + [0] * n", "sum(dp[i - s] for s in steps if s <= i)"]
+      syntax: ["Read earlier entries from a dynamic programming table", "Filter steps that would go below the starting position"]
       concepts: ["the last move was one of the step sizes", "dp[0] = 1: one way to climb nothing"]
     starter: |
       def count_climbs(n, steps):

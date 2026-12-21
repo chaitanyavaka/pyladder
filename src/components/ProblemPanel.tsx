@@ -5,23 +5,23 @@ import { formatSample } from '../lib/testPresentation'
 import { go } from '../lib/hooks'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located, Topics } from '../types'
-import { Book, Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
-import { TopicGroups, TryIt } from './LessonTools'
+import { Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
+import { LearningTopics, TryIt } from './LessonTools'
 
-function mergeTopics(a: Topics, b: Topics): Topics {
-  const out: Topics = {}
-  for (const k of ['syntax', 'math', 'concepts'] as const) {
-    const v = [...new Set([...(a[k] ?? []), ...(b[k] ?? [])])]
-    if (v.length) out[k] = v
+function additionalSkills(lesson: Topics, question: Topics): Topics {
+  const skills: Topics = {}
+  for (const key of ['syntax', 'math', 'concepts'] as const) {
+    const normalize = (item: string) => item.trim().toLowerCase()
+    const alreadyListed = new Set((lesson[key] ?? []).map(normalize))
+    const items = (question[key] ?? []).filter((item) => !alreadyListed.has(normalize(item)))
+    if (items.length) skills[key] = items
   }
-  return out
+  return skills
 }
 
 function LessonCard({ loc }: { loc: Located }) {
   const { lesson, module } = loc
   const [open, setOpen] = useState(() => loc.indexInLesson === 0)
-  const topics = mergeTopics(lesson.topics ?? {}, loc.question.topics ?? {})
-  const hasTopics = Object.keys(topics).length > 0
   return (
     <section className="lesson-card" aria-label="Topic lesson">
       <header className="lesson-head">
@@ -34,12 +34,7 @@ function LessonCard({ loc }: { loc: Located }) {
         <span className="lesson-position">Practice {loc.indexInLesson + 1} of {loc.lessonSize}</span>
       </header>
 
-      {hasTopics && (
-        <div className="master">
-          <span className="master-label"><Book size={14} /> What to learn</span>
-          <TopicGroups topics={topics} />
-        </div>
-      )}
+      <LearningTopics topics={lesson.topics} />
 
       <button className="lesson-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} /> {open ? 'Hide lesson and example' : 'Open lesson and Try it'}
@@ -174,6 +169,7 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
             <section className="challenge" aria-labelledby="challenge-title">
               <h2 id="challenge-title">Your challenge</h2>
               <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
+              <LearningTopics title="Skills for this challenge" topics={additionalSkills(loc.lesson.topics, q.topics)} />
             </section>
             <aside className="submission-guide" aria-label="What to submit">
               <strong>What to submit</strong>

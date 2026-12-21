@@ -168,7 +168,7 @@ questions:
 
       A tax rate of zero leaves the total unchanged.
     topics:
-      syntax: ["df[\"total\"] = df[\"price\"] * df[\"qty\"]", "df.to_dict(\"records\")"]
+      syntax: ["Select DataFrame columns", "Compute values element by element", "Assign a new column"]
       concepts: ["vectorized column arithmetic", "a new column can use another new column"]
     starter: |
       import pandas as pd
@@ -374,7 +374,7 @@ questions:
       who live in one of `cities` **and** are at least `min_age`, in their original
       order (an empty list if nobody matches).
     topics:
-      syntax: ["df[\"city\"].isin(cities)", "(cond1) & (cond2)", "df.loc[mask, \"name\"]"]
+      syntax: ["Test membership with Series.isin()", "Use a Boolean mask to select rows"]
       concepts: ["membership tests on a column"]
     starter: |
       import pandas as pd
@@ -419,7 +419,7 @@ questions:
 
       Sort matches from newest to oldest. For equal years, sort by title using Python string order. If nothing matches, return an empty list.
     topics:
-      syntax: ["df[\"title\"].str.contains(word, case=False, regex=False)", "df.sort_values(by=[\"year\", \"title\"], ascending=[False, True])"]
+      syntax: ["Access pandas string methods", "Configure case-insensitive literal matching"]
       concepts: ["vectorized string methods", "regex=False to match text literally"]
     starter: |
       import pandas as pd
@@ -685,7 +685,7 @@ questions:
       the original row order, where `share = points / total points of that
       player's team`. If a team's total is 0, every share in it is `0.0`.
     topics:
-      syntax: ["df.groupby(\"team\")[\"points\"].transform(\"sum\")", "Series.where(cond, other)", "df[[\"a\", \"b\"]].values.tolist()"]
+      syntax: ["Group a Series by a key", "Use transform to align group statistics with individual rows"]
       math: ["share = value / group total"]
       concepts: ["transform keeps the original shape", "aggregate vs transform"]
     starter: |

@@ -474,7 +474,7 @@ questions:
 
       **Goal:** O(len(nums) * target). Trying every subset is O(2^n).
     topics:
-      syntax: ["can = [True] + [False] * target", "range(target, x - 1, -1)"]
+      syntax: ["Initialize a Boolean table", "Traverse a range in descending order"]
       concepts: ["boolean knapsack", "downward loop so each number is used once"]
     starter: |
       def has_subset_sum(nums, target):
@@ -809,7 +809,7 @@ questions:
       **Goal:** O(m^3) where `m = len(cuts)`. Add the two ends `0` and `n` to the
       sorted cuts; a piece is then a range between two of these marks.
     topics:
-      syntax: ["marks = [0] + sorted(cuts) + [n]", "@functools.cache def best(i, j)"]
+      syntax: ["Sort positions and include interval endpoints", "Index the endpoints of a subinterval"]
       concepts: ["state: the piece between marks i and j", "the first cut inside a piece costs its full length", "sentinel ends"]
     starter: |
       def min_cut_cost(n, cuts):
@@ -870,7 +870,7 @@ questions:
       **Goal:** O(n^3). Pad the row with a `1` on each side and think about which
       balloon in a range is popped **last**.
     topics:
-      syntax: ["vals = [1] + nums + [1]", "for length in range(2, n + 2)"]
+      syntax: ["Pad a list with boundary values", "Work with subinterval indexes"]
       concepts: ["choose the LAST balloon popped in a range so the two sides are independent", "the range's outer walls stay in place until the end"]
     starter: |
       def max_coins(nums):
@@ -928,7 +928,7 @@ questions:
       **Goal:** O(n^2) time, O(1) extra memory with expand-around-center (or an
       O(n^2) table `is_pal[i][j]`). Checking every substring with slicing is O(n^3).
     topics:
-      syntax: ["for center in range(2 * n - 1)", "lo, hi = center // 2, (center + 1) // 2"]
+      syntax: ["Move a pair of indexes outward", "Represent both single-character and between-character centers"]
       concepts: ["every palindrome has a center", "odd and even centers"]
     starter: |
       def count_palindromes(s):

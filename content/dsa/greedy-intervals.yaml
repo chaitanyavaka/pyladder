@@ -344,7 +344,7 @@ questions:
       **Goal:** O(n log n): sort by start, then either extend the last merged
       interval or start a new one.
     topics:
-      syntax: ["intervals.sort(key=lambda iv: iv[0])", "merged[-1][1] = max(merged[-1][1], end)"]
+      syntax: ["Sort intervals by their start", "Update the endpoint of the current merged interval"]
       concepts: ["sort by start, then sweep once"]
     starter: |
       def merge_intervals(intervals):

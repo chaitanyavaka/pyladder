@@ -386,7 +386,7 @@ questions:
       **Goal:** O(n) with a **monotonic stack** of indexes whose warmer day has
       not been found yet.
     topics:
-      syntax: ["stack of indexes", "while stack and temps[stack[-1]] < t:"]
+      syntax: ["Keep indexes on a stack", "Compare a new value with unresolved entries"]
       concepts: ["monotonic decreasing stack", "resolving many waiting items when a bigger value arrives"]
     starter: |
       def daily_temperatures(temps):

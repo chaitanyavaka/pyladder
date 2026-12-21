@@ -4,8 +4,8 @@ import { markdown } from '../lib/format'
 import { go } from '../lib/hooks'
 import type { Progress } from '../lib/progress'
 import type { Track } from '../types'
-import { Book, Check, ChevronDown, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
-import { TopicGroups, TryIt } from './LessonTools'
+import { Check, ChevronDown, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
+import { LearningTopics, TryIt } from './LessonTools'
 
 export default function Roadmap({ track, progress }: { track: Track; progress: Progress }) {
   const total = trackQuestions(track.id).length
@@ -73,6 +73,20 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
         </div>
       </section>
 
+      <div className="rm-module-jump">
+        <label htmlFor="roadmap-module">Jump to a module</label>
+        <select
+          id="roadmap-module"
+          value=""
+          onChange={(event) => {
+            document.getElementById('roadmap-module-' + event.target.value)?.scrollIntoView({ block: 'start' })
+          }}
+        >
+          <option value="" disabled>Choose a module</option>
+          {track.modules.map((module) => <option key={module.id} value={module.id}>{module.title}</option>)}
+        </select>
+      </div>
+
       <ol className="rm-path">
         {track.modules.map((m, mi) => {
           const mSolved = moduleSolved(m, progress)
@@ -80,7 +94,7 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
           const mLocked = !first || !isUnlocked(first, progress)
           const done = m.questions.length > 0 && mSolved === m.questions.length
           return (
-            <li key={m.id} className={`rm-module${mLocked ? ' locked' : ''}${done ? ' done' : ''}`}>
+            <li key={m.id} id={'roadmap-module-' + m.id} className={`rm-module${mLocked ? ' locked' : ''}${done ? ' done' : ''}`}>
               <span className="rm-node">{done ? <Check size={16} /> : mLocked ? <Lock size={14} /> : mi + 1}</span>
               <div className="rm-card">
                 <header>
@@ -97,7 +111,7 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                     const qs = m.questions.filter((q) => q.topic === l.id || (!q.topic && li === 0))
                     const key = `${m.id}/${l.id}`
                     const open = openLesson === key
-                    const chips = [...(l.topics.syntax ?? []), ...(l.topics.concepts ?? []), ...(l.topics.math ?? [])].slice(0, 5)
+                    const focus = [...(l.topics.concepts ?? []), ...(l.topics.syntax ?? []), ...(l.topics.math ?? [])].slice(0, 2)
                     return (
                       <li key={l.id} className="rm-lesson">
                         <div className="rm-lesson-row">
@@ -127,15 +141,12 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                             })}
                           </div>
                         </div>
-                        {chips.length > 0 && !open && (
-                          <ul className="rm-chips">
-                            {chips.map((c) => <li key={c}>{c}</li>)}
-                          </ul>
+                        {focus.length > 0 && !open && (
+                          <p className="rm-focus"><strong>Focus</strong> {focus.join(' · ')}</p>
                         )}
                         {open && (
                           <div className="rm-learn">
-                            <span className="rm-learn-label"><Book size={13} /> What you'll learn</span>
-                            <TopicGroups topics={l.topics} />
+                            <LearningTopics topics={l.topics} />
                             <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(l.learn) }} />
                             {l.example && <TryIt code={l.example} />}
                             <h3 className="rm-practice-heading">Practice this topic</h3>

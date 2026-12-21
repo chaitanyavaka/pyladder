@@ -516,7 +516,7 @@ questions:
 
       **Constraints:** 0 ≤ n ≤ 300.
     topics:
-      syntax: ["[n] + countdown(n - 1)"]
+      syntax: ["Write a recursive call with a smaller argument", "Build a list from one item and a smaller result"]
       concepts: ["base case n == 0 returns []"]
     starter: |
       def countdown(n):
@@ -554,7 +554,7 @@ questions:
 
       **Constraints:** -10 ≤ n ≤ 500.
     topics:
-      math: ["sum_to(n) = n + sum_to(n − 1)"]
+      math: ["Relate the sum up to n to the sum for a smaller bound", "Choose the result for the empty sum"]
       concepts: ["a base case that also catches negative inputs"]
     starter: |
       def sum_to(n):
@@ -634,7 +634,7 @@ questions:
 
       **Constraints:** 0 ≤ n ≤ 10^15.
     topics:
-      syntax: ["to_binary(n // 2) + str(n % 2)"]
+      syntax: ["Use integer division and remainder in base two", "Convert an individual digit to text", "Join text across recursive calls"]
       math: ["n = 2 × (n // 2) + n % 2"]
       concepts: ["two base cases: 0 and 1"]
     starter: |
@@ -676,7 +676,7 @@ questions:
 
       **Constraints:** 0 ≤ len(s) ≤ 300.
     topics:
-      syntax: ["reverse(s[1:]) + s[0]"]
+      syntax: ["Slice a string into a character and the remaining text", "Concatenate text returned from a recursive call"]
       concepts: ["the empty string as base case"]
     starter: |
       def reverse(s):
@@ -810,7 +810,7 @@ questions:
 
       **Constraints:** 0 ≤ n ≤ 50.
     topics:
-      math: ["ways(n) = ways(n−1) + ways(n−2) + ways(n−3)"]
+      math: ["Count routes by their final move", "Identify starting and unreachable positions"]
       concepts: ["negative n means overshooting: 0 ways", "memoize to avoid exponential time"]
     starter: |
       def ways(n):

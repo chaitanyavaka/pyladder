@@ -267,7 +267,7 @@ questions:
 
       Return the chunks as strings, sentences joined by single spaces.
     topics:
-      syntax: ["re.split(r\"(?<=[.!?])\\s+\", text.strip())", "\" \".join(s.split())", "an accumulator list plus a running count"]
+      syntax: ["Split at sentence boundaries with regular expressions", "Preserve punctuation when splitting"]
       concepts: ["greedy packing", "never splitting a sentence", "flushing the last chunk after the loop"]
     starter: |
       import re
@@ -739,7 +739,7 @@ questions:
       documents that appear anywhere, ordered by fused score (highest
       first); equal scores are ordered by id alphabetically.
     topics:
-      syntax: ["enumerate(ranking, start=1)", "dict.get(doc, 0.0)", "sorted(scores, key=lambda d: (-scores[d], d))", "default argument k=60"]
+      syntax: ["Use enumerate() with one-based positions", "Accumulate scores in a dictionary", "Sort with more than one criterion"]
       math: ["reciprocal rank", "summing contributions"]
       concepts: ["rank fusion", "why raw scores from different retrievers can't be added", "deterministic tie-breaking"]
     starter: |

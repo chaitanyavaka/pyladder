@@ -659,7 +659,7 @@ questions:
 
       Use the Gram matrix relationship and NumPy operations without Python loops.
     topics:
-      syntax: ["G = X @ X.T", "np.diag(G)", "sq[:, None] + sq[None, :] - 2 * G", "np.maximum(D, 0)"]
+      syntax: ["Read a matrix diagonal", "Broadcast a vector across both axes", "Clip floating-point roundoff"]
       math: ["‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b", "Gram matrix"]
       concepts: ["vectorizing pairwise computations", "floating-point round-off"]
     starter: |

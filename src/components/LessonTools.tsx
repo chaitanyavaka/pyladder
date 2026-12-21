@@ -3,28 +3,32 @@ import { runner, type RunnerState } from '../lib/runner'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
 
-const groups: { key: keyof Topics; label: string; icon: JSX.Element }[] = [
-  { key: 'syntax', label: 'Syntax', icon: <Code size={13} /> },
-  { key: 'math', label: 'Math', icon: <Sigma size={13} /> },
-  { key: 'concepts', label: 'Concepts', icon: <Brain size={13} /> },
+const skillGroups: { key: keyof Topics; label: string; icon: JSX.Element }[] = [
+  { key: 'concepts', label: 'Core ideas', icon: <Brain size={14} /> },
+  { key: 'syntax', label: 'Python syntax and tools', icon: <Code size={14} /> },
+  { key: 'math', label: 'Math and formulas', icon: <Sigma size={14} /> },
 ]
 
-export function TopicGroups({ topics }: { topics: Topics }) {
+export function LearningTopics({ topics, title = 'What to learn' }: { topics: Topics; title?: string }) {
+  const groups = skillGroups.flatMap((group) => {
+    const items = [...new Set(topics[group.key] ?? [])]
+    return items.length ? [{ ...group, items }] : []
+  })
+
+  if (!groups.length) return null
+
   return (
-    <>
-      {groups.map((g) =>
-        topics[g.key]?.length ? (
-          <div className={`topic-group tg-${g.key}`} key={g.key}>
-            <span className="tg-label">{g.icon} {g.label}</span>
-            <ul className="chips">
-              {topics[g.key]!.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null,
-      )}
-    </>
+    <section className="learning-topics" aria-label={title}>
+      <h4>{title}</h4>
+      {groups.map(({ key, label, icon, items }) => (
+        <div className="learning-group" key={key}>
+          <h5>{icon} {label}</h5>
+          <ul>
+            {items.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
   )
 }
 

@@ -611,7 +611,7 @@ questions:
       Write `product(nums)` that returns the product of all numbers using
       `functools.reduce`. The product of an empty list is `1`.
     topics:
-      syntax: ["from functools import reduce", "reduce(lambda acc, x: acc * x, nums, 1)"]
+      syntax: ["Use functools.reduce with a two-argument function", "Supply an initial accumulator"]
       concepts: ["the initial value makes the empty case work"]
     starter: |
       from functools import reduce
@@ -647,7 +647,7 @@ questions:
     statement: |
       The list digits contains decimal digits in order from most significant to least significant. Use functools.reduce to return the integer they represent. Leading zeros do not change the value. Return 0 for an empty list.
     topics:
-      syntax: ["reduce(lambda acc, d: acc * 10 + d, digits, 0)"]
+      syntax: ["Use functools.reduce to process digits in order", "Supply a starting accumulator"]
       math: ["place value: each step shifts the number one digit left"]
     starter: |
       from functools import reduce

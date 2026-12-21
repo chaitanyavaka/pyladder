@@ -4742,8 +4742,9 @@
        "statement": "Read an integer `n` and print the squares of `1, 2, ..., n` on one line, separated by\nsingle spaces.\n\nBuild the list of squares with a **list comprehension**.\n\n**Input:** one integer `n` (1 ≤ n ≤ 30).",
        "topics": {
         "syntax": [
-         "[i * i for i in range(1, n + 1)]",
-         "\" \".join([str(x) for x in ...])"
+         "Build a list with a comprehension",
+         "Choose the start and excluded stop of a range",
+         "Convert values to text before joining"
         ]
        },
        "starter": "n = int(input())\nsquares = []\nprint(squares)\n",
@@ -4783,8 +4784,9 @@
        "statement": "Read a line of words separated by spaces and print the **length** of each word, in the\nsame order, separated by single spaces. Punctuation counts as part of a word.\n\n**Input:** one line with at least one word.",
        "topics": {
         "syntax": [
-         "input().split()",
-         "[len(w) for w in words]"
+         "Split text into word tokens",
+         "Measure a single word with len()",
+         "Transform each token in a list comprehension"
         ]
        },
        "starter": "words = input().split()\nprint(words)\n",
@@ -4825,8 +4827,9 @@
        "statement": "A forecast lists daily temperatures in Celsius. Convert every one to Fahrenheit with\n`F = C × 9 / 5 + 32` and print them on one line, separated by spaces, each with\n**exactly one decimal place**.\n\n**Input:** one line of space-separated integers (-100 ≤ C ≤ 100).",
        "topics": {
         "syntax": [
-         "[int(t) for t in input().split()]",
-         "f\"{x:.1f}\" for one decimal place"
+         "Parse multiple numbers from one input line",
+         "Transform each number in a comprehension",
+         "Format decimals with f-strings"
         ],
         "math": [
          "F = C × 9 / 5 + 32"
@@ -4869,8 +4872,8 @@
        "statement": "Read a line of integers and print only the **even** ones, in their original order,\nseparated by spaces. If there are none, print `none`.\n\nZero and negative even numbers count as even.",
        "topics": {
         "syntax": [
-         "[x for x in nums if x % 2 == 0]",
-         "if not evens:"
+         "Filter a comprehension with an if clause",
+         "Use the remainder to test parity"
         ],
         "math": [
          "x is even when x % 2 == 0"
@@ -4912,7 +4915,8 @@
        "statement": "The first input line contains an integer k. The second is a sentence with space-separated words.\n\nPrint the words of length at least k in uppercase, separated by single spaces and in their original order. Print none when no words qualify.\n\nUse one comprehension for the filtering and transformation.",
        "topics": {
         "syntax": [
-         "[w.upper() for w in words if len(w) >= k]"
+         "Filter words by length in a comprehension",
+         "Select an uppercase value for each retained word"
         ],
         "concepts": [
          "transform and filter in the same comprehension"
@@ -4959,8 +4963,8 @@
        "statement": "Read a positive integer `n`. On the first line print every divisor of `n` in increasing\norder, separated by spaces. On the second line print `prime` if `n` is prime and\n`not prime` otherwise.\n\nA number is prime when it has **exactly two** divisors (so 1 is not prime).\n\n**Input:** 1 ≤ n ≤ 100000.",
        "topics": {
         "syntax": [
-         "[d for d in range(1, n + 1) if n % d == 0]",
-         "len() of the result"
+         "Filter candidates by a divisibility test",
+         "Count the retained values with len()"
         ],
         "math": [
          "d is a divisor of n when n % d == 0",
@@ -5008,7 +5012,8 @@
        "statement": "Read a line of integers and print, for each one, `even` or `odd`, separated by spaces.\n\nUse a conditional expression `... if ... else ...` inside a list comprehension.",
        "topics": {
         "syntax": [
-         "[\"even\" if x % 2 == 0 else \"odd\" for x in nums]"
+         "Use an if-else expression inside a comprehension",
+         "Check parity with remainder"
         ]
        },
        "starter": "nums = [int(t) for t in input().split()]\nlabels = [\"even\" for x in nums]\nprint(\" \".join(labels))\n",
@@ -5048,7 +5053,8 @@
        "statement": "Some exam scores were mistyped. Read a line of integers and print them with every value\nbelow 0 replaced by `0` and every value above 100 replaced by `100`. Other values stay\nthe same. Keep the order; separate by spaces.\n\nUse one comprehension with a **chained** conditional expression (no `min`/`max`).",
        "topics": {
         "syntax": [
-         "0 if x < 0 else 100 if x > 100 else x"
+         "Choose among three outcomes with conditional expressions",
+         "Check lower and upper boundaries"
         ],
         "concepts": [
          "clipping (clamping) values to a range"
@@ -5091,8 +5097,8 @@
        "statement": "Read `n` and print the FizzBuzz sequence for `1..n` on **one line**, separated by\nspaces: multiples of both 3 and 5 become `FizzBuzz`, multiples of 3 become `Fizz`,\nmultiples of 5 become `Buzz`, and every other number is printed as itself.\n\nBuild the whole line with one list comprehension using chained conditional expressions.\n\n**Input:** 1 ≤ n ≤ 100.",
        "topics": {
         "syntax": [
-         "chained conditional expressions",
-         "str(i) so every item is a string"
+         "Order overlapping conditions in a comprehension",
+         "Convert numeric output to strings before joining"
         ],
         "math": [
          "divisible by both 3 and 5 means divisible by 15"
@@ -5138,8 +5144,9 @@
        "statement": "Read a line of words and print the **distinct first letters**, in lowercase, sorted\nalphabetically and separated by spaces.\n\nUse a **set comprehension** so duplicates disappear by themselves.",
        "topics": {
         "syntax": [
-         "{w[0].lower() for w in words}",
-         "sorted(a_set)"
+         "Select and normalize the first character of a word",
+         "Deduplicate with a set comprehension",
+         "Sort a set for display"
         ],
         "concepts": [
          "a set keeps one copy of each value"
@@ -5182,8 +5189,9 @@
        "statement": "Read a line of words. Build a dict that maps each word **in lowercase** to its length,\nusing a dict comprehension (repeated words simply produce the same key again).\n\nPrint one line per key, sorted alphabetically, in the form `word: length`.",
        "topics": {
         "syntax": [
-         "{w.lower(): len(w) for w in words}",
-         "for key in sorted(d):"
+         "Choose keys and values in a dictionary comprehension",
+         "Normalize string keys",
+         "Measure a word with len()"
         ]
        },
        "starter": "words = input().split()\nlengths = {}\nfor word in sorted(lengths):\n    print(f\"{word}: {lengths[word]}\")\n",
@@ -5223,9 +5231,9 @@
        "statement": "The first line holds `n`; each of the next `n` lines holds a `key value` pair (two words).\nAll values are distinct.\n\nBuild the dict with a comprehension, then build a second dict that swaps keys and\nvalues, also with a **dict comprehension**, and `print()` the inverted dict directly.\nKeys keep the order of the input lines.\n\n**Constraints:** 0 ≤ n ≤ 50.",
        "topics": {
         "syntax": [
-         "[input().split() for _ in range(n)]",
-         "{k: v for k, v in pairs}",
-         "{v: k for k, v in d.items()}"
+         "Read key-value pairs",
+         "Unpack pairs from a dictionary",
+         "Choose new keys and values with a dictionary comprehension"
         ],
         "concepts": [
          "dict comprehensions build a dict in one expression",
@@ -5270,8 +5278,9 @@
        "statement": "The first line holds `r`, the number of rows. Each of the next `r` lines holds some\nintegers (rows may have different lengths). Print all the numbers on one line, row by\nrow, separated by spaces.\n\nRead the rows with one comprehension and flatten them with a comprehension that has\n**two `for` clauses**.",
        "topics": {
         "syntax": [
-         "[[int(t) for t in input().split()] for _ in range(r)]",
-         "[x for row in rows for x in row]"
+         "Read multiple rows of integers",
+         "Visit nested lists in row order",
+         "Use multiple for clauses in a comprehension"
         ]
        },
        "starter": "r = int(input())\nrows = [input().split() for _ in range(r)]\nprint(rows)\n",
@@ -5311,8 +5320,8 @@
        "statement": "Read `n`. Build an `n × n` multiplication grid as a **list of lists** with a nested\ncomprehension, where the cell in row `r`, column `c` (both counting from 1) is `r × c`.\n\nThen print the grid one row per line, numbers separated by single spaces. Finally print\none more line with the sum of the main diagonal (`1×1 + 2×2 + ... + n×n`).\n\n**Input:** 1 ≤ n ≤ 12.",
        "topics": {
         "syntax": [
-         "[[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]",
-         "grid[i][i] for the diagonal"
+         "Build rows with nested comprehensions",
+         "Read values at matching row and column indexes"
         ],
         "math": [
          "the main diagonal holds the squares 1², 2², ..., n²"
@@ -5350,7 +5359,8 @@
        "statement": "The first input line contains the integers r and c. The next r lines contain c integers each.\n\nPrint the transpose as c lines with r values per line, separated by single spaces. Each column of the input becomes a row, keeping its values in their original top-to-bottom order. Use a nested comprehension to build the output matrix.",
        "topics": {
         "syntax": [
-         "[[m[i][j] for i in range(r)] for j in range(c)]"
+         "Index an entry by row and column",
+         "Use a nested comprehension to build a rectangular grid"
         ],
         "math": [
          "transpose: element (i, j) moves to (j, i)"
@@ -5398,8 +5408,9 @@
        "statement": "The first input line contains up to 200 space-separated integers. The second contains an integer target.\n\nFor every pair of positions i < j with values that sum to the target, print one line with the value at i followed by the value at j, separated by one space. Order the lines first by i, then by j. Equal values can form a pair at different positions. Print none if no pairs match.\n\nFind the pairs with one comprehension.",
        "topics": {
         "syntax": [
-         "[(a, b) for i in ... for j in range(i + 1, n) if ...]",
-         "unpacking for a, b in pairs"
+         "Scan two positions with nested ranges",
+         "Filter candidate pairs",
+         "Keep repeated values at different positions"
         ],
         "concepts": [
          "j starts at i + 1 so each pair is used once and never with itself"
@@ -6165,11 +6176,12 @@
        "statement": "Write `min_max(nums)` that returns **two values**, the smallest and the largest number\nin the list, as a tuple: `return smallest, largest`.\n\n**Constraints:** `nums` has at least one number.",
        "topics": {
         "syntax": [
-         "return a, b",
-         "min() and max()"
+         "Use min() and max() to find extremes",
+         "Return two values as a tuple"
         ],
         "concepts": [
-         "return a, b builds a tuple"
+         "The order of returned values matters",
+         "A one-item list has equal extremes"
         ]
        },
        "starter": "def min_max(nums):\n    return min(nums)\n",
@@ -6246,8 +6258,8 @@
        "statement": "Write `split_time(seconds)` that returns a tuple `(hours, minutes, seconds)` for a\nduration given in seconds, where minutes and seconds are each between 0 and 59.\n\nUse `divmod()`, which returns a quotient and a remainder at once.\n\n**Constraints:** 0 ≤ seconds ≤ 10^9.",
        "topics": {
         "syntax": [
-         "q, r = divmod(a, b)",
-         "return h, m, s"
+         "Use divmod() to split a quantity and its remainder",
+         "Return a tuple"
         ],
         "math": [
          "3600 seconds in an hour, 60 in a minute"
@@ -6326,8 +6338,8 @@
        "statement": "Write split_parity(nums) so its return value can be unpacked into two lists: first the even values, then the odd values. Preserve the original order within both groups and keep repeated values. A group with no matching values is an empty list.",
        "topics": {
         "syntax": [
-         "return evens, odds",
-         "list comprehensions with if"
+         "Append values to separate lists",
+         "Return a pair of lists"
         ],
         "concepts": [
          "the caller unpacks the tuple you return"
@@ -6445,7 +6457,8 @@
        "statement": "Write `sort_by_last(words)` that returns the words sorted by their **last** character,\nignoring case (so `\"A\"` and `\"a\"` count as the same letter). Words with the same last\nletter keep their input order.\n\nUse `sorted()` with a `lambda` as the key. **Constraints:** every word is non-empty.",
        "topics": {
         "syntax": [
-         "key=lambda w: w[-1].lower()"
+         "Read the last character with negative indexing",
+         "Use a lambda as a sort key"
         ],
         "concepts": [
          "a lambda is a one-expression function",
@@ -6619,7 +6632,9 @@
        "statement": "Write `parse_numbers(text)` that takes a string of whitespace-separated integers and\nreturns them as a **list of ints**, using `map(int, ...)`.\n\nAn empty or all-space string gives an empty list.",
        "topics": {
         "syntax": [
-         "list(map(int, text.split()))"
+         "Split text into fields",
+         "Use map() to apply the same conversion to each field",
+         "Materialize an iterator as a list"
         ],
         "concepts": [
          "pass the function itself (int), don't call it (int())"
@@ -7377,8 +7392,8 @@
        "statement": "Write `product(nums)` that returns the product of all numbers using\n`functools.reduce`. The product of an empty list is `1`.",
        "topics": {
         "syntax": [
-         "from functools import reduce",
-         "reduce(lambda acc, x: acc * x, nums, 1)"
+         "Use functools.reduce with a two-argument function",
+         "Supply an initial accumulator"
         ],
         "concepts": [
          "the initial value makes the empty case work"
@@ -7440,7 +7455,8 @@
        "statement": "The list digits contains decimal digits in order from most significant to least significant. Use functools.reduce to return the integer they represent. Leading zeros do not change the value. Return 0 for an empty list.",
        "topics": {
         "syntax": [
-         "reduce(lambda acc, d: acc * 10 + d, digits, 0)"
+         "Use functools.reduce to process digits in order",
+         "Supply a starting accumulator"
         ],
         "math": [
          "place value: each step shifts the number one digit left"
@@ -7957,7 +7973,8 @@
        "statement": "Write `countdown(n)` **recursively** (no loops) that returns the list\n`[n, n-1, ..., 1]`. For `n = 0` return an empty list.\n\n**Constraints:** 0 ≤ n ≤ 300.",
        "topics": {
         "syntax": [
-         "[n] + countdown(n - 1)"
+         "Write a recursive call with a smaller argument",
+         "Build a list from one item and a smaller result"
         ],
         "concepts": [
          "base case n == 0 returns []"
@@ -8022,7 +8039,8 @@
        "statement": "Write `sum_to(n)` that returns `1 + 2 + ... + n` using recursion only (no loops, no\n`sum()`, no formula). For `n ≤ 0` return `0`.\n\n**Constraints:** -10 ≤ n ≤ 500.",
        "topics": {
         "math": [
-         "sum_to(n) = n + sum_to(n − 1)"
+         "Relate the sum up to n to the sum for a smaller bound",
+         "Choose the result for the empty sum"
         ],
         "concepts": [
          "a base case that also catches negative inputs"
@@ -8193,7 +8211,9 @@
        "statement": "Write `to_binary(n)` that returns the binary representation of a non-negative integer\nas a string, **recursively** and without `bin()` or `format()`.\n\nReturn \"0\" for input zero and omit leading zeros for other values.\n\n**Constraints:** 0 ≤ n ≤ 10^15.",
        "topics": {
         "syntax": [
-         "to_binary(n // 2) + str(n % 2)"
+         "Use integer division and remainder in base two",
+         "Convert an individual digit to text",
+         "Join text across recursive calls"
         ],
         "math": [
          "n = 2 × (n // 2) + n % 2"
@@ -8484,7 +8504,8 @@
        "statement": "Write `reverse(s)` that returns `s` reversed, using recursion only: no slicing with a\nnegative step (`[::-1]`), no `reversed()`, no loops.\n\n**Constraints:** 0 ≤ len(s) ≤ 300.",
        "topics": {
         "syntax": [
-         "reverse(s[1:]) + s[0]"
+         "Slice a string into a character and the remaining text",
+         "Concatenate text returned from a recursive call"
         ],
         "concepts": [
          "the empty string as base case"
@@ -8844,7 +8865,8 @@
        "statement": "You climb a staircase of `n` steps, taking 1, 2 or 3 steps at a time. Write `ways(n)`\nthat returns how many different orders of steps reach the top exactly. `ways(0)` is\n`1` (do nothing).\n\nThink recursively: the last move was 1, 2 or 3 steps. Then memoize.\n\n**Constraints:** 0 ≤ n ≤ 50.",
        "topics": {
         "math": [
-         "ways(n) = ways(n−1) + ways(n−2) + ways(n−3)"
+         "Count routes by their final move",
+         "Identify starting and unreachable positions"
         ],
         "concepts": [
          "negative n means overshooting: 0 ways",
@@ -13186,7 +13208,8 @@
        "statement": "Write `invert(d)` that swaps keys and values: every `key: value` becomes\n`value: key`. All values in `d` are distinct and hashable.\n\nSolve it with a single **dict comprehension**.",
        "topics": {
         "syntax": [
-         "{v: k for k, v in d.items()}"
+         "Unpack pairs from dict.items()",
+         "Choose keys and values in a dictionary comprehension"
         ],
         "concepts": [
          "dict comprehensions build a dict in one expression",
@@ -13257,9 +13280,8 @@
        "statement": "Write `password_ok(pw)` that returns `True` only if **all** of these hold:\n\n* at least 8 characters long,\n* contains at least one digit,\n* contains at least one uppercase **and** at least one lowercase letter,\n* contains no spaces.\n\nUse `any()` / `all()` with generator expressions instead of manual flag variables.",
        "topics": {
         "syntax": [
-         "any(ch.isdigit() for ch in pw)",
-         "all(...)",
-         "str.isupper(), str.islower(), str.isdigit()"
+         "Use any() and all() with character tests",
+         "Check character classes with string methods"
         ],
         "concepts": [
          "generator expressions feed any/all lazily",
@@ -19152,8 +19174,8 @@
        "statement": "`temps[i]` is the temperature on day `i`. Return a list `wait` where\n`wait[i]` is how many days you have to wait after day `i` for a\n**strictly warmer** day. If there is none, `wait[i]` is `0`.\n\n**Constraints:** `1 <= len(temps) <= 10**5`, `30 <= temps[i] <= 100`\n\n**Goal:** O(n) with a **monotonic stack** of indexes whose warmer day has\nnot been found yet.",
        "topics": {
         "syntax": [
-         "stack of indexes",
-         "while stack and temps[stack[-1]] < t:"
+         "Keep indexes on a stack",
+         "Compare a new value with unresolved entries"
         ],
         "concepts": [
          "monotonic decreasing stack",
@@ -26500,8 +26522,8 @@
        "statement": "Merge all overlapping intervals in `intervals` (each is `[start, end]`) and\nreturn the result **sorted by start**. Intervals that only touch, like\n`[1, 4]` and `[4, 5]`, also merge (into `[1, 5]`).\n\n**Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start <= end <= 10**4`\n\n**Goal:** O(n log n): sort by start, then either extend the last merged\ninterval or start a new one.",
        "topics": {
         "syntax": [
-         "intervals.sort(key=lambda iv: iv[0])",
-         "merged[-1][1] = max(merged[-1][1], end)"
+         "Sort intervals by their start",
+         "Update the endpoint of the current merged interval"
         ],
         "concepts": [
          "sort by start, then sweep once"
@@ -27913,8 +27935,8 @@
        "statement": "You must climb exactly `n` stairs. Each move climbs one of the sizes in\n`steps` (distinct positive integers). Return the number of **different\nsequences of moves** that reach stair `n` exactly. Order matters: `1 then 2`\nand `2 then 1` are different.\n\n**Constraints:** `1 <= n <= 60`, `1 <= len(steps) <= 10`, `1 <= steps[i] <= 60`\n\n**Goal:** O(n * len(steps)). This generalises \"climbing stairs\" from `{1, 2}`\nto any set of step sizes.",
        "topics": {
         "syntax": [
-         "dp = [1] + [0] * n",
-         "sum(dp[i - s] for s in steps if s <= i)"
+         "Read earlier entries from a dynamic programming table",
+         "Filter steps that would go below the starting position"
         ],
         "concepts": [
          "the last move was one of the step sizes",
@@ -29958,8 +29980,8 @@
        "statement": "Return `True` if some subset of the positive integers in `nums` (each used\n**at most once**) adds up exactly to `target`.\n\n**Constraints:** `0 <= len(nums) <= 200`, `1 <= nums[i] <= 1000`, `1 <= target <= 10**4`\n\n**Goal:** O(len(nums) * target). Trying every subset is O(2^n).",
        "topics": {
         "syntax": [
-         "can = [True] + [False] * target",
-         "range(target, x - 1, -1)"
+         "Initialize a Boolean table",
+         "Traverse a range in descending order"
         ],
         "concepts": [
          "boolean knapsack",
@@ -30506,8 +30528,8 @@
        "statement": "A wooden stick has length `n`, with positions marked `0..n`. You must cut it\nat every position listed in `cuts` (distinct, strictly between `0` and `n`),\nin any order you like. Each cut costs the **current length of the piece**\nbeing cut. Return the **smallest total cost**.\n\n**Constraints:** `2 <= n <= 10**6`, `0 <= len(cuts) <= 100`\n\n**Goal:** O(m^3) where `m = len(cuts)`. Add the two ends `0` and `n` to the\nsorted cuts; a piece is then a range between two of these marks.",
        "topics": {
         "syntax": [
-         "marks = [0] + sorted(cuts) + [n]",
-         "@functools.cache def best(i, j)"
+         "Sort positions and include interval endpoints",
+         "Index the endpoints of a subinterval"
         ],
         "concepts": [
          "state: the piece between marks i and j",
@@ -30609,8 +30631,8 @@
        "statement": "Balloons stand in a row with the numbers in `nums`. Popping balloon `i` earns\n`left * nums[i] * right` coins, where `left` and `right` are the numbers on\nits **current** neighbours (a missing neighbour counts as `1`). After a pop,\nits two neighbours become adjacent. Pop every balloon and return the **most\ncoins** you can earn.\n\n**Constraints:** `0 <= len(nums) <= 200`, `0 <= nums[i] <= 100`\n\n**Goal:** O(n^3). Pad the row with a `1` on each side and think about which\nballoon in a range is popped **last**.",
        "topics": {
         "syntax": [
-         "vals = [1] + nums + [1]",
-         "for length in range(2, n + 2)"
+         "Pad a list with boundary values",
+         "Work with subinterval indexes"
         ],
         "concepts": [
          "choose the LAST balloon popped in a range so the two sides are independent",
@@ -30702,8 +30724,8 @@
        "statement": "Return how many **substrings** of `s` are palindromes (read the same both\nways). Substrings at different positions count separately even when their\ntext is equal, and every single character counts.\n\n**Constraints:** `1 <= len(s) <= 1000`\n\n**Goal:** O(n^2) time, O(1) extra memory with expand-around-center (or an\nO(n^2) table `is_pal[i][j]`). Checking every substring with slicing is O(n^3).",
        "topics": {
         "syntax": [
-         "for center in range(2 * n - 1)",
-         "lo, hi = center // 2, (center + 1) // 2"
+         "Move a pair of indexes outward",
+         "Represent both single-character and between-character centers"
         ],
         "concepts": [
          "every palindrome has a center",
@@ -35135,10 +35157,9 @@
        "statement": "Given a matrix X with n rows, each row representing a point, return the n by n matrix of squared Euclidean distances between the points. Entry [i, j] describes the distance squared from row i to row j. Distances are nonnegative, so clamp tiny negative roundoff to zero.\n\nUse the Gram matrix relationship and NumPy operations without Python loops.",
        "topics": {
         "syntax": [
-         "G = X @ X.T",
-         "np.diag(G)",
-         "sq[:, None] + sq[None, :] - 2 * G",
-         "np.maximum(D, 0)"
+         "Read a matrix diagonal",
+         "Broadcast a vector across both axes",
+         "Clip floating-point roundoff"
         ],
         "math": [
          "‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b",
@@ -38471,8 +38492,9 @@
        "statement": "records is a non-empty list of order lines, each containing item, price and qty. Given a decimal tax_rate, return a list of records in the original order with the original fields and these additions:\n\n- total is the cost of all units on that line before tax.\n- with_tax is that line's total including tax.\n\nA tax rate of zero leaves the total unchanged.",
        "topics": {
         "syntax": [
-         "df[\"total\"] = df[\"price\"] * df[\"qty\"]",
-         "df.to_dict(\"records\")"
+         "Select DataFrame columns",
+         "Compute values element by element",
+         "Assign a new column"
         ],
         "concepts": [
          "vectorized column arithmetic",
@@ -38933,9 +38955,8 @@
        "statement": "`records` is a non-empty list of `{\"name\": str, \"city\": str, \"age\": int}`.\nWrite `people_in(records, cities, min_age)` that returns the names of people\nwho live in one of `cities` **and** are at least `min_age`, in their original\norder (an empty list if nobody matches).",
        "topics": {
         "syntax": [
-         "df[\"city\"].isin(cities)",
-         "(cond1) & (cond2)",
-         "df.loc[mask, \"name\"]"
+         "Test membership with Series.isin()",
+         "Use a Boolean mask to select rows"
         ],
         "concepts": [
          "membership tests on a column"
@@ -39082,8 +39103,8 @@
        "statement": "records is a non-empty list of dictionaries with title strings and integer years. Given a search string word, return the titles containing it as a literal substring, ignoring case.\n\nSort matches from newest to oldest. For equal years, sort by title using Python string order. If nothing matches, return an empty list.",
        "topics": {
         "syntax": [
-         "df[\"title\"].str.contains(word, case=False, regex=False)",
-         "df.sort_values(by=[\"year\", \"title\"], ascending=[False, True])"
+         "Access pandas string methods",
+         "Configure case-insensitive literal matching"
         ],
         "concepts": [
          "vectorized string methods",
@@ -39625,9 +39646,8 @@
        "statement": "`records` is a non-empty list of `{\"player\": str, \"team\": str, \"points\": number}`.\nWrite `team_share(records)` returning a list of `[player, share]` pairs in\nthe original row order, where `share = points / total points of that\nplayer's team`. If a team's total is 0, every share in it is `0.0`.",
        "topics": {
         "syntax": [
-         "df.groupby(\"team\")[\"points\"].transform(\"sum\")",
-         "Series.where(cond, other)",
-         "df[[\"a\", \"b\"]].values.tolist()"
+         "Group a Series by a key",
+         "Use transform to align group statistics with individual rows"
         ],
         "math": [
          "share = value / group total"
@@ -41645,9 +41665,9 @@
        "statement": "Given a feature matrix X and corresponding numeric targets y, fit a linear model with both weights and an intercept that minimizes squared prediction errors. Return [w, b], with one weight per feature column and one scalar intercept. Every test has a unique best fit.",
        "topics": {
         "syntax": [
-         "np.column_stack([X, np.ones(n)])",
-         "np.linalg.lstsq(A, y, rcond=None)",
-         "theta[:-1], theta[-1]"
+         "Add a constant feature column",
+         "Use NumPy's least-squares routine",
+         "Separate a fitted weight vector from its intercept"
         ],
         "math": [
          "normal equations AᵀAθ = Aᵀy",
@@ -48944,8 +48964,8 @@
        "statement": "In a GPT-style decoder, token `i` may attend to tokens `0 .. i` but never\nto later ones. Write `causal_mask(n)` returning an `n × n` **boolean**\narray where entry `[i, j]` is `True` when it must be **blocked**\n(`j > i`) and `False` when attention is allowed.",
        "topics": {
         "syntax": [
-         "np.triu(np.ones((n, n), dtype=bool), k=1)",
-         "or: np.arange(n)[None, :] > np.arange(n)[:, None]"
+         "Build a Boolean array",
+         "Select a triangular portion of a matrix"
         ],
         "concepts": [
          "future positions are blocked",
@@ -49066,10 +49086,8 @@
        "statement": "Sentences in a batch have different lengths, so short ones are padded\nwith dummy tokens that must receive **no** attention. `key_valid` is a\nlist with one entry per key: `1` for a real token, `0` for padding.\n\nWrite `masked_attention(Q, K, V, key_valid, causal)` returning\n`[output, weights]`:\n\n1. `scores = Q Kᵀ / √d`\n2. block every padding key (in every row); if `causal` is true, also block\n   `j > i` (then `Q` and `K` have the same number of rows),\n3. set blocked scores to `-inf`, apply a stable row-wise softmax and\n   multiply by `V`.\n\nKey 0 is always valid, so no row is fully blocked.",
        "topics": {
         "syntax": [
-         "np.array(key_valid) == 0",
-         "broadcast a row mask: pad[None, :]",
-         "mask_a | mask_b",
-         "np.where(blocked, -np.inf, scores)"
+         "Build and broadcast a Boolean mask",
+         "Replace blocked entries with NumPy operations"
         ],
         "concepts": [
          "padding masks",
@@ -52130,8 +52148,8 @@
        "statement": "Given an array of cached key or value heads and a repeat count n_rep, return an array with each original head repeated consecutively along the head axis. The other dimensions keep their order and sizes. With n_rep equal to 1, the values and shape stay the same.",
        "topics": {
         "syntax": [
-         "np.repeat(K, n_rep, axis=0)",
-         "why np.tile gives the wrong order"
+         "Repeat entries along one NumPy axis",
+         "Distinguish repeating entries from tiling a whole array"
         ],
         "concepts": [
          "grouped-query attention",
@@ -52788,9 +52806,8 @@
        "statement": "Cutting in the middle of a sentence hurts retrieval. A\n**sentence-aware** chunker packs whole sentences into chunks.\n\n1. Split `text` into sentences: a sentence ends with `.`, `!` or `?`\n   followed by whitespace (or the end of the text). Collapse the\n   whitespace inside each sentence to single spaces and drop empty\n   pieces.\n2. Walk the sentences in order and add each one to the current chunk\n   while the chunk's total word count (`len(s.split())`) stays\n   `<= max_words`. When the next sentence would not fit, close the\n   current chunk and start a new one with that sentence.\n3. A sentence longer than `max_words` on its own still becomes a chunk\n   (by itself): never cut a sentence.\n\nReturn the chunks as strings, sentences joined by single spaces.",
        "topics": {
         "syntax": [
-         "re.split(r\"(?<=[.!?])\\s+\", text.strip())",
-         "\" \".join(s.split())",
-         "an accumulator list plus a running count"
+         "Split at sentence boundaries with regular expressions",
+         "Preserve punctuation when splitting"
         ],
         "concepts": [
          "greedy packing",
@@ -53871,10 +53888,9 @@
        "statement": "**Hybrid search** runs keyword search and vector search, then fuses\ntheir rankings. Reciprocal Rank Fusion only uses positions:\n\n`RRF(d) = Σ over every ranking that contains d of 1 / (k + rank)`\n\nwhere `rank` starts at **1** for the first result of each ranking.\n\nWrite `rrf(rankings, k=60)` where `rankings` is a list of ranked lists\nof document ids (strings, no duplicates inside one list). Return all\ndocuments that appear anywhere, ordered by fused score (highest\nfirst); equal scores are ordered by id alphabetically.",
        "topics": {
         "syntax": [
-         "enumerate(ranking, start=1)",
-         "dict.get(doc, 0.0)",
-         "sorted(scores, key=lambda d: (-scores[d], d))",
-         "default argument k=60"
+         "Use enumerate() with one-based positions",
+         "Accumulate scores in a dictionary",
+         "Sort with more than one criterion"
         ],
         "math": [
          "reciprocal rank",

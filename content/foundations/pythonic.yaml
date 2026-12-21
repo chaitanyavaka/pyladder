@@ -156,7 +156,7 @@ questions:
 
       Solve it with a single **dict comprehension**.
     topics:
-      syntax: ["{v: k for k, v in d.items()}"]
+      syntax: ["Unpack pairs from dict.items()", "Choose keys and values in a dictionary comprehension"]
       concepts: ["dict comprehensions build a dict in one expression", "only hashable values (str, int, tuple) can be keys"]
     starter: |
       def invert(d):
@@ -196,7 +196,7 @@ questions:
 
       Use `any()` / `all()` with generator expressions instead of manual flag variables.
     topics:
-      syntax: ["any(ch.isdigit() for ch in pw)", "all(...)", "str.isupper(), str.islower(), str.isdigit()"]
+      syntax: ["Use any() and all() with character tests", "Check character classes with string methods"]
       concepts: ["generator expressions feed any/all lazily", "any() stops at the first True, all() at the first False"]
     starter: |
       def password_ok(pw):

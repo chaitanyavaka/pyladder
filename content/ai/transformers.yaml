@@ -324,7 +324,7 @@ questions:
       array where entry `[i, j]` is `True` when it must be **blocked**
       (`j > i`) and `False` when attention is allowed.
     topics:
-      syntax: ["np.triu(np.ones((n, n), dtype=bool), k=1)", "or: np.arange(n)[None, :] > np.arange(n)[:, None]"]
+      syntax: ["Build a Boolean array", "Select a triangular portion of a matrix"]
       concepts: ["future positions are blocked", "the diagonal (a token attending to itself) is allowed"]
     starter: |
       import numpy as np
@@ -375,7 +375,7 @@ questions:
 
       Key 0 is always valid, so no row is fully blocked.
     topics:
-      syntax: ["np.array(key_valid) == 0", "broadcast a row mask: pad[None, :]", "mask_a | mask_b", "np.where(blocked, -np.inf, scores)"]
+      syntax: ["Build and broadcast a Boolean mask", "Replace blocked entries with NumPy operations"]
       concepts: ["padding masks", "combining masks with logical OR"]
     starter: |
       import numpy as np
@@ -1201,7 +1201,7 @@ questions:
     statement: |
       Given an array of cached key or value heads and a repeat count n_rep, return an array with each original head repeated consecutively along the head axis. The other dimensions keep their order and sizes. With n_rep equal to 1, the values and shape stay the same.
     topics:
-      syntax: ["np.repeat(K, n_rep, axis=0)", "why np.tile gives the wrong order"]
+      syntax: ["Repeat entries along one NumPy axis", "Distinguish repeating entries from tiling a whole array"]
       concepts: ["grouped-query attention", "query head j → KV head j // n_rep", "memory saved = n_rep times"]
     starter: |
       import numpy as np

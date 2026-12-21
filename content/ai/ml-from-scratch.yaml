@@ -555,7 +555,7 @@ questions:
     statement: |
       Given a feature matrix X and corresponding numeric targets y, fit a linear model with both weights and an intercept that minimizes squared prediction errors. Return [w, b], with one weight per feature column and one scalar intercept. Every test has a unique best fit.
     topics:
-      syntax: ["np.column_stack([X, np.ones(n)])", "np.linalg.lstsq(A, y, rcond=None)", "theta[:-1], theta[-1]"]
+      syntax: ["Add a constant feature column", "Use NumPy's least-squares routine", "Separate a fitted weight vector from its intercept"]
       math: ["normal equations AᵀAθ = Aᵀy", "minimising a sum of squares"]
       concepts: ["closed-form vs iterative solutions", "folding the bias into the weights with a column of ones"]
     starter: |

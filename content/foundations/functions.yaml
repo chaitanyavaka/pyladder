@@ -571,8 +571,8 @@ questions:
 
       **Constraints:** `nums` has at least one number.
     topics:
-      syntax: ["return a, b", "min() and max()"]
-      concepts: ["return a, b builds a tuple"]
+      syntax: ["Use min() and max() to find extremes", "Return two values as a tuple"]
+      concepts: ["The order of returned values matters", "A one-item list has equal extremes"]
     starter: |
       def min_max(nums):
           return min(nums)
@@ -610,7 +610,7 @@ questions:
 
       **Constraints:** 0 ≤ seconds ≤ 10^9.
     topics:
-      syntax: ["q, r = divmod(a, b)", "return h, m, s"]
+      syntax: ["Use divmod() to split a quantity and its remainder", "Return a tuple"]
       math: ["3600 seconds in an hour, 60 in a minute"]
     starter: |
       def split_time(seconds):
@@ -647,7 +647,7 @@ questions:
     statement: |
       Write split_parity(nums) so its return value can be unpacked into two lists: first the even values, then the odd values. Preserve the original order within both groups and keep repeated values. A group with no matching values is an empty list.
     topics:
-      syntax: ["return evens, odds", "list comprehensions with if"]
+      syntax: ["Append values to separate lists", "Return a pair of lists"]
       concepts: ["the caller unpacks the tuple you return"]
     starter: |
       def split_parity(nums):
@@ -727,7 +727,7 @@ questions:
 
       Use `sorted()` with a `lambda` as the key. **Constraints:** every word is non-empty.
     topics:
-      syntax: ["key=lambda w: w[-1].lower()"]
+      syntax: ["Read the last character with negative indexing", "Use a lambda as a sort key"]
       concepts: ["a lambda is a one-expression function", "stable sorting keeps ties in order"]
     starter: |
       def sort_by_last(words):
@@ -805,7 +805,7 @@ questions:
 
       An empty or all-space string gives an empty list.
     topics:
-      syntax: ["list(map(int, text.split()))"]
+      syntax: ["Split text into fields", "Use map() to apply the same conversion to each field", "Materialize an iterator as a list"]
       concepts: ["pass the function itself (int), don't call it (int())"]
     starter: |
       def parse_numbers(text):

@@ -111,7 +111,7 @@ questions:
 
       **Input:** one integer `n` (1 ≤ n ≤ 30).
     topics:
-      syntax: ["[i * i for i in range(1, n + 1)]", "\" \".join([str(x) for x in ...])"]
+      syntax: ["Build a list with a comprehension", "Choose the start and excluded stop of a range", "Convert values to text before joining"]
     starter: |
       n = int(input())
       squares = []
@@ -147,7 +147,7 @@ questions:
 
       **Input:** one line with at least one word.
     topics:
-      syntax: ["input().split()", "[len(w) for w in words]"]
+      syntax: ["Split text into word tokens", "Measure a single word with len()", "Transform each token in a list comprehension"]
     starter: |
       words = input().split()
       print(words)
@@ -184,7 +184,7 @@ questions:
 
       **Input:** one line of space-separated integers (-100 ≤ C ≤ 100).
     topics:
-      syntax: ["[int(t) for t in input().split()]", "f\"{x:.1f}\" for one decimal place"]
+      syntax: ["Parse multiple numbers from one input line", "Transform each number in a comprehension", "Format decimals with f-strings"]
       math: ["F = C × 9 / 5 + 32"]
     starter: |
       temps = input().split()
@@ -221,7 +221,7 @@ questions:
 
       Zero and negative even numbers count as even.
     topics:
-      syntax: ["[x for x in nums if x % 2 == 0]", "if not evens:"]
+      syntax: ["Filter a comprehension with an if clause", "Use the remainder to test parity"]
       math: ["x is even when x % 2 == 0"]
     starter: |
       nums = [int(t) for t in input().split()]
@@ -260,7 +260,7 @@ questions:
 
       Use one comprehension for the filtering and transformation.
     topics:
-      syntax: ["[w.upper() for w in words if len(w) >= k]"]
+      syntax: ["Filter words by length in a comprehension", "Select an uppercase value for each retained word"]
       concepts: ["transform and filter in the same comprehension"]
     starter: |
       k = int(input())
@@ -313,7 +313,7 @@ questions:
 
       **Input:** 1 ≤ n ≤ 100000.
     topics:
-      syntax: ["[d for d in range(1, n + 1) if n % d == 0]", "len() of the result"]
+      syntax: ["Filter candidates by a divisibility test", "Count the retained values with len()"]
       math: ["d is a divisor of n when n % d == 0", "a prime has exactly two divisors: 1 and itself"]
     starter: |
       n = int(input())
@@ -353,7 +353,7 @@ questions:
 
       Use a conditional expression `... if ... else ...` inside a list comprehension.
     topics:
-      syntax: ["[\"even\" if x % 2 == 0 else \"odd\" for x in nums]"]
+      syntax: ["Use an if-else expression inside a comprehension", "Check parity with remainder"]
     starter: |
       nums = [int(t) for t in input().split()]
       labels = ["even" for x in nums]
@@ -390,7 +390,7 @@ questions:
 
       Use one comprehension with a **chained** conditional expression (no `min`/`max`).
     topics:
-      syntax: ["0 if x < 0 else 100 if x > 100 else x"]
+      syntax: ["Choose among three outcomes with conditional expressions", "Check lower and upper boundaries"]
       concepts: ["clipping (clamping) values to a range"]
     starter: |
       scores = [int(t) for t in input().split()]
@@ -430,7 +430,7 @@ questions:
 
       **Input:** 1 ≤ n ≤ 100.
     topics:
-      syntax: ["chained conditional expressions", "str(i) so every item is a string"]
+      syntax: ["Order overlapping conditions in a comprehension", "Convert numeric output to strings before joining"]
       math: ["divisible by both 3 and 5 means divisible by 15"]
       concepts: ["check the most specific condition first"]
     starter: |
@@ -470,7 +470,7 @@ questions:
 
       Use a **set comprehension** so duplicates disappear by themselves.
     topics:
-      syntax: ["{w[0].lower() for w in words}", "sorted(a_set)"]
+      syntax: ["Select and normalize the first character of a word", "Deduplicate with a set comprehension", "Sort a set for display"]
       concepts: ["a set keeps one copy of each value"]
     starter: |
       words = input().split()
@@ -507,7 +507,7 @@ questions:
 
       Print one line per key, sorted alphabetically, in the form `word: length`.
     topics:
-      syntax: ["{w.lower(): len(w) for w in words}", "for key in sorted(d):"]
+      syntax: ["Choose keys and values in a dictionary comprehension", "Normalize string keys", "Measure a word with len()"]
     starter: |
       words = input().split()
       lengths = {}
@@ -549,7 +549,7 @@ questions:
 
       **Constraints:** 0 ≤ n ≤ 50.
     topics:
-      syntax: ["[input().split() for _ in range(n)]", "{k: v for k, v in pairs}", "{v: k for k, v in d.items()}"]
+      syntax: ["Read key-value pairs", "Unpack pairs from a dictionary", "Choose new keys and values with a dictionary comprehension"]
       concepts: ["dict comprehensions build a dict in one expression", "dicts remember insertion order", "only hashable values (str, int, tuple) can be keys"]
     starter: |
       n = int(input())
@@ -592,7 +592,7 @@ questions:
       Read the rows with one comprehension and flatten them with a comprehension that has
       **two `for` clauses**.
     topics:
-      syntax: ["[[int(t) for t in input().split()] for _ in range(r)]", "[x for row in rows for x in row]"]
+      syntax: ["Read multiple rows of integers", "Visit nested lists in row order", "Use multiple for clauses in a comprehension"]
     starter: |
       r = int(input())
       rows = [input().split() for _ in range(r)]
@@ -632,7 +632,7 @@ questions:
 
       **Input:** 1 ≤ n ≤ 12.
     topics:
-      syntax: ["[[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]", "grid[i][i] for the diagonal"]
+      syntax: ["Build rows with nested comprehensions", "Read values at matching row and column indexes"]
       math: ["the main diagonal holds the squares 1², 2², ..., n²"]
     starter: |
       n = int(input())
@@ -667,7 +667,7 @@ questions:
 
       Print the transpose as c lines with r values per line, separated by single spaces. Each column of the input becomes a row, keeping its values in their original top-to-bottom order. Use a nested comprehension to build the output matrix.
     topics:
-      syntax: ["[[m[i][j] for i in range(r)] for j in range(c)]"]
+      syntax: ["Index an entry by row and column", "Use a nested comprehension to build a rectangular grid"]
       math: ["transpose: element (i, j) moves to (j, i)"]
     starter: |
       r, c = [int(t) for t in input().split()]
@@ -739,7 +739,7 @@ questions:
 
       Find the pairs with one comprehension.
     topics:
-      syntax: ["[(a, b) for i in ... for j in range(i + 1, n) if ...]", "unpacking for a, b in pairs"]
+      syntax: ["Scan two positions with nested ranges", "Filter candidate pairs", "Keep repeated values at different positions"]
       concepts: ["j starts at i + 1 so each pair is used once and never with itself"]
     starter: |
       nums = [int(t) for t in input().split()]
