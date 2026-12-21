@@ -1,0 +1,1060 @@
+id: graphs
+title: Graphs
+summary: |
+  Things connected to other things: road maps, friendships, course
+  prerequisites, grids. Learn to store a graph as an adjacency list and walk it
+  with DFS and BFS, find shortest paths in unweighted graphs, and order tasks
+  with topological sort.
+topics:
+  syntax: ["adjacency list: [[] for _ in range(n)] or collections.defaultdict(list)", "collections.deque for BFS", "a visited set or boolean list", "directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]", "bounds checks: 0 <= r < rows and 0 <= c < cols"]
+  math: ["graph vocabulary: vertices, edges, directed vs undirected, weighted", "BFS/DFS run in O(V + E)", "a directed graph has a topological order if and only if it has no cycle"]
+  concepts: ["depth-first search (recursive or with a stack)", "breadth-first search finds shortest paths in unweighted graphs", "grids as implicit graphs", "connected components", "in-degree and Kahn's topological sort"]
+
+lessons:
+  - id: graph-adjacency
+    title: "Adjacency lists, DFS and components"
+    learn: |
+      A graph is **nodes** joined by **edges**. Store it as an **adjacency list**:
+      `adj[u]` is the list of `u`'s neighbours; for an *undirected* edge add each
+      end to the other's list. **Depth-first search** walks as deep as it can with a
+      stack (or recursion) and a `visited` set so no node is processed twice.
+      Starting a fresh DFS from every unvisited node finds the **connected components**.
+      Pitfall: `[[]] * n` makes n references to *one* list; use `[[] for _ in range(n)]`.
+    example: |
+      n, edges = 5, [[0, 1], [1, 2], [3, 4]]
+      adj = [[] for _ in range(n)]
+      for u, v in edges:
+          adj[u].append(v)
+          adj[v].append(u)
+      print(adj)
+      seen, stack = {0}, [0]
+      while stack:
+          node = stack.pop()
+          for nxt in adj[node]:
+              if nxt not in seen:
+                  seen.add(nxt)
+                  stack.append(nxt)
+      print("reachable from 0:", sorted(seen))
+    syntax: ["[[] for _ in range(n)]", "for u, v in edges:", "stack = [start]; stack.pop()", "visited set or [False] * n"]
+    math: ["vertices V and edges E", "directed vs undirected edges", "DFS is O(V + E)"]
+    concepts: ["adjacency list", "depth-first search", "connected components", "mark visited when you push"]
+  - id: graph-grids
+    title: "Grids as graphs (flood fill)"
+    learn: |
+      A 2-D grid is a graph in disguise: each cell is a node and its neighbours are
+      the cells **up, down, left and right**. Loop over a `directions` list of
+      `(dr, dc)` pairs and **check the bounds** `0 <= r < rows and 0 <= c < cols`
+      before touching a neighbour. A DFS from one cell that spreads to matching
+      neighbours is called a **flood fill**; it can count or measure whole regions.
+      Pitfall: mark a cell as visited (or overwrite it) *before* pushing it, or the
+      same cell gets pushed many times.
+    example: |
+      grid = [[1, 1, 0],
+              [0, 1, 0],
+              [1, 0, 1]]
+      rows, cols = len(grid), len(grid[0])
+      stack, size = [(0, 0)], 0
+      grid[0][0] = 0
+      while stack:
+          r, c = stack.pop()
+          size += 1
+          for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+              nr, nc = r + dr, c + dc
+              if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                  grid[nr][nc] = 0
+                  stack.append((nr, nc))
+      print("region size:", size)
+    syntax: ["for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):", "0 <= nr < rows and 0 <= nc < cols", "nested for r / for c loops"]
+    math: ["a rows x cols grid has rows*cols nodes and about 4 edges per node"]
+    concepts: ["implicit graph (neighbours computed, not stored)", "flood fill", "marking visited by overwriting the cell"]
+  - id: graph-bfs-shortest
+    title: "BFS for shortest paths"
+    learn: |
+      **Breadth-first search** uses a queue (`collections.deque`) and visits nodes in
+      order of distance: first the start, then everything 1 step away, then 2 steps,
+      and so on. So the first time BFS reaches a node, it has found the **shortest
+      path** (when every edge costs the same). Store the distance with each queued
+      item, or in a `dist` list. BFS can also start from **many sources at once** by
+      putting them all in the queue first. Pitfall: a plain list with `pop(0)` is
+      O(n) per pop; use `deque.popleft()`.
+    example: |
+      from collections import deque
+      adj = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}
+      dist = {0: 0}
+      queue = deque([0])
+      while queue:
+          node = queue.popleft()
+          for nxt in adj[node]:
+              if nxt not in dist:
+                  dist[nxt] = dist[node] + 1
+                  queue.append(nxt)
+      print(dist)
+    syntax: ["from collections import deque", "queue.append(x) / queue.popleft()", "dist = [-1] * n"]
+    math: ["BFS layers: distance d is processed before distance d + 1", "O(V + E)"]
+    concepts: ["shortest path in an unweighted graph", "multi-source BFS", "-1 for unreachable"]
+  - id: graph-topo
+    title: "Cycles and topological order"
+    learn: |
+      In a **directed** graph (like "course b must come before course a"), a
+      **topological order** lists every node so all edges point forward. It exists
+      exactly when there is **no cycle**. **Kahn's algorithm** counts each node's
+      **in-degree**, starts with the nodes whose in-degree is 0, and every time it
+      takes a node it lowers its successors' in-degrees, releasing new zero nodes.
+      If fewer than `n` nodes come out, there is a cycle. In an **undirected** graph,
+      a cycle shows up when DFS meets an already-visited node that is not the one it
+      just came from. Pitfall: in a prerequisite pair `[a, b]`, the edge goes `b -> a`.
+    example: |
+      from collections import deque
+      n, edges = 4, [(0, 1), (0, 2), (1, 3), (2, 3)]   # u must come before v
+      after = [[] for _ in range(n)]
+      indeg = [0] * n
+      for u, v in edges:
+          after[u].append(v)
+          indeg[v] += 1
+      queue = deque(i for i in range(n) if indeg[i] == 0)
+      order = []
+      while queue:
+          u = queue.popleft()
+          order.append(u)
+          for v in after[u]:
+              indeg[v] -= 1
+              if indeg[v] == 0:
+                  queue.append(v)
+      print(order, "has cycle:", len(order) < n)
+    syntax: ["indegree = [0] * n", "deque or heapq of ready nodes", "DFS stack of (node, parent)"]
+    math: ["DAG: directed acyclic graph", "a topological order exists iff there is no directed cycle", "a forest with V nodes and C components has V - C edges"]
+    concepts: ["in-degree", "Kahn's algorithm", "cycle detection (directed and undirected)", "heap of ready nodes for the smallest order"]
+
+questions:
+  - id: build-adjacency-list
+    topic: graph-adjacency
+    title: Build an Adjacency List
+    difficulty: easy
+    mode: function
+    function: build_adjacency
+    statement: |
+      An **undirected** graph has nodes numbered `0` to `n - 1`. `edges` is a
+      list of pairs `[u, v]`, each meaning "u and v are connected".
+
+      Return the graph's **adjacency list**: a list of length `n` where item `i`
+      is the list of neighbours of node `i`, **sorted in increasing order**.
+      Nodes without edges get an empty list. There are no duplicate edges and no
+      self-loops.
+
+      **Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`
+
+      **Goal:** O(V + E log E) (the log is just for sorting each list).
+    topics:
+      syntax: ["[[] for _ in range(n)] (not [[]] * n, which shares one list!)", "list.sort()"]
+      concepts: ["an undirected edge appears in both endpoints' lists"]
+    starter: |
+      def build_adjacency(n, edges):
+          pass
+    solution: |
+      def build_adjacency(n, edges):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          for neighbours in adj:
+              neighbours.sort()
+          return adj
+    hints:
+      - "Create one empty list per node with a comprehension."
+      - "For each edge `[u, v]`, add `v` to `u`'s list AND `u` to `v`'s list. Sort each list at the end."
+    tests:
+      - args: [4, [[0, 1], [0, 2], [2, 3]]]
+        expected: [[1, 2], [0], [0, 3], [2]]
+      - args: [3, []]
+        expected: [[], [], []]
+      - args: [1, []]
+        expected: [[]]
+        hidden: true
+      - args: [5, [[4, 0], [3, 0], [1, 0], [2, 4]]]
+        expected: [[1, 3, 4], [0], [4], [0], [0, 2]]
+        hidden: true
+      - args: [3, [[0, 1], [1, 2], [2, 0]]]
+        expected: [[1, 2], [0, 2], [0, 1]]
+        hidden: true
+
+  - id: count-components
+    topic: graph-adjacency
+    title: Count Connected Groups
+    difficulty: medium
+    mode: function
+    function: count_components
+    statement: |
+      An undirected graph has nodes `0..n-1` and the given `edges`. Return the
+      number of **connected components**: groups of nodes where you can walk
+      from any node to any other inside the group.
+
+      **Constraints:** `1 <= n <= 2000`, `0 <= len(edges) <= 5000`
+
+      **Goal:** O(V + E). Start a DFS or BFS from every node not yet visited;
+      each start is a new component. (Union-find is another great option.)
+    topics:
+      syntax: ["visited = [False] * n", "iterative DFS with a list as a stack"]
+      concepts: ["connected components", "every traversal from an unvisited node discovers one whole component", "union-find (disjoint set union), optional"]
+    starter: |
+      def count_components(n, edges):
+          pass
+    solution: |
+      def count_components(n, edges):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          visited = [False] * n
+          components = 0
+          for start in range(n):
+              if visited[start]:
+                  continue
+              components += 1
+              visited[start] = True
+              stack = [start]
+              while stack:
+                  node = stack.pop()
+                  for nxt in adj[node]:
+                      if not visited[nxt]:
+                          visited[nxt] = True
+                          stack.append(nxt)
+          return components
+    hints:
+      - "Build the adjacency list first."
+      - "Loop over all nodes. When you find one not visited yet, count a new component and visit everything reachable from it."
+    tests:
+      - args: [5, [[0, 1], [1, 2], [3, 4]]]
+        expected: 2
+      - args: [5, [[0, 1], [1, 2], [2, 3], [3, 4]]]
+        expected: 1
+      - args: [4, []]
+        expected: 4
+        hidden: true
+      - args: [1, []]
+        expected: 1
+        hidden: true
+      - args: [6, [[0, 1], [1, 2], [2, 0], [4, 5]]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 547 · Number of Provinces (adjacency-matrix variant)"
+        url: "https://leetcode.com/problems/number-of-provinces/"
+
+  - id: number-of-islands
+    topic: graph-grids
+    title: Count the Islands
+    difficulty: medium
+    mode: function
+    function: num_islands
+    statement: |
+      `grid` is a map: `1` is land and `0` is water. An **island** is a group of
+      land cells connected **horizontally or vertically** (not diagonally).
+      Return the number of islands.
+
+      **Constraints:** `0 <= rows, cols <= 200`
+
+      **Goal:** O(rows * cols). Every time you find unvisited land, count an
+      island and "sink" (mark) the whole island with DFS or BFS.
+    topics:
+      syntax: ["for r in range(rows): for c in range(cols):", "4 directions as (dr, dc) pairs"]
+      concepts: ["a grid is a graph whose neighbours are up/down/left/right", "flood fill", "marking cells as visited by overwriting them"]
+    starter: |
+      def num_islands(grid):
+          pass
+    solution: |
+      def num_islands(grid):
+          if not grid:
+              return 0
+          rows, cols = len(grid), len(grid[0])
+          islands = 0
+          for r in range(rows):
+              for c in range(cols):
+                  if grid[r][c] != 1:
+                      continue
+                  islands += 1
+                  grid[r][c] = 0
+                  stack = [(r, c)]
+                  while stack:
+                      cr, cc = stack.pop()
+                      for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                          nr, nc = cr + dr, cc + dc
+                          if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                              grid[nr][nc] = 0
+                              stack.append((nr, nc))
+          return islands
+    hints:
+      - "Scan every cell. When you see a `1`, you found a new island."
+      - "Immediately flood-fill from it, setting every connected `1` to `0` so it is not counted again."
+      - "Check grid bounds before looking at a neighbour."
+    tests:
+      - args: [[[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 1]]]
+        expected: 3
+      - args: [[[1, 1, 1, 1, 0], [1, 1, 0, 1, 0], [1, 1, 0, 0, 0], [0, 0, 0, 0, 0]]]
+        expected: 1
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[[0, 0], [0, 0]]]
+        expected: 0
+        hidden: true
+      - args: [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]]
+        expected: 5
+        explain: "diagonal neighbours do not connect"
+        hidden: true
+      - args: [[[1, 1, 1], [0, 1, 0], [1, 1, 1]]]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 200 · Number of Islands"
+        url: "https://leetcode.com/problems/number-of-islands/"
+
+  - id: grid-shortest-path
+    topic: graph-bfs-shortest
+    title: Fewest Steps Through a Maze
+    difficulty: medium
+    mode: function
+    function: shortest_path
+    statement: |
+      `grid` is a maze: `0` is an open cell and `1` is a wall. You start in the
+      top-left cell and want to reach the bottom-right cell, moving **up, down,
+      left or right** one cell per step, only through open cells.
+
+      Return the **minimum number of steps**, or `-1` if the goal cannot be
+      reached (including when the start or the goal is a wall). If the grid is a
+      single open cell, the answer is `0`.
+
+      **Constraints:** `1 <= rows, cols <= 100`
+
+      **Goal:** O(rows * cols) with **breadth-first search**. BFS explores cells
+      in order of distance, so the first time it reaches the goal is the
+      shortest way.
+    topics:
+      syntax: ["deque([(0, 0, 0)]) holding (row, col, distance)", "queue.popleft()"]
+      concepts: ["BFS gives shortest paths when every step costs the same", "mark a cell visited when you push it, not when you pop it"]
+    starter: |
+      from collections import deque
+
+      def shortest_path(grid):
+          pass
+    solution: |
+      from collections import deque
+
+      def shortest_path(grid):
+          rows, cols = len(grid), len(grid[0])
+          if grid[0][0] == 1 or grid[rows - 1][cols - 1] == 1:
+              return -1
+          seen = {(0, 0)}
+          queue = deque([(0, 0, 0)])
+          while queue:
+              r, c, dist = queue.popleft()
+              if (r, c) == (rows - 1, cols - 1):
+                  return dist
+              for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                  nr, nc = r + dr, c + dc
+                  if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 0 and (nr, nc) not in seen:
+                      seen.add((nr, nc))
+                      queue.append((nr, nc, dist + 1))
+          return -1
+    hints:
+      - "Use a deque of `(row, col, steps)` starting with `(0, 0, 0)`."
+      - "Pop from the left; push every open, unvisited neighbour with `steps + 1`, and mark it visited right away."
+      - "Return the steps the moment you pop the bottom-right cell. If the queue empties first, return -1."
+    tests:
+      - args: [[[0, 0, 0], [1, 1, 0], [0, 0, 0]]]
+        expected: 4
+      - args: [[[0, 1], [1, 0]]]
+        expected: -1
+      - args: [[[0]]]
+        expected: 0
+        hidden: true
+      - args: [[[1, 0], [0, 0]]]
+        expected: -1
+        hidden: true
+      - args: [[[0, 0, 0, 0], [1, 1, 1, 0], [0, 0, 0, 0], [0, 1, 1, 1], [0, 0, 0, 0]]]
+        expected: 13
+        hidden: true
+      - args: [[[0, 0, 0], [0, 0, 0], [0, 0, 0]]]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 1091 · Shortest Path in Binary Matrix (8 directions variant)"
+        url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
+
+  - id: course-schedule
+    topic: graph-topo
+    title: Can You Finish Every Course?
+    difficulty: medium
+    mode: function
+    function: can_finish
+    statement: |
+      There are `n` courses numbered `0..n-1`. Each pair `[a, b]` in
+      `prerequisites` means "you must finish course `b` before course `a`".
+
+      Return `True` if it is possible to finish **all** courses, i.e. the
+      prerequisites contain **no cycle**.
+
+      **Constraints:** `1 <= n <= 2000`, `0 <= len(prerequisites) <= 5000`
+
+      **Goal:** O(V + E) with **Kahn's algorithm**: repeatedly take a course
+      with no remaining prerequisites (in-degree 0) and "complete" it, lowering
+      the in-degree of courses that depend on it. If you complete all `n`, there
+      is no cycle.
+    topics:
+      syntax: ["indegree = [0] * n", "deque of nodes with in-degree 0"]
+      math: ["directed acyclic graphs (DAGs)"]
+      concepts: ["topological sort (Kahn's algorithm)", "cycle detection in a directed graph"]
+    starter: |
+      from collections import deque
+
+      def can_finish(n, prerequisites):
+          pass
+    solution: |
+      from collections import deque
+
+      def can_finish(n, prerequisites):
+          unlocks = [[] for _ in range(n)]
+          indegree = [0] * n
+          for course, before in prerequisites:
+              unlocks[before].append(course)
+              indegree[course] += 1
+          queue = deque(i for i in range(n) if indegree[i] == 0)
+          done = 0
+          while queue:
+              c = queue.popleft()
+              done += 1
+              for nxt in unlocks[c]:
+                  indegree[nxt] -= 1
+                  if indegree[nxt] == 0:
+                      queue.append(nxt)
+          return done == n
+    hints:
+      - "Draw an edge `b -> a` for each pair `[a, b]` and count each course's in-degree."
+      - "Start with every course whose in-degree is 0. Each time you take one, decrease the in-degree of the courses it unlocks."
+      - "Courses inside a cycle never reach in-degree 0, so you end up taking fewer than `n` courses."
+    tests:
+      - args: [2, [[1, 0]]]
+        expected: true
+      - args: [2, [[1, 0], [0, 1]]]
+        expected: false
+        explain: "each course needs the other first: a cycle"
+      - args: [1, []]
+        expected: true
+        hidden: true
+      - args: [4, [[1, 0], [2, 1], [3, 2], [1, 3]]]
+        expected: false
+        hidden: true
+      - args: [5, [[1, 0], [2, 0], [3, 1], [3, 2], [4, 3]]]
+        expected: true
+        hidden: true
+      - args: [3, [[0, 0]]]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 207 · Course Schedule"
+        url: "https://leetcode.com/problems/course-schedule/"
+
+  - id: graph-path-exists
+    topic: graph-adjacency
+    title: Is There a Path?
+    difficulty: easy
+    mode: function
+    function: valid_path
+    statement: |
+      An undirected graph has nodes `0..n-1` and the given `edges` (pairs `[u, v]`).
+      Return `True` if you can walk from `source` to `destination` along edges,
+      otherwise `False`. A node can always reach itself.
+
+      **Constraints:** `1 <= n <= 2 * 10**5`, `0 <= len(edges) <= 2 * 10**5`
+
+      **Goal:** O(V + E) with an iterative DFS (a stack), so deep graphs don't hit
+      Python's recursion limit.
+    topics:
+      syntax: ["stack = [source]", "seen = {source}"]
+      concepts: ["reachability", "iterative DFS"]
+    starter: |
+      def valid_path(n, edges, source, destination):
+          adj = [[] for _ in range(n)]
+          # fill adj, then search from source
+          return False
+    solution: |
+      def valid_path(n, edges, source, destination):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          seen = {source}
+          stack = [source]
+          while stack:
+              node = stack.pop()
+              if node == destination:
+                  return True
+              for nxt in adj[node]:
+                  if nxt not in seen:
+                      seen.add(nxt)
+                      stack.append(nxt)
+          return False
+    hints:
+      - "Build the adjacency list, adding each edge in both directions."
+      - "Pop nodes from a stack; return `True` as soon as you pop `destination`. Push unvisited neighbours."
+    tests:
+      - args: [3, [[0, 1], [1, 2], [2, 0]], 0, 2]
+        expected: true
+      - args: [6, [[0, 1], [0, 2], [3, 5], [5, 4], [4, 3]], 0, 5]
+        expected: false
+      - args: [1, [], 0, 0]
+        expected: true
+        hidden: true
+      - args: [4, [[0, 1], [2, 3]], 3, 2]
+        expected: true
+        hidden: true
+      - args: [5, [[0, 4], [4, 1], [1, 3]], 3, 0]
+        expected: true
+        hidden: true
+      - args: [4, [[1, 2]], 0, 3]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 1971 · Find if Path Exists in Graph"
+        url: "https://leetcode.com/problems/find-if-path-exists-in-graph/"
+
+  - id: graph-bipartite
+    topic: graph-adjacency
+    title: Split Into Two Teams
+    difficulty: medium
+    mode: function
+    function: is_bipartite
+    statement: |
+      An undirected graph has nodes `0..n-1` and `edges`. Can you split the nodes
+      into **two teams** so that **every edge joins players from different teams**?
+      Return `True` or `False`. The graph may have several separate components.
+
+      **Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`, no self-loops
+
+      **Goal:** O(V + E). Colour a start node 0, its neighbours 1, their neighbours
+      0, ... If an edge ever joins two nodes of the same colour, it is impossible.
+    topics:
+      syntax: ["color = [-1] * n", "1 - color[node] flips 0 and 1"]
+      math: ["a graph is bipartite iff it has no cycle of odd length"]
+      concepts: ["two-colouring with DFS/BFS", "restart from every uncoloured node (several components)"]
+    starter: |
+      def is_bipartite(n, edges):
+          pass
+    solution: |
+      def is_bipartite(n, edges):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          color = [-1] * n
+          for start in range(n):
+              if color[start] != -1:
+                  continue
+              color[start] = 0
+              stack = [start]
+              while stack:
+                  node = stack.pop()
+                  for nxt in adj[node]:
+                      if color[nxt] == -1:
+                          color[nxt] = 1 - color[node]
+                          stack.append(nxt)
+                      elif color[nxt] == color[node]:
+                          return False
+          return True
+    hints:
+      - "Keep a colour per node: -1 (none yet), 0 or 1."
+      - "Give an uncoloured start node colour 0 and spread: each neighbour gets the opposite colour."
+      - "If a neighbour already has the *same* colour as the current node, return `False`. Repeat for every uncoloured node."
+    tests:
+      - args: [4, [[0, 1], [1, 2], [2, 3], [3, 0]]]
+        expected: true
+        explain: "teams {0, 2} and {1, 3}"
+      - args: [3, [[0, 1], [1, 2], [2, 0]]]
+        expected: false
+        explain: "a triangle is an odd cycle"
+      - args: [1, []]
+        expected: true
+        hidden: true
+      - args: [5, [[0, 1], [2, 3], [3, 4], [4, 2]]]
+        expected: false
+        explain: "the second component is a triangle"
+        hidden: true
+      - args: [6, [[0, 1], [1, 2], [3, 4], [4, 5], [5, 0]]]
+        expected: true
+        hidden: true
+      - args: [4, []]
+        expected: true
+        hidden: true
+    practice:
+      - name: "LeetCode 785 · Is Graph Bipartite?"
+        url: "https://leetcode.com/problems/is-graph-bipartite/"
+
+  - id: graph-flood-fill
+    topic: graph-grids
+    title: Paint Bucket
+    difficulty: easy
+    mode: function
+    function: flood_fill
+    statement: |
+      `image` is a grid of integer colours. Starting at cell `(sr, sc)`, change the
+      colour of that cell and of **every cell connected to it** (up/down/left/right)
+      that has the **same original colour** to `color`, just like a paint-bucket
+      tool. Return the image.
+
+      **Constraints:** `1 <= rows, cols <= 50`, `0 <= colours < 2**16`
+
+      **Goal:** O(rows * cols). Careful when `color` equals the original colour:
+      nothing changes (and a naive fill would loop forever).
+    topics:
+      syntax: ["old = image[sr][sc]", "stack of (row, col)"]
+      concepts: ["flood fill", "only spread into cells with the original colour", "early return when nothing would change"]
+    starter: |
+      def flood_fill(image, sr, sc, color):
+          old = image[sr][sc]
+          return image
+    solution: |
+      def flood_fill(image, sr, sc, color):
+          old = image[sr][sc]
+          if old == color:
+              return image
+          rows, cols = len(image), len(image[0])
+          image[sr][sc] = color
+          stack = [(sr, sc)]
+          while stack:
+              r, c = stack.pop()
+              for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                  nr, nc = r + dr, c + dc
+                  if 0 <= nr < rows and 0 <= nc < cols and image[nr][nc] == old:
+                      image[nr][nc] = color
+                      stack.append((nr, nc))
+          return image
+    hints:
+      - "Remember the original colour first. If it already equals `color`, return the image unchanged."
+      - "Paint the start cell, then use a stack: for each popped cell, paint and push neighbours that still have the original colour."
+    tests:
+      - args: [[[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2]
+        expected: [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
+        explain: "the bottom-right 1 only touches the start region diagonally, so it stays"
+      - args: [[[0, 0, 0], [0, 0, 0]], 0, 0, 0]
+        expected: [[0, 0, 0], [0, 0, 0]]
+      - args: [[[5]], 0, 0, 7]
+        expected: [[7]]
+        hidden: true
+      - args: [[[1, 2, 1], [2, 1, 2], [1, 2, 1]], 1, 1, 9]
+        expected: [[1, 2, 1], [2, 9, 2], [1, 2, 1]]
+        hidden: true
+      - args: [[[3, 3, 4], [4, 3, 3], [3, 4, 3]], 0, 0, 1]
+        expected: [[1, 1, 4], [4, 1, 1], [3, 4, 1]]
+        hidden: true
+    practice:
+      - name: "LeetCode 733 · Flood Fill"
+        url: "https://leetcode.com/problems/flood-fill/"
+
+  - id: graph-max-island-area
+    topic: graph-grids
+    title: Biggest Island
+    difficulty: medium
+    mode: function
+    function: max_island_area
+    statement: |
+      `grid` holds `1` for land and `0` for water. An island is a group of land
+      cells joined up/down/left/right; its **area** is how many cells it has.
+      Return the area of the **largest** island, or `0` if there is no land.
+
+      **Constraints:** `1 <= rows, cols <= 50`
+
+      **Goal:** O(rows * cols). Flood-fill each new island and count the cells
+      you visit.
+    topics:
+      syntax: ["best = max(best, area)"]
+      concepts: ["flood fill that also counts", "visit every cell at most once"]
+    starter: |
+      def max_island_area(grid):
+          best = 0
+          return best
+    solution: |
+      def max_island_area(grid):
+          rows, cols = len(grid), len(grid[0])
+          best = 0
+          for r in range(rows):
+              for c in range(cols):
+                  if grid[r][c] != 1:
+                      continue
+                  grid[r][c] = 0
+                  stack = [(r, c)]
+                  area = 0
+                  while stack:
+                      cr, cc = stack.pop()
+                      area += 1
+                      for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                          nr, nc = cr + dr, cc + dc
+                          if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                              grid[nr][nc] = 0
+                              stack.append((nr, nc))
+                  best = max(best, area)
+          return best
+    hints:
+      - "Same scan as counting islands, but each flood fill also counts the cells it pops."
+      - "Sink cells (set to 0) as you push them so no cell is counted twice."
+    tests:
+      - args: [[[0, 0, 1, 0, 0], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1], [0, 1, 0, 1, 1]]]
+        expected: 4
+      - args: [[[0, 0, 0]]]
+        expected: 0
+      - args: [[[1]]]
+        expected: 1
+        hidden: true
+      - args: [[[1, 0, 1], [0, 1, 0], [1, 0, 1]]]
+        expected: 1
+        hidden: true
+      - args: [[[1, 1, 0, 1], [1, 0, 0, 1], [1, 1, 1, 1]]]
+        expected: 9
+        hidden: true
+    practice:
+      - name: "LeetCode 695 · Max Area of Island"
+        url: "https://leetcode.com/problems/max-area-of-island/"
+
+  - id: graph-bfs-distances
+    topic: graph-bfs-shortest
+    title: Distance to Every Node
+    difficulty: easy
+    mode: function
+    function: bfs_distances
+    statement: |
+      An undirected graph has nodes `0..n-1` and `edges`. Return a list `dist` of
+      length `n` where `dist[i]` is the **fewest edges** on a path from `start` to
+      `i`, or `-1` if `i` cannot be reached. `dist[start]` is `0`.
+
+      **Constraints:** `1 <= n <= 10**4`, `0 <= len(edges) <= 5 * 10**4`
+
+      **Goal:** O(V + E) with BFS.
+    topics:
+      syntax: ["dist = [-1] * n", "deque([start])"]
+      concepts: ["BFS layers give shortest distances", "dist == -1 doubles as 'not visited'"]
+    starter: |
+      from collections import deque
+
+      def bfs_distances(n, edges, start):
+          dist = [-1] * n
+          return dist
+    solution: |
+      from collections import deque
+
+      def bfs_distances(n, edges, start):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          dist = [-1] * n
+          dist[start] = 0
+          queue = deque([start])
+          while queue:
+              node = queue.popleft()
+              for nxt in adj[node]:
+                  if dist[nxt] == -1:
+                      dist[nxt] = dist[node] + 1
+                      queue.append(nxt)
+          return dist
+    hints:
+      - "Set `dist[start] = 0` and put `start` in a deque."
+      - "Pop from the left; every neighbour with `dist == -1` gets `dist[node] + 1` and joins the queue."
+    tests:
+      - args: [5, [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]], 0]
+        expected: [0, 1, 1, 2, 3]
+      - args: [4, [[0, 1], [2, 3]], 1]
+        expected: [1, 0, -1, -1]
+      - args: [1, [], 0]
+        expected: [0]
+        hidden: true
+      - args: [6, [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]], 2]
+        expected: [2, 1, 0, 1, 2, 3]
+        hidden: true
+      - args: [5, [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]], 4]
+        expected: [1, 2, 2, 1, 0]
+        hidden: true
+
+  - id: graph-rotting-oranges
+    topic: graph-bfs-shortest
+    title: Spreading Rot
+    difficulty: medium
+    mode: function
+    function: minutes_to_rot
+    statement: |
+      In `grid`, `0` is an empty cell, `1` a fresh orange and `2` a rotten orange.
+      Every minute, each fresh orange that is up/down/left/right of a rotten one
+      becomes rotten. Return the **number of minutes** until no fresh orange is
+      left, or `-1` if some fresh orange can never rot. If there are no fresh
+      oranges at the start, the answer is `0`.
+
+      **Constraints:** `1 <= rows, cols <= 10`
+
+      **Goal:** O(rows * cols) with **multi-source BFS**: put *every* rotten
+      orange in the queue at minute 0.
+    topics:
+      syntax: ["queue of (row, col, minute)", "count fresh oranges up front"]
+      concepts: ["multi-source BFS", "BFS layers = minutes", "fresh count tells whether everything was reached"]
+    starter: |
+      from collections import deque
+
+      def minutes_to_rot(grid):
+          pass
+    solution: |
+      from collections import deque
+
+      def minutes_to_rot(grid):
+          rows, cols = len(grid), len(grid[0])
+          queue = deque()
+          fresh = 0
+          for r in range(rows):
+              for c in range(cols):
+                  if grid[r][c] == 2:
+                      queue.append((r, c, 0))
+                  elif grid[r][c] == 1:
+                      fresh += 1
+          minutes = 0
+          while queue:
+              r, c, m = queue.popleft()
+              minutes = max(minutes, m)
+              for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                  nr, nc = r + dr, c + dc
+                  if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                      grid[nr][nc] = 2
+                      fresh -= 1
+                      queue.append((nr, nc, m + 1))
+          return minutes if fresh == 0 else -1
+    hints:
+      - "Scan the grid once: queue every rotten orange with minute 0 and count the fresh ones."
+      - "BFS: each fresh neighbour becomes rotten at `minute + 1`; decrease the fresh count."
+      - "At the end, if any fresh orange is left return -1, otherwise the largest minute seen."
+    tests:
+      - args: [[[2, 1, 1], [1, 1, 0], [0, 1, 1]]]
+        expected: 4
+      - args: [[[2, 1, 1], [0, 1, 1], [1, 0, 1]]]
+        expected: -1
+        explain: "the bottom-left orange has no neighbours that can rot it"
+      - args: [[[0, 2]]]
+        expected: 0
+        hidden: true
+      - args: [[[1]]]
+        expected: -1
+        hidden: true
+      - args: [[[2, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 2]]]
+        expected: 2
+        explain: "two sources rot from both ends at once"
+        hidden: true
+      - args: [[[2, 0, 2], [1, 0, 1]]]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 994 · Rotting Oranges"
+        url: "https://leetcode.com/problems/rotting-oranges/"
+
+  - id: graph-word-ladder
+    topic: graph-bfs-shortest
+    title: Word Ladder
+    difficulty: hard
+    mode: function
+    function: ladder_length
+    statement: |
+      You may change a word **one letter at a time**, and every intermediate word
+      (and the final word) must be in `words`. Return the **number of words** in
+      the shortest chain from `begin` to `end`, counting both ends, or `0` if no
+      chain exists. `begin` does not need to be in `words`; `end` does.
+
+      All words have the same length and use lowercase letters; `begin != end`.
+
+      **Constraints:** `1 <= len(begin) <= 10`, `1 <= len(words) <= 5000`
+
+      **Goal:** BFS where the neighbours of a word are all words in the set that
+      differ in exactly one position. Generate them by trying all 26 letters at
+      each position: O(N * L * 26).
+    topics:
+      syntax: ["word[:i] + ch + word[i + 1:]", "a set for O(1) lookups", "string.ascii_lowercase or 'abcdefghijklmnopqrstuvwxyz'"]
+      concepts: ["implicit graph of words", "BFS shortest path counting nodes, not edges"]
+    starter: |
+      from collections import deque
+
+      def ladder_length(begin, end, words):
+          pass
+    solution: |
+      from collections import deque
+
+      def ladder_length(begin, end, words):
+          word_set = set(words)
+          if end not in word_set:
+              return 0
+          letters = "abcdefghijklmnopqrstuvwxyz"
+          seen = {begin}
+          queue = deque([(begin, 1)])
+          while queue:
+              word, length = queue.popleft()
+              if word == end:
+                  return length
+              for i in range(len(word)):
+                  for ch in letters:
+                      nxt = word[:i] + ch + word[i + 1:]
+                      if nxt in word_set and nxt not in seen:
+                          seen.add(nxt)
+                          queue.append((nxt, length + 1))
+          return 0
+    hints:
+      - "Treat each word as a node. Two words are connected if they differ in exactly one letter."
+      - "Put `words` in a set. To find neighbours, replace each position with each of the 26 letters and check the set."
+      - "BFS from `begin` with `(word, length)` pairs starting at length 1; return the length when you pop `end`."
+    tests:
+      - args: ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]]
+        expected: 5
+        explain: "hit -> hot -> dot -> dog -> cog"
+      - args: ["hit", "cog", ["hot", "dot", "dog", "lot", "log"]]
+        expected: 0
+        explain: "\"cog\" is not in the list"
+      - args: ["a", "c", ["a", "b", "c"]]
+        expected: 2
+        hidden: true
+      - args: ["cold", "warm", ["cord", "card", "ward", "warm", "cold", "wold", "word"]]
+        expected: 5
+        hidden: true
+      - args: ["abc", "xyz", ["abz", "ayz", "xyz"]]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 127 · Word Ladder"
+        url: "https://leetcode.com/problems/word-ladder/"
+
+  - id: graph-undirected-cycle
+    topic: graph-topo
+    title: Does the Network Have a Loop?
+    difficulty: medium
+    mode: function
+    function: has_cycle
+    statement: |
+      An **undirected** graph has nodes `0..n-1` and `edges` (no self-loops, no
+      repeated edges). Return `True` if it contains a **cycle**, a way to leave a
+      node and come back to it without reusing an edge; otherwise `False`.
+
+      **Constraints:** `1 <= n <= 10**4`, `0 <= len(edges) <= 10**4`
+
+      **Goal:** O(V + E). During DFS remember which node you came from (the
+      *parent*). Meeting an already-visited node that is **not** your parent means
+      there is a cycle.
+    topics:
+      syntax: ["stack of (node, parent)", "visited = [False] * n"]
+      math: ["a forest (no cycles) with V nodes and C components has exactly V - C edges"]
+      concepts: ["the parent edge is not a cycle", "check every component"]
+    starter: |
+      def has_cycle(n, edges):
+          pass
+    solution: |
+      def has_cycle(n, edges):
+          adj = [[] for _ in range(n)]
+          for u, v in edges:
+              adj[u].append(v)
+              adj[v].append(u)
+          visited = [False] * n
+          for start in range(n):
+              if visited[start]:
+                  continue
+              visited[start] = True
+              stack = [(start, -1)]
+              while stack:
+                  node, parent = stack.pop()
+                  for nxt in adj[node]:
+                      if nxt == parent:
+                          continue
+                      if visited[nxt]:
+                          return True
+                      visited[nxt] = True
+                      stack.append((nxt, node))
+          return False
+    hints:
+      - "Push `(neighbour, current)` so each node knows its parent."
+      - "Skip the neighbour that is your parent. Any other neighbour that is already visited closes a cycle."
+      - "Start a new search from every unvisited node: the cycle may be in any component."
+    tests:
+      - args: [4, [[0, 1], [1, 2], [2, 0], [2, 3]]]
+        expected: true
+      - args: [4, [[0, 1], [1, 2], [2, 3]]]
+        expected: false
+      - args: [1, []]
+        expected: false
+        hidden: true
+      - args: [6, [[0, 1], [2, 3], [3, 4], [4, 5], [5, 2]]]
+        expected: true
+        explain: "the cycle is in the second component"
+        hidden: true
+      - args: [5, [[0, 1], [0, 2], [0, 3], [0, 4]]]
+        expected: false
+        hidden: true
+      - args: [4, [[0, 1], [1, 2], [2, 3], [3, 0]]]
+        expected: true
+        hidden: true
+
+  - id: graph-course-order
+    topic: graph-topo
+    title: Plan the Course Order
+    difficulty: medium
+    mode: function
+    function: course_order
+    statement: |
+      There are `n` courses `0..n-1`; each `[a, b]` in `prerequisites` means course
+      `b` must be taken before course `a`. Return an order in which to take **all**
+      courses. Whenever several courses are available at once, take the one with
+      the **smallest number** first, so the answer is unique. If it is impossible
+      (there is a cycle), return `[]`.
+
+      **Constraints:** `1 <= n <= 2000`, `0 <= len(prerequisites) <= 5000`
+
+      **Goal:** O(E + V log V): Kahn's algorithm with a **min-heap** of ready courses
+      instead of a queue.
+    topics:
+      syntax: ["heapq.heappush / heappop for ready courses"]
+      concepts: ["Kahn's algorithm", "lexicographically smallest topological order", "fewer than n courses taken means a cycle"]
+    starter: |
+      import heapq
+
+      def course_order(n, prerequisites):
+          pass
+    solution: |
+      import heapq
+
+      def course_order(n, prerequisites):
+          unlocks = [[] for _ in range(n)]
+          indegree = [0] * n
+          for course, before in prerequisites:
+              unlocks[before].append(course)
+              indegree[course] += 1
+          ready = [i for i in range(n) if indegree[i] == 0]
+          heapq.heapify(ready)
+          order = []
+          while ready:
+              c = heapq.heappop(ready)
+              order.append(c)
+              for nxt in unlocks[c]:
+                  indegree[nxt] -= 1
+                  if indegree[nxt] == 0:
+                      heapq.heappush(ready, nxt)
+          return order if len(order) == n else []
+    hints:
+      - "Same set-up as Kahn's algorithm: edges `b -> a` and in-degrees."
+      - "Keep the courses with in-degree 0 in a min-heap so you always take the smallest available one."
+      - "If the order ends up shorter than `n`, return `[]`."
+    tests:
+      - args: [4, [[1, 0], [2, 0], [3, 1], [3, 2]]]
+        expected: [0, 1, 2, 3]
+      - args: [2, [[0, 1]]]
+        expected: [1, 0]
+      - args: [2, [[0, 1], [1, 0]]]
+        expected: []
+        hidden: true
+      - args: [1, []]
+        expected: [0]
+        hidden: true
+      - args: [5, [[0, 4], [1, 4], [2, 0], [2, 1]]]
+        expected: [3, 4, 0, 1, 2]
+        explain: "3 and 4 are free at the start; 3 is smaller"
+        hidden: true
+      - args: [6, [[0, 5], [1, 5], [3, 2], [2, 4]]]
+        expected: [4, 2, 3, 5, 0, 1]
+        hidden: true
+    practice:
+      - name: "LeetCode 210 · Course Schedule II"
+        url: "https://leetcode.com/problems/course-schedule-ii/"

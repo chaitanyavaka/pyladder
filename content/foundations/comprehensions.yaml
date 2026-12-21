@@ -1,0 +1,741 @@
+id: comprehensions
+title: Comprehensions
+summary: |
+  Comprehensions build a whole list, dict or set in one readable line:
+  transform every item, keep only the ones you want, choose between two
+  values, and even loop inside a loop. You will see them in almost every
+  real Python program, so this module drills them from every angle.
+topics:
+  syntax: ["[expr for x in items]", "[expr for x in items if cond]", "[a if cond else b for x in items]", "{k: v for ...} dict comprehension", "{expr for ...} set comprehension", "[expr for row in grid for x in row]"]
+  concepts: ["a comprehension is a compact for loop that builds a new collection", "filter with a trailing if; choose a value with if/else before the for", "nested comprehensions read left to right like nested loops"]
+
+lessons:
+  - id: list-comp-basics
+    title: "List comprehensions"
+    learn: |
+      A **list comprehension** builds a new list by applying an expression to every item:
+      `[x * 2 for x in nums]` reads as "x times 2, for each x in nums". It replaces the
+      three-line pattern `result = []`, `for x in nums:`, `result.append(x * 2)`.
+      The original list is not changed. A very common use is converting input:
+      `[int(t) for t in input().split()]`. Pitfall: `" ".join()` only accepts strings,
+      so convert numbers with `str()` first.
+    example: |
+      nums = [1, 2, 3, 4]
+      doubled = [x * 2 for x in nums]
+      print(doubled)
+      words = ["hi", "there"]
+      print([w.upper() for w in words])
+      print(" ".join([str(x) for x in doubled]))
+    syntax: ["[expression for x in iterable]", "[int(t) for t in input().split()]", "\" \".join([str(x) for x in nums])"]
+    concepts: ["a comprehension always builds a NEW list", "the loop variable only exists inside the brackets"]
+
+  - id: comp-filter
+    title: "Filtering with if"
+    learn: |
+      Add an `if` at the **end** of a comprehension to keep only some items:
+      `[x for x in nums if x > 0]` keeps the positive numbers. You can transform and
+      filter at the same time: `[x * x for x in nums if x % 2 == 0]` squares only the even
+      numbers. An empty result is just `[]`, which is falsy, so `if not result:` detects
+      "nothing matched". Pitfall: the filter `if` has no `else`.
+    example: |
+      nums = [5, -2, 8, 0, -7, 3]
+      positives = [x for x in nums if x > 0]
+      print(positives)
+      print([x * x for x in nums if x % 2 == 0])
+      empty = [x for x in nums if x > 100]
+      print(empty, "is empty" if not empty else "has items")
+    syntax: ["[x for x in items if condition]", "modulo % for divisibility", "if not some_list:"]
+    math: ["d divides n exactly when n % d == 0"]
+    concepts: ["filtering keeps the original order", "an empty list is falsy"]
+
+  - id: comp-ifelse
+    title: "Choosing values with if / else"
+    learn: |
+      A **conditional expression** `a if condition else b` picks one of two values. Put it
+      at the **front** of a comprehension to transform every item differently:
+      `["even" if x % 2 == 0 else "odd" for x in nums]`. Nothing is removed: each item
+      produces exactly one result. You can chain them, `a if c1 else b if c2 else c`, which
+      is checked left to right. Pitfall: `[x for x in nums if x > 0 else 0]` is a syntax
+      error; the if/else goes before the `for`.
+    example: |
+      nums = [3, -1, 4, -5]
+      print(["pos" if x > 0 else "neg" for x in nums])
+      print([x if x > 0 else 0 for x in nums])
+      size = 7
+      print("big" if size > 10 else "medium" if size > 5 else "small")
+    syntax: ["value_if_true if condition else value_if_false", "[a if cond else b for x in items]", "chained a if c1 else b if c2 else c"]
+    concepts: ["if/else in front = choose a value; if at the end = filter", "conditions are checked left to right"]
+
+  - id: dict-set-comp
+    title: "Dict and set comprehensions"
+    learn: |
+      Curly braces give you a **set comprehension** `{w[0] for w in words}` (duplicates
+      vanish automatically) or, with a colon, a **dict comprehension**
+      `{w: len(w) for w in words}`. A dict comprehension is perfect for building lookups or
+      inverting a mapping: `{v: k for k, v in d.items()}`. If the same key is produced twice,
+      the **last** value wins. Pitfall: `{}` on its own is an empty *dict*, not a set; use
+      `set()` for an empty set.
+    example: |
+      words = ["apple", "avocado", "banana"]
+      print({w[0] for w in words})
+      lengths = {w: len(w) for w in words}
+      print(lengths)
+      print({v: k for k, v in {"a": 1, "b": 2}.items()})
+    syntax: ["{expr for x in items} set comprehension", "{key: value for x in items} dict comprehension", "for k, v in d.items()", "sorted() on a set or dict keys"]
+    concepts: ["sets drop duplicates", "a repeated key keeps the last value", "{} is an empty dict"]
+
+  - id: nested-comp
+    title: "Nested comprehensions"
+    learn: |
+      A comprehension can contain **two `for` clauses**. They run like nested loops, in the
+      order written: `[x for row in grid for x in row]` means "for each row, for each x in
+      that row" and flattens a grid. Putting a comprehension **inside** the expression
+      builds a list of lists instead: `[[r * c for c in range(3)] for r in range(3)]` is a
+      3x3 table. Pitfall: in the flattening form the outer loop comes first, not last.
+    example: |
+      grid = [[1, 2], [3, 4], [5]]
+      print([x for row in grid for x in row])
+      table = [[r * c for c in range(1, 4)] for r in range(1, 4)]
+      print(table)
+      pairs = [(a, b) for a in "xy" for b in "12"]
+      print(pairs)
+    syntax: ["[x for row in grid for x in row]", "[[... for c in ...] for r in ...]", "reading a grid with [ [int(t) for t in input().split()] for _ in range(r) ]"]
+    math: ["transpose: cell (r, c) moves to (c, r)", "pairs i < j: j starts at i + 1"]
+    concepts: ["two for clauses = nested loops, outer first", "a comprehension inside a comprehension builds a 2D list"]
+
+questions:
+  # ---------------------------------------------------------- list-comp-basics
+  - id: comp-squares
+    topic: list-comp-basics
+    title: Squares in One Line
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read an integer `n` and print the squares of `1, 2, ..., n` on one line, separated by
+      single spaces.
+
+      Build the list of squares with a **list comprehension**.
+
+      **Input:** one integer `n` (1 ≤ n ≤ 30).
+    topics:
+      syntax: ["[i * i for i in range(1, n + 1)]", "\" \".join([str(x) for x in ...])"]
+    starter: |
+      n = int(input())
+      squares = []
+      print(squares)
+    solution: |
+      n = int(input())
+      squares = [i * i for i in range(1, n + 1)]
+      print(" ".join([str(s) for s in squares]))
+    hints:
+      - "range(1, n + 1) gives 1, 2, ..., n."
+      - "join needs strings: \" \".join([str(s) for s in squares])."
+    tests:
+      - input: "4"
+        output: "1 4 9 16"
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "10"
+        output: "1 4 9 16 25 36 49 64 81 100"
+        hidden: true
+      - input: "2"
+        output: "1 4"
+        hidden: true
+
+  - id: comp-word-lengths
+    topic: list-comp-basics
+    title: Word Lengths
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a line of words separated by spaces and print the **length** of each word, in the
+      same order, separated by single spaces. Punctuation counts as part of a word.
+
+      **Input:** one line with at least one word.
+    topics:
+      syntax: ["input().split()", "[len(w) for w in words]"]
+    starter: |
+      words = input().split()
+      print(words)
+    solution: |
+      words = input().split()
+      lengths = [len(w) for w in words]
+      print(" ".join([str(n) for n in lengths]))
+    hints:
+      - "input().split() gives the list of words."
+      - "len(w) is the length of one word; do it for every word with a comprehension."
+    tests:
+      - input: "the quick brown fox"
+        output: "3 5 5 3"
+      - input: "a"
+        output: "1"
+        hidden: true
+      - input: "Python is fun!"
+        output: "6 2 4"
+        hidden: true
+      - input: "comprehensions  are   neat"
+        output: "14 3 4"
+        hidden: true
+        explain: "split() with no argument ignores repeated spaces."
+
+  - id: comp-celsius-list
+    topic: list-comp-basics
+    title: Convert a Whole Forecast
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A forecast lists daily temperatures in Celsius. Convert every one to Fahrenheit with
+      `F = C × 9 / 5 + 32` and print them on one line, separated by spaces, each with
+      **exactly one decimal place**.
+
+      **Input:** one line of space-separated integers (-100 ≤ C ≤ 100).
+    topics:
+      syntax: ["[int(t) for t in input().split()]", "f\"{x:.1f}\" for one decimal place"]
+      math: ["F = C × 9 / 5 + 32"]
+    starter: |
+      temps = input().split()
+      print(" ".join(temps))
+    solution: |
+      celsius = [int(t) for t in input().split()]
+      fahrenheit = [c * 9 / 5 + 32 for c in celsius]
+      print(" ".join([f"{f:.1f}" for f in fahrenheit]))
+    hints:
+      - "First turn the text pieces into numbers with one comprehension."
+      - "Then format each result with f\"{value:.1f}\" inside another comprehension."
+    tests:
+      - input: "0 100 -40"
+        output: "32.0 212.0 -40.0"
+      - input: "37"
+        output: "98.6"
+        hidden: true
+      - input: "-10 25 21"
+        output: "14.0 77.0 69.8"
+        hidden: true
+      - input: "1"
+        output: "33.8"
+        hidden: true
+
+  # ---------------------------------------------------------- comp-filter
+  - id: comp-evens-only
+    topic: comp-filter
+    title: Keep the Even Numbers
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a line of integers and print only the **even** ones, in their original order,
+      separated by spaces. If there are none, print `none`.
+
+      Zero and negative even numbers count as even.
+    topics:
+      syntax: ["[x for x in nums if x % 2 == 0]", "if not evens:"]
+      math: ["x is even when x % 2 == 0"]
+    starter: |
+      nums = [int(t) for t in input().split()]
+      print(" ".join([str(x) for x in nums]))
+    solution: |
+      nums = [int(t) for t in input().split()]
+      evens = [x for x in nums if x % 2 == 0]
+      if evens:
+          print(" ".join([str(x) for x in evens]))
+      else:
+          print("none")
+    hints:
+      - "Add `if x % 2 == 0` at the end of the comprehension."
+      - "An empty list is falsy, so `if evens:` tells you whether anything matched."
+    tests:
+      - input: "1 2 3 4 5 6"
+        output: "2 4 6"
+      - input: "1 3 5"
+        output: "none"
+      - input: "-4 7 0"
+        output: "-4 0"
+        hidden: true
+      - input: "8"
+        output: "8"
+        hidden: true
+
+  - id: comp-long-words
+    topic: comp-filter
+    title: Shout the Long Words
+    difficulty: easy
+    mode: stdout
+    statement: |
+      The first line holds an integer `k`, the second a sentence. Print every word whose
+      length is **at least** `k`, converted to UPPERCASE, in the original order and separated
+      by spaces. If no word is long enough, print `none`.
+
+      Use a single comprehension that both filters and transforms.
+    topics:
+      syntax: ["[w.upper() for w in words if len(w) >= k]"]
+      concepts: ["transform and filter in the same comprehension"]
+    starter: |
+      k = int(input())
+      words = input().split()
+      print(" ".join(words))
+    solution: |
+      k = int(input())
+      words = input().split()
+      long_words = [w.upper() for w in words if len(w) >= k]
+      print(" ".join(long_words) if long_words else "none")
+    hints:
+      - "The expression at the front (w.upper()) is what goes into the list."
+      - "The if at the end decides which words are kept."
+    tests:
+      - input: "4\nI love list comprehensions so much"
+        output: "LOVE LIST COMPREHENSIONS MUCH"
+      - input: "10\nshort words only"
+        output: "none"
+      - input: "1\na bb"
+        output: "A BB"
+        hidden: true
+      - input: "3\nthe cat sat on a mat"
+        output: "THE CAT SAT MAT"
+        hidden: true
+
+  - id: comp-divisors
+    topic: comp-filter
+    title: All the Divisors
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Read a positive integer `n`. On the first line print every divisor of `n` in increasing
+      order, separated by spaces. On the second line print `prime` if `n` is prime and
+      `not prime` otherwise.
+
+      A number is prime when it has **exactly two** divisors (so 1 is not prime).
+
+      **Input:** 1 ≤ n ≤ 100000.
+    topics:
+      syntax: ["[d for d in range(1, n + 1) if n % d == 0]", "len() of the result"]
+      math: ["d is a divisor of n when n % d == 0", "a prime has exactly two divisors: 1 and itself"]
+    starter: |
+      n = int(input())
+      divisors = [d for d in range(1, n + 1)]
+      print(" ".join([str(d) for d in divisors]))
+    solution: |
+      n = int(input())
+      divisors = [d for d in range(1, n + 1) if n % d == 0]
+      print(" ".join([str(d) for d in divisors]))
+      print("prime" if len(divisors) == 2 else "not prime")
+    hints:
+      - "Try every d from 1 to n and keep it when n % d == 0."
+      - "Count the divisors with len(): primes have exactly 2."
+    tests:
+      - input: "12"
+        output: "1 2 3 4 6 12\nnot prime"
+      - input: "13"
+        output: "1 13\nprime"
+      - input: "1"
+        output: "1\nnot prime"
+        hidden: true
+      - input: "36"
+        output: "1 2 3 4 6 9 12 18 36\nnot prime"
+        hidden: true
+      - input: "97"
+        output: "1 97\nprime"
+        hidden: true
+
+  # ---------------------------------------------------------- comp-ifelse
+  - id: comp-parity-labels
+    topic: comp-ifelse
+    title: Label Even and Odd
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a line of integers and print, for each one, `even` or `odd`, separated by spaces.
+
+      Use a conditional expression `... if ... else ...` inside a list comprehension.
+    topics:
+      syntax: ["[\"even\" if x % 2 == 0 else \"odd\" for x in nums]"]
+    starter: |
+      nums = [int(t) for t in input().split()]
+      labels = ["even" for x in nums]
+      print(" ".join(labels))
+    solution: |
+      nums = [int(t) for t in input().split()]
+      labels = ["even" if x % 2 == 0 else "odd" for x in nums]
+      print(" ".join(labels))
+    hints:
+      - "The if/else goes BEFORE the for: [a if condition else b for x in nums]."
+    tests:
+      - input: "1 2 3"
+        output: "odd even odd"
+      - input: "0"
+        output: "even"
+        hidden: true
+      - input: "-3 -2"
+        output: "odd even"
+        hidden: true
+      - input: "10 11 12 13"
+        output: "even odd even odd"
+        hidden: true
+
+  - id: comp-clip-scores
+    topic: comp-ifelse
+    title: Clip Scores to 0..100
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Some exam scores were mistyped. Read a line of integers and print them with every value
+      below 0 replaced by `0` and every value above 100 replaced by `100`. Other values stay
+      the same. Keep the order; separate by spaces.
+
+      Use one comprehension with a **chained** conditional expression (no `min`/`max`).
+    topics:
+      syntax: ["0 if x < 0 else 100 if x > 100 else x"]
+      concepts: ["clipping (clamping) values to a range"]
+    starter: |
+      scores = [int(t) for t in input().split()]
+      fixed = [0 if x < 0 else x for x in scores]
+      print(" ".join([str(x) for x in fixed]))
+    solution: |
+      scores = [int(t) for t in input().split()]
+      fixed = [0 if x < 0 else 100 if x > 100 else x for x in scores]
+      print(" ".join([str(x) for x in fixed]))
+    hints:
+      - "A chained conditional reads: 0 if x < 0 else (100 if x > 100 else x)."
+    tests:
+      - input: "50 -5 120 100 0"
+        output: "50 0 100 100 0"
+      - input: "7"
+        output: "7"
+        hidden: true
+      - input: "-1 -2"
+        output: "0 0"
+        hidden: true
+      - input: "101 99"
+        output: "100 99"
+        hidden: true
+
+  - id: comp-fizzbuzz-line
+    topic: comp-ifelse
+    title: FizzBuzz in One Comprehension
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Read `n` and print the FizzBuzz sequence for `1..n` on **one line**, separated by
+      spaces: multiples of both 3 and 5 become `FizzBuzz`, multiples of 3 become `Fizz`,
+      multiples of 5 become `Buzz`, and every other number is printed as itself.
+
+      Build the whole line with one list comprehension using chained conditional expressions.
+
+      **Input:** 1 ≤ n ≤ 100.
+    topics:
+      syntax: ["chained conditional expressions", "str(i) so every item is a string"]
+      math: ["divisible by both 3 and 5 means divisible by 15"]
+      concepts: ["check the most specific condition first"]
+    starter: |
+      n = int(input())
+      items = [str(i) for i in range(1, n + 1)]
+      print(" ".join(items))
+    solution: |
+      n = int(input())
+      items = ["FizzBuzz" if i % 15 == 0 else "Fizz" if i % 3 == 0 else "Buzz" if i % 5 == 0 else str(i)
+               for i in range(1, n + 1)]
+      print(" ".join(items))
+    hints:
+      - "Check i % 15 == 0 first, otherwise 15 would become just Fizz."
+      - "The final else must be str(i) because join needs strings."
+    tests:
+      - input: "5"
+        output: "1 2 Fizz 4 Buzz"
+      - input: "15"
+        output: "1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz"
+        hidden: true
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "3"
+        output: "1 2 Fizz"
+        hidden: true
+
+  # ---------------------------------------------------------- dict-set-comp
+  - id: comp-unique-initials
+    topic: dict-set-comp
+    title: Unique Initials
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a line of words and print the **distinct first letters**, in lowercase, sorted
+      alphabetically and separated by spaces.
+
+      Use a **set comprehension** so duplicates disappear by themselves.
+    topics:
+      syntax: ["{w[0].lower() for w in words}", "sorted(a_set)"]
+      concepts: ["a set keeps one copy of each value"]
+    starter: |
+      words = input().split()
+      initials = [w[0] for w in words]
+      print(" ".join(initials))
+    solution: |
+      words = input().split()
+      initials = {w[0].lower() for w in words}
+      print(" ".join(sorted(initials)))
+    hints:
+      - "Curly braces without a colon make a set comprehension."
+      - "Sets have no order; sorted() returns a sorted list."
+    tests:
+      - input: "Apple avocado Banana cherry Cranberry"
+        output: "a b c"
+      - input: "x"
+        output: "x"
+        hidden: true
+      - input: "Zed zoo Ant"
+        output: "a z"
+        hidden: true
+      - input: "one Two three Four five"
+        output: "f o t"
+        hidden: true
+
+  - id: comp-word-length-map
+    topic: dict-set-comp
+    title: Word to Length Lookup
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Read a line of words. Build a dict that maps each word **in lowercase** to its length,
+      using a dict comprehension (repeated words simply produce the same key again).
+
+      Print one line per key, sorted alphabetically, in the form `word: length`.
+    topics:
+      syntax: ["{w.lower(): len(w) for w in words}", "for key in sorted(d):"]
+    starter: |
+      words = input().split()
+      lengths = {}
+      for word in sorted(lengths):
+          print(f"{word}: {lengths[word]}")
+    solution: |
+      words = input().split()
+      lengths = {w.lower(): len(w) for w in words}
+      for word in sorted(lengths):
+          print(f"{word}: {lengths[word]}")
+    hints:
+      - "A dict comprehension has a colon: {key: value for w in words}."
+    tests:
+      - input: "Hi there hi"
+        output: "hi: 2\nthere: 5"
+      - input: "banana Apple cherry"
+        output: "apple: 5\nbanana: 6\ncherry: 6"
+        hidden: true
+      - input: "a"
+        output: "a: 1"
+        hidden: true
+      - input: "Go GO go"
+        output: "go: 2"
+        hidden: true
+
+  - id: invert-dict-input
+    topic: dict-set-comp
+    title: Invert a Dictionary
+    difficulty: medium
+    mode: stdout
+    statement: |
+      The first line holds `n`; each of the next `n` lines holds a `key value` pair (two words).
+      All values are distinct.
+
+      Build the dict with a comprehension, then build a second dict that swaps keys and
+      values, also with a **dict comprehension**, and `print()` the inverted dict directly.
+      Keys keep the order of the input lines.
+
+      **Constraints:** 0 ≤ n ≤ 50.
+    topics:
+      syntax: ["[input().split() for _ in range(n)]", "{k: v for k, v in pairs}", "{v: k for k, v in d.items()}"]
+      concepts: ["dict comprehensions build a dict in one expression", "dicts remember insertion order", "only hashable values (str, int, tuple) can be keys"]
+    starter: |
+      n = int(input())
+      pairs = [input().split() for _ in range(n)]
+      d = {k: v for k, v in pairs}
+      print(d)
+    solution: |
+      n = int(input())
+      pairs = [input().split() for _ in range(n)]
+      d = {k: v for k, v in pairs}
+      inverted = {v: k for k, v in d.items()}
+      print(inverted)
+    hints:
+      - "d.items() gives (key, value) pairs you can unpack: for k, v in d.items()."
+      - "Swap them in the output: {v: k for ...}."
+    tests:
+      - input: "2\none uno\ntwo dos"
+        output: "{'uno': 'one', 'dos': 'two'}"
+      - input: "0"
+        output: "{}"
+        hidden: true
+      - input: "1\nx y"
+        output: "{'y': 'x'}"
+        hidden: true
+      - input: "3\nred #f00\ngreen #0f0\nblue #00f"
+        output: "{'#f00': 'red', '#0f0': 'green', '#00f': 'blue'}"
+        hidden: true
+
+  # ---------------------------------------------------------- nested-comp
+  - id: comp-flatten-grid
+    topic: nested-comp
+    title: Flatten the Rows
+    difficulty: easy
+    mode: stdout
+    statement: |
+      The first line holds `r`, the number of rows. Each of the next `r` lines holds some
+      integers (rows may have different lengths). Print all the numbers on one line, row by
+      row, separated by spaces.
+
+      Read the rows with one comprehension and flatten them with a comprehension that has
+      **two `for` clauses**.
+    topics:
+      syntax: ["[[int(t) for t in input().split()] for _ in range(r)]", "[x for row in rows for x in row]"]
+    starter: |
+      r = int(input())
+      rows = [input().split() for _ in range(r)]
+      print(rows)
+    solution: |
+      r = int(input())
+      rows = [[int(t) for t in input().split()] for _ in range(r)]
+      flat = [x for row in rows for x in row]
+      print(" ".join([str(x) for x in flat]))
+    hints:
+      - "Read it like nested loops: for row in rows, then for x in row."
+    tests:
+      - input: "2\n1 2 3\n4 5"
+        output: "1 2 3 4 5"
+      - input: "1\n7"
+        output: "7"
+        hidden: true
+      - input: "3\n1\n2 3\n4 5 6"
+        output: "1 2 3 4 5 6"
+        hidden: true
+      - input: "2\n-1 -2\n0"
+        output: "-1 -2 0"
+        hidden: true
+
+  - id: comp-times-grid
+    topic: nested-comp
+    title: Times-Table Grid
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Read `n`. Build an `n × n` multiplication grid as a **list of lists** with a nested
+      comprehension, where the cell in row `r`, column `c` (both counting from 1) is `r × c`.
+
+      Then print the grid one row per line, numbers separated by single spaces. Finally print
+      one more line with the sum of the main diagonal (`1×1 + 2×2 + ... + n×n`).
+
+      **Input:** 1 ≤ n ≤ 12.
+    topics:
+      syntax: ["[[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]", "grid[i][i] for the diagonal"]
+      math: ["the main diagonal holds the squares 1², 2², ..., n²"]
+    starter: |
+      n = int(input())
+      grid = [r * c for r in range(1, n + 1) for c in range(1, n + 1)]
+      print(grid)
+    solution: |
+      n = int(input())
+      grid = [[r * c for c in range(1, n + 1)] for r in range(1, n + 1)]
+      for row in grid:
+          print(" ".join([str(x) for x in row]))
+      print(sum([grid[i][i] for i in range(n)]))
+    hints:
+      - "The inner comprehension builds one row; the outer one repeats it for every r."
+      - "Diagonal cells have the same row and column index: grid[i][i]."
+    tests:
+      - input: "3"
+        output: "1 2 3\n2 4 6\n3 6 9\n14"
+      - input: "1"
+        output: "1\n1"
+        hidden: true
+      - input: "4"
+        output: "1 2 3 4\n2 4 6 8\n3 6 9 12\n4 8 12 16\n30"
+        hidden: true
+
+  - id: comp-transpose
+    topic: nested-comp
+    title: Transpose a Matrix
+    difficulty: medium
+    mode: stdout
+    statement: |
+      The first line holds `r c`, the number of rows and columns. The next `r` lines each hold
+      `c` integers. Print the **transpose**: the first column becomes the first row, and so on.
+      So the output has `c` lines of `r` numbers each.
+
+      Use a nested comprehension to build the transposed matrix.
+    topics:
+      syntax: ["[[m[i][j] for i in range(r)] for j in range(c)]"]
+      math: ["transpose: element (i, j) moves to (j, i)"]
+    starter: |
+      r, c = [int(t) for t in input().split()]
+      m = [[int(t) for t in input().split()] for _ in range(r)]
+      for row in m:
+          print(" ".join([str(x) for x in row]))
+    solution: |
+      r, c = [int(t) for t in input().split()]
+      m = [[int(t) for t in input().split()] for _ in range(r)]
+      t = [[m[i][j] for i in range(r)] for j in range(c)]
+      for row in t:
+          print(" ".join([str(x) for x in row]))
+    hints:
+      - "Row j of the answer is column j of the input: [m[i][j] for i in range(r)]."
+      - "Wrap that in another comprehension over j in range(c)."
+    tests:
+      - input: "2 3\n1 2 3\n4 5 6"
+        output: "1 4\n2 5\n3 6"
+      - input: "1 1\n9"
+        output: "9"
+        hidden: true
+      - input: "3 1\n1\n2\n3"
+        output: "1 2 3"
+        hidden: true
+      - input: "2 2\n1 2\n3 4"
+        output: "1 3\n2 4"
+        hidden: true
+
+  - id: comp-pair-sums
+    topic: nested-comp
+    title: Pairs That Hit the Target
+    difficulty: hard
+    mode: stdout
+    statement: |
+      The first line is a list of integers, the second line a target. Print every pair of
+      values at positions `i < j` whose sum equals the target, one pair per line as `a b`
+      (the value at `i` first). List pairs in order of `i`, then `j`. If there are none, print
+      `none`.
+
+      Find all the pairs with **one** comprehension that has two `for` clauses and an `if`.
+
+      **Constraints:** up to 200 numbers.
+    topics:
+      syntax: ["[(a, b) for i in ... for j in range(i + 1, n) if ...]", "unpacking for a, b in pairs"]
+      concepts: ["j starts at i + 1 so each pair is used once and never with itself"]
+    starter: |
+      nums = [int(t) for t in input().split()]
+      target = int(input())
+      pairs = [(a, b) for a in nums for b in nums if a + b == target]
+      for a, b in pairs:
+          print(a, b)
+    solution: |
+      nums = [int(t) for t in input().split()]
+      target = int(input())
+      n = len(nums)
+      pairs = [(nums[i], nums[j]) for i in range(n) for j in range(i + 1, n) if nums[i] + nums[j] == target]
+      if pairs:
+          for a, b in pairs:
+              print(a, b)
+      else:
+          print("none")
+    hints:
+      - "Loop over positions, not values, so you can make j start after i."
+      - "for i in range(n) for j in range(i + 1, n) visits each pair exactly once."
+    tests:
+      - input: "1 2 3 4 5\n6"
+        output: "1 5\n2 4"
+      - input: "1 2\n10"
+        output: "none"
+      - input: "-1 0 1 2\n1"
+        output: "-1 2\n0 1"
+        hidden: true
+      - input: "5\n10"
+        output: "none"
+        hidden: true
+        explain: "A single number cannot pair with itself."
+      - input: "3 3 3\n6"
+        output: "3 3\n3 3\n3 3"
+        hidden: true

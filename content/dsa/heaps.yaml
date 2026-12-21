@@ -1,0 +1,1032 @@
+id: heaps
+title: Heaps & Priority Queues
+summary: |
+  A heap always hands you its smallest item in O(log n). Python's heapq
+  module gives you a min-heap on a plain list; negate values for a max-heap.
+  Perfect for "top k", "k-th largest", merging sorted streams and running medians.
+topics:
+  syntax: ["import heapq", "heapq.heappush(h, x) / heapq.heappop(h)", "heapq.heapify(list) in O(n)", "h[0] peeks at the smallest", "heapq.heapreplace / heappushpop", "tuples in a heap compare by their first item", "negating values to simulate a max-heap"]
+  math: ["a heap is a complete binary tree stored in a list: children of i are 2i+1 and 2i+2", "push and pop are O(log n)", "keeping a heap of size k gives O(n log k)"]
+  concepts: ["min-heap vs max-heap", "keep only the k best items seen so far", "two heaps balanced around the middle"]
+
+lessons:
+  - id: heap-basics
+    title: "heapq: min-heaps and max-heaps"
+    learn: |
+      A **heap** is a list kept in a special order so that `h[0]` is always the
+      **smallest** item. `heapq.heappush(h, x)` and `heapq.heappop(h)` cost O(log n),
+      and `heapq.heapify(lst)` turns any list into a heap in O(n). Python only has a
+      **min-heap**: for a max-heap, push `-x` and negate again when you pop.
+      Pitfall: a heap is *not* fully sorted, so `h[1]` is not the second smallest;
+      only `h[0]` is guaranteed.
+    example: |
+      import heapq
+      h = [5, 1, 8, 3]
+      heapq.heapify(h)
+      print(h[0])                # 1, the smallest
+      heapq.heappush(h, 0)
+      print(heapq.heappop(h), heapq.heappop(h))   # 0 1
+      mx = [-x for x in [5, 1, 8, 3]]
+      heapq.heapify(mx)
+      print(-heapq.heappop(mx))  # 8, the largest
+    syntax: ["import heapq", "heapq.heappush(h, x) / heapq.heappop(h)", "heapq.heapify(lst)", "h[0] peeks at the smallest", "push -x for a max-heap"]
+    math: ["push and pop are O(log n)", "heapify is O(n)", "children of index i live at 2i+1 and 2i+2"]
+    concepts: ["min-heap vs max-heap", "repeatedly taking the smallest (or largest) item"]
+  - id: heap-top-k
+    title: "Top-k with a size-k heap"
+    learn: |
+      To find the **k largest** items, keep a **min-heap of size k**: push each
+      item and, if the heap grows past k, pop its smallest. The heap then holds the
+      k largest, and `h[0]` is the k-th largest. This costs O(n log k) instead of
+      O(n log n) for sorting, and works on a **stream** where items keep arriving.
+      Pitfall: for the k *smallest* you need the opposite heap (a max-heap, via
+      negation), so the item you throw away is the biggest one.
+    example: |
+      import heapq
+      nums = [7, 2, 9, 4, 1, 8]
+      k = 3
+      h = []
+      for x in nums:
+          heapq.heappush(h, x)
+          if len(h) > k:
+              heapq.heappop(h)
+      print(sorted(h), "3rd largest:", h[0])
+      print(heapq.nlargest(3, nums), heapq.nsmallest(2, nums))
+    syntax: ["if len(h) > k: heapq.heappop(h)", "heapq.nlargest / heapq.nsmallest", "tuples (priority, item) in a heap"]
+    math: ["O(n log k) vs O(n log n)"]
+    concepts: ["a size-k min-heap keeps the k largest", "the root of that heap is the k-th largest", "streams: answer after every new item"]
+  - id: heap-k-way
+    title: "K-way merge"
+    learn: |
+      When you have **k sorted sequences**, the next smallest item overall is
+      always the front of one of them. Put each sequence's front into a heap as a
+      tuple `(value, which_list, index)`; pop the smallest, then push the **next
+      item from the same list**. The heap never holds more than k items, so the
+      whole merge is O(N log k). Pitfall: if two values tie, Python compares the
+      next tuple fields, so include an index rather than an object that can't be compared.
+    example: |
+      import heapq
+      lists = [[1, 4, 9], [2, 3], [5]]
+      h = [(lst[0], i, 0) for i, lst in enumerate(lists)]
+      heapq.heapify(h)
+      out = []
+      while h:
+          v, i, j = heapq.heappop(h)
+          out.append(v)
+          if j + 1 < len(lists[i]):
+              heapq.heappush(h, (lists[i][j + 1], i, j + 1))
+      print(out)
+    syntax: ["heap entries (value, list_index, item_index)", "tuples compare item by item"]
+    math: ["N pushes and pops of O(log k) each"]
+    concepts: ["the global minimum is one of the k fronts", "advance only the list you popped from"]
+  - id: heap-two-heaps
+    title: "Two heaps for the median"
+    learn: |
+      To track the **median** as numbers arrive, split them into two halves: a
+      **max-heap `low`** with the smaller half and a **min-heap `high`** with the
+      larger half. Keep `len(low) == len(high)` or one more in `low`. The median is
+      then `-low[0]` (odd count) or the average of the two tops (even count), in O(1).
+      Pitfall: after every insert you must re-balance, or the tops stop being the
+      middle values.
+    example: |
+      import heapq
+      low, high = [], []   # low holds negatives
+      for x in [5, 2, 8, 1]:
+          heapq.heappush(high, -heapq.heappushpop(low, -x))
+          if len(high) > len(low):
+              heapq.heappush(low, -heapq.heappop(high))
+          if len(low) > len(high):
+              print(x, "->", -low[0])
+          else:
+              print(x, "->", (-low[0] + high[0]) / 2)
+    syntax: ["heapq.heappushpop(h, x)", "two heaps as separate lists"]
+    math: ["median: middle value, or average of the two middle values"]
+    concepts: ["invariant: every value in low <= every value in high", "size balance between the halves"]
+  - id: heap-scheduling
+    title: "Greedy scheduling with heaps"
+    learn: |
+      Many scheduling problems are greedy: **at every step, take the best option
+      available right now**. A heap gives you that best option in O(log n), even
+      while new options become available (push them) and used ones need a
+      cool-down (park them in a queue and push them back later). Typical shape:
+      `while work remains: unlock new options -> pop the best -> use it -> maybe push it back`.
+      Pitfall: don't push an option back while it is still forbidden (for example
+      the same letter twice in a row).
+    example: |
+      import heapq
+      from collections import Counter
+      counts = Counter("aaabc")
+      h = [(-c, ch) for ch, c in counts.items()]
+      heapq.heapify(h)
+      while h:
+          c, ch = heapq.heappop(h)
+          print("use", ch, "remaining", -c - 1)
+          if c + 1 < 0:
+              heapq.heappush(h, (c + 1, ch))
+    syntax: ["collections.Counter", "heap of (-count, item)", "collections.deque as a waiting queue"]
+    concepts: ["greedy choice: most frequent / most profitable first", "unlock options as resources grow", "cool-down queues"]
+
+questions:
+  - id: last-stone-weight
+    topic: heap-basics
+    title: Smashing Stones
+    difficulty: easy
+    mode: function
+    function: last_stone_weight
+    statement: |
+      You have stones with the given weights. Each turn, take the **two heaviest**
+      stones `x <= y` and smash them together:
+
+      * if `x == y`, both are destroyed;
+      * otherwise the `x` stone is destroyed and the other becomes `y - x`.
+
+      When at most one stone remains, return its weight (or `0` if none remain).
+
+      **Constraints:** `1 <= len(stones) <= 30`, `1 <= stones[i] <= 1000`
+
+      **Goal:** O(n log n) with a max-heap (store negative weights in `heapq`).
+    topics:
+      syntax: ["heapq.heapify([-s for s in stones])", "-heapq.heappop(h)"]
+      concepts: ["simulating a max-heap with negated values"]
+    starter: |
+      import heapq
+
+      def last_stone_weight(stones):
+          pass
+    solution: |
+      import heapq
+
+      def last_stone_weight(stones):
+          heap = [-s for s in stones]
+          heapq.heapify(heap)
+          while len(heap) > 1:
+              y = -heapq.heappop(heap)
+              x = -heapq.heappop(heap)
+              if y != x:
+                  heapq.heappush(heap, -(y - x))
+          return -heap[0] if heap else 0
+    hints:
+      - "`heapq` is a min-heap. Store `-weight` so the heaviest stone comes out first."
+      - "Pop two, push back the difference if it is not zero, repeat while there are at least two stones."
+    tests:
+      - args: [[2, 7, 4, 1, 8, 1]]
+        expected: 1
+      - args: [[1]]
+        expected: 1
+      - args: [[3, 3]]
+        expected: 0
+        hidden: true
+      - args: [[10, 4, 2, 10]]
+        expected: 2
+        hidden: true
+      - args: [[9, 3, 2, 10]]
+        expected: 0
+        hidden: true
+    practice:
+      - name: "LeetCode 1046 · Last Stone Weight"
+        url: "https://leetcode.com/problems/last-stone-weight/"
+
+  - id: kth-largest
+    topic: heap-top-k
+    title: K-th Largest Element
+    difficulty: medium
+    mode: function
+    function: find_kth_largest
+    statement: |
+      Return the `k`-th largest value in `nums` (counting duplicates: in
+      `[3, 3, 2]` the 1st and 2nd largest are both 3).
+
+      **Constraints:** `1 <= k <= len(nums) <= 10**5`
+
+      **Goal:** O(n log k). Sorting is O(n log n); instead keep a **min-heap of the
+      k largest values seen so far**. Its top is then the answer.
+    topics:
+      syntax: ["heapq.heappush", "heapq.heappop", "len(heap) > k"]
+      concepts: ["a size-k min-heap holds the k largest items; its smallest is the k-th largest"]
+    starter: |
+      import heapq
+
+      def find_kth_largest(nums, k):
+          pass
+    solution: |
+      import heapq
+
+      def find_kth_largest(nums, k):
+          heap = []
+          for x in nums:
+              heapq.heappush(heap, x)
+              if len(heap) > k:
+                  heapq.heappop(heap)
+          return heap[0]
+    hints:
+      - "Push every number into a min-heap."
+      - "Whenever the heap grows beyond `k` items, pop the smallest. At the end, `heap[0]` is the answer."
+    tests:
+      - args: [[3, 2, 1, 5, 6, 4], 2]
+        expected: 5
+      - args: [[3, 2, 3, 1, 2, 4, 5, 5, 6], 4]
+        expected: 4
+      - args: [[1], 1]
+        expected: 1
+        hidden: true
+      - args: [[-1, -5, -3], 3]
+        expected: -5
+        hidden: true
+      - args: [[7, 7, 7, 7], 2]
+        expected: 7
+        hidden: true
+    practice:
+      - name: "LeetCode 215 · Kth Largest Element in an Array"
+        url: "https://leetcode.com/problems/kth-largest-element-in-an-array/"
+
+  - id: k-closest-points
+    topic: heap-top-k
+    title: K Closest Points to the Origin
+    difficulty: medium
+    mode: function
+    function: k_closest
+    compare: unordered
+    statement: |
+      `points` is a list of `[x, y]` coordinates. Return the `k` points closest to
+      the origin `(0, 0)` by straight-line distance, in any order. The tests
+      guarantee there is no tie at the cut-off.
+
+      **Constraints:** `1 <= k <= len(points) <= 10**4`, `-10**4 <= x, y <= 10**4`
+
+      **Goal:** O(n log k). Compare squared distances `x*x + y*y` (no square
+      root needed: it does not change the order).
+    topics:
+      syntax: ["heapq.nsmallest(k, points, key=...)", "or a size-k max-heap of (-dist, x, y) tuples"]
+      math: ["Euclidean distance", "comparing squared distances keeps the same order"]
+      concepts: ["top-k selection with a heap"]
+    starter: |
+      import heapq
+
+      def k_closest(points, k):
+          pass
+    solution: |
+      import heapq
+
+      def k_closest(points, k):
+          heap = []  # max-heap by distance, via negation
+          for x, y in points:
+              d = x * x + y * y
+              heapq.heappush(heap, (-d, x, y))
+              if len(heap) > k:
+                  heapq.heappop(heap)
+          return [[x, y] for _, x, y in heap]
+    hints:
+      - "The squared distance is `x*x + y*y`."
+      - "Keep the k closest points in a max-heap (push `-distance`). When it grows past `k`, pop the farthest."
+    tests:
+      - args: [[[1, 3], [-2, 2]], 1]
+        expected: [[-2, 2]]
+      - args: [[[3, 3], [5, -1], [-2, 4]], 2]
+        expected: [[3, 3], [-2, 4]]
+      - args: [[[0, 1], [1, 0]], 2]
+        expected: [[0, 1], [1, 0]]
+        hidden: true
+      - args: [[[10, 10], [0, 0], [-1, -1], [5, 5]], 2]
+        expected: [[0, 0], [-1, -1]]
+        hidden: true
+      - args: [[[7, 7]], 1]
+        expected: [[7, 7]]
+        hidden: true
+    practice:
+      - name: "LeetCode 973 · K Closest Points to Origin"
+        url: "https://leetcode.com/problems/k-closest-points-to-origin/"
+
+  - id: merge-k-sorted
+    topic: heap-k-way
+    title: Merge K Sorted Lists
+    difficulty: medium
+    mode: function
+    function: merge_k_sorted
+    statement: |
+      `lists` contains `k` Python lists, each sorted in non-decreasing order
+      (some may be empty). Return **one sorted list** with all their values.
+
+      Do not just concatenate and sort, and do not use `heapq.merge`. Use a
+      heap that always holds **the current front item of each list**.
+
+      **Constraints:** `0 <= k <= 10**4`, total number of values `N <= 10**5`
+
+      **Goal:** O(N log k).
+    topics:
+      syntax: ["heap entries as (value, list_index, item_index) tuples"]
+      math: ["each of the N values is pushed and popped once, each costing O(log k)"]
+      concepts: ["k-way merge", "using tuple order to break ties"]
+    starter: |
+      import heapq
+
+      def merge_k_sorted(lists):
+          pass
+    solution: |
+      import heapq
+
+      def merge_k_sorted(lists):
+          heap = [(lst[0], i, 0) for i, lst in enumerate(lists) if lst]
+          heapq.heapify(heap)
+          merged = []
+          while heap:
+              value, i, j = heapq.heappop(heap)
+              merged.append(value)
+              if j + 1 < len(lists[i]):
+                  heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
+          return merged
+    hints:
+      - "Start the heap with the first item of every non-empty list, as `(value, which_list, position)`."
+      - "Pop the smallest, append it to the answer, then push the next item from the same list (if any)."
+    tests:
+      - args: [[[1, 4, 5], [1, 3, 4], [2, 6]]]
+        expected: [1, 1, 2, 3, 4, 4, 5, 6]
+      - args: [[]]
+        expected: []
+      - args: [[[]]]
+        expected: []
+        hidden: true
+      - args: [[[], [2], [], [1, 1]]]
+        expected: [1, 1, 2]
+        hidden: true
+      - args: [[[-5, 0, 5], [-10, 10], [0]]]
+        expected: [-10, -5, 0, 0, 5, 10]
+        hidden: true
+    practice:
+      - name: "LeetCode 23 · Merge k Sorted Lists"
+        url: "https://leetcode.com/problems/merge-k-sorted-lists/"
+
+  - id: running-median
+    topic: heap-two-heaps
+    title: Running Median
+    difficulty: hard
+    mode: assert
+    statement: |
+      Design a class `MedianFinder`:
+
+      * `add_num(x)`: add an integer to the collection
+      * `find_median()`: return the median of everything added so far (the
+        middle value, or the **average of the two middle values** as a float
+        when the count is even). It is only called after at least one `add_num`.
+
+      **Goal:** `add_num` in O(log n) and `find_median` in O(1). Use **two heaps**:
+      a max-heap with the smaller half and a min-heap with the larger half,
+      kept the same size (or the lower half one bigger).
+    topics:
+      syntax: ["two heaps as attributes: self.low (negated) and self.high", "heapq.heappushpop"]
+      math: ["median of an even count = average of the two middle values"]
+      concepts: ["two heaps balanced around the middle", "invariant: every value in low <= every value in high"]
+    starter: |
+      import heapq
+
+      class MedianFinder:
+          def __init__(self):
+              pass
+
+          def add_num(self, x):
+              pass
+
+          def find_median(self):
+              pass
+    solution: |
+      import heapq
+
+      class MedianFinder:
+          def __init__(self):
+              self.low = []   # max-heap (negated): smaller half
+              self.high = []  # min-heap: larger half
+
+          def add_num(self, x):
+              # push through low so the largest of the small half moves up
+              heapq.heappush(self.high, -heapq.heappushpop(self.low, -x))
+              if len(self.high) > len(self.low):
+                  heapq.heappush(self.low, -heapq.heappop(self.high))
+
+          def find_median(self):
+              if len(self.low) > len(self.high):
+                  return -self.low[0]
+              return (-self.low[0] + self.high[0]) / 2
+    hints:
+      - "Keep the smaller half in a max-heap `low` (store negatives) and the larger half in a min-heap `high`."
+      - "To add: push into `low`, move `low`'s largest into `high`, then if `high` got bigger than `low`, move `high`'s smallest back."
+      - "Odd count: the median is the top of `low`. Even: average the two tops."
+    tests:
+      - label: "add 1, 2 -> 1.5; add 3 -> 2"
+        code: |
+          m = MedianFinder()
+          m.add_num(1); m.add_num(2)
+          assert m.find_median() == 1.5, f"got {m.find_median()}"
+          m.add_num(3)
+          assert m.find_median() == 2, f"got {m.find_median()}"
+      - label: "a single number is its own median"
+        code: |
+          m = MedianFinder()
+          m.add_num(7)
+          assert m.find_median() == 7
+      - label: "numbers arriving in decreasing order"
+        hidden: true
+        code: |
+          m = MedianFinder()
+          got = []
+          for x in [5, 4, 3, 2, 1]:
+              m.add_num(x)
+              got.append(m.find_median())
+          assert got == [5, 4.5, 4, 3.5, 3], f"got {got}"
+      - label: "negative numbers and duplicates"
+        hidden: true
+        code: |
+          m = MedianFinder()
+          for x in [-1, -1, 4, -10]:
+              m.add_num(x)
+          assert m.find_median() == -1, f"got {m.find_median()}"
+      - label: "matches sorted() on a mixed sequence"
+        hidden: true
+        code: |
+          import random
+          rng = random.Random(42)
+          m = MedianFinder(); seen = []
+          for _ in range(200):
+              x = rng.randint(-50, 50)
+              m.add_num(x); seen.append(x)
+              s = sorted(seen); n = len(s)
+              want = s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
+              assert m.find_median() == want, f"after {n} numbers expected {want}, got {m.find_median()}"
+      - label: "two finders do not share data"
+        hidden: true
+        code: |
+          a = MedianFinder(); b = MedianFinder()
+          a.add_num(1); b.add_num(100)
+          assert a.find_median() == 1 and b.find_median() == 100
+    practice:
+      - name: "LeetCode 295 · Find Median from Data Stream"
+        url: "https://leetcode.com/problems/find-median-from-data-stream/"
+
+  - id: heap-min-cost-ropes
+    topic: heap-basics
+    title: Cheapest Way to Join Ropes
+    difficulty: easy
+    mode: function
+    function: min_rope_cost
+    statement: |
+      You have ropes with the given lengths and want to join them all into one rope.
+      Joining two ropes of lengths `a` and `b` costs `a + b` and produces one rope
+      of length `a + b`. You may join any two ropes at each step.
+
+      Return the **minimum total cost** to end up with a single rope (`0` if there
+      is only one rope to begin with).
+
+      **Constraints:** `1 <= len(ropes) <= 10**4`, `1 <= ropes[i] <= 1000`
+
+      **Goal:** O(n log n). Always join the **two shortest** ropes available.
+    topics:
+      syntax: ["heapq.heapify(list(ropes))", "two heappop calls, one heappush"]
+      concepts: ["greedy: the shortest ropes should be paid for the most times", "min-heap gives the two smallest quickly"]
+    starter: |
+      import heapq
+
+      def min_rope_cost(ropes):
+          total = 0
+          # join the two shortest ropes again and again
+          return total
+    solution: |
+      import heapq
+
+      def min_rope_cost(ropes):
+          heap = list(ropes)
+          heapq.heapify(heap)
+          total = 0
+          while len(heap) > 1:
+              a = heapq.heappop(heap)
+              b = heapq.heappop(heap)
+              total += a + b
+              heapq.heappush(heap, a + b)
+          return total
+    hints:
+      - "Copy the list and `heapq.heapify` it so you can always grab the shortest rope."
+      - "While more than one rope remains: pop two, add their sum to the cost, push the joined rope back."
+    tests:
+      - args: [[4, 3, 2, 6]]
+        expected: 29
+        explain: "2+3=5 (cost 5), 4+5=9 (cost 9), 6+9=15 (cost 15): 5+9+15 = 29"
+      - args: [[5]]
+        expected: 0
+      - args: [[1, 2, 3, 4, 5]]
+        expected: 33
+        hidden: true
+      - args: [[2, 2, 2, 2]]
+        expected: 16
+        hidden: true
+      - args: [[10, 1]]
+        expected: 11
+        hidden: true
+      - args: [[8, 4, 6, 12]]
+        expected: 58
+        hidden: true
+    practice:
+      - name: "LeetCode 1167 · Minimum Cost to Connect Sticks"
+        url: "https://leetcode.com/problems/minimum-cost-to-connect-sticks/"
+
+  - id: heap-kth-largest-stream
+    topic: heap-top-k
+    title: K-th Largest in a Live Stream
+    difficulty: medium
+    mode: assert
+    statement: |
+      Design a class `KthLargest`:
+
+      * `KthLargest(k, nums)`: remember `k` and the starting numbers `nums` (may be empty).
+      * `add(val)`: add `val` to the stream and **return the k-th largest** value
+        seen so far (duplicates count separately).
+
+      The tests only call `add` when at least `k` values exist after the addition.
+
+      **Constraints:** `1 <= k <= 10**4`, up to `10**4` calls to `add`
+
+      **Goal:** each `add` in O(log k): keep a min-heap of at most `k` values.
+    topics:
+      syntax: ["self.heap as an attribute", "heapq.heappush then heapq.heappop when too big"]
+      concepts: ["a size-k min-heap holds the k largest values", "don't re-sort on every call"]
+    starter: |
+      import heapq
+
+      class KthLargest:
+          def __init__(self, k, nums):
+              pass
+
+          def add(self, val):
+              pass
+    solution: |
+      import heapq
+
+      class KthLargest:
+          def __init__(self, k, nums):
+              self.k = k
+              self.heap = []
+              for x in nums:
+                  self.add(x)
+
+          def add(self, val):
+              heapq.heappush(self.heap, val)
+              if len(self.heap) > self.k:
+                  heapq.heappop(self.heap)
+              return self.heap[0]
+    hints:
+      - "Store `k` and a heap on `self`. Reuse `add` to load the starting numbers."
+      - "In `add`: push, and if the heap has more than `k` items pop the smallest. Return `self.heap[0]`."
+    tests:
+      - label: "k=3, nums=[4, 5, 8, 2]; add 3, 5, 10, 9, 4 -> 4, 5, 5, 8, 8"
+        code: |
+          s = KthLargest(3, [4, 5, 8, 2])
+          got = [s.add(x) for x in [3, 5, 10, 9, 4]]
+          assert got == [4, 5, 5, 8, 8], f"got {got}"
+      - label: "k=1 starting empty: always the maximum"
+        code: |
+          s = KthLargest(1, [])
+          got = [s.add(x) for x in [-3, -2, -4, 0, 4]]
+          assert got == [-3, -2, -2, 0, 4], f"got {got}"
+      - label: "duplicates count separately"
+        hidden: true
+        code: |
+          s = KthLargest(2, [7, 7])
+          assert s.add(1) == 7
+          assert s.add(9) == 7
+          assert s.add(9) == 9
+      - label: "starting list shorter than k"
+        hidden: true
+        code: |
+          s = KthLargest(2, [0])
+          got = [s.add(x) for x in [-1, 1, -2, -4, 3]]
+          assert got == [-1, 0, 0, 0, 1], f"got {got}"
+      - label: "matches sorted() on a longer stream"
+        hidden: true
+        code: |
+          import random
+          rng = random.Random(7)
+          start = [rng.randint(-100, 100) for _ in range(5)]
+          s = KthLargest(5, start)
+          seen = list(start)
+          for _ in range(300):
+              x = rng.randint(-100, 100)
+              seen.append(x)
+              want = sorted(seen, reverse=True)[4]
+              got = s.add(x)
+              assert got == want, f"after adding {x} expected {want}, got {got}"
+      - label: "two objects keep separate data"
+        hidden: true
+        code: |
+          a = KthLargest(1, [1]); b = KthLargest(1, [100])
+          assert a.add(0) == 1 and b.add(0) == 100
+    practice:
+      - name: "LeetCode 703 · Kth Largest Element in a Stream"
+        url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
+
+  - id: heap-kth-smallest-matrix
+    topic: heap-k-way
+    title: K-th Smallest in a Sorted Grid
+    difficulty: medium
+    mode: function
+    function: kth_smallest
+    statement: |
+      `matrix` is an `n x n` grid where **every row and every column is sorted** in
+      non-decreasing order. Return the `k`-th smallest value in the whole grid
+      (counting duplicates).
+
+      **Constraints:** `1 <= n <= 300`, `1 <= k <= n*n`
+
+      **Goal:** O(k log n) by treating the rows as `n` sorted lists and running a
+      k-way merge that stops after `k` pops. Do not flatten and sort.
+    topics:
+      syntax: ["heap of (value, row, col)", "loop k - 1 times, then peek"]
+      concepts: ["each row is a sorted list", "k-way merge stopped early"]
+    starter: |
+      import heapq
+
+      def kth_smallest(matrix, k):
+          pass
+    solution: |
+      import heapq
+
+      def kth_smallest(matrix, k):
+          heap = [(row[0], r, 0) for r, row in enumerate(matrix)]
+          heapq.heapify(heap)
+          for _ in range(k - 1):
+              value, r, c = heapq.heappop(heap)
+              if c + 1 < len(matrix[r]):
+                  heapq.heappush(heap, (matrix[r][c + 1], r, c + 1))
+          return heap[0][0]
+    hints:
+      - "Put the first value of every row into a heap as `(value, row, col)`."
+      - "Pop `k - 1` times, each time pushing the next value from the same row. The heap's top is then the answer."
+    tests:
+      - args: [[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8]
+        expected: 13
+      - args: [[[-5]], 1]
+        expected: -5
+      - args: [[[1, 2], [1, 3]], 2]
+        expected: 1
+        hidden: true
+      - args: [[[1, 2], [1, 3]], 4]
+        expected: 3
+        hidden: true
+      - args: [[[1, 3, 5], [6, 7, 12], [11, 14, 14]], 6]
+        expected: 11
+        hidden: true
+      - args: [[[2, 6, 10, 14], [3, 7, 11, 15], [4, 8, 12, 16], [5, 9, 13, 17]], 7]
+        expected: 8
+        hidden: true
+    practice:
+      - name: "LeetCode 378 · Kth Smallest Element in a Sorted Matrix"
+        url: "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/"
+
+  - id: heap-k-smallest-pair-sums
+    topic: heap-k-way
+    title: K Smallest Pair Sums
+    difficulty: hard
+    mode: function
+    function: k_smallest_sums
+    statement: |
+      `a` and `b` are lists sorted in non-decreasing order. A **pair** takes one
+      value from `a` and one from `b`; there are `len(a) * len(b)` pairs. Return
+      the `k` **smallest pair sums**, in non-decreasing order. If there are fewer
+      than `k` pairs, return all of their sums.
+
+      **Constraints:** `1 <= len(a), len(b) <= 10**4`, `1 <= k <= 10**4`
+
+      **Goal:** O(k log k). Think of row `i` as the sorted list
+      `a[i] + b[0], a[i] + b[1], ...` and k-way merge the first `min(k, len(a))` rows.
+      Building all pairs would be far too slow for large inputs.
+    topics:
+      syntax: ["heap of (sum, i, j)"]
+      math: ["a[i] + b[j] <= a[i] + b[j + 1] when b is sorted"]
+      concepts: ["implicit sorted lists (rows that are never built)", "only the first k rows can matter"]
+    starter: |
+      import heapq
+
+      def k_smallest_sums(a, b, k):
+          pass
+    solution: |
+      import heapq
+
+      def k_smallest_sums(a, b, k):
+          heap = [(a[i] + b[0], i, 0) for i in range(min(k, len(a)))]
+          heapq.heapify(heap)
+          out = []
+          while heap and len(out) < k:
+              s, i, j = heapq.heappop(heap)
+              out.append(s)
+              if j + 1 < len(b):
+                  heapq.heappush(heap, (a[i] + b[j + 1], i, j + 1))
+          return out
+    hints:
+      - "Row `i` is `a[i] + b[0], a[i] + b[1], ...` and it is already sorted."
+      - "Start the heap with `(a[i] + b[0], i, 0)` for each of the first `min(k, len(a))` rows."
+      - "Pop, record the sum, then push the next item `(a[i] + b[j + 1], i, j + 1)` from the same row."
+    tests:
+      - args: [[1, 7, 11], [2, 4, 6], 3]
+        expected: [3, 5, 7]
+      - args: [[1, 1, 2], [1, 2, 3], 2]
+        expected: [2, 2]
+      - args: [[1, 2], [3], 3]
+        expected: [4, 5]
+        explain: "only 2 pairs exist"
+        hidden: true
+      - args: [[1, 1, 2], [1, 2, 3], 9]
+        expected: [2, 2, 3, 3, 3, 4, 4, 4, 5]
+        hidden: true
+      - args: [[-3, 0, 4], [-1, 2, 5, 9], 5]
+        expected: [-4, -1, -1, 2, 2]
+        hidden: true
+      - args: [[5], [5], 1]
+        expected: [10]
+        hidden: true
+    practice:
+      - name: "LeetCode 373 · Find K Pairs with Smallest Sums"
+        url: "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/"
+
+  - id: heap-running-medians
+    topic: heap-two-heaps
+    title: Median After Every Number
+    difficulty: medium
+    mode: function
+    function: running_medians
+    statement: |
+      Numbers arrive one at a time in the order given by `nums`. Return a list
+      whose `i`-th item is the **median of the first `i + 1` numbers**: the middle
+      value for an odd count, or the average of the two middle values (a float)
+      for an even count.
+
+      **Constraints:** `1 <= len(nums) <= 10**4`, `-10**5 <= nums[i] <= 10**5`
+
+      **Goal:** O(n log n) with two heaps. Re-sorting after every number would be
+      O(n² log n).
+    topics:
+      syntax: ["heapq.heappushpop", "negated values for the max-heap"]
+      concepts: ["low half in a max-heap, high half in a min-heap", "re-balance after each insert"]
+    starter: |
+      import heapq
+
+      def running_medians(nums):
+          low = []    # max-heap (store negatives): smaller half
+          high = []   # min-heap: larger half
+          result = []
+          return result
+    solution: |
+      import heapq
+
+      def running_medians(nums):
+          low = []    # max-heap (store negatives): smaller half
+          high = []   # min-heap: larger half
+          result = []
+          for x in nums:
+              heapq.heappush(high, -heapq.heappushpop(low, -x))
+              if len(high) > len(low):
+                  heapq.heappush(low, -heapq.heappop(high))
+              if len(low) > len(high):
+                  result.append(-low[0])
+              else:
+                  result.append((-low[0] + high[0]) / 2)
+          return result
+    hints:
+      - "Push the new number into `low`, then move `low`'s largest into `high` (one `heappushpop` does both)."
+      - "If `high` now has more items than `low`, move `high`'s smallest back to `low`."
+      - "Odd count: the median is `-low[0]`. Even count: `(-low[0] + high[0]) / 2`."
+    tests:
+      - args: [[2, 1, 5, 7, 2, 0, 5]]
+        expected: [2, 1.5, 2, 3.5, 2, 2.0, 2]
+      - args: [[4]]
+        expected: [4]
+      - args: [[1, 2]]
+        expected: [1, 1.5]
+        hidden: true
+      - args: [[10, -10, 10, -10]]
+        expected: [10, 0.0, 10, 0.0]
+        hidden: true
+      - args: [[3, 3, 3]]
+        expected: [3, 3.0, 3]
+        hidden: true
+      - args: [[5, 15, 1, 3]]
+        expected: [5, 10.0, 5, 4.0]
+        hidden: true
+
+  - id: heap-reorganize-string
+    topic: heap-scheduling
+    title: No Two Neighbours Alike
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `reorganize(s)` that rearranges the letters of `s` so that **no two
+      adjacent characters are the same**, and returns the new string. Any valid
+      arrangement is accepted. If it is impossible, return `""`.
+
+      **Constraints:** `1 <= len(s) <= 500`, `s` has lowercase letters only
+
+      **Goal:** O(n log 26). Greedy: always place the **most frequent** remaining
+      letter that is not the one you just placed (a max-heap of `(-count, letter)`).
+    topics:
+      syntax: ["collections.Counter(s)", "heap of (-count, letter)", "''.join(list)"]
+      math: ["impossible exactly when some letter appears more than (n + 1) // 2 times"]
+      concepts: ["hold back the letter you just used for one step"]
+    starter: |
+      import heapq
+      from collections import Counter
+
+      def reorganize(s):
+          pass
+    solution: |
+      import heapq
+      from collections import Counter
+
+      def reorganize(s):
+          heap = [(-c, ch) for ch, c in Counter(s).items()]
+          heapq.heapify(heap)
+          out = []
+          held = None  # (negative count, letter) used in the previous step
+          while heap:
+              c, ch = heapq.heappop(heap)
+              out.append(ch)
+              if held:
+                  heapq.heappush(heap, held)
+              held = (c + 1, ch) if c + 1 < 0 else None
+          return "" if held else "".join(out)
+    hints:
+      - "Count letters, then build a max-heap of `(-count, letter)`."
+      - "Pop the most frequent letter and place it. Keep it aside for one round, then push it back (if it still has copies left)."
+      - "If the heap runs out while a letter is still held aside, the task is impossible: return `\"\"`."
+    setup: |
+      from collections import Counter as _Counter
+
+      def check(s, got, possible=True):
+          if not possible:
+              assert got == "", f"expected \"\" (impossible), got {got!r}"
+              return
+          assert isinstance(got, str) and got != "", f"expected a rearrangement of {s!r}, got {got!r}"
+          assert _Counter(got) == _Counter(s), f"{got!r} does not use exactly the letters of {s!r}"
+          for i in range(1, len(got)):
+              assert got[i] != got[i - 1], f"{got!r} has two {got[i]!r} side by side"
+    tests:
+      - label: "\"aab\" -> \"aba\""
+        code: |
+          check("aab", reorganize("aab"))
+      - label: "\"aaab\" -> \"\" (impossible)"
+        code: |
+          check("aaab", reorganize("aaab"), possible=False)
+      - label: "single letter"
+        hidden: true
+        code: |
+          check("z", reorganize("z"))
+      - label: "\"vvvlo\" is possible"
+        hidden: true
+        code: |
+          check("vvvlo", reorganize("vvvlo"))
+      - label: "\"aa\" is impossible"
+        hidden: true
+        code: |
+          check("aa", reorganize("aa"), possible=False)
+      - label: "longer mixed string"
+        hidden: true
+        code: |
+          s = "aaaaabbbbcccdde" * 3
+          check(s, reorganize(s))
+    practice:
+      - name: "LeetCode 767 · Reorganize String"
+        url: "https://leetcode.com/problems/reorganize-string/"
+
+  - id: heap-task-scheduler
+    topic: heap-scheduling
+    title: CPU Tasks with Cool-Down
+    difficulty: medium
+    mode: function
+    function: least_interval
+    statement: |
+      A CPU runs tasks, each labelled by a letter in `tasks`; every task takes one
+      time unit. In each unit the CPU either runs one task or sits **idle**. Two
+      tasks with the **same letter** must be separated by at least `n` units
+      (other tasks or idle time). Tasks may run in any order.
+
+      Return the **fewest time units** needed to finish every task.
+
+      **Constraints:** `1 <= len(tasks) <= 10**4`, `0 <= n <= 100`
+
+      **Goal:** simulate with a max-heap of remaining counts and a queue of tasks
+      cooling down, as `(count, time_it_becomes_available)`.
+    topics:
+      syntax: ["Counter(tasks).values()", "collections.deque for the cool-down queue"]
+      concepts: ["greedy: run the task with the most copies left", "cool-down queue releases tasks back into the heap"]
+    starter: |
+      import heapq
+      from collections import Counter, deque
+
+      def least_interval(tasks, n):
+          pass
+    solution: |
+      import heapq
+      from collections import Counter, deque
+
+      def least_interval(tasks, n):
+          heap = [-c for c in Counter(tasks).values()]
+          heapq.heapify(heap)
+          cooling = deque()  # (negative count left, time it may run again)
+          time = 0
+          while heap or cooling:
+              time += 1
+              if heap:
+                  left = heapq.heappop(heap) + 1
+                  if left:
+                      cooling.append((left, time + n))
+              if cooling and cooling[0][1] == time:
+                  heapq.heappush(heap, cooling.popleft()[0])
+          return time
+    hints:
+      - "Only the counts matter, not the letters. Put `-count` for each letter in a heap."
+      - "Each time unit: if the heap is not empty, run the most frequent task and, if copies remain, park it in a queue with the time it becomes free (`time + n`)."
+      - "At the end of the unit, move a parked task back to the heap when its time has come. Stop when both are empty."
+    tests:
+      - args: [["A", "A", "A", "B", "B", "B"], 2]
+        expected: 8
+        explain: "A B idle A B idle A B"
+      - args: [["A", "C", "A", "B", "D", "B"], 1]
+        expected: 6
+      - args: [["A", "A", "A", "B", "B", "B"], 0]
+        expected: 6
+        hidden: true
+      - args: [["A"], 5]
+        expected: 1
+        hidden: true
+      - args: [["A", "A", "A", "A", "A", "A", "B", "C", "D", "E", "F", "G"], 2]
+        expected: 16
+        hidden: true
+      - args: [["A", "A", "B", "B", "C", "C"], 3]
+        expected: 7
+        hidden: true
+    practice:
+      - name: "LeetCode 621 · Task Scheduler"
+        url: "https://leetcode.com/problems/task-scheduler/"
+
+  - id: heap-max-capital
+    topic: heap-scheduling
+    title: Grow Your Capital
+    difficulty: hard
+    mode: function
+    function: max_capital
+    statement: |
+      You start with capital `w` and may finish **at most `k`** projects, one after
+      another. Project `i` needs you to have at least `capital[i]` before starting
+      it (the money is not spent), and finishing it adds `profit[i]` to your capital.
+      Each project can be done once.
+
+      Return your **largest possible final capital**.
+
+      **Constraints:** `1 <= k <= 10**5`, `0 <= w <= 10**9`,
+      `1 <= len(profit) == len(capital) <= 10**5`
+
+      **Goal:** O(n log n). Sort projects by required capital. Each round, push
+      every project you can now afford into a max-heap of profits, then take the
+      most profitable one.
+    topics:
+      syntax: ["sorted(zip(capital, profit))", "an index pointer into the sorted list", "max-heap of -profit"]
+      concepts: ["greedy: the biggest affordable profit is always the best next step", "unlocking options as capital grows"]
+    starter: |
+      import heapq
+
+      def max_capital(k, w, profit, capital):
+          pass
+    solution: |
+      import heapq
+
+      def max_capital(k, w, profit, capital):
+          projects = sorted(zip(capital, profit))
+          available = []  # max-heap of profits (negated)
+          i = 0
+          for _ in range(k):
+              while i < len(projects) and projects[i][0] <= w:
+                  heapq.heappush(available, -projects[i][1])
+                  i += 1
+              if not available:
+                  break
+              w -= heapq.heappop(available)
+          return w
+    hints:
+      - "Sort the projects by the capital they need, and walk through them with a pointer `i`."
+      - "Each round, push the profit of every project with `capital <= w` into a max-heap."
+      - "Take the largest profit (if none is affordable, stop early). Repeat up to `k` times."
+    tests:
+      - args: [2, 0, [1, 2, 3], [0, 1, 1]]
+        expected: 4
+        explain: "do project 0 (capital becomes 1), then project 2 (capital 4)"
+      - args: [3, 0, [1, 2, 3], [0, 1, 2]]
+        expected: 6
+      - args: [1, 0, [5], [1]]
+        expected: 0
+        explain: "nothing is affordable"
+        hidden: true
+      - args: [3, 1, [1, 4, 2, 3], [1, 3, 1, 2]]
+        expected: 10
+        hidden: true
+      - args: [5, 10, [2, 3], [0, 0]]
+        expected: 15
+        hidden: true
+      - args: [2, 4, [10, 1, 1], [5, 0, 1]]
+        expected: 15
+        hidden: true
+    practice:
+      - name: "LeetCode 502 · IPO"
+        url: "https://leetcode.com/problems/ipo/"

@@ -1,0 +1,341 @@
+id: lists
+title: Lists
+summary: |
+  A list holds many values in order. Learn to read a whole line of numbers,
+  build and change lists, slice them, sort them, and write list
+  comprehensions: the tool you will use in almost every program from now on.
+topics:
+  syntax: ["[1, 2, 3] list literals", "input().split() then int() each piece", "list comprehensions [expr for x in xs if cond]", "append, insert, pop, index", "slicing lst[a:b], lst[-k:]", "len, sum, min, max, sorted", "\" \".join([str(x) for x in lst])", "nested lists (lists of lists)"]
+  math: ["average = sum / len", "rotating by k is the same as rotating by k % n"]
+  concepts: ["lists are mutable and ordered", "indexes 0..len-1", "two-pointer walking over two lists", "membership test with in"]
+
+questions:
+  - id: list-stats
+    topic: list-basics
+    title: Quick Statistics
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a line of integers and print some quick statistics about them.
+
+      **Input format:** one line of space-separated integers (at least one, at most 10^5).
+
+      **Output format:** four lines:
+      ```
+      Count: <how many numbers>
+      Sum: <total>
+      Min: <smallest> Max: <largest>
+      Average: <mean rounded to 2 decimals>
+      ```
+    topics:
+      syntax: ["input().split()", "[int(x) for x in parts]", "len(), sum(), min(), max()"]
+      math: ["mean = sum / count"]
+    starter: |
+      parts = input().split()
+      # parts is a list of strings like ["3", "8", "1"]
+    solution: |
+      nums = [int(x) for x in input().split()]
+      print(f"Count: {len(nums)}")
+      print(f"Sum: {sum(nums)}")
+      print(f"Min: {min(nums)} Max: {max(nums)}")
+      print(f"Average: {sum(nums) / len(nums):.2f}")
+    hints:
+      - "input().split() gives a list of strings; convert each one with int()."
+      - "[int(x) for x in input().split()] does the conversion in one line."
+    tests:
+      - input: "3 8 1 6"
+        output: "Count: 4\nSum: 18\nMin: 1 Max: 8\nAverage: 4.50"
+      - input: "42"
+        output: "Count: 1\nSum: 42\nMin: 42 Max: 42\nAverage: 42.00"
+        hidden: true
+      - input: "-5 -1 -9"
+        output: "Count: 3\nSum: -15\nMin: -9 Max: -1\nAverage: -5.00"
+        hidden: true
+      - input: "1 2 2"
+        output: "Count: 3\nSum: 5\nMin: 1 Max: 2\nAverage: 1.67"
+        hidden: true
+
+  - id: squares-of-evens
+    topic: list-basics
+    title: Squares of the Even Numbers
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Keep only the even numbers from a list, square each of them, and print the
+      results in their original order separated by single spaces.
+
+      If there are no even numbers, print `none`.
+
+      **Input format:** one line of space-separated integers (1 to 1000 of them).
+
+      **Output format:** one line.
+    topics:
+      syntax: ["list comprehension with if: [x * x for x in nums if x % 2 == 0]", "\" \".join() needs strings"]
+      math: ["even means x % 2 == 0 (also true for negative evens and 0)"]
+      concepts: ["an empty list is falsy: if not result:"]
+    starter: |
+      nums = [int(x) for x in input().split()]
+    solution: |
+      nums = [int(x) for x in input().split()]
+      squares = [x * x for x in nums if x % 2 == 0]
+      if squares:
+          print(" ".join([str(s) for s in squares]))
+      else:
+          print("none")
+    hints:
+      - "A list comprehension can filter and transform at the same time."
+      - "join only accepts strings, so convert each square with str() first."
+    tests:
+      - input: "1 2 3 4 5 6"
+        output: "4 16 36"
+      - input: "1 3 5"
+        output: "none"
+        hidden: true
+      - input: "0 -2 7"
+        output: "0 4"
+        hidden: true
+      - input: "10"
+        output: "100"
+        hidden: true
+
+  - id: second-largest
+    topic: sort-search
+    title: Runner-Up Score
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Given a list of scores, print the **second largest distinct** value: the biggest
+      score that is strictly smaller than the maximum.
+
+      If every score is the same (so there is no runner-up), print `none`.
+
+      **Input format:** one line of space-separated integers (1 to 10^5 of them).
+
+      **Output format:** one line.
+    topics:
+      syntax: ["max()", "list comprehension with a condition"]
+      concepts: ["\"distinct\" means duplicates of the maximum do not count", "check for an empty list before calling max()"]
+    starter: |
+      scores = [int(x) for x in input().split()]
+      print(sorted(scores)[-2])
+    solution: |
+      scores = [int(x) for x in input().split()]
+      top = max(scores)
+      below = [s for s in scores if s < top]
+      if below:
+          print(max(below))
+      else:
+          print("none")
+    hints:
+      - "Sorting and taking the second-to-last element fails when the maximum appears twice."
+      - "Find the maximum, then the maximum of everything strictly below it."
+    tests:
+      - input: "2 3 6 6 5"
+        output: "5"
+        explain: "6 is the top score (twice); the runner-up is 5."
+      - input: "4 4 4"
+        output: "none"
+        hidden: true
+      - input: "7"
+        output: "none"
+        hidden: true
+      - input: "-1 -3 -2"
+        output: "-2"
+        hidden: true
+      - input: "10 9"
+        output: "9"
+        hidden: true
+
+  - id: dedupe-keep-order
+    topic: list-basics
+    title: Remove Duplicates, Keep Order
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Remove repeated values from a list, keeping only the **first** time each value
+      appears and preserving the original order.
+
+      **Input format:** one line of space-separated integers (1 to 1000 of them).
+
+      **Output format:** the remaining values separated by single spaces.
+    topics:
+      syntax: ["x not in lst", ".append()"]
+      concepts: ["building a new list instead of deleting from the one you are looping over", "sorting would destroy the original order"]
+    starter: |
+      nums = [int(x) for x in input().split()]
+      result = []
+    solution: |
+      nums = [int(x) for x in input().split()]
+      result = []
+      for x in nums:
+          if x not in result:
+              result.append(x)
+      print(" ".join([str(x) for x in result]))
+    hints:
+      - "Start with an empty list and add each value only if it is not already there."
+    tests:
+      - input: "3 1 3 2 1 5"
+        output: "3 1 2 5"
+      - input: "7 7 7"
+        output: "7"
+        hidden: true
+      - input: "1 2 3"
+        output: "1 2 3"
+        hidden: true
+      - input: "-1 0 -1 0 2"
+        output: "-1 0 2"
+        hidden: true
+
+  - id: rotate-list
+    topic: slicing-copying
+    title: Rotate Right by k
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Rotate a list to the right by `k` steps: each step moves the last element to the
+      front. `k` can be larger than the length of the list.
+
+      **Input format:** line 1 has space-separated integers (1 to 10^5 of them);
+      line 2 has `k` (0 ≤ k ≤ 10^9).
+
+      **Output format:** the rotated list, separated by single spaces.
+    topics:
+      syntax: ["slicing lst[-k:] and lst[:-k]", "list concatenation with +"]
+      math: ["k % n: rotating n times gives the original list back"]
+      concepts: ["watch out for k % n == 0, because lst[-0:] is the whole list"]
+    starter: |
+      nums = [int(x) for x in input().split()]
+      k = int(input())
+    solution: |
+      nums = [int(x) for x in input().split()]
+      k = int(input())
+      k = k % len(nums)
+      rotated = nums[len(nums) - k:] + nums[:len(nums) - k]
+      print(" ".join([str(x) for x in rotated]))
+    hints:
+      - "Rotating a list of length n by n steps changes nothing, so reduce k with % n."
+      - "The last k elements come first, followed by everything else. Use two slices."
+    tests:
+      - input: "1 2 3 4 5\n2"
+        output: "4 5 1 2 3"
+      - input: "1 2 3\n0"
+        output: "1 2 3"
+        hidden: true
+      - input: "1 2 3\n3"
+        output: "1 2 3"
+        hidden: true
+      - input: "9\n1000000000"
+        output: "9"
+        hidden: true
+      - input: "1 2 3 4\n1000000001"
+        output: "4 1 2 3"
+        hidden: true
+
+  - id: matrix-row-col-sums
+    topic: grids
+    title: Row and Column Totals
+    difficulty: medium
+    mode: stdout
+    statement: |
+      A grid of numbers has `r` rows and `c` columns. Print the total of every row,
+      then the total of every column.
+
+      **Input format:** line 1 has `r` and `c` (1 ≤ r, c ≤ 100). Then `r` lines follow,
+      each with `c` space-separated integers.
+
+      **Output format:** two lines: the `r` row sums, then the `c` column sums, each
+      separated by single spaces.
+    topics:
+      syntax: ["a list of lists: grid[i][j]", "nested for loops", "unpacking: r, c = ..."]
+      concepts: ["row i is grid[i]; column j is grid[0][j], grid[1][j], ...", "building a 2-D list row by row"]
+    starter: |
+      r, c = [int(x) for x in input().split()]
+      grid = []
+      for _ in range(r):
+          grid.append([int(x) for x in input().split()])
+    solution: |
+      r, c = [int(x) for x in input().split()]
+      grid = []
+      for _ in range(r):
+          grid.append([int(x) for x in input().split()])
+      row_sums = [sum(row) for row in grid]
+      col_sums = []
+      for j in range(c):
+          total = 0
+          for i in range(r):
+              total += grid[i][j]
+          col_sums.append(total)
+      print(" ".join([str(x) for x in row_sums]))
+      print(" ".join([str(x) for x in col_sums]))
+    hints:
+      - "Row sums are easy: sum(row) for each row."
+      - "For column j, add grid[i][j] for every row i."
+    tests:
+      - input: "2 3\n1 2 3\n4 5 6"
+        output: "6 15\n5 7 9"
+      - input: "1 1\n-4"
+        output: "-4\n-4"
+        hidden: true
+      - input: "3 1\n1\n2\n3"
+        output: "1 2 3\n6"
+        hidden: true
+      - input: "2 2\n0 0\n0 7"
+        output: "0 7\n0 7"
+        hidden: true
+
+  - id: merge-sorted
+    topic: sort-search
+    title: Merge Two Sorted Lists
+    difficulty: hard
+    mode: stdout
+    statement: |
+      You are given two lists that are each already sorted in non-decreasing order.
+      Merge them into one sorted list **without calling `sort()` or `sorted()`**: walk
+      through both lists at the same time, always taking the smaller front value.
+      This is the heart of merge sort.
+
+      **Input format:** two lines, each with space-separated integers in sorted order
+      (each line has 1 to 10^5 numbers).
+
+      **Output format:** the merged list separated by single spaces.
+    topics:
+      syntax: ["while i < len(a) and j < len(b):", "list.extend() or slicing a[i:]"]
+      concepts: ["two-pointer technique", "after one list runs out, copy the rest of the other", "this runs in O(n + m) time"]
+    starter: |
+      a = [int(x) for x in input().split()]
+      b = [int(x) for x in input().split()]
+      merged = []
+    solution: |
+      a = [int(x) for x in input().split()]
+      b = [int(x) for x in input().split()]
+      merged = []
+      i = 0
+      j = 0
+      while i < len(a) and j < len(b):
+          if a[i] <= b[j]:
+              merged.append(a[i])
+              i += 1
+          else:
+              merged.append(b[j])
+              j += 1
+      merged += a[i:] + b[j:]
+      print(" ".join([str(x) for x in merged]))
+    hints:
+      - "Keep one index into each list, both starting at 0."
+      - "Compare a[i] with b[j], append the smaller one and move only that index forward."
+      - "When one list is used up, everything left in the other list is already sorted."
+    tests:
+      - input: "1 4 9\n2 3 10 11"
+        output: "1 2 3 4 9 10 11"
+      - input: "5\n1"
+        output: "1 5"
+        hidden: true
+      - input: "1 1 1\n1 1"
+        output: "1 1 1 1 1"
+        hidden: true
+      - input: "-3 0 8\n-10 -2 0 20"
+        output: "-10 -3 -2 0 0 8 20"
+        hidden: true
+      - input: "1 2 3\n4 5 6"
+        output: "1 2 3 4 5 6"
+        hidden: true

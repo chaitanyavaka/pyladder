@@ -1,0 +1,924 @@
+id: scope-closures
+title: Scope, Closures & Higher-Order Functions
+summary: |
+  Where do variables live, and how long do they last? Learn Python's scope
+  rules (local, global, nonlocal), closures that remember their surroundings,
+  functions that take or return other functions, functools.reduce and
+  partial, and dispatch tables that treat functions as data.
+topics:
+  syntax: ["global name", "nonlocal name", "def inside def", "return inner (without calling it)", "from functools import reduce, partial", "dict of functions {\"+\": add}"]
+  concepts: ["LEGB: Local, Enclosing, Global, Built-in", "assigning to a name makes it local unless declared global/nonlocal", "closures remember variables from the enclosing function", "functions are values: store, pass and return them", "late binding: closures look variables up when called"]
+
+lessons:
+  - id: scope-rules
+    title: "Local, global and nonlocal"
+    learn: |
+      A name assigned inside a function is **local**: it exists only during that call. A
+      function can *read* variables from outside, but the moment it **assigns** to a name,
+      Python treats that name as local for the whole function, so `count += 1` on an outer
+      variable raises `UnboundLocalError`. Declare `global count` to change a module-level
+      variable, or `nonlocal count` to change a variable of the enclosing function. Python
+      looks names up in the order **L**ocal, **E**nclosing, **G**lobal, **B**uilt-in.
+      Pitfall: overusing `global` makes code hard to test; prefer returning values.
+    example: |
+      level = 1
+
+      def read_level():
+          return level            # reading a global is fine
+
+      def bump():
+          global level
+          level += 1
+
+      def outer():
+          n = 0
+          def inner():
+              nonlocal n
+              n += 10
+          inner()
+          return n
+
+      bump()
+      print(read_level(), outer())
+    syntax: ["global name", "nonlocal name", "def inner(): inside another def"]
+    concepts: ["LEGB lookup order", "assignment makes a name local", "UnboundLocalError"]
+
+  - id: closures
+    title: "Closures and function factories"
+    learn: |
+      When an inner function uses a variable of its enclosing function and is **returned**,
+      it keeps that variable alive: this is a **closure**. A function that builds and returns
+      such functions is a **factory**: `make_multiplier(3)` returns a function that triples
+      its input. Each call of the factory creates fresh variables, so closures don't share
+      state. Pitfall (**late binding**): a closure looks the variable up when it is *called*,
+      not when it is created, so lambdas made in a loop all see the loop variable's final
+      value unless you capture it with a default `lambda x, i=i: ...`.
+    example: |
+      def make_multiplier(n):
+          def multiply(x):
+              return x * n
+          return multiply
+
+      triple = make_multiplier(3)
+      print(triple(5), make_multiplier(10)(2))
+
+      late = [lambda: i for i in range(3)]
+      fixed = [lambda i=i: i for i in range(3)]
+      print([f() for f in late], [f() for f in fixed])
+    syntax: ["return inner", "nonlocal inside the inner function", "lambda x, i=i: ..."]
+    concepts: ["closures remember enclosing variables", "each factory call has its own state", "late binding in loops"]
+
+  - id: higher-order
+    title: "Higher-order functions"
+    learn: |
+      A **higher-order function** takes a function as an argument or returns one. You've
+      already used some: `sorted(key=...)`, `map`, `filter`. Writing your own lets you
+      separate *what* to do from *how often* or *in what order*: `apply_n(f, 3, x)` calls
+      `f` three times. To call a function stored in a variable, just add parentheses:
+      `f(x)`. Pitfall: pass the function itself (`apply(len)`), not its result (`apply(len())`).
+    example: |
+      def apply_twice(f, x):
+          return f(f(x))
+
+      def shout(s):
+          return s.upper() + "!"
+
+      print(apply_twice(shout, "hi"))
+      print(apply_twice(lambda n: n * n, 3))
+    syntax: ["def f(func, ...): ... func(x)", "functions in lists", "for f in funcs: x = f(x)"]
+    concepts: ["functions are first-class values", "separating behaviour from control flow"]
+
+  - id: functools-tools
+    title: "functools.reduce and partial"
+    learn: |
+      The `functools` module has two classic tools. `reduce(f, items, start)` folds a list
+      into one value: it computes `f(f(f(start, a), b), c)`, for example a product with
+      `reduce(lambda acc, x: acc * x, nums, 1)`. Always give a start value, or an empty
+      list raises an error. `partial(f, arg, key=value)` returns a new function with some
+      arguments already filled in, e.g. `partial(int, base=2)` parses binary strings.
+    example: |
+      from functools import reduce, partial
+
+      nums = [2, 3, 4]
+      print(reduce(lambda acc, x: acc * x, nums, 1))
+      print(reduce(lambda acc, x: acc + x, [], 0))
+
+      parse_binary = partial(int, base=2)
+      print(parse_binary("1011"))
+    syntax: ["from functools import reduce, partial", "reduce(func, items, initial)", "partial(func, *args, **kwargs)"]
+    math: ["folding: ((start ∘ a) ∘ b) ∘ c", "digits to number: acc × 10 + d"]
+    concepts: ["the accumulator carries the running result", "partial pre-fills arguments"]
+
+  - id: dispatch-tables
+    title: "Functions as data: dispatch tables"
+    learn: |
+      Because functions are values, you can store them in a **dict** and pick one by name:
+      `ops = {"+": add, "-": sub}` then `ops[symbol](a, b)`. This **dispatch table** replaces
+      long `if/elif` chains, and adding a new operation is one new entry. Use
+      `ops.get(name)` to handle unknown names gracefully. Command interpreters, calculators,
+      and event systems (like button click handlers) are all built this way.
+    example: |
+      ops = {
+          "+": lambda a, b: a + b,
+          "*": lambda a, b: a * b,
+          "max": max,
+      }
+      for name in ["+", "*", "max", "?"]:
+          f = ops.get(name)
+          print(name, f(3, 4) if f else "unknown")
+    syntax: ["{name: function}", "table[name](args)", "table.get(name) for unknown names"]
+    concepts: ["dispatch tables replace if/elif chains", "registering handlers by name"]
+
+questions:
+  # ---------------------------------------------------------- scope-rules
+  - id: scope-running-total
+    topic: scope-rules
+    title: A Global Running Total
+    difficulty: beginner
+    mode: assert
+    statement: |
+      The program keeps a module-level variable `total = 0`. Write `add(x)` that adds `x` to
+      that **global** `total` and returns the new total.
+
+      Without a `global` declaration, `total += x` inside the function raises
+      `UnboundLocalError`.
+    topics:
+      syntax: ["global total"]
+      concepts: ["assigning inside a function makes a name local unless declared global"]
+    starter: |
+      total = 0
+
+      def add(x):
+          total += x
+          return total
+    solution: |
+      total = 0
+
+      def add(x):
+          global total
+          total += x
+          return total
+    hints:
+      - "Write `global total` as the first line of the function."
+    tests:
+      - label: "adds up across calls"
+        code: |
+          assert add(5) == 5
+          assert add(3) == 8
+          assert total == 8
+      - label: "negative numbers"
+        code: |
+          add(10)
+          assert add(-4) == 6
+        hidden: true
+      - label: "adding zero keeps the total"
+        code: |
+          assert add(0) == 0
+        hidden: true
+
+  - id: scope-rate-setting
+    topic: scope-rules
+    title: Read vs Change a Global
+    difficulty: easy
+    mode: assert
+    statement: |
+      A shop keeps its tax rate in a module-level variable `RATE = 0.2`.
+
+      * Write `tax(amount)` that returns `round(amount * RATE, 2)`. It only **reads** the
+        global, so no declaration is needed.
+      * Write `set_rate(new_rate)` that **changes** the global `RATE`.
+    topics:
+      syntax: ["global RATE", "round(x, 2)"]
+      concepts: ["reading a global needs no declaration; assigning does"]
+    starter: |
+      RATE = 0.2
+
+      def tax(amount):
+          return round(amount * RATE, 2)
+
+      def set_rate(new_rate):
+          RATE = new_rate
+    solution: |
+      RATE = 0.2
+
+      def tax(amount):
+          return round(amount * RATE, 2)
+
+      def set_rate(new_rate):
+          global RATE
+          RATE = new_rate
+    hints:
+      - "set_rate assigns to RATE, so without `global RATE` it creates a local variable that vanishes."
+    tests:
+      - label: "default rate"
+        code: |
+          assert tax(100) == 20.0
+      - label: "changing the rate affects later calls"
+        code: |
+          set_rate(0.1)
+          assert tax(50) == 5.0
+          assert RATE == 0.1
+      - label: "rate of zero"
+        code: |
+          set_rate(0)
+          assert tax(999) == 0
+        hidden: true
+
+  - id: scope-fix-unbound
+    topic: scope-rules
+    title: Fix the UnboundLocalError
+    difficulty: medium
+    mode: function
+    function: summarize
+    statement: |
+      `summarize(nums)` should return the **average** of the numbers (or `0.0` for an empty
+      list). It uses an inner helper `visit(x)` that updates two variables of the enclosing
+      function, but as written it crashes with `UnboundLocalError`.
+
+      Fix it with the right declaration inside `visit`, keeping the helper.
+    topics:
+      syntax: ["nonlocal total, count"]
+      concepts: ["nonlocal targets the enclosing function, global targets the module"]
+    starter: |
+      def summarize(nums):
+          total = 0
+          count = 0
+
+          def visit(x):
+              total += x
+              count += 1
+
+          for x in nums:
+              visit(x)
+          return total / count if count else 0.0
+    solution: |
+      def summarize(nums):
+          total = 0
+          count = 0
+
+          def visit(x):
+              nonlocal total, count
+              total += x
+              count += 1
+
+          for x in nums:
+              visit(x)
+          return total / count if count else 0.0
+    hints:
+      - "The variables belong to summarize, not to the module, so `global` is wrong here."
+      - "One `nonlocal` line can list several names separated by commas."
+    tests:
+      - args: [[2, 4, 9]]
+        expected: 5.0
+      - args: [[]]
+        expected: 0.0
+        hidden: true
+      - args: [[-1, 1]]
+        expected: 0.0
+        hidden: true
+      - args: [[7]]
+        expected: 7.0
+        hidden: true
+
+  # ---------------------------------------------------------- closures
+  - id: make-multiplier
+    topic: closures
+    title: Multiplier Factory
+    difficulty: beginner
+    mode: assert
+    statement: |
+      Write `make_multiplier(n)` that **returns a function**. The returned function takes one
+      number `x` and returns `x * n`.
+    topics:
+      syntax: ["def inside def", "return inner"]
+      concepts: ["the inner function remembers n after make_multiplier has returned"]
+    starter: |
+      def make_multiplier(n):
+          def multiply(x):
+              return x * n
+          return multiply(n)
+    solution: |
+      def make_multiplier(n):
+          def multiply(x):
+              return x * n
+          return multiply
+    hints:
+      - "Return the inner function itself, without parentheses."
+    tests:
+      - label: "triple and double"
+        code: |
+          triple = make_multiplier(3)
+          double = make_multiplier(2)
+          assert triple(5) == 15
+          assert double(5) == 10
+      - label: "works on strings too"
+        code: |
+          assert make_multiplier(3)("ab") == "ababab"
+        hidden: true
+      - label: "multiplying by zero"
+        code: |
+          assert make_multiplier(0)(123) == 0
+        hidden: true
+
+  - id: make-counter
+    topic: closures
+    title: Counter Factory (Closures)
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `make_counter(start=0, step=1)` that **returns a new function**. Each time that
+      returned function is called (with no arguments) it returns the next number in the
+      sequence `start + step`, `start + 2*step`, ...
+
+      Every counter must keep its own count: two counters made by separate calls to
+      `make_counter` must not affect each other. Do not use global variables.
+    topics:
+      syntax: ["defining a function inside another function", "nonlocal name", "returning a function (without calling it)"]
+      concepts: ["closures: an inner function remembers the enclosing function's variables", "why assigning to an outer variable needs nonlocal", "functions are values"]
+    starter: |
+      count = 0
+
+      def make_counter(start=0, step=1):
+          def counter():
+              global count
+              count += step
+              return count
+          return counter
+    solution: |
+      def make_counter(start=0, step=1):
+          current = start
+
+          def counter():
+              nonlocal current
+              current += step
+              return current
+
+          return counter
+    hints:
+      - "Inside make_counter, keep a variable with the current value and define an inner function."
+      - "The inner function must say `nonlocal current` before changing it."
+      - "Return the inner function itself: `return counter`, not `return counter()`."
+    tests:
+      - label: "a default counter returns 1, 2, 3"
+        code: |
+          c = make_counter()
+          assert c() == 1
+          assert c() == 2
+          assert c() == 3
+      - label: "start and step are respected"
+        code: |
+          c = make_counter(10, 5)
+          assert [c(), c(), c()] == [15, 20, 25]
+      - label: "two counters are independent"
+        code: |
+          a = make_counter()
+          b = make_counter(100)
+          a(); a()
+          assert b() == 101
+          assert a() == 3
+        hidden: true
+      - label: "negative step counts down"
+        code: |
+          c = make_counter(0, -2)
+          assert c() == -2 and c() == -4
+        hidden: true
+
+  - id: scope-make-averager
+    topic: closures
+    title: Running Average Closure
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `make_averager()` that returns a function `add(value)`. Each call records the new
+      value and returns the **average of all values recorded so far** by that averager.
+
+      Each averager keeps its own history. You may store a list in the closure, or just a
+      running total and count.
+    topics:
+      syntax: ["a list in the enclosing scope (no nonlocal needed to append)", "nonlocal for numbers"]
+      concepts: ["mutating a list is not assignment, so it needs no nonlocal", "closures as lightweight objects"]
+    starter: |
+      def make_averager():
+          def add(value):
+              return value
+          return add
+    solution: |
+      def make_averager():
+          total = 0
+          count = 0
+
+          def add(value):
+              nonlocal total, count
+              total += value
+              count += 1
+              return total / count
+
+          return add
+    hints:
+      - "Keep a total and a count in make_averager."
+      - "Inside add, declare them nonlocal, update them, and return total / count."
+    tests:
+      - label: "averages so far"
+        code: |
+          avg = make_averager()
+          assert avg(10) == 10
+          assert avg(20) == 15
+          assert avg(0) == 10
+      - label: "two averagers are independent"
+        code: |
+          a = make_averager()
+          b = make_averager()
+          a(100)
+          assert b(1) == 1
+          assert a(0) == 50
+        hidden: true
+      - label: "floats"
+        code: |
+          avg = make_averager()
+          avg(1.5)
+          assert abs(avg(2.0) - 1.75) < 1e-9
+        hidden: true
+
+  - id: scope-late-binding
+    topic: closures
+    title: The Late-Binding Trap
+    difficulty: hard
+    mode: assert
+    statement: |
+      `make_adders(n)` should return a list of `n` functions where the function at index `i`
+      adds `i` to its argument: `make_adders(3)[2](10) == 12`.
+
+      The starter code looks right but every function adds the **same** number, because each
+      lambda looks up `i` only when it is called, after the loop has finished. Fix it so each
+      function remembers its own `i`.
+    topics:
+      syntax: ["lambda x, i=i: x + i", "or a factory def make_adder(i): ..."]
+      concepts: ["late binding: closures read variables at call time", "default values are evaluated at definition time"]
+    starter: |
+      def make_adders(n):
+          return [lambda x: x + i for i in range(n)]
+    solution: |
+      def make_adders(n):
+          return [lambda x, i=i: x + i for i in range(n)]
+    hints:
+      - "All the lambdas share one variable i, whose final value is n - 1."
+      - "A default argument is evaluated immediately: lambda x, i=i: x + i captures the current i."
+    tests:
+      - label: "each adder adds its own index"
+        code: |
+          adders = make_adders(3)
+          assert [f(10) for f in adders] == [10, 11, 12]
+      - label: "n = 0 gives an empty list"
+        code: |
+          assert make_adders(0) == []
+        hidden: true
+      - label: "a longer list"
+        code: |
+          adders = make_adders(6)
+          assert adders[0](0) == 0 and adders[5](1) == 6
+        hidden: true
+
+  # ---------------------------------------------------------- higher-order
+  - id: scope-count-if
+    topic: higher-order
+    title: Count If
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `count_if(predicate, items)` that returns how many items make `predicate(item)`
+      truthy. `predicate` is any function taking one argument.
+    topics:
+      syntax: ["calling a function stored in a parameter: predicate(item)"]
+      concepts: ["higher-order functions take functions as arguments"]
+    starter: |
+      def count_if(predicate, items):
+          return len(items)
+    solution: |
+      def count_if(predicate, items):
+          count = 0
+          for item in items:
+              if predicate(item):
+                  count += 1
+          return count
+    hints:
+      - "Loop over items and call predicate(item) for each one."
+    tests:
+      - label: "count the even numbers"
+        code: |
+          assert count_if(lambda x: x % 2 == 0, [1, 2, 3, 4, 6]) == 3
+      - label: "works with built-in functions"
+        code: |
+          assert count_if(str.isupper, ["A", "b", "C"]) == 2
+        hidden: true
+      - label: "empty list"
+        code: |
+          assert count_if(bool, []) == 0
+        hidden: true
+      - label: "truthy values count, not just True"
+        code: |
+          assert count_if(lambda s: s.strip(), ["", "  ", "x", " y "]) == 2
+        hidden: true
+
+  - id: scope-apply-n
+    topic: higher-order
+    title: Apply n Times
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `apply_n(f, n, x)` that applies the function `f` to `x` exactly `n` times and
+      returns the result: `apply_n(f, 3, x)` is `f(f(f(x)))`. With `n = 0` it returns `x`
+      unchanged.
+    topics:
+      syntax: ["for _ in range(n): x = f(x)"]
+    starter: |
+      def apply_n(f, n, x):
+          return f(x)
+    solution: |
+      def apply_n(f, n, x):
+          for _ in range(n):
+              x = f(x)
+          return x
+    hints:
+      - "Feed each result back in: x = f(x), n times."
+    tests:
+      - label: "doubling three times"
+        code: |
+          assert apply_n(lambda v: v * 2, 3, 1) == 8
+      - label: "n = 0 returns x"
+        code: |
+          assert apply_n(lambda v: v + 1, 0, 42) == 42
+      - label: "strings"
+        code: |
+          assert apply_n(lambda s: s + "!", 2, "hi") == "hi!!"
+        hidden: true
+      - label: "Collatz steps"
+        code: |
+          step = lambda v: v // 2 if v % 2 == 0 else 3 * v + 1
+          assert apply_n(step, 4, 6) == 16
+        hidden: true
+
+  - id: scope-pipeline
+    topic: higher-order
+    title: Build a Pipeline
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `pipeline(*funcs)` that returns a **new function** of one argument. Calling it
+      runs the value through every function **from left to right**:
+      `pipeline(f, g, h)(x) == h(g(f(x)))`.
+
+      `pipeline()` with no functions returns a function that gives back its input unchanged.
+    topics:
+      syntax: ["*funcs", "returning an inner function", "for f in funcs: value = f(value)"]
+      concepts: ["function composition", "data pipelines (as in ML preprocessing)"]
+    starter: |
+      def pipeline(*funcs):
+          return funcs[0]
+    solution: |
+      def pipeline(*funcs):
+          def run(value):
+              for f in funcs:
+                  value = f(value)
+              return value
+          return run
+    hints:
+      - "Define an inner function run(value) that loops over funcs."
+      - "Return run itself."
+    tests:
+      - label: "strip, lower, then split"
+        code: |
+          clean = pipeline(str.strip, str.lower, str.split)
+          assert clean("  Hello World ") == ["hello", "world"]
+      - label: "order is left to right"
+        code: |
+          f = pipeline(lambda x: x + 1, lambda x: x * 10)
+          assert f(2) == 30
+      - label: "no functions means identity"
+        code: |
+          assert pipeline()(5) == 5
+        hidden: true
+      - label: "a pipeline can be reused"
+        code: |
+          sq = pipeline(lambda x: x * x)
+          assert [sq(1), sq(2), sq(3)] == [1, 4, 9]
+        hidden: true
+
+  # ---------------------------------------------------------- functools-tools
+  - id: scope-reduce-product
+    topic: functools-tools
+    title: Product with reduce
+    difficulty: easy
+    mode: function
+    function: product
+    statement: |
+      Write `product(nums)` that returns the product of all numbers using
+      `functools.reduce`. The product of an empty list is `1`.
+    topics:
+      syntax: ["from functools import reduce", "reduce(lambda acc, x: acc * x, nums, 1)"]
+      concepts: ["the initial value makes the empty case work"]
+    starter: |
+      from functools import reduce
+
+      def product(nums):
+          return reduce(lambda acc, x: acc * x, nums)
+    solution: |
+      from functools import reduce
+
+      def product(nums):
+          return reduce(lambda acc, x: acc * x, nums, 1)
+    hints:
+      - "Without a start value, reduce fails on an empty list."
+    tests:
+      - args: [[2, 3, 4]]
+        expected: 24
+      - args: [[]]
+        expected: 1
+      - args: [[-1, 5]]
+        expected: -5
+        hidden: true
+      - args: [[7, 0, 9]]
+        expected: 0
+        hidden: true
+
+  - id: scope-digits-to-number
+    topic: functools-tools
+    title: Digits Back into a Number
+    difficulty: medium
+    mode: function
+    function: to_number
+    statement: |
+      Write `to_number(digits)` that turns a list of digits into the integer they spell:
+      `[4, 0, 7]` becomes `407`. Use `reduce` with the rule `acc × 10 + d`. An empty list
+      gives `0`.
+    topics:
+      syntax: ["reduce(lambda acc, d: acc * 10 + d, digits, 0)"]
+      math: ["place value: each step shifts the number one digit left"]
+    starter: |
+      from functools import reduce
+
+      def to_number(digits):
+          return reduce(lambda acc, d: acc + d, digits, 0)
+    solution: |
+      from functools import reduce
+
+      def to_number(digits):
+          return reduce(lambda acc, d: acc * 10 + d, digits, 0)
+    hints:
+      - "407 = ((0 × 10 + 4) × 10 + 0) × 10 + 7."
+    tests:
+      - args: [[4, 0, 7]]
+        expected: 407
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[0, 0, 1]]
+        expected: 1
+        hidden: true
+      - args: [[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]]
+        expected: 999999999999
+        hidden: true
+
+  - id: scope-partial-tools
+    topic: functools-tools
+    title: Pre-filled Functions with partial
+    difficulty: medium
+    mode: assert
+    statement: |
+      The starter gives you `power(base, exp)`. Using `functools.partial`, define three new
+      functions **as variables** (not with `def`):
+
+      * `square`: `square(x)` returns x².
+      * `cube`: `cube(x)` returns x³.
+      * `from_binary`: `from_binary("101")` returns `5`, by pre-filling `int`'s `base`
+        keyword.
+    topics:
+      syntax: ["from functools import partial", "partial(power, exp=2)", "partial(int, base=2)"]
+      concepts: ["partial returns a new callable with some arguments fixed"]
+    starter: |
+      from functools import partial
+
+      def power(base, exp):
+          return base ** exp
+
+      def square(x):
+          return x * x
+    solution: |
+      from functools import partial
+
+      def power(base, exp):
+          return base ** exp
+
+      square = partial(power, exp=2)
+      cube = partial(power, exp=3)
+      from_binary = partial(int, base=2)
+    hints:
+      - "partial(power, exp=2) fixes exp, leaving base to be passed later."
+      - "int(\"101\", base=2) parses binary, so pre-fill base=2."
+    tests:
+      - label: "square and cube"
+        code: |
+          assert square(5) == 25
+          assert cube(2) == 8
+      - label: "they are partial objects, not defs"
+        code: |
+          from functools import partial
+          assert isinstance(square, partial) and isinstance(cube, partial)
+      - label: "binary parsing"
+        code: |
+          assert from_binary("101") == 5
+          assert from_binary("11111111") == 255
+          assert isinstance(from_binary, partial)
+        hidden: true
+
+  # ---------------------------------------------------------- dispatch-tables
+  - id: scope-calc-dispatch
+    topic: dispatch-tables
+    title: Calculator with a Dispatch Table
+    difficulty: easy
+    mode: function
+    function: calc
+    statement: |
+      Write `calc(a, op, b)` that applies the operator `op` to `a` and `b`. Supported
+      operators: `"+"`, `"-"`, `"*"`, `"/"` (true division), `"**"` and `"%"`. For any other
+      operator return `None`.
+
+      Store the operations in a **dict** that maps each symbol to a function (lambdas are
+      fine), instead of an if/elif chain. Divisors are never zero.
+    topics:
+      syntax: ["{\"+\": lambda a, b: a + b, ...}", "ops.get(op)"]
+      concepts: ["looking up behaviour by key"]
+    starter: |
+      def calc(a, op, b):
+          if op == "+":
+              return a + b
+    solution: |
+      OPS = {
+          "+": lambda a, b: a + b,
+          "-": lambda a, b: a - b,
+          "*": lambda a, b: a * b,
+          "/": lambda a, b: a / b,
+          "**": lambda a, b: a ** b,
+          "%": lambda a, b: a % b,
+      }
+
+      def calc(a, op, b):
+          f = OPS.get(op)
+          if f is None:
+              return None
+          return f(a, b)
+    hints:
+      - "Build the dict once, outside the function."
+      - "OPS.get(op) returns None for unknown symbols."
+    tests:
+      - args: [6, "*", 7]
+        expected: 42
+      - args: [1, "?", 2]
+        expected: null
+      - args: [7, "/", 2]
+        expected: 3.5
+        hidden: true
+      - args: [2, "**", 10]
+        expected: 1024
+        hidden: true
+      - args: [-7, "%", 3]
+        expected: 2
+        hidden: true
+      - args: [5, "-", 9]
+        expected: -4
+        hidden: true
+
+  - id: scope-command-runner
+    topic: dispatch-tables
+    title: Tiny Command Interpreter
+    difficulty: medium
+    mode: function
+    function: run_commands
+    statement: |
+      A value starts at `0`. Write `run_commands(commands)` that applies each command string
+      in order and returns the final value:
+
+      * `"add N"`, `"sub N"`, `"mul N"`: add, subtract or multiply by the integer N;
+      * `"neg"`: flip the sign;
+      * `"sq"`: square the value.
+
+      Unknown commands are ignored. Use a dispatch dict: give **every** handler the same
+      signature `(value, arg)` so one line can call any of them.
+    topics:
+      syntax: ["name, *rest = cmd.split()", "handlers[name](value, arg)"]
+      concepts: ["uniform handler signatures make dispatch simple"]
+    starter: |
+      def run_commands(commands):
+          value = 0
+          for cmd in commands:
+              parts = cmd.split()
+              if parts[0] == "add":
+                  value += int(parts[1])
+          return value
+    solution: |
+      HANDLERS = {
+          "add": lambda v, a: v + a,
+          "sub": lambda v, a: v - a,
+          "mul": lambda v, a: v * a,
+          "neg": lambda v, a: -v,
+          "sq": lambda v, a: v * v,
+      }
+
+      def run_commands(commands):
+          value = 0
+          for cmd in commands:
+              name, *rest = cmd.split()
+              arg = int(rest[0]) if rest else 0
+              handler = HANDLERS.get(name)
+              if handler:
+                  value = handler(value, arg)
+          return value
+    hints:
+      - "Split each command into a name and an optional number."
+      - "Commands without a number can still receive arg=0 and ignore it."
+    tests:
+      - args: [["add 5", "mul 3", "sub 1"]]
+        expected: 14
+      - args: [["add 3", "neg", "sq"]]
+        expected: 9
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [["add 2", "jump 9", "mul 10"]]
+        expected: 20
+        hidden: true
+        explain: "jump is unknown, so it is skipped."
+      - args: [["sub 4", "sq", "neg", "add 1"]]
+        expected: -15
+        hidden: true
+
+  - id: scope-event-registry
+    topic: dispatch-tables
+    title: Event Handler Registry
+    difficulty: hard
+    mode: assert
+    statement: |
+      Build a tiny event system, like the ones behind buttons in a UI.
+
+      * `make_registry()` returns a pair of functions `(on, emit)`.
+      * `on(event, handler)` registers `handler` (a one-argument function) for the event name.
+        One event can have several handlers.
+      * `emit(event, payload)` calls every handler registered for that event **in
+        registration order** with `payload`, and returns the list of their return values.
+        An event with no handlers returns `[]`.
+
+      Each registry made by `make_registry()` is independent.
+    topics:
+      syntax: ["a dict of lists inside a closure", "return on, emit", "d.setdefault(key, []).append(x)"]
+      concepts: ["observer / publish-subscribe pattern", "closures sharing the same enclosing state"]
+    starter: |
+      def make_registry():
+          handlers = {}
+
+          def on(event, handler):
+              handlers[event] = handler
+
+          def emit(event, payload):
+              return [handlers[event](payload)]
+
+          return on, emit
+    solution: |
+      def make_registry():
+          handlers = {}
+
+          def on(event, handler):
+              handlers.setdefault(event, []).append(handler)
+
+          def emit(event, payload):
+              return [h(payload) for h in handlers.get(event, [])]
+
+          return on, emit
+    hints:
+      - "Store a LIST of handlers per event name."
+      - "emit loops over handlers.get(event, []) so unknown events give []."
+    tests:
+      - label: "several handlers run in order"
+        code: |
+          on, emit = make_registry()
+          on("click", lambda p: p + 1)
+          on("click", lambda p: p * 2)
+          assert emit("click", 10) == [11, 20]
+      - label: "unknown events return an empty list"
+        code: |
+          on, emit = make_registry()
+          assert emit("nothing", 1) == []
+      - label: "registries are independent"
+        code: |
+          on1, emit1 = make_registry()
+          on2, emit2 = make_registry()
+          on1("x", str)
+          assert emit2("x", 5) == []
+          assert emit1("x", 5) == ["5"]
+        hidden: true
+      - label: "handlers can have side effects"
+        code: |
+          log = []
+          on, emit = make_registry()
+          on("save", log.append)
+          emit("save", "a"); emit("save", "b")
+          assert log == ["a", "b"]
+        hidden: true

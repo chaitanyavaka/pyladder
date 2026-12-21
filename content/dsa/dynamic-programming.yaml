@@ -1,0 +1,941 @@
+id: dynamic-programming
+title: Dynamic Programming
+summary: |
+  When a problem breaks into overlapping smaller problems, solve each small
+  problem once and store the answer. Start from a recursive idea, add a cache
+  (memoization), then turn it into a table filled bottom-up.
+topics:
+  syntax: ["@functools.lru_cache / @functools.cache for memoization", "1-D tables: dp = [0] * (n + 1)", "float('inf') for 'impossible so far'", "bisect.bisect_left (for the O(n log n) LIS)"]
+  math: ["recurrence relations (like Fibonacci: f(n) = f(n-1) + f(n-2))", "counting states x work per state = running time", "why plain recursion can be exponential (O(2^n))"]
+  concepts: ["defining the state: what does dp[i] (or dp[i][j]) mean?", "the transition: how a state is built from smaller states", "base cases", "top-down memoization vs bottom-up tabulation", "space optimisation: keep only the previous row"]
+
+lessons:
+  - id: dp-fib
+    title: "Fibonacci-style recurrences"
+    learn: |
+      Dynamic programming (DP) means: **define a state, write how it is built
+      from smaller states, and compute each state once**. The simplest shape is
+      `f(i) = f(i - 1) + f(i - 2)`: the answer for step `i` depends on the last
+      one or two steps. Plain recursion recomputes the same values exponentially
+      often; a table `dp[i]` filled from small `i` upward (or `@functools.cache`)
+      makes it O(n).
+      **Pitfall:** get the base cases right (`dp[0]`, `dp[1]`) before anything else.
+    example: |
+      from functools import cache
+
+      @cache
+      def ways(n):  # ways to climb n stairs with 1- or 2-steps
+          if n <= 1:
+              return 1
+          return ways(n - 1) + ways(n - 2)
+
+      print([ways(i) for i in range(1, 9)])
+    syntax: ["dp = [0] * (n + 1)", "@functools.cache", "a, b = b, a + b"]
+    math: ["recurrence relations", "Fibonacci numbers", "plain recursion can be O(2^n)"]
+    concepts: ["state: what does dp[i] mean?", "base cases", "top-down memoization vs bottom-up tabulation", "keeping only the last two values (O(1) memory)"]
+  - id: dp-choices
+    title: "Take it or skip it"
+    learn: |
+      Many DP problems are a sequence of **yes/no decisions** with a rule between
+      neighbours. For each position ask: what is the best total if I *skip* this
+      item, and if I *take* it? Taking an item usually means you must look further
+      back (`dp[i - 2]`), skipping means you keep `dp[i - 1]`. So
+      `dp[i] = max(dp[i - 1], dp[i - 2] + value[i])`.
+      **Pitfall:** a circular row (first and last are neighbours) is just two
+      straight rows: one without the first item and one without the last.
+    example: |
+      values = [2, 7, 9, 3, 1]
+      skip_prev, best = 0, 0          # best up to i-2, best up to i-1
+      for v in values:
+          skip_prev, best = best, max(best, skip_prev + v)
+      print("best without neighbours:", best)
+    syntax: ["prev, curr = curr, max(curr, prev + x)", "slicing a[1:] and a[:-1]"]
+    math: ["max over two choices"]
+    concepts: ["take-or-skip decision per position", "reducing a new problem to a known one (circle -> two rows, values -> buckets)"]
+  - id: dp-unbounded
+    title: "Unlimited choices: coins and sums"
+    learn: |
+      When you can reuse items as often as you like (coins, square numbers, step
+      sizes), make the state the **amount**: `dp[a]` = best answer for amount `a`.
+      Every item `c` gives a transition from `dp[a - c]`. For "fewest items" take a
+      `min(... + 1)`; for "how many ways" add the counts up.
+      **Pitfall:** to count *combinations* (order does not matter) loop over coins
+      in the **outer** loop; looping over amounts outside counts every *ordering*.
+    example: |
+      coins, amount = [1, 2, 5], 11
+      INF = float("inf")
+      fewest = [0] + [INF] * amount
+      for a in range(1, amount + 1):
+          for c in coins:
+              if c <= a:
+                  fewest[a] = min(fewest[a], fewest[a - c] + 1)
+      print("fewest coins for", amount, "=", fewest[amount])
+    syntax: ["[0] + [float('inf')] * amount", "nested loops: for c in coins / for a in range(c, amount + 1)"]
+    math: ["combinations vs permutations (order matters or not)", "perfect squares 1, 4, 9, 16, ..."]
+    concepts: ["state = remaining amount", "float('inf') for 'impossible so far'", "loop order decides what you count"]
+  - id: dp-subsequence
+    title: "Best subarrays and subsequences"
+    learn: |
+      For "best contiguous run" problems, let `dp[i]` be the best answer that
+      **ends exactly at index `i`**: it either extends the run ending at `i - 1` or
+      starts fresh at `i` (Kadane's algorithm). For subsequences (elements kept in
+      order but not necessarily adjacent), `dp[i]` looks back at **every** earlier
+      `j` that may come before `i`, which costs O(n^2).
+      **Pitfall:** the answer is `max(dp)`, not `dp[-1]`: the best run can end
+      anywhere.
+    example: |
+      nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]
+      best = current = nums[0]
+      for x in nums[1:]:
+          current = max(x, current + x)   # extend or restart
+          best = max(best, current)
+      print("max subarray sum:", best)
+    syntax: ["max(x, current + x)", "dp = [1] * n", "max(dp)"]
+    math: ["a negative times a negative is positive (track min and max products)"]
+    concepts: ["state 'ending at i'", "Kadane's algorithm", "O(n^2) look-back over earlier indices"]
+  - id: dp-partition
+    title: "Splitting strings into pieces"
+    learn: |
+      To split a string into valid pieces (dictionary words, letter codes), let
+      `dp[i]` describe the **first `i` characters**. `dp[i]` is built from every
+      `j < i` where `s[j:i]` is a valid last piece and `dp[j]` works. `dp[0]` (the
+      empty prefix) is the base case: true, or 1 way.
+      **Pitfall:** off-by-one errors: `dp` has `len(s) + 1` entries, and `s[j:i]`
+      is the piece that ends just before position `i`.
+    example: |
+      s, words = "catdog", {"cat", "dog", "ca"}
+      ok = [True] + [False] * len(s)
+      for i in range(1, len(s) + 1):
+          ok[i] = any(ok[j] and s[j:i] in words for j in range(i))
+      print(ok)
+    syntax: ["dp = [True] + [False] * len(s)", "s[j:i] slices", "any(...) with a generator", "set for O(1) word lookup"]
+    math: ["counting splits by adding up ways"]
+    concepts: ["prefix state dp[i] = first i characters", "the empty prefix as base case", "valid last piece + valid rest"]
+
+questions:
+  - id: climbing-stairs
+    topic: dp-fib
+    title: Climbing Stairs
+    difficulty: easy
+    mode: function
+    function: climb_stairs
+    statement: |
+      A staircase has `n` steps. Each move, you climb **1 or 2** steps. In how
+      many **different ways** can you reach the top?
+
+      **Constraints:** `1 <= n <= 45`
+
+      **Goal:** O(n) time, O(1) memory. The plain recursion
+      `ways(n) = ways(n - 1) + ways(n - 2)` is correct but recomputes the same
+      values exponentially many times.
+    topics:
+      math: ["Fibonacci-style recurrence"]
+      concepts: ["the last move was either 1 step or 2 steps", "keeping only the last two values"]
+    starter: |
+      def climb_stairs(n):
+          pass
+    solution: |
+      def climb_stairs(n):
+          one_back, two_back = 1, 1  # ways to reach step i-1 and i-2
+          for _ in range(n - 1):
+              one_back, two_back = one_back + two_back, one_back
+          return one_back
+    hints:
+      - "To stand on step `n`, your last move came from step `n - 1` or step `n - 2`."
+      - "So `ways(n) = ways(n - 1) + ways(n - 2)`, with `ways(1) = 1` and `ways(2) = 2`."
+      - "Loop upward keeping just the last two answers."
+    tests:
+      - args: [2]
+        expected: 2
+        explain: "1+1 or 2"
+      - args: [3]
+        expected: 3
+        explain: "1+1+1, 1+2, 2+1"
+      - args: [1]
+        expected: 1
+        hidden: true
+      - args: [5]
+        expected: 8
+        hidden: true
+      - args: [45]
+        expected: 1836311903
+        hidden: true
+    practice:
+      - name: "LeetCode 70 · Climbing Stairs"
+        url: "https://leetcode.com/problems/climbing-stairs/"
+
+  - id: dp-min-cost-stairs
+    topic: dp-fib
+    title: Cheapest Way Up the Stairs
+    difficulty: easy
+    mode: function
+    function: min_cost_climb
+    statement: |
+      Stepping on stair `i` costs `cost[i]`. You may start on stair `0` or stair
+      `1` (both free to reach), and from any stair you climb **1 or 2** stairs. The
+      top is just past the last stair. Return the **cheapest total cost** to reach
+      the top.
+
+      **Constraints:** `2 <= len(cost) <= 1000`, `0 <= cost[i] <= 999`
+
+      **Goal:** O(n) time, O(1) memory.
+    topics:
+      concepts: ["dp[i] = cheapest cost to stand at position i", "the top is position len(cost)"]
+    starter: |
+      def min_cost_climb(cost):
+          pass
+    solution: |
+      def min_cost_climb(cost):
+          two_back, one_back = 0, 0  # cheapest to reach position i-2 and i-1
+          for i in range(2, len(cost) + 1):
+              two_back, one_back = one_back, min(one_back + cost[i - 1], two_back + cost[i - 2])
+          return one_back
+    hints:
+      - "Let `dp[i]` be the cheapest cost to *arrive* at position `i`. `dp[0] = dp[1] = 0`."
+      - "You arrive at `i` from `i - 1` (paying `cost[i - 1]`) or from `i - 2` (paying `cost[i - 2]`)."
+      - "The answer is `dp[len(cost)]`."
+    tests:
+      - args: [[10, 15, 20]]
+        expected: 15
+        explain: "start on stair 1, pay 15, jump 2 to the top"
+      - args: [[1, 2, 3, 4]]
+        expected: 4
+        explain: "stairs 0 and 2: 1 + 3"
+      - args: [[0, 0]]
+        expected: 0
+        hidden: true
+      - args: [[5, 3]]
+        expected: 3
+        hidden: true
+      - args: [[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]]
+        expected: 6
+        hidden: true
+    practice:
+      - name: "LeetCode 746 · Min Cost Climbing Stairs"
+        url: "https://leetcode.com/problems/min-cost-climbing-stairs/"
+
+  - id: dp-climb-with-steps
+    topic: dp-fib
+    title: Climbing with Custom Step Sizes
+    difficulty: medium
+    mode: function
+    function: count_climbs
+    statement: |
+      You must climb exactly `n` stairs. Each move climbs one of the sizes in
+      `steps` (distinct positive integers). Return the number of **different
+      sequences of moves** that reach stair `n` exactly. Order matters: `1 then 2`
+      and `2 then 1` are different.
+
+      **Constraints:** `1 <= n <= 60`, `1 <= len(steps) <= 10`, `1 <= steps[i] <= 60`
+
+      **Goal:** O(n * len(steps)). This generalises "climbing stairs" from `{1, 2}`
+      to any set of step sizes.
+    topics:
+      syntax: ["dp = [1] + [0] * n", "sum(dp[i - s] for s in steps if s <= i)"]
+      concepts: ["the last move was one of the step sizes", "dp[0] = 1: one way to climb nothing"]
+    starter: |
+      def count_climbs(n, steps):
+          pass
+    solution: |
+      def count_climbs(n, steps):
+          dp = [1] + [0] * n
+          for i in range(1, n + 1):
+              dp[i] = sum(dp[i - s] for s in steps if s <= i)
+          return dp[n]
+    hints:
+      - "`dp[i]` = number of ways to stand exactly on stair `i`; `dp[0] = 1`."
+      - "To reach `i`, the last move had some size `s` from `steps`, so add `dp[i - s]` for every `s <= i`."
+    tests:
+      - args: [4, [1, 2]]
+        expected: 5
+      - args: [4, [1, 2, 3]]
+        expected: 7
+      - args: [5, [2]]
+        expected: 0
+        explain: "only even heights are reachable"
+        hidden: true
+      - args: [6, [2]]
+        expected: 1
+        hidden: true
+      - args: [10, [1, 3, 5]]
+        expected: 47
+        hidden: true
+      - args: [7, [2, 3]]
+        expected: 3
+        explain: "2+2+3, 2+3+2, 3+2+2"
+        hidden: true
+
+  - id: house-robber
+    topic: dp-choices
+    title: Never Two Neighbours
+    difficulty: medium
+    mode: function
+    function: rob
+    statement: |
+      Houses stand in a row and `nums[i]` is the money in house `i`. You may
+      take money from any houses **except two adjacent ones**. Return the
+      largest total you can collect.
+
+      **Constraints:** `0 <= len(nums) <= 100`, `0 <= nums[i] <= 400`
+
+      **Goal:** O(n) time, O(1) memory.
+    topics:
+      concepts: ["state: best total using the first i houses", "choice at each house: skip it, or take it plus the best from two houses back"]
+    starter: |
+      def rob(nums):
+          pass
+    solution: |
+      def rob(nums):
+          prev, curr = 0, 0  # best up to house i-2, best up to house i-1
+          for x in nums:
+              prev, curr = curr, max(curr, prev + x)
+          return curr
+    hints:
+      - "Let `best(i)` be the most you can collect from the first `i` houses."
+      - "`best(i) = max(best(i - 1), best(i - 2) + nums[i - 1])`: skip this house, or take it."
+    tests:
+      - args: [[1, 2, 3, 1]]
+        expected: 4
+        explain: "houses 0 and 2: 1 + 3"
+      - args: [[2, 7, 9, 3, 1]]
+        expected: 12
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[5]]
+        expected: 5
+        hidden: true
+      - args: [[2, 1, 1, 2]]
+        expected: 4
+        hidden: true
+      - args: [[0, 0, 0]]
+        expected: 0
+        hidden: true
+    practice:
+      - name: "LeetCode 198 · House Robber"
+        url: "https://leetcode.com/problems/house-robber/"
+
+  - id: dp-house-robber-circle
+    topic: dp-choices
+    title: Neighbours in a Circle
+    difficulty: medium
+    mode: function
+    function: rob_circle
+    statement: |
+      Same rule as "Never Two Neighbours" (you may not take two adjacent houses),
+      but now the houses stand in a **circle**: the first and the last house are
+      also neighbours. `nums[i]` is the money in house `i`. Return the largest
+      total you can collect.
+
+      **Constraints:** `1 <= len(nums) <= 100`, `0 <= nums[i] <= 1000`
+
+      **Goal:** O(n). Reuse the straight-line solution twice.
+    topics:
+      syntax: ["nums[1:] and nums[:-1]", "a helper function inside the solution"]
+      concepts: ["you never take both the first and the last house, so drop one of them"]
+    starter: |
+      def rob_circle(nums):
+          pass
+    solution: |
+      def rob_circle(nums):
+          def rob_line(houses):
+              prev, curr = 0, 0
+              for x in houses:
+                  prev, curr = curr, max(curr, prev + x)
+              return curr
+
+          if len(nums) == 1:
+              return nums[0]
+          return max(rob_line(nums[1:]), rob_line(nums[:-1]))
+    hints:
+      - "The first and the last house can not both be taken."
+      - "So the answer is the better of: the straight-line answer without the first house, and without the last house."
+      - "Watch out for a single house."
+    tests:
+      - args: [[2, 3, 2]]
+        expected: 3
+        explain: "houses 0 and 2 are neighbours now"
+      - args: [[1, 2, 3, 1]]
+        expected: 4
+      - args: [[5]]
+        expected: 5
+        hidden: true
+      - args: [[1, 2, 3]]
+        expected: 3
+        hidden: true
+      - args: [[200, 3, 140, 20, 10]]
+        expected: 340
+        hidden: true
+      - args: [[4, 1, 2, 7, 5, 3, 1]]
+        expected: 14
+        hidden: true
+    practice:
+      - name: "LeetCode 213 · House Robber II"
+        url: "https://leetcode.com/problems/house-robber-ii/"
+
+  - id: dp-delete-and-earn
+    topic: dp-choices
+    title: Earn Points, Lose Neighbours
+    difficulty: medium
+    mode: function
+    function: delete_and_earn
+    statement: |
+      Repeat as often as you like: pick any number `x` still in `nums`, earn `x`
+      points and remove that copy of `x`, but also **remove every copy of `x - 1`
+      and `x + 1`** (they earn nothing). Return the **most points** you can earn.
+
+      **Constraints:** `1 <= len(nums) <= 2 * 10**4`, `1 <= nums[i] <= 10**4`
+
+      **Goal:** O(n + max(nums)). If you take one `x` you may as well take all of
+      them, so collect the total for each value and the problem becomes
+      "Never Two Neighbours" over values `0, 1, 2, ...`.
+    topics:
+      syntax: ["points = [0] * (max(nums) + 1)", "points[x] += x"]
+      concepts: ["turning a new problem into a solved one", "neighbouring values act like neighbouring houses"]
+    starter: |
+      def delete_and_earn(nums):
+          pass
+    solution: |
+      def delete_and_earn(nums):
+          points = [0] * (max(nums) + 1)
+          for x in nums:
+              points[x] += x
+          prev, curr = 0, 0
+          for p in points:
+              prev, curr = curr, max(curr, prev + p)
+          return curr
+    hints:
+      - "Taking one copy of `x` already wipes out `x - 1` and `x + 1`, so take every copy of `x`."
+      - "Build `points[v]` = total of all copies of `v`."
+      - "Now you can not take two adjacent values: that is house robber on `points`."
+    tests:
+      - args: [[3, 4, 2]]
+        expected: 6
+        explain: "take 4 (removes 3), then 2"
+      - args: [[2, 2, 3, 3, 3, 4]]
+        expected: 9
+        explain: "take all three 3s"
+      - args: [[1]]
+        expected: 1
+        hidden: true
+      - args: [[1, 1, 1, 2, 4, 5, 5, 5, 6]]
+        expected: 18
+        hidden: true
+      - args: [[8, 10, 4, 9, 1, 3, 5, 9, 4, 10]]
+        expected: 37
+        hidden: true
+    practice:
+      - name: "LeetCode 740 · Delete and Earn"
+        url: "https://leetcode.com/problems/delete-and-earn/"
+
+  - id: coin-change
+    topic: dp-unbounded
+    title: Fewest Coins
+    difficulty: medium
+    mode: function
+    function: coin_change
+    statement: |
+      `coins` lists the coin values you have (unlimited supply of each). Return
+      the **fewest coins** that add up exactly to `amount`, or `-1` if it cannot
+      be done. An amount of `0` needs `0` coins.
+
+      Watch out: always grabbing the biggest coin (greedy) fails, e.g. coins
+      `[1, 3, 4]` and amount `6` (greedy gives 4+1+1, but 3+3 is better).
+
+      **Constraints:** `1 <= len(coins) <= 12`, `1 <= coins[i] <= 10**4`,
+      `0 <= amount <= 10**4`
+
+      **Goal:** O(amount * len(coins)).
+    topics:
+      syntax: ["dp = [0] + [float('inf')] * amount"]
+      concepts: ["state: dp[a] = fewest coins for amount a", "transition: dp[a] = 1 + min(dp[a - c]) over coins c", "why greedy is not enough here"]
+    starter: |
+      def coin_change(coins, amount):
+          pass
+    solution: |
+      def coin_change(coins, amount):
+          INF = float("inf")
+          dp = [0] + [INF] * amount
+          for a in range(1, amount + 1):
+              for c in coins:
+                  if c <= a and dp[a - c] + 1 < dp[a]:
+                      dp[a] = dp[a - c] + 1
+          return dp[amount] if dp[amount] != INF else -1
+    hints:
+      - "Let `dp[a]` be the fewest coins for amount `a`. `dp[0] = 0`; everything else starts as infinity."
+      - "For each amount `a` and coin `c <= a`: `dp[a] = min(dp[a], dp[a - c] + 1)`."
+      - "If `dp[amount]` is still infinity at the end, return -1."
+    tests:
+      - args: [[1, 2, 5], 11]
+        expected: 3
+        explain: "5 + 5 + 1"
+      - args: [[2], 3]
+        expected: -1
+      - args: [[1], 0]
+        expected: 0
+        hidden: true
+      - args: [[1, 3, 4], 6]
+        expected: 2
+        hidden: true
+      - args: [[186, 419, 83, 408], 6249]
+        expected: 20
+        hidden: true
+      - args: [[7], 7]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 322 · Coin Change"
+        url: "https://leetcode.com/problems/coin-change/"
+
+  - id: dp-coin-ways
+    topic: dp-unbounded
+    title: Ways to Make Change
+    difficulty: medium
+    mode: function
+    function: coin_ways
+    statement: |
+      Using unlimited coins of the values in `coins` (distinct), in how many
+      **different combinations** can you make exactly `amount`? Order does not
+      matter: `1 + 2` and `2 + 1` are the same combination. Making `0` has exactly
+      one way (use no coins).
+
+      **Constraints:** `0 <= amount <= 5000`, `1 <= len(coins) <= 300`, `1 <= coins[i] <= 5000`
+
+      **Goal:** O(len(coins) * amount).
+    topics:
+      syntax: ["for c in coins: for a in range(c, amount + 1)"]
+      math: ["combinations vs permutations"]
+      concepts: ["coins in the outer loop so each combination is counted once", "dp[0] = 1"]
+    starter: |
+      def coin_ways(amount, coins):
+          pass
+    solution: |
+      def coin_ways(amount, coins):
+          ways = [1] + [0] * amount
+          for c in coins:
+              for a in range(c, amount + 1):
+                  ways[a] += ways[a - c]
+          return ways[amount]
+    hints:
+      - "`ways[a]` = number of combinations for amount `a`, using the coins processed so far. Start with `ways[0] = 1`."
+      - "Add coins one at a time: `ways[a] += ways[a - c]` for every `a >= c`."
+      - "If you swap the two loops you count orderings instead (1+2 and 2+1 twice)."
+    tests:
+      - args: [5, [1, 2, 5]]
+        expected: 4
+        explain: "5, 2+2+1, 2+1+1+1, 1+1+1+1+1"
+      - args: [3, [2]]
+        expected: 0
+      - args: [0, [7]]
+        expected: 1
+        hidden: true
+      - args: [10, [10]]
+        expected: 1
+        hidden: true
+      - args: [12, [1, 2, 5]]
+        expected: 13
+        hidden: true
+      - args: [100, [1, 5, 10, 25]]
+        expected: 242
+        hidden: true
+    practice:
+      - name: "LeetCode 518 · Coin Change II"
+        url: "https://leetcode.com/problems/coin-change-ii/"
+
+  - id: dp-perfect-squares
+    topic: dp-unbounded
+    title: Fewest Perfect Squares
+    difficulty: medium
+    mode: function
+    function: num_squares
+    statement: |
+      Return the **fewest perfect squares** (`1, 4, 9, 16, ...`) that add up to
+      `n`. The same square may be used several times.
+
+      **Constraints:** `1 <= n <= 10**4`
+
+      **Goal:** O(n * sqrt(n)). It is "fewest coins" where the coins are the
+      squares up to `n`.
+    topics:
+      syntax: ["while j * j <= i", "[0] + [float('inf')] * n"]
+      math: ["perfect squares", "every number is a sum of at most four squares (Lagrange)"]
+      concepts: ["unbounded DP over amounts"]
+    starter: |
+      def num_squares(n):
+          pass
+    solution: |
+      def num_squares(n):
+          squares = [k * k for k in range(1, int(n ** 0.5) + 1)]
+          dp = [0] + [float("inf")] * n
+          for i in range(1, n + 1):
+              for sq in squares:
+                  if sq > i:
+                      break
+                  dp[i] = min(dp[i], dp[i - sq] + 1)
+          return dp[n]
+    hints:
+      - "`dp[i]` = fewest squares adding up to `i`, with `dp[0] = 0`."
+      - "For every square `sq <= i`: `dp[i] = min(dp[i], dp[i - sq] + 1)`."
+    tests:
+      - args: [12]
+        expected: 3
+        explain: "4 + 4 + 4"
+      - args: [13]
+        expected: 2
+        explain: "4 + 9"
+      - args: [1]
+        expected: 1
+        hidden: true
+      - args: [7]
+        expected: 4
+        explain: "4 + 1 + 1 + 1"
+        hidden: true
+      - args: [100]
+        expected: 1
+        hidden: true
+      - args: [43]
+        expected: 3
+        hidden: true
+      - args: [9999]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 279 · Perfect Squares"
+        url: "https://leetcode.com/problems/perfect-squares/"
+
+  - id: dp-max-subarray
+    topic: dp-subsequence
+    title: Best Contiguous Sum
+    difficulty: easy
+    mode: function
+    function: max_subarray
+    statement: |
+      Return the **largest sum** of a non-empty **contiguous** part of `nums`.
+
+      **Constraints:** `1 <= len(nums) <= 10**5`, `-10**4 <= nums[i] <= 10**4`
+
+      **Goal:** O(n) time, O(1) memory (Kadane's algorithm). Checking every
+      subarray is O(n^2).
+    topics:
+      syntax: ["max(x, current + x)"]
+      concepts: ["best sum ending exactly here: extend or restart", "the answer is the best over all end positions"]
+    starter: |
+      def max_subarray(nums):
+          pass
+    solution: |
+      def max_subarray(nums):
+          best = current = nums[0]
+          for x in nums[1:]:
+              current = max(x, current + x)
+              best = max(best, current)
+          return best
+    hints:
+      - "Let `current` be the best sum of a run that ends at the current element."
+      - "Either extend the previous run (`current + x`) or start fresh at `x`, whichever is bigger."
+      - "Keep the best `current` you ever saw. Do not start `best` at 0: all numbers may be negative."
+    tests:
+      - args: [[-2, 1, -3, 4, -1, 2, 1, -5, 4]]
+        expected: 6
+        explain: "[4, -1, 2, 1]"
+      - args: [[-3, -1, -2]]
+        expected: -1
+      - args: [[1]]
+        expected: 1
+        hidden: true
+      - args: [[5, 4, -1, 7, 8]]
+        expected: 23
+        hidden: true
+      - args: [[0, -1, 0]]
+        expected: 0
+        hidden: true
+      - args: [[3, -4, 5, -1, 2, -6, 4]]
+        expected: 6
+        hidden: true
+    practice:
+      - name: "LeetCode 53 · Maximum Subarray"
+        url: "https://leetcode.com/problems/maximum-subarray/"
+
+  - id: longest-increasing-subsequence
+    topic: dp-subsequence
+    title: Longest Increasing Subsequence
+    difficulty: medium
+    mode: function
+    function: length_of_lis
+    statement: |
+      A **subsequence** keeps some elements of a list in their original order
+      (not necessarily next to each other). Return the length of the longest
+      subsequence of `nums` that is **strictly increasing**.
+
+      **Constraints:** `0 <= len(nums) <= 2500`, values may be negative.
+
+      **Goal:** O(n^2) DP first (`dp[i]` = longest increasing subsequence ending
+      at `i`). Stretch goal: O(n log n) with binary search ("patience sorting").
+    topics:
+      syntax: ["max(dp, default=0)", "bisect.bisect_left (stretch goal)"]
+      concepts: ["state: best answer ending exactly at index i", "look back at every earlier smaller element"]
+    starter: |
+      def length_of_lis(nums):
+          pass
+    solution: |
+      from bisect import bisect_left
+
+      def length_of_lis(nums):
+          # tails[k] = smallest possible tail of an increasing subsequence of length k + 1
+          tails = []
+          for x in nums:
+              i = bisect_left(tails, x)
+              if i == len(tails):
+                  tails.append(x)
+              else:
+                  tails[i] = x
+          return len(tails)
+    hints:
+      - "O(n^2) idea: `dp[i] = 1 + max(dp[j] for j < i if nums[j] < nums[i])`, or 1 if there is no such `j`."
+      - "The answer is the largest `dp[i]` (and 0 for an empty list)."
+      - "Faster: keep `tails`, where `tails[k]` is the smallest tail of any increasing subsequence of length `k + 1`, and update it with `bisect_left`."
+    tests:
+      - args: [[10, 9, 2, 5, 3, 7, 101, 18]]
+        expected: 4
+        explain: "for example 2, 3, 7, 18"
+      - args: [[0, 1, 0, 3, 2, 3]]
+        expected: 4
+      - args: [[7, 7, 7, 7]]
+        expected: 1
+        hidden: true
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[5, 4, 3, 2, 1]]
+        expected: 1
+        hidden: true
+      - args: [[-2, -1, 4, 0, 1, 2, 9, 3]]
+        expected: 6
+        hidden: true
+    practice:
+      - name: "LeetCode 300 · Longest Increasing Subsequence"
+        url: "https://leetcode.com/problems/longest-increasing-subsequence/"
+
+  - id: dp-max-product-subarray
+    topic: dp-subsequence
+    title: Best Contiguous Product
+    difficulty: medium
+    mode: function
+    function: max_product
+    statement: |
+      Return the **largest product** of a non-empty **contiguous** part of `nums`.
+
+      **Constraints:** `1 <= len(nums) <= 2 * 10**4`, `-10 <= nums[i] <= 10`
+
+      **Goal:** O(n). Unlike sums, a very negative product can become the best one
+      after multiplying by another negative number, so track **both** the largest
+      and the smallest product ending at each index.
+    topics:
+      syntax: ["simultaneous assignment hi, lo = ..., ..."]
+      math: ["negative x negative = positive", "multiplying by 0 resets the product"]
+      concepts: ["two states per index: max and min ending here"]
+    starter: |
+      def max_product(nums):
+          pass
+    solution: |
+      def max_product(nums):
+          best = hi = lo = nums[0]
+          for x in nums[1:]:
+              candidates = (x, hi * x, lo * x)
+              hi, lo = max(candidates), min(candidates)
+              best = max(best, hi)
+          return best
+    hints:
+      - "Keep `hi` and `lo`: the largest and smallest product of a run ending at the current element."
+      - "The new `hi` is the max of `x`, `hi * x` and `lo * x` (a negative `x` turns the smallest into the largest). Same idea for `lo` with min."
+      - "Update both from the *old* values at the same time."
+    tests:
+      - args: [[2, 3, -2, 4]]
+        expected: 6
+      - args: [[-2, 3, -4]]
+        expected: 24
+        explain: "two negatives make a positive"
+      - args: [[-2, 0, -1]]
+        expected: 0
+        hidden: true
+      - args: [[-2]]
+        expected: -2
+        hidden: true
+      - args: [[0, 2]]
+        expected: 2
+        hidden: true
+      - args: [[-1, -2, -3, 0, 4, -5]]
+        expected: 6
+        hidden: true
+      - args: [[2, -5, -2, -4, 3]]
+        expected: 24
+        hidden: true
+    practice:
+      - name: "LeetCode 152 · Maximum Product Subarray"
+        url: "https://leetcode.com/problems/maximum-product-subarray/"
+
+  - id: dp-word-break
+    topic: dp-partition
+    title: Can It Be Split into Words?
+    difficulty: medium
+    mode: function
+    function: word_break
+    statement: |
+      Return `True` if the string `s` can be cut into one or more pieces that are
+      all in the list `words` (each word may be used any number of times).
+
+      **Constraints:** `1 <= len(s) <= 300`, `1 <= len(words) <= 1000`, lowercase letters
+
+      **Goal:** O(n^2) slices: `ok[i]` says whether the first `i` characters can be
+      split.
+    topics:
+      syntax: ["set(words)", "s[j:i]", "any(...)"]
+      concepts: ["prefix state", "ok[0] = True for the empty prefix"]
+    starter: |
+      def word_break(s, words):
+          pass
+    solution: |
+      def word_break(s, words):
+          words = set(words)
+          ok = [True] + [False] * len(s)
+          for i in range(1, len(s) + 1):
+              for j in range(i):
+                  if ok[j] and s[j:i] in words:
+                      ok[i] = True
+                      break
+          return ok[len(s)]
+    hints:
+      - "`ok[i]` = can the first `i` characters be split? `ok[0] = True`."
+      - "`ok[i]` is True if for some `j < i`, `ok[j]` is True and `s[j:i]` is a word."
+      - "Put the words in a set so each lookup is fast."
+    tests:
+      - args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
+        expected: true
+      - args: ["dogcatmouse", ["dog", "cat", "mo"]]
+        expected: false
+      - args: ["aaaaaaa", ["aaa", "aaaa"]]
+        expected: true
+        hidden: true
+      - args: ["aaaaaaab", ["a", "aa", "aaa"]]
+        expected: false
+        hidden: true
+      - args: ["ab", ["a", "b"]]
+        expected: true
+        hidden: true
+      - args: ["catsanddogs", ["cats", "dog", "sand", "and", "cat"]]
+        expected: false
+        explain: "the final s is not a word"
+        hidden: true
+    practice:
+      - name: "LeetCode 139 · Word Break"
+        url: "https://leetcode.com/problems/word-break/"
+
+  - id: dp-word-break-count
+    topic: dp-partition
+    title: Count the Ways to Split into Words
+    difficulty: medium
+    mode: function
+    function: count_splits
+    statement: |
+      Return **how many different ways** the string `s` can be cut into pieces
+      that are all in `words` (each word may be used any number of times). Two
+      ways are different if they cut at different positions.
+
+      **Constraints:** `1 <= len(s) <= 200`, `1 <= len(words) <= 100`, lowercase letters
+
+      **Goal:** O(n * len(words) * word length). Same states as "Can It Be Split
+      into Words?", but add counts instead of OR-ing booleans.
+    topics:
+      syntax: ["s.startswith(w, j) or s[i - len(w):i] == w"]
+      concepts: ["counting DP: ways[i] = sum of ways[j] over valid last words"]
+    starter: |
+      def count_splits(s, words):
+          pass
+    solution: |
+      def count_splits(s, words):
+          ways = [1] + [0] * len(s)
+          for i in range(1, len(s) + 1):
+              for w in words:
+                  if len(w) <= i and s[i - len(w):i] == w:
+                      ways[i] += ways[i - len(w)]
+          return ways[len(s)]
+    hints:
+      - "`ways[i]` = number of ways to split the first `i` characters; `ways[0] = 1`."
+      - "For every word `w` that ends exactly at position `i`, add `ways[i - len(w)]`."
+    tests:
+      - args: ["catsanddogs", ["cat", "cats", "and", "sand", "dog", "dogs", "s"]]
+        expected: 6
+      - args: ["dogcatmouse", ["dog", "cat", "mo"]]
+        expected: 0
+      - args: ["aaaa", ["a", "aa"]]
+        expected: 5
+        explain: "a Fibonacci number in disguise"
+        hidden: true
+      - args: ["penpineapple", ["pen", "pine", "apple", "pineapple"]]
+        expected: 2
+        hidden: true
+      - args: ["ab", ["a", "b"]]
+        expected: 1
+        hidden: true
+      - args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
+        expected: 2
+        hidden: true
+
+  - id: dp-decode-ways
+    topic: dp-partition
+    title: Decoding a Digit Message
+    difficulty: medium
+    mode: function
+    function: num_decodings
+    statement: |
+      Letters were encoded as numbers: `A -> 1`, `B -> 2`, ..., `Z -> 26`, and the
+      numbers were written next to each other, e.g. `"AB"` became `"12"`. Given the
+      digit string `s`, return **how many different letter messages** it could
+      decode to. A piece may not have a leading zero (`"06"` is not valid), and `"0"`
+      on its own is not a letter.
+
+      **Constraints:** `1 <= len(s) <= 100`, digits only
+
+      **Goal:** O(n). The last piece is either one digit or two digits.
+    topics:
+      syntax: ["int(s[i - 2:i])", "s[i - 1] != '0'"]
+      concepts: ["prefix counting DP with two possible last pieces", "zeros can only appear as the second digit of 10 or 20"]
+    starter: |
+      def num_decodings(s):
+          pass
+    solution: |
+      def num_decodings(s):
+          ways = [1] + [0] * len(s)
+          for i in range(1, len(s) + 1):
+              if s[i - 1] != "0":
+                  ways[i] += ways[i - 1]
+              if i >= 2 and 10 <= int(s[i - 2:i]) <= 26:
+                  ways[i] += ways[i - 2]
+          return ways[len(s)]
+    hints:
+      - "`ways[i]` = number of decodings of the first `i` digits; `ways[0] = 1`."
+      - "If the last digit is not `0`, it can be a letter on its own: add `ways[i - 1]`."
+      - "If the last two digits form a number from 10 to 26, they can be one letter: add `ways[i - 2]`."
+    tests:
+      - args: ["12"]
+        expected: 2
+        explain: "\"AB\" or \"L\""
+      - args: ["226"]
+        expected: 3
+      - args: ["06"]
+        expected: 0
+        hidden: true
+      - args: ["0"]
+        expected: 0
+        hidden: true
+      - args: ["11106"]
+        expected: 2
+        hidden: true
+      - args: ["2101"]
+        expected: 1
+        hidden: true
+      - args: ["111111"]
+        expected: 13
+        hidden: true
+    practice:
+      - name: "LeetCode 91 · Decode Ways"
+        url: "https://leetcode.com/problems/decode-ways/"

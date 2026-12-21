@@ -1,0 +1,956 @@
+id: linear-algebra
+title: Linear Algebra for AI
+summary: |
+  Embeddings, attention and neural network layers are all vectors and
+  matrices. Learn the handful of linear algebra tools that appear everywhere:
+  dot products, norms, cosine similarity, matrix multiplication, solving
+  linear systems and projections.
+topics:
+  syntax: ["np.dot / a @ b", "np.linalg.norm", "M.T (transpose)", "np.linalg.solve", "np.eye"]
+  math: ["dot product a·b = Σ aᵢbᵢ", "vector length (L2 norm) ‖a‖ = √(Σ aᵢ²)", "a·b = ‖a‖‖b‖cos θ", "matrix multiplication shape rule (m×k)·(k×n) = (m×n)", "systems of linear equations", "orthogonal projection"]
+  concepts: ["a vector as a point / an arrow in space", "similar meaning ⇒ similar direction (embeddings)"]
+
+lessons:
+  - id: la-vectors
+    title: "Vectors and the dot product"
+    learn: |
+      A vector is a list of numbers: a point or an arrow in space. Vectors add
+      component by component and scale by multiplying every component, so a
+      **linear combination** `w1*v1 + w2*v2 + ...` is just weighted addition. The
+      **dot product** `a·b = a1*b1 + a2*b2 + ... + an*bn` multiplies matching
+      components and adds them up; its sign tells you the angle: positive means the
+      vectors point the same general way, zero means perpendicular, negative means
+      opposite. Pitfall: `a * b` on arrays is element-wise, the dot product is
+      `a @ b` or `np.dot(a, b)`.
+    example: |
+      import numpy as np
+      a = np.array([1, 2, 3])
+      b = np.array([4, -5, 6])
+      print(a + b, 2 * a)
+      print(a * b, a @ b)
+    syntax: ["np.array", "a + b, k * a", "a @ b / np.dot(a, b)", "weights @ matrix"]
+    math: ["dot product a·b = Σ aᵢbᵢ", "linear combination Σ wᵢvᵢ", "sign of a·b ↔ angle < 90°, = 90°, > 90°"]
+    concepts: ["a vector as a point / an arrow", "element-wise product vs dot product"]
+  - id: la-norms
+    title: "Norms, unit vectors and cosine similarity"
+    learn: |
+      A **norm** measures length. The usual one is the L2 (Euclidean) norm
+      `‖v‖ = √(v1² + ... + vn²)`; the L1 norm `Σ|vᵢ|` adds absolute values and the
+      L∞ norm `max|vᵢ|` takes the biggest. Dividing a vector by its L2 norm gives a
+      **unit vector** pointing the same way. Since `a·b = ‖a‖ ‖b‖ cos θ`,
+      **cosine similarity** `a·b / (‖a‖ ‖b‖)` measures direction only, which is how
+      embedding search compares meanings. Pitfall: the zero vector has no
+      direction, so guard against dividing by 0.
+    example: |
+      import numpy as np
+      v = np.array([3.0, -4.0])
+      print(np.linalg.norm(v), np.abs(v).sum(), np.abs(v).max())
+      print(v / np.linalg.norm(v))
+      a, b = np.array([1.0, 1.0]), np.array([2.0, 2.0])
+      print(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))
+    syntax: ["np.linalg.norm(v)", "np.linalg.norm(v, ord=1) / ord=np.inf", "v / np.linalg.norm(v)"]
+    math: ["L2 norm ‖v‖ = √(Σ vᵢ²)", "L1 norm Σ|vᵢ|, L∞ norm max|vᵢ|", "cos θ = a·b / (‖a‖‖b‖)"]
+    concepts: ["direction vs magnitude", "similar meaning ⇒ similar direction (embeddings)", "the zero vector edge case"]
+  - id: la-matmul
+    title: "Matrix multiplication and the transpose"
+    learn: |
+      Matrix multiplication `C = A @ B` computes every dot product between a row of
+      `A` and a column of `B`: `C[i, j] = Σk A[i, k] * B[k, j]`. The shapes must line
+      up, `(m×k) @ (k×n) = (m×n)`. The **transpose** `A.T` swaps rows and columns,
+      so `Q @ D.T` scores every row of `Q` against every row of `D`. A neural
+      network's dense layer is exactly `X @ W + b`. Pitfall: matrix products are not
+      commutative, `A @ B` is usually different from `B @ A` (or not even defined).
+    example: |
+      import numpy as np
+      X = np.array([[1, 2], [3, 4], [5, 6]])
+      W = np.array([[1, 0, -1], [0, 1, 1]])
+      print((X @ W).shape)
+      print(X @ W)
+      print(X.T.shape, (X @ X.T).shape)
+    syntax: ["A @ B", "A.T", "X @ W + b (broadcast bias)"]
+    math: ["C[i, j] = Σk A[i, k] B[k, j]", "shape rule (m×k)(k×n) = (m×n)", "(AB)ᵀ = BᵀAᵀ", "‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b"]
+    concepts: ["a dense layer is a matrix product", "Gram matrix X Xᵀ holds all pairwise dot products"]
+  - id: la-systems
+    title: "Determinants, inverses and linear systems"
+    learn: |
+      The **determinant** of a square matrix tells how much it scales area (2-D) or
+      volume (3-D); for `[[a, b], [c, d]]` it is `a*d - b*c`. If the determinant is
+      0 the matrix squashes space flat, has **no inverse**, and `A x = b` has no
+      unique solution. Otherwise `A⁻¹` exists with `A @ A⁻¹ = I`, and the solution
+      is `x = A⁻¹ b`. In practice call `np.linalg.solve(A, b)`, which is faster and
+      more accurate than forming the inverse. Pitfall: compare a float determinant
+      with a small tolerance, never `== 0`.
+    example: |
+      import numpy as np
+      A = np.array([[2.0, 1.0], [1.0, 3.0]])
+      print(np.linalg.det(A))
+      print(np.linalg.inv(A) @ A)
+      print(np.linalg.solve(A, np.array([3.0, 5.0])))
+    syntax: ["np.linalg.det", "np.linalg.inv", "np.linalg.solve(A, b)", "np.eye(n)", "abs(x) < 1e-10"]
+    math: ["det [[a, b], [c, d]] = ad - bc", "A A⁻¹ = I", "A x = b ⇒ x = A⁻¹ b", "area of a triangle = |det| / 2"]
+    concepts: ["singular (non-invertible) matrices", "floating-point tolerance"]
+  - id: la-projections
+    title: "Projections and orthogonal bases"
+    learn: |
+      The **projection** of `a` onto the line through `b` is the closest point on
+      that line: `proj = (a·b / b·b) * b`. What is left, `a - proj`, is
+      perpendicular to `b`. The same projection can be written as a matrix
+      `P = u uᵀ / (uᵀu)`, which satisfies `P @ P = P` (projecting twice changes
+      nothing). Repeatedly removing projections turns any set of vectors into an
+      **orthonormal basis** (Gram-Schmidt), the idea behind QR decomposition and
+      PCA. Pitfall: subtract projections onto the *already orthonormalized*
+      vectors, not the originals.
+    example: |
+      import numpy as np
+      a, b = np.array([2.0, 3.0]), np.array([1.0, 0.0])
+      proj = (a @ b) / (b @ b) * b
+      print(proj, a - proj, (a - proj) @ b)
+      u = np.array([1.0, 1.0])
+      P = np.outer(u, u) / (u @ u)
+      print(P, np.allclose(P @ P, P))
+    syntax: ["np.outer(u, u)", "(a @ b) / (b @ b) * b", "np.allclose"]
+    math: ["proj_b(a) = (a·b / b·b) b", "projection matrix P = u uᵀ / uᵀu, P² = P", "orthonormal: uᵢ·uⱼ = 0, ‖uᵢ‖ = 1"]
+    concepts: ["closest point on a line", "orthogonal residual", "Gram-Schmidt process"]
+
+questions:
+  - id: la-dot-product
+    topic: la-vectors
+    title: Dot Product
+    difficulty: beginner
+    mode: function
+    function: dot
+    packages: [numpy]
+    statement: |
+      The **dot product** multiplies two vectors element by element and adds
+      the results:
+
+      `a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ`
+
+      It is the most common operation in AI: a neuron, a similarity score and
+      an attention weight all start with a dot product.
+
+      Write `dot(a, b)` that returns the dot product of two equal-length lists
+      of numbers (length `>= 1`). Try it with `np.dot` or the `@` operator.
+    topics:
+      syntax: ["np.dot(a, b)", "a @ b", "np.array"]
+      math: ["dot product"]
+    starter: |
+      import numpy as np
+
+      def dot(a, b):
+          pass
+    solution: |
+      import numpy as np
+
+      def dot(a, b):
+          return np.dot(np.array(a), np.array(b))
+    hints:
+      - "Multiply matching positions, then sum: (a * b).sum() with arrays."
+      - "np.dot(a, b) or np.array(a) @ np.array(b) does both steps at once."
+    tests:
+      - args: [[1, 2, 3], [4, 5, 6]]
+        expected: 32
+        explain: "1·4 + 2·5 + 3·6 = 4 + 10 + 18 = 32"
+      - args: [[1, 0], [0, 1]]
+        expected: 0
+        explain: "Perpendicular vectors have a dot product of 0."
+      - args: [[2.5], [-4]]
+        expected: -10.0
+        hidden: true
+      - args: [[-1, -2, 3, 0], [3, -1, 2, 100]]
+        expected: 5
+        hidden: true
+      - args: [[0.1, 0.2, 0.3], [10, 10, 10]]
+        expected: 6.0
+        hidden: true
+
+  - id: la-linear-combination
+    topic: la-vectors
+    title: Linear Combination of Vectors
+    difficulty: easy
+    mode: function
+    function: combine
+    packages: [numpy]
+    statement: |
+      A **linear combination** of vectors `v1, ..., vk` with weights `w1, ..., wk`
+      is `w1*v1 + w2*v2 + ... + wk*vk`. Attention in transformers is exactly this:
+      a weighted sum of value vectors.
+
+      Write `combine(vectors, weights)` that returns this sum as an array.
+      `vectors` is a list of `k` equal-length lists and `weights` has `k` numbers
+      (`k >= 1`). Try to do it with a single matrix product: stacking the vectors as
+      the rows of `V`, the sum equals `weights @ V`.
+    topics:
+      syntax: ["np.array(vectors)", "weights @ V"]
+      math: ["linear combination Σ wᵢvᵢ"]
+      concepts: ["weighted sums are matrix products"]
+    starter: |
+      import numpy as np
+
+      def combine(vectors, weights):
+          V = np.array(vectors, dtype=float)
+          w = np.array(weights, dtype=float)
+          return V.sum(axis=0)
+    solution: |
+      import numpy as np
+
+      def combine(vectors, weights):
+          V = np.array(vectors, dtype=float)
+          w = np.array(weights, dtype=float)
+          return w @ V
+    hints:
+      - "Each vector must be multiplied by its own weight before adding."
+      - "A (k,) vector times a (k, d) matrix gives a (d,) vector: w @ V."
+    tests:
+      - args: [[[1, 0], [0, 1]], [3, 4]]
+        expected: [3.0, 4.0]
+        explain: "3·(1, 0) + 4·(0, 1) = (3, 4)."
+      - args: [[[1, 2, 3], [4, 5, 6]], [0.5, 0.5]]
+        expected: [2.5, 3.5, 4.5]
+        explain: "Equal weights of 0.5 give the average of the two vectors."
+      - args: [[[2, -1]], [-3]]
+        expected: [-6.0, 3.0]
+        hidden: true
+      - args: [[[1, 1], [1, -1], [0, 2]], [1, 1, -1]]
+        expected: [2.0, -2.0]
+        hidden: true
+      - args: [[[0.2, 0.4, 0.6], [1, 0, 0], [0, 0, 1]], [0, 0, 0]]
+        expected: [0.0, 0.0, 0.0]
+        hidden: true
+
+  - id: la-angle-type
+    topic: la-vectors
+    title: Acute, Right or Obtuse?
+    difficulty: easy
+    mode: function
+    function: angle_type
+    packages: [numpy]
+    statement: |
+      The dot product reveals the angle between two non-zero vectors without any
+      trigonometry: `a·b > 0` means the angle is **acute** (less than 90°),
+      `a·b = 0` means **right** (exactly 90°, perpendicular) and `a·b < 0` means
+      **obtuse** (more than 90°).
+
+      Write `angle_type(a, b)` returning `[dot, kind]`, where `dot` is the dot
+      product and `kind` is `"acute"`, `"right"` or `"obtuse"`. Treat any dot
+      product with absolute value below `1e-9` as zero.
+    topics:
+      syntax: ["np.dot(a, b)", "abs(x) < 1e-9"]
+      math: ["a·b = ‖a‖‖b‖ cos θ", "cos θ > 0 ⇔ θ < 90°"]
+    starter: |
+      import numpy as np
+
+      def angle_type(a, b):
+          dot = np.dot(a, b)
+          return [dot, "acute"]
+    solution: |
+      import numpy as np
+
+      def angle_type(a, b):
+          dot = float(np.dot(np.array(a, dtype=float), np.array(b, dtype=float)))
+          if abs(dot) < 1e-9:
+              return [dot, "right"]
+          return [dot, "acute" if dot > 0 else "obtuse"]
+    hints:
+      - "Compute the dot product first; only its sign matters."
+      - "Check the 'almost zero' case before checking > 0."
+    tests:
+      - args: [[1, 2], [3, 1]]
+        expected: [5.0, "acute"]
+      - args: [[1, 0], [0, 5]]
+        expected: [0.0, "right"]
+      - args: [[1, 1, 1], [-1, -2, 0]]
+        expected: [-3.0, "obtuse"]
+        hidden: true
+      - args: [[0.1, 0.2], [0.2, -0.1]]
+        expected: [0.0, "right"]
+        hidden: true
+        explain: "0.02 - 0.02 is not exactly 0 in floating point; the tolerance calls it right."
+      - args: [[-2, 3, 1], [-4, 6, 2]]
+        expected: [28.0, "acute"]
+        hidden: true
+
+  - id: la-vector-norms
+    topic: la-norms
+    title: Three Ways to Measure Length
+    difficulty: easy
+    mode: function
+    function: norms
+    packages: [numpy]
+    statement: |
+      Different problems measure the size of a vector `v` differently:
+
+      * **L1** `= |v1| + ... + |vn|` (used by Lasso regularization),
+      * **L2** `= √(v1² + ... + vn²)` (ordinary length, used by Ridge),
+      * **L∞** `= max |vᵢ|` (the largest single component).
+
+      Write `norms(v)` returning `[l1, l2, linf]` as floats. `v` has at least one
+      number.
+    topics:
+      syntax: ["np.abs(v).sum()", "np.linalg.norm(v)", "np.abs(v).max()"]
+      math: ["L1, L2 and L∞ norms", "L∞ ≤ L2 ≤ L1"]
+    starter: |
+      import numpy as np
+
+      def norms(v):
+          v = np.array(v, dtype=float)
+          return [v.sum(), 0.0, v.max()]
+    solution: |
+      import numpy as np
+
+      def norms(v):
+          v = np.array(v, dtype=float)
+          return [float(np.abs(v).sum()), float(np.linalg.norm(v)), float(np.abs(v).max())]
+    hints:
+      - "Take absolute values before summing or taking the max."
+      - "np.linalg.norm(v) computes the L2 norm."
+    tests:
+      - args: [[3, -4]]
+        expected: [7.0, 5.0, 4.0]
+        explain: "|3| + |-4| = 7, √(9 + 16) = 5, max(3, 4) = 4."
+      - args: [[0, 0, 0]]
+        expected: [0.0, 0.0, 0.0]
+      - args: [[-7]]
+        expected: [7.0, 7.0, 7.0]
+        hidden: true
+      - args: [[1, 1, 1, 1]]
+        expected: [4.0, 2.0, 1.0]
+        hidden: true
+      - args: [[0.5, -2, 1.5, 0]]
+        expected: [4.0, 2.5495097568, 2.0]
+        hidden: true
+
+  - id: la-unit-vector
+    topic: la-norms
+    title: Normalize to a Unit Vector
+    difficulty: easy
+    mode: function
+    function: unit_vector
+    packages: [numpy]
+    statement: |
+      The **L2 norm** (length) of a vector is `‖v‖ = √(v₁² + v₂² + ... + vₙ²)`.
+      Dividing a vector by its norm gives a **unit vector**: same direction,
+      length exactly 1. Embedding models usually return unit vectors so that
+      comparing them is a plain dot product.
+
+      Write `unit_vector(v)` that returns `v / ‖v‖` as a float array.
+      If `v` is the zero vector (norm 0), return it unchanged as zeros instead
+      of dividing by zero.
+    topics:
+      syntax: ["np.linalg.norm(v)", "np.sqrt((v ** 2).sum())", "vector / scalar"]
+      math: ["Pythagoras in n dimensions", "L2 norm"]
+      concepts: ["guarding against division by zero"]
+    starter: |
+      import numpy as np
+
+      def unit_vector(v):
+          v = np.array(v, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def unit_vector(v):
+          v = np.array(v, dtype=float)
+          norm = np.linalg.norm(v)
+          if norm == 0:
+              return v
+          return v / norm
+    hints:
+      - "np.linalg.norm(v) gives the length."
+      - "Check for a norm of 0 before dividing."
+    tests:
+      - args: [[3, 4]]
+        expected: [0.6, 0.8]
+        explain: "‖(3, 4)‖ = √(9 + 16) = 5, so the unit vector is (3/5, 4/5)."
+      - args: [[0, 0, 0]]
+        expected: [0.0, 0.0, 0.0]
+      - args: [[0, -7]]
+        expected: [0.0, -1.0]
+        hidden: true
+      - args: [[1, 1, 1, 1]]
+        expected: [0.5, 0.5, 0.5, 0.5]
+        hidden: true
+      - args: [[2, -1, 2]]
+        expected: [0.666667, -0.333333, 0.666667]
+        hidden: true
+
+  - id: cosine-similarity
+    topic: la-norms
+    title: Cosine Similarity
+    difficulty: easy
+    mode: function
+    function: cosine_similarity
+    packages: [numpy]
+    statement: |
+      The dot product has a geometric meaning: `a · b = ‖a‖ ‖b‖ cos θ`, where
+      θ is the angle between the vectors. Rearranging gives the **cosine
+      similarity**:
+
+      `cos θ = (a · b) / (‖a‖ ‖b‖)`
+
+      It is `1` for vectors pointing the same way, `0` for perpendicular ones
+      and `-1` for opposite ones, no matter how long the vectors are. Semantic
+      search ranks documents by the cosine similarity of their embeddings.
+
+      Write `cosine_similarity(a, b)` returning a float. If either vector is
+      all zeros, return `0.0`.
+    topics:
+      syntax: ["np.dot", "np.linalg.norm"]
+      math: ["a·b = ‖a‖‖b‖cos θ", "cosine of 0°, 90°, 180°"]
+      concepts: ["cosine similarity ignores vector length, only direction matters"]
+    starter: |
+      import numpy as np
+
+      def cosine_similarity(a, b):
+          pass
+    solution: |
+      import numpy as np
+
+      def cosine_similarity(a, b):
+          a = np.array(a, dtype=float)
+          b = np.array(b, dtype=float)
+          na, nb = np.linalg.norm(a), np.linalg.norm(b)
+          if na == 0 or nb == 0:
+              return 0.0
+          return float(np.dot(a, b) / (na * nb))
+    hints:
+      - "Compute the dot product and both norms separately."
+      - "Return 0.0 early if either norm is 0."
+    tests:
+      - args: [[1, 2, 3], [2, 4, 6]]
+        expected: 1.0
+        explain: "b is just a stretched copy of a: same direction, similarity 1."
+      - args: [[1, 0], [0, 5]]
+        expected: 0.0
+      - args: [[1, 1], [-1, -1]]
+        expected: -1.0
+        hidden: true
+      - args: [[1, 2, 0], [0, 0, 0]]
+        expected: 0.0
+        hidden: true
+      - args: [[1, 2, 3], [4, 5, 6]]
+        expected: 0.974632
+        hidden: true
+      - args: [[0.5, -0.2, 0.1, 0.9], [0.4, 0.1, -0.3, 0.7]]
+        expected: 0.854875
+        hidden: true
+
+  - id: la-dense-layer
+    topic: la-matmul
+    title: A Dense Layer Forward Pass
+    difficulty: easy
+    mode: function
+    function: dense
+    packages: [numpy]
+    statement: |
+      A fully connected (dense) neural network layer maps a batch `X` of shape
+      `(n, d_in)` to outputs of shape `(n, d_out)` with a weight matrix `W` of shape
+      `(d_in, d_out)` and a bias vector `b` of length `d_out`:
+
+      `Y = X @ W + b`
+
+      (the bias broadcasts across the rows). Write `dense(X, W, b)` returning
+      `[Y, shape]` where `shape` is the list `[n, d_out]`. If the shapes do not
+      line up (`X` has a different number of columns than `W` has rows), return
+      `None` instead.
+    topics:
+      syntax: ["X @ W + b", "X.shape[1] != W.shape[0]", "list(Y.shape)"]
+      math: ["matrix shape rule (n×d_in)(d_in×d_out) = (n×d_out)"]
+      concepts: ["a dense layer is a matrix product plus a bias", "checking shapes before multiplying"]
+    starter: |
+      import numpy as np
+
+      def dense(X, W, b):
+          X = np.array(X, dtype=float)
+          W = np.array(W, dtype=float)
+          b = np.array(b, dtype=float)
+          Y = X * W + b
+          return [Y, list(Y.shape)]
+    solution: |
+      import numpy as np
+
+      def dense(X, W, b):
+          X = np.array(X, dtype=float)
+          W = np.array(W, dtype=float)
+          b = np.array(b, dtype=float)
+          if X.shape[1] != W.shape[0]:
+              return None
+          Y = X @ W + b
+          return [Y, list(Y.shape)]
+    hints:
+      - "* is element-wise; @ is the matrix product."
+      - "The inner dimensions must match: X.shape[1] == W.shape[0]."
+    tests:
+      - args: [[[1, 2]], [[1, 0, 1], [0, 1, 1]], [0, 0, 10]]
+        expected: [[[1.0, 2.0, 13.0]], [1, 3]]
+        explain: "(1, 2) @ W = (1, 2, 3); adding the bias gives (1, 2, 13)."
+      - args: [[[1, 2, 3]], [[1], [1]], [0]]
+        expected: null
+        explain: "X has 3 columns but W has 2 rows, so the layer cannot be applied."
+      - args: [[[1, 0], [0, 1], [1, 1]], [[2, -1], [3, 4]], [1, 1]]
+        expected: [[[3.0, 0.0], [4.0, 5.0], [6.0, 4.0]], [3, 2]]
+        hidden: true
+      - args: [[[0.5, -0.5]], [[2], [2]], [0.25]]
+        expected: [[[0.25]], [1, 1]]
+        hidden: true
+      - args: [[[1], [2]], [[1, 2, 3]], [0, 0, 0]]
+        expected: [[[1.0, 2.0, 3.0], [2.0, 4.0, 6.0]], [2, 3]]
+        hidden: true
+
+  - id: la-similarity-matrix
+    topic: la-matmul
+    title: Score Every Query Against Every Document
+    difficulty: medium
+    mode: function
+    function: score_matrix
+    packages: [numpy]
+    statement: |
+      Matrix multiplication computes many dot products at once:
+      entry `(i, j)` of `A @ B` is the dot product of row `i` of `A` with
+      column `j` of `B`. Shapes must line up: `(m×k) @ (k×n) → (m×n)`.
+
+      You have `m` query embeddings in a matrix `Q` (one per row, shape
+      `m×d`) and `n` document embeddings in `D` (shape `n×d`). Write
+      `score_matrix(Q, D)` that returns the `m×n` matrix whose entry `(i, j)`
+      is the dot product of query `i` with document `j` - using a single
+      matrix multiplication, no loops.
+    topics:
+      syntax: ["A @ B", "M.T (transpose)", "arr.shape"]
+      math: ["matrix multiplication", "transpose: (Aᵀ)ᵢⱼ = Aⱼᵢ", "shape rule (m×k)(k×n) = (m×n)"]
+      concepts: ["batching many dot products into one matrix product"]
+    starter: |
+      import numpy as np
+
+      def score_matrix(Q, D):
+          Q = np.array(Q, dtype=float)
+          D = np.array(D, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def score_matrix(Q, D):
+          Q = np.array(Q, dtype=float)
+          D = np.array(D, dtype=float)
+          return Q @ D.T
+    hints:
+      - "Q is (m×d) and D is (n×d). Q @ D does not line up: d ≠ n in general."
+      - "Transpose D so it becomes (d×n): Q @ D.T is (m×n)."
+    tests:
+      - args: [[[1, 0], [0, 1]], [[1, 2], [3, 4], [5, 6]]]
+        expected: [[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]
+        explain: "Query (1, 0) picks the first coordinate of each document, query (0, 1) the second."
+      - args: [[[1, 1, 1]], [[1, 2, 3]]]
+        expected: [[6.0]]
+      - args: [[[2, -1]], [[1, 1], [0, 3], [-2, 0]]]
+        expected: [[1.0, -3.0, -4.0]]
+        hidden: true
+      - args: [[[0.5, 0.5, 0.0], [1.0, -1.0, 2.0]], [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1]]]
+        expected: [[0.5, 0.5, 0.0, 1.0], [1.0, -1.0, 2.0, 2.0]]
+        hidden: true
+      - args: [[[1, 2], [3, 4], [5, 6]], [[1, 0]]]
+        expected: [[1.0], [3.0], [5.0]]
+        hidden: true
+
+  - id: la-gram-distances
+    topic: la-matmul
+    title: All Pairwise Distances via the Gram Matrix
+    difficulty: hard
+    mode: function
+    function: pairwise_sq_dists
+    packages: [numpy]
+    statement: |
+      Computing distances between many points with loops is slow. The
+      **Gram matrix** `G = X @ X.T` holds every dot product `G[i, j] = xᵢ·xⱼ`, and
+      expanding the square gives
+
+      `‖xᵢ - xⱼ‖² = ‖xᵢ‖² + ‖xⱼ‖² - 2 xᵢ·xⱼ = G[i, i] + G[j, j] - 2 G[i, j]`
+
+      Write `pairwise_sq_dists(X)` that returns the `n×n` matrix of **squared**
+      Euclidean distances between the rows of `X`, using this identity (no Python
+      loops). Rounding can make a value a tiny bit negative, so clip the result at
+      0 with `np.maximum(D, 0)`.
+    topics:
+      syntax: ["G = X @ X.T", "np.diag(G)", "sq[:, None] + sq[None, :] - 2 * G", "np.maximum(D, 0)"]
+      math: ["‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b", "Gram matrix"]
+      concepts: ["vectorizing pairwise computations", "floating-point round-off"]
+    starter: |
+      import numpy as np
+
+      def pairwise_sq_dists(X):
+          X = np.array(X, dtype=float)
+          G = X @ X.T
+          return G
+    solution: |
+      import numpy as np
+
+      def pairwise_sq_dists(X):
+          X = np.array(X, dtype=float)
+          G = X @ X.T
+          sq = np.diag(G)
+          D = sq[:, None] + sq[None, :] - 2 * G
+          return np.maximum(D, 0)
+    hints:
+      - "The squared length of row i is on the diagonal: np.diag(G)."
+      - "sq[:, None] + sq[None, :] builds the n×n table of ‖xᵢ‖² + ‖xⱼ‖²."
+    tests:
+      - args: [[[0, 0], [3, 4]]]
+        expected: [[0.0, 25.0], [25.0, 0.0]]
+        explain: "The two points are 5 apart, so the squared distance is 25."
+      - args: [[[1, 2, 3]]]
+        expected: [[0.0]]
+      - args: [[[0, 0], [1, 0], [0, 1]]]
+        expected: [[0.0, 1.0, 1.0], [1.0, 0.0, 2.0], [1.0, 2.0, 0.0]]
+        hidden: true
+      - args: [[[1, 1], [1, 1], [-1, -1]]]
+        expected: [[0.0, 0.0, 8.0], [0.0, 0.0, 8.0], [8.0, 8.0, 0.0]]
+        hidden: true
+      - args: [[[0.5], [2.5], [-1.5], [0.5]]]
+        expected: [[0.0, 4.0, 4.0, 0.0], [4.0, 0.0, 16.0, 4.0], [4.0, 16.0, 0.0, 4.0], [0.0, 4.0, 4.0, 0.0]]
+        hidden: true
+
+  - id: la-triangle-area
+    topic: la-systems
+    title: Triangle Area from a Determinant
+    difficulty: easy
+    mode: function
+    function: triangle_area
+    packages: [numpy]
+    statement: |
+      For a 2×2 matrix `[[a, b], [c, d]]`, the determinant `a·d - b·c` is the
+      (signed) area of the parallelogram spanned by its rows. A triangle is half a
+      parallelogram, so the triangle with corners `p`, `q`, `r` has area
+
+      `|det([q - p, r - p])| / 2`
+
+      Write `triangle_area(p, q, r)` that returns this area as a float. Each
+      point is `[x, y]`. Use `np.linalg.det`. An area of 0 means the three points
+      lie on one line.
+    topics:
+      syntax: ["np.array([q - p, r - p])", "np.linalg.det", "abs()"]
+      math: ["det [[a, b], [c, d]] = ad - bc", "determinant = signed area"]
+    starter: |
+      import numpy as np
+
+      def triangle_area(p, q, r):
+          p, q, r = np.array(p, dtype=float), np.array(q, dtype=float), np.array(r, dtype=float)
+          return float(np.linalg.det(np.array([q - p, r - p])))
+    solution: |
+      import numpy as np
+
+      def triangle_area(p, q, r):
+          p, q, r = np.array(p, dtype=float), np.array(q, dtype=float), np.array(r, dtype=float)
+          return abs(float(np.linalg.det(np.array([q - p, r - p])))) / 2
+    hints:
+      - "Build the 2×2 matrix whose rows are the edge vectors q - p and r - p."
+      - "The determinant can be negative (it depends on orientation): take abs, then halve."
+    tests:
+      - args: [[0, 0], [4, 0], [0, 3]]
+        expected: 6.0
+        explain: "A right triangle with legs 4 and 3: area 6."
+      - args: [[0, 0], [1, 1], [2, 2]]
+        expected: 0.0
+        explain: "Collinear points enclose no area."
+      - args: [[1, 1], [1, 5], [4, 1]]
+        expected: 6.0
+        hidden: true
+      - args: [[-2, -1], [3, 2], [0, 4]]
+        expected: 9.5
+        hidden: true
+      - args: [[0, 0], [0, 3], [4, 0]]
+        expected: 6.0
+        hidden: true
+        explain: "Clockwise order gives a negative determinant; the area is still 6."
+
+  - id: la-inverse-or-none
+    topic: la-systems
+    title: Invert a Matrix Safely
+    difficulty: medium
+    mode: function
+    function: inverse_or_none
+    packages: [numpy]
+    statement: |
+      A square matrix `M` has an inverse `M⁻¹` (with `M @ M⁻¹ = I`) exactly when its
+      determinant is not zero. With floats, "zero" means "tiny", so use a tolerance.
+
+      Write `inverse_or_none(M)` that returns `np.linalg.inv(M)` when
+      `|det(M)| > 1e-10`, and `None` otherwise (calling `inv` on a singular matrix
+      raises an error or returns garbage).
+    topics:
+      syntax: ["np.linalg.det", "np.linalg.inv", "return None"]
+      math: ["det(M) = 0 ⇔ M is singular", "M M⁻¹ = I"]
+      concepts: ["floating-point tolerance instead of == 0"]
+    starter: |
+      import numpy as np
+
+      def inverse_or_none(M):
+          M = np.array(M, dtype=float)
+          return np.linalg.inv(M)
+    solution: |
+      import numpy as np
+
+      def inverse_or_none(M):
+          M = np.array(M, dtype=float)
+          if abs(np.linalg.det(M)) <= 1e-10:
+              return None
+          return np.linalg.inv(M)
+    hints:
+      - "Check the determinant before inverting."
+      - "Rows that are multiples of each other make the determinant 0."
+    tests:
+      - args: [[[2, 0], [0, 4]]]
+        expected: [[0.5, 0.0], [0.0, 0.25]]
+        explain: "A diagonal matrix inverts entry by entry."
+      - args: [[[1, 2], [2, 4]]]
+        expected: null
+        explain: "The second row is twice the first: det = 4 - 4 = 0."
+      - args: [[[4, 7], [2, 6]]]
+        expected: [[0.6, -0.7], [-0.2, 0.4]]
+        hidden: true
+      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]]
+        expected: null
+        hidden: true
+      - args: [[[1, 0, 0], [0, 2, 0], [1, 0, 1]]]
+        expected: [[1.0, 0.0, 0.0], [0.0, 0.5, 0.0], [-1.0, 0.0, 1.0]]
+        hidden: true
+      - args: [[[5]]]
+        expected: [[0.2]]
+        hidden: true
+
+  - id: la-solve-system
+    topic: la-systems
+    title: Solve a Linear System
+    difficulty: medium
+    mode: function
+    function: solve_system
+    packages: [numpy]
+    statement: |
+      A system of linear equations such as
+
+      ```
+      2x +  y = 5
+       x + 3y = 10
+      ```
+
+      can be written as one matrix equation `A x = b`, with
+      `A = [[2, 1], [1, 3]]` and `b = [5, 10]`. If `A` is square and
+      invertible, there is exactly one solution `x = A⁻¹ b`.
+
+      Write `solve_system(A, b)` that returns the solution vector `x` as an
+      array. Use `np.linalg.solve` (it is faster and more accurate than
+      computing the inverse yourself). Every test has exactly one solution.
+    topics:
+      syntax: ["np.linalg.solve(A, b)", "np.linalg.inv (and why to avoid it)", "np.eye(n)"]
+      math: ["systems of linear equations", "matrix inverse", "identity matrix I: A⁻¹A = I"]
+      concepts: ["writing equations as A x = b"]
+    starter: |
+      import numpy as np
+
+      def solve_system(A, b):
+          pass
+    solution: |
+      import numpy as np
+
+      def solve_system(A, b):
+          return np.linalg.solve(np.array(A, dtype=float), np.array(b, dtype=float))
+    hints:
+      - "Convert A and b to float arrays first."
+      - "np.linalg.solve(A, b) returns x directly."
+    tests:
+      - args: [[[2, 1], [1, 3]], [5, 10]]
+        expected: [1.0, 3.0]
+        explain: "2·1 + 3 = 5 and 1 + 3·3 = 10."
+      - args: [[[1, 0], [0, 1]], [7, -2]]
+        expected: [7.0, -2.0]
+        explain: "The identity matrix leaves x unchanged, so x = b."
+      - args: [[[1, 1, 1], [0, 2, 5], [2, 5, -1]], [6, -4, 27]]
+        expected: [5.0, 3.0, -2.0]
+        hidden: true
+      - args: [[[4]], [2]]
+        expected: [0.5]
+        hidden: true
+      - args: [[[3, 2], [1, -1]], [0, 5]]
+        expected: [2.0, -3.0]
+        hidden: true
+
+  - id: la-vector-projection
+    topic: la-projections
+    title: Project One Vector onto Another
+    difficulty: medium
+    mode: function
+    function: project
+    packages: [numpy]
+    statement: |
+      The **projection** of `a` onto `b` is the "shadow" `a` casts on the line
+      through `b`:
+
+      `proj_b(a) = (a · b / b · b) · b`
+
+      What is left over, `a - proj_b(a)`, is perpendicular (orthogonal) to `b`.
+      This split is used in least squares, in Gram-Schmidt and to remove an
+      unwanted direction (like a bias direction) from embeddings.
+
+      Write `project(a, b)` that returns `[projection, residual]`, two float
+      arrays (or lists), where `residual = a - projection`. `b` is never the
+      zero vector.
+    topics:
+      syntax: ["np.dot", "scalar * array", "returning a list of arrays"]
+      math: ["orthogonal projection formula", "orthogonal ⇔ dot product is 0"]
+      concepts: ["decomposing a vector into parallel + perpendicular parts"]
+    starter: |
+      import numpy as np
+
+      def project(a, b):
+          a = np.array(a, dtype=float)
+          b = np.array(b, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def project(a, b):
+          a = np.array(a, dtype=float)
+          b = np.array(b, dtype=float)
+          projection = (np.dot(a, b) / np.dot(b, b)) * b
+          return [projection, a - projection]
+    hints:
+      - "The scale factor is a single number: np.dot(a, b) / np.dot(b, b)."
+      - "Multiply b by that number to get the projection, then subtract it from a."
+    tests:
+      - args: [[3, 4], [1, 0]]
+        expected: [[3.0, 0.0], [0.0, 4.0]]
+        explain: "Projecting onto the x-axis keeps the x part; the residual is the y part."
+      - args: [[2, 2], [2, 2]]
+        expected: [[2.0, 2.0], [0.0, 0.0]]
+      - args: [[1, 2, 3], [0, 0, 5]]
+        expected: [[0.0, 0.0, 3.0], [1.0, 2.0, 0.0]]
+        hidden: true
+      - args: [[1, 0], [1, 1]]
+        expected: [[0.5, 0.5], [0.5, -0.5]]
+        hidden: true
+      - args: [[0, 3], [2, 0]]
+        expected: [[0.0, 0.0], [0.0, 3.0]]
+        hidden: true
+      - args: [[4, -2, 1], [1, 2, 2]]
+        expected: [[0.222222, 0.444444, 0.444444], [3.777778, -2.444444, 0.555556]]
+        hidden: true
+
+  - id: la-projection-matrix
+    topic: la-projections
+    title: The Projection Matrix
+    difficulty: medium
+    mode: function
+    function: project_points
+    packages: [numpy]
+    statement: |
+      Projecting onto the line through a non-zero vector `u` is a linear map, so it
+      has a matrix:
+
+      `P = u uᵀ / (uᵀ u)`
+
+      (`np.outer(u, u)` builds `u uᵀ`). Applying it to a point `x` gives `P @ x`,
+      the closest point to `x` on the line.
+
+      Write `project_points(u, points)` returning `[P, projected]`, where
+      `projected` holds `P @ x` for every row `x` of `points` (one row each). With
+      rows as points, all of them at once is `points @ P.T`.
+    topics:
+      syntax: ["np.outer(u, u)", "u @ u", "points @ P.T"]
+      math: ["P = u uᵀ / uᵀu", "P is symmetric and P @ P = P"]
+      concepts: ["projection is a linear map", "applying a matrix to many row vectors at once"]
+    starter: |
+      import numpy as np
+
+      def project_points(u, points):
+          u = np.array(u, dtype=float)
+          X = np.array(points, dtype=float)
+          P = np.outer(u, u)
+          return [P, X @ P.T]
+    solution: |
+      import numpy as np
+
+      def project_points(u, points):
+          u = np.array(u, dtype=float)
+          X = np.array(points, dtype=float)
+          P = np.outer(u, u) / (u @ u)
+          return [P, X @ P.T]
+    hints:
+      - "Do not forget to divide by uᵀu = u @ u, otherwise the length of u leaks in."
+      - "Each row x becomes P @ x; for a matrix of rows that is X @ P.T."
+    tests:
+      - args: [[1, 0], [[3, 4], [-2, 5]]]
+        expected: [[[1.0, 0.0], [0.0, 0.0]], [[3.0, 0.0], [-2.0, 0.0]]]
+        explain: "Projecting onto the x-axis keeps x and zeroes y."
+      - args: [[1, 1], [[2, 0]]]
+        expected: [[[0.5, 0.5], [0.5, 0.5]], [[1.0, 1.0]]]
+      - args: [[0, 2], [[7, -3], [0, 0]]]
+        expected: [[[0.0, 0.0], [0.0, 1.0]], [[0.0, -3.0], [0.0, 0.0]]]
+        hidden: true
+        explain: "The length of u does not matter, only its direction."
+      - args: [[1, 2, 2], [[9, 0, 0], [1, 2, 2]]]
+        expected: [[[0.111111111111, 0.222222222222, 0.222222222222], [0.222222222222, 0.444444444444, 0.444444444444], [0.222222222222, 0.444444444444, 0.444444444444]], [[1.0, 2.0, 2.0], [1.0, 2.0, 2.0]]]
+        hidden: true
+
+  - id: la-gram-schmidt
+    topic: la-projections
+    title: Gram-Schmidt Orthonormalization
+    difficulty: hard
+    mode: function
+    function: gram_schmidt
+    packages: [numpy]
+    statement: |
+      **Gram-Schmidt** turns vectors into an **orthonormal** set (unit length,
+      mutually perpendicular) spanning the same space. Go through the vectors in
+      order; for each `v`:
+
+      1. subtract its projection onto every unit vector `e` already in the basis:
+         `v ← v - (v·e) e`,
+      2. if what is left has length `<= 1e-10`, `v` was dependent on earlier
+         vectors: skip it,
+      3. otherwise divide by its length and add it to the basis.
+
+      Write `gram_schmidt(vectors)` that returns the basis as a list of rows (an
+      empty list if every vector is zero).
+    topics:
+      syntax: ["for e in basis: v = v - (v @ e) * e", "np.linalg.norm", "np.array(list_of_rows)"]
+      math: ["projection onto a unit vector (v·e)e", "orthonormal basis", "linear dependence"]
+      concepts: ["Gram-Schmidt process", "QR decomposition", "dropping dependent vectors"]
+    starter: |
+      import numpy as np
+
+      def gram_schmidt(vectors):
+          basis = []
+          for v in np.array(vectors, dtype=float):
+              basis.append(v / np.linalg.norm(v))
+          return basis
+    solution: |
+      import numpy as np
+
+      def gram_schmidt(vectors):
+          basis = []
+          for v in np.array(vectors, dtype=float):
+              w = v.copy()
+              for e in basis:
+                  w = w - (w @ e) * e
+              length = np.linalg.norm(w)
+              if length > 1e-10:
+                  basis.append(w / length)
+          return [e.tolist() for e in basis]
+    hints:
+      - "Keep a list basis of unit vectors; start with an empty list."
+      - "Subtract (w @ e) * e for every e already in the basis, then check the remaining length."
+      - "Normalizing the very first vector is just v / ‖v‖ (if it is non-zero)."
+    tests:
+      - args: [[[3, 0], [1, 2]]]
+        expected: [[1.0, 0.0], [0.0, 1.0]]
+        explain: "(3, 0) becomes (1, 0). (1, 2) minus its projection (1, 0) leaves (0, 2), which normalizes to (0, 1)."
+      - args: [[[1, 1], [2, 2]]]
+        expected: [[0.707106781187, 0.707106781187]]
+        explain: "(2, 2) points the same way as (1, 1): nothing is left after projecting, so it is skipped."
+      - args: [[[1, 1, 0], [1, 0, 1], [0, 1, 1]]]
+        expected: [[0.707106781187, 0.707106781187, 0.0], [0.408248290464, -0.408248290464, 0.816496580928], [-0.57735026919, 0.57735026919, 0.57735026919]]
+        hidden: true
+      - args: [[[0, 0], [0, 5]]]
+        expected: [[0.0, 1.0]]
+        hidden: true
+      - args: [[[1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 2]]]
+        expected: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+        hidden: true

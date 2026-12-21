@@ -1,0 +1,930 @@
+id: pandas
+title: Pandas for Data Wrangling
+summary: |
+  Most AI work starts with cleaning a table. Pandas gives you the DataFrame:
+  a table with named columns that you can filter, sort, group, join and
+  reshape in one line each. Every question here hands you plain Python
+  records (a list of dicts) and expects plain Python back - use pandas in
+  between.
+topics:
+  syntax: ["import pandas as pd", "pd.DataFrame(list_of_dicts)", "df[\"col\"] and df[[\"a\", \"b\"]]", "df[df[\"col\"] > x]", "df.sort_values(by=..., ascending=...)", "df.groupby(...).agg(...)", "df.dropna / df.fillna", "pd.merge(left, right, on=..., how=...)", "df.pivot_table", ".tolist() / .to_dict()"]
+  math: ["sum, mean, count aggregations"]
+  concepts: ["a DataFrame is a table of columns (Series)", "missing values (NaN / None)", "split-apply-combine", "left vs inner joins", "long vs wide table formats"]
+
+lessons:
+  - id: pd-build-select
+    title: "Building a DataFrame and selecting data"
+    learn: |
+      `pd.DataFrame(records)` turns a list of dicts into a table: each dict is a row
+      and each key a column. `df.shape` is `(rows, columns)`, `df["col"]` is one
+      column (a **Series**) and `df[["a", "b"]]` is a smaller table. Arithmetic on
+      columns is vectorized, so `df["total"] = df["price"] * df["qty"]` adds a column
+      in one line. `df.loc[label, col]` selects by **index label** (use
+      `df.set_index("id")` to make ids the labels) while `df.iloc[i, j]` selects by
+      **position**. Pitfall: `df["a", "b"]` (no inner list) is an error; use
+      `df[["a", "b"]]`.
+    example: |
+      import pandas as pd
+      df = pd.DataFrame([
+          {"id": 7, "item": "pen", "price": 1.5, "qty": 4},
+          {"id": 9, "item": "book", "price": 12.0, "qty": 1},
+      ])
+      print(df.shape, df.columns.tolist())
+      df["total"] = df["price"] * df["qty"]
+      print(df)
+      print(df.set_index("id").loc[9, "item"], df.iloc[0, 1])
+    syntax: ["pd.DataFrame(list_of_dicts)", "df.shape / df.columns", "df[\"col\"] / df[[\"a\", \"b\"]]", "df[\"new\"] = expression", "df.set_index(\"id\")", "df.loc[labels, col] / df.iloc[i, j]", ".tolist() / .to_dict(\"records\")"]
+    concepts: ["a DataFrame is a table of named columns (Series)", "label-based vs position-based selection", "vectorized column arithmetic"]
+  - id: pd-filtering
+    title: "Filtering and sorting rows"
+    learn: |
+      A condition on a column gives a boolean Series, and `df[condition]` keeps the
+      rows where it is `True`. Combine conditions with `&` and `|` (each wrapped in
+      parentheses), test membership with `df["city"].isin([...])`, and search text
+      with `df["title"].str.contains(word, case=False)`. `df.sort_values(by=[...],
+      ascending=[...])` sorts by several columns at once. Pitfall: Python's `and`
+      / `or` do not work on Series; use `&` / `|`.
+    example: |
+      import pandas as pd
+      df = pd.DataFrame({"name": ["Ana", "Ben", "Cy"], "city": ["Oslo", "Rome", "Oslo"], "age": [31, 25, 19]})
+      print(df[(df["city"] == "Oslo") & (df["age"] > 20)])
+      print(df[df["city"].isin(["Rome", "Paris"])])
+      print(df.sort_values(by=["city", "age"], ascending=[True, False]))
+    syntax: ["df[df[\"col\"] > x]", "(cond1) & (cond2), |, ~", "df[\"col\"].isin(list)", "df[\"col\"].str.contains(s, case=False, regex=False)", "df.sort_values(by=[...], ascending=[...])"]
+    concepts: ["boolean row filtering", "sorting by several keys", "stable ordering of ties"]
+  - id: pd-groupby
+    title: "Grouping and aggregating"
+    learn: |
+      **Split-apply-combine**: `df.groupby("region")` splits the rows into groups,
+      an aggregation such as `.sum()`, `.mean()` or `.agg(total=("amount", "sum"))`
+      runs on each group, and the results are combined into a new table with one
+      row per group. `value_counts()` is a shortcut for counting categories. When
+      you need the group result **on every original row** (for example each sale's
+      share of its region's total), use `.transform("sum")`, which keeps the
+      original shape. Pitfall: `agg` shrinks the table to one row per group,
+      `transform` does not.
+    example: |
+      import pandas as pd
+      df = pd.DataFrame({"team": ["a", "a", "b"], "pts": [10, 30, 5]})
+      print(df.groupby("team")["pts"].sum())
+      print(df["team"].value_counts())
+      df["team_total"] = df.groupby("team")["pts"].transform("sum")
+      print(df)
+    syntax: ["df.groupby(col)[col2].sum()", "df.groupby(col).agg(name=(col, func))", "df[col].value_counts()", "groupby(...).transform(\"sum\")", ".to_dict(orient=\"index\")"]
+    math: ["sum, mean, count", "share = value / group total"]
+    concepts: ["split-apply-combine", "aggregate vs transform"]
+  - id: pd-missing
+    title: "Cleaning missing and duplicate data"
+    learn: |
+      Pandas marks missing values as `NaN` (or `None`). `df.isna()` shows where
+      they are and `df.isna().sum()` counts them per column. Then decide: drop the
+      rows (`df.dropna(subset=[...])`), fill with a constant or statistic
+      (`df["col"].fillna(value)`), or carry the last known value forward in time
+      series (`.ffill()`). `df.drop_duplicates()` removes repeated rows. Pitfall:
+      the order of cleaning steps matters; sort a time series *before* filling
+      forward.
+    example: |
+      import pandas as pd
+      df = pd.DataFrame({"t": [3, 1, 2, 2], "v": [None, 5.0, None, None]})
+      print(df.isna().sum().to_dict())
+      df = df.drop_duplicates().sort_values("t")
+      df["v"] = df["v"].ffill()
+      print(df)
+    syntax: ["df.isna().sum()", "df.dropna(subset=[...])", "df[\"col\"].fillna(value)", "series.ffill()", "df.drop_duplicates(subset=...)"]
+    concepts: ["missing values (NaN / None)", "imputation", "duplicates", "order of cleaning steps"]
+  - id: pd-combine
+    title: "Combining tables: concat, merge and pivot"
+    learn: |
+      `pd.concat([df1, df2])` stacks tables with the same columns on top of each
+      other. `pd.merge(left, right, on="key", how=...)` joins tables side by side
+      like SQL: `how="inner"` keeps only matching keys, `how="left"` keeps every
+      left row and fills missing matches with `NaN`. `df.pivot_table(index=...,
+      columns=..., values=..., aggfunc="sum")` reshapes long data (one row per
+      event) into a wide grid. Pitfall: after `concat` the index has repeated
+      labels; call `reset_index(drop=True)` if you need clean positions.
+    example: |
+      import pandas as pd
+      a = pd.DataFrame({"id": [1, 2], "name": ["Ana", "Ben"]})
+      b = pd.DataFrame({"id": [2, 3], "name": ["Ben", "Cy"]})
+      both = pd.concat([a, b]).drop_duplicates("id").reset_index(drop=True)
+      print(both)
+      orders = pd.DataFrame({"id": [1, 1, 3], "amount": [5, 7, 2]})
+      print(pd.merge(both, orders, on="id", how="left"))
+    syntax: ["pd.concat([df1, df2])", "reset_index(drop=True)", "pd.merge(left, right, on=..., how=...)", "df.pivot_table(index=, columns=, values=, aggfunc=, fill_value=)"]
+    concepts: ["stacking vs joining", "inner vs left joins", "long vs wide formats"]
+
+questions:
+  - id: pd-table-overview
+    topic: pd-build-select
+    title: First Look at a Table
+    difficulty: beginner
+    mode: function
+    function: overview
+    packages: [numpy, pandas]
+    statement: |
+      The first thing to do with any dataset is look at its size and columns.
+
+      `records` is a non-empty list of dicts that all have the same keys, one of
+      which is `"price"`. Write `overview(records)` that builds a DataFrame and
+      returns `[n_rows, columns, mean_price]`:
+
+      * `n_rows` - the number of rows,
+      * `columns` - the column names as a list, in their original order,
+      * `mean_price` - the mean of the `"price"` column as a float.
+    topics:
+      syntax: ["pd.DataFrame(records)", "df.shape[0] or len(df)", "df.columns.tolist()", "df[\"price\"].mean()"]
+    starter: |
+      import pandas as pd
+
+      def overview(records):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def overview(records):
+          df = pd.DataFrame(records)
+          return [len(df), df.columns.tolist(), float(df["price"].mean())]
+    hints:
+      - "df.shape is (rows, columns); len(df) is the number of rows."
+      - "df.columns is an Index; .tolist() turns it into a list."
+    tests:
+      - args: [[{"item": "pen", "price": 2}, {"item": "pad", "price": 4}]]
+        expected: [2, ["item", "price"], 3.0]
+      - args: [[{"price": 9.5, "qty": 1, "shop": "A"}]]
+        expected: [1, ["price", "qty", "shop"], 9.5]
+      - args: [[{"name": "x", "price": 1}, {"name": "y", "price": 2}, {"name": "z", "price": 6}]]
+        expected: [3, ["name", "price"], 3.0]
+        hidden: true
+      - args: [[{"price": -1, "id": 1}, {"price": 1, "id": 2}, {"price": 0.5, "id": 3}, {"price": 3.5, "id": 4}]]
+        expected: [4, ["price", "id"], 1.0]
+        hidden: true
+
+  - id: pd-new-column
+    topic: pd-build-select
+    title: Add a Computed Column
+    difficulty: easy
+    mode: function
+    function: add_totals
+    packages: [numpy, pandas]
+    statement: |
+      Column arithmetic is vectorized: `df["a"] * df["b"]` multiplies row by row.
+
+      `records` is a list of order lines `{"item": str, "price": number, "qty": int}`.
+      Write `add_totals(records, tax_rate)` that adds two columns:
+
+      * `"total"` - `price * qty`,
+      * `"with_tax"` - `total * (1 + tax_rate)`,
+
+      and returns the table as a list of dicts with `df.to_dict("records")`.
+      `records` is non-empty.
+    topics:
+      syntax: ["df[\"total\"] = df[\"price\"] * df[\"qty\"]", "df.to_dict(\"records\")"]
+      concepts: ["vectorized column arithmetic", "a new column can use another new column"]
+    starter: |
+      import pandas as pd
+
+      def add_totals(records, tax_rate):
+          df = pd.DataFrame(records)
+          return df.to_dict("records")
+    solution: |
+      import pandas as pd
+
+      def add_totals(records, tax_rate):
+          df = pd.DataFrame(records)
+          df["total"] = df["price"] * df["qty"]
+          df["with_tax"] = df["total"] * (1 + tax_rate)
+          return df.to_dict("records")
+    hints:
+      - "Assigning to df[\"total\"] creates the column."
+      - "Compute total first; with_tax is built from it."
+    tests:
+      - args: [[{"item": "pen", "price": 2.0, "qty": 3}], 0.1]
+        expected: [{"item": "pen", "price": 2.0, "qty": 3, "total": 6.0, "with_tax": 6.6}]
+      - args: [[{"item": "a", "price": 10, "qty": 1}, {"item": "b", "price": 0.5, "qty": 4}], 0]
+        expected: [{"item": "a", "price": 10.0, "qty": 1, "total": 10.0, "with_tax": 10.0}, {"item": "b", "price": 0.5, "qty": 4, "total": 2.0, "with_tax": 2.0}]
+      - args: [[{"item": "x", "price": 5, "qty": 0}, {"item": "y", "price": 1.25, "qty": 8}], 0.2]
+        expected: [{"item": "x", "price": 5.0, "qty": 0, "total": 0.0, "with_tax": 0.0}, {"item": "y", "price": 1.25, "qty": 8, "total": 10.0, "with_tax": 12.0}]
+        hidden: true
+      - args: [[{"item": "z", "price": 100, "qty": 2}], 0.075]
+        expected: [{"item": "z", "price": 100, "qty": 2, "total": 200, "with_tax": 215.0}]
+        hidden: true
+
+  - id: pd-loc-lookup
+    topic: pd-build-select
+    title: Look Up Rows by Id with loc
+    difficulty: easy
+    mode: function
+    function: lookup
+    packages: [numpy, pandas]
+    statement: |
+      `df.set_index("id")` makes the `id` column the row **labels**. Then
+      `df.loc[label, "col"]` reads by label, and `df.loc[[l1, l2], "col"]` reads
+      several rows in the order you ask for them. (Compare `df.iloc[i]`, which uses
+      the row *position*.)
+
+      `records` is a list of `{"id": int, "name": str, "age": int}` with unique ids.
+      Write `lookup(records, ids, column)` returning the values of `column` for the
+      given `ids`, in the order of `ids`, as a list. Every id exists.
+    topics:
+      syntax: ["df.set_index(\"id\")", "df.loc[ids, column]", ".tolist()"]
+      concepts: ["labels vs positions (loc vs iloc)"]
+    starter: |
+      import pandas as pd
+
+      def lookup(records, ids, column):
+          df = pd.DataFrame(records)
+          return df.iloc[ids][column].tolist()
+    solution: |
+      import pandas as pd
+
+      def lookup(records, ids, column):
+          df = pd.DataFrame(records).set_index("id")
+          return df.loc[ids, column].tolist()
+    hints:
+      - "iloc uses positions 0, 1, 2...; the ids are labels, not positions."
+      - "After set_index(\"id\"), df.loc[ids, column] returns a Series in the order of ids."
+    tests:
+      - args: [[{"id": 10, "name": "Ana", "age": 30}, {"id": 20, "name": "Ben", "age": 25}], [20, 10], "name"]
+        expected: ["Ben", "Ana"]
+      - args: [[{"id": 3, "name": "Cy", "age": 41}, {"id": 1, "name": "Dee", "age": 19}, {"id": 2, "name": "Eli", "age": 33}], [1], "age"]
+        expected: [19]
+        explain: "Id 1 is the second row: loc finds it by label, not position."
+      - args: [[{"id": 0, "name": "A", "age": 1}, {"id": 1, "name": "B", "age": 2}, {"id": 2, "name": "C", "age": 3}], [2, 0, 2], "name"]
+        expected: ["C", "A", "C"]
+        hidden: true
+      - args: [[{"id": 5, "name": "Q", "age": 50}, {"id": 4, "name": "R", "age": 40}], [4, 5], "age"]
+        expected: [40, 50]
+        hidden: true
+
+  - id: pd-filter-sort
+    topic: pd-filtering
+    title: Filter and Sort a Table
+    difficulty: easy
+    mode: function
+    function: top_students
+    packages: [numpy, pandas]
+    statement: |
+      `pd.DataFrame(records)` turns a list of dicts into a table, one row per
+      dict. A boolean condition selects rows (`df[df["score"] >= 50]`), and
+      `df.sort_values(by=[...], ascending=[...])` sorts by one or more columns.
+
+      `records` is a list of `{"name": str, "score": number}`. Write
+      `top_students(records, min_score)` that returns the **names** of the
+      students whose score is at least `min_score`, ordered by score from
+      highest to lowest; students with equal scores are ordered by name
+      (A to Z). Return a plain list (an empty list if nobody qualifies).
+      `records` is never empty.
+    topics:
+      syntax: ["pd.DataFrame(records)", "df[df[\"score\"] >= x]", "df.sort_values(by=[\"a\", \"b\"], ascending=[False, True])", "df[\"name\"].tolist()"]
+      concepts: ["boolean row filtering", "sorting by several keys"]
+    starter: |
+      import pandas as pd
+
+      def top_students(records, min_score):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def top_students(records, min_score):
+          df = pd.DataFrame(records)
+          passed = df[df["score"] >= min_score]
+          passed = passed.sort_values(by=["score", "name"], ascending=[False, True])
+          return passed["name"].tolist()
+    hints:
+      - "Filter first: df[df[\"score\"] >= min_score]."
+      - "sort_values accepts a list of columns and a matching list for ascending."
+    tests:
+      - args: [[{"name": "Ana", "score": 72}, {"name": "Ben", "score": 91}, {"name": "Cy", "score": 45}, {"name": "Dee", "score": 72}], 70]
+        expected: ["Ben", "Ana", "Dee"]
+        explain: "Cy is below 70. Ana and Dee tie on 72, so they are ordered by name."
+      - args: [[{"name": "Zed", "score": 10}], 50]
+        expected: []
+      - args: [[{"name": "Mo", "score": 50}, {"name": "Al", "score": 50}, {"name": "Kim", "score": 99.5}], 50]
+        expected: ["Kim", "Al", "Mo"]
+        hidden: true
+      - args: [[{"name": "B", "score": 1}, {"name": "A", "score": 2}, {"name": "C", "score": 3}], 0]
+        expected: ["C", "A", "B"]
+        hidden: true
+      - args: [[{"name": "Ivy", "score": 80}, {"name": "Eve", "score": 80}, {"name": "Ada", "score": 80}], 80]
+        expected: ["Ada", "Eve", "Ivy"]
+        hidden: true
+
+  - id: pd-isin-filter
+    topic: pd-filtering
+    title: Filter by a List of Values
+    difficulty: easy
+    mode: function
+    function: people_in
+    packages: [numpy, pandas]
+    statement: |
+      `df["city"].isin(["Oslo", "Rome"])` is `True` for rows whose city is in the
+      list. Combine it with another condition using `&`.
+
+      `records` is a non-empty list of `{"name": str, "city": str, "age": int}`.
+      Write `people_in(records, cities, min_age)` that returns the names of people
+      who live in one of `cities` **and** are at least `min_age`, in their original
+      order (an empty list if nobody matches).
+    topics:
+      syntax: ["df[\"city\"].isin(cities)", "(cond1) & (cond2)", "df.loc[mask, \"name\"]"]
+      concepts: ["membership tests on a column"]
+    starter: |
+      import pandas as pd
+
+      def people_in(records, cities, min_age):
+          df = pd.DataFrame(records)
+          return df[df["age"] >= min_age]["name"].tolist()
+    solution: |
+      import pandas as pd
+
+      def people_in(records, cities, min_age):
+          df = pd.DataFrame(records)
+          mask = df["city"].isin(cities) & (df["age"] >= min_age)
+          return df.loc[mask, "name"].tolist()
+    hints:
+      - "Build two boolean Series and combine them with &."
+      - "Wrap the comparison in parentheses: (df[\"age\"] >= min_age)."
+    tests:
+      - args: [[{"name": "Ana", "city": "Oslo", "age": 31}, {"name": "Ben", "city": "Rome", "age": 17}, {"name": "Cy", "city": "Lima", "age": 40}], ["Oslo", "Rome"], 18]
+        expected: ["Ana"]
+      - args: [[{"name": "Dee", "city": "Pune", "age": 22}], ["Oslo"], 0]
+        expected: []
+      - args: [[{"name": "Eve", "city": "Rome", "age": 18}, {"name": "Fay", "city": "Rome", "age": 50}, {"name": "Gus", "city": "Oslo", "age": 18}], ["Rome", "Oslo"], 18]
+        expected: ["Eve", "Fay", "Gus"]
+        hidden: true
+      - args: [[{"name": "Hal", "city": "Lima", "age": 30}, {"name": "Ivy", "city": "Pune", "age": 29}], ["Pune", "Lima", "Rome"], 30]
+        expected: ["Hal"]
+        hidden: true
+      - args: [[{"name": "Jo", "city": "Oslo", "age": 70}], [], 0]
+        expected: []
+        hidden: true
+
+  - id: pd-text-search
+    topic: pd-filtering
+    title: Search a Text Column
+    difficulty: medium
+    mode: function
+    function: search_titles
+    packages: [numpy, pandas]
+    statement: |
+      The `.str` accessor applies string methods to a whole column:
+      `df["title"].str.contains("ai", case=False, regex=False)` is `True` where the
+      title contains "ai" in any letter case.
+
+      `records` is a non-empty list of `{"title": str, "year": int}`. Write
+      `search_titles(records, word)` returning the titles that contain `word`
+      (ignoring case), sorted by `year` from newest to oldest, and by title (A to
+      Z, as Python compares strings) when years are equal.
+    topics:
+      syntax: ["df[\"title\"].str.contains(word, case=False, regex=False)", "df.sort_values(by=[\"year\", \"title\"], ascending=[False, True])"]
+      concepts: ["vectorized string methods", "regex=False to match text literally"]
+    starter: |
+      import pandas as pd
+
+      def search_titles(records, word):
+          df = pd.DataFrame(records)
+          hits = df[df["title"].str.contains(word)]
+          return hits["title"].tolist()
+    solution: |
+      import pandas as pd
+
+      def search_titles(records, word):
+          df = pd.DataFrame(records)
+          hits = df[df["title"].str.contains(word, case=False, regex=False)]
+          hits = hits.sort_values(by=["year", "title"], ascending=[False, True])
+          return hits["title"].tolist()
+    hints:
+      - "Pass case=False so 'AI' matches 'ai'."
+      - "Words like 'c++' contain regex symbols: regex=False treats them literally."
+      - "Sort by two columns with two ascending flags."
+    tests:
+      - args: [[{"title": "Intro to AI", "year": 2019}, {"title": "Cooking", "year": 2021}, {"title": "Applied AI", "year": 2023}], "ai"]
+        expected: ["Applied AI", "Intro to AI"]
+      - args: [[{"title": "Python Basics", "year": 2020}], "java"]
+        expected: []
+      - args: [[{"title": "Learn C++ Fast", "year": 2010}, {"title": "C++ Primer", "year": 2010}, {"title": "C Programming", "year": 1988}], "c++"]
+        expected: ["C++ Primer", "Learn C++ Fast"]
+        hidden: true
+        explain: "The + signs must be matched literally."
+      - args: [[{"title": "deep LEARNING", "year": 2016}, {"title": "Machine Learning", "year": 2016}, {"title": "Learning Python", "year": 2013}], "Learning"]
+        expected: ["Machine Learning", "deep LEARNING", "Learning Python"]
+        hidden: true
+      - args: [[{"title": "Data", "year": 2000}, {"title": "Big Data", "year": 2015}], "DATA"]
+        expected: ["Big Data", "Data"]
+        hidden: true
+
+  - id: pd-value-counts
+    topic: pd-groupby
+    title: Most Common Categories
+    difficulty: easy
+    mode: function
+    function: top_categories
+    packages: [numpy, pandas]
+    statement: |
+      `df["col"].value_counts()` counts how often each distinct value appears
+      - the quickest way to see if a dataset's labels are balanced.
+
+      `records` is a list of `{"id": int, "label": str}` (for example, support
+      tickets labelled by topic). Write `top_categories(records, k)` that
+      returns the `k` most frequent labels as a list of `[label, count]` pairs,
+      most frequent first; labels with the same count are ordered A to Z. If
+      there are fewer than `k` distinct labels, return all of them.
+    topics:
+      syntax: ["df[\"label\"].value_counts()", "series.reset_index()", "sort_values with two keys", "df.head(k)", "df.values.tolist()"]
+      concepts: ["class balance", "value_counts does not promise an order between ties - sort yourself"]
+    starter: |
+      import pandas as pd
+
+      def top_categories(records, k):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def top_categories(records, k):
+          df = pd.DataFrame(records)
+          counts = df["label"].value_counts().reset_index()
+          counts.columns = ["label", "count"]
+          counts = counts.sort_values(by=["count", "label"], ascending=[False, True])
+          return counts.head(k).values.tolist()
+    hints:
+      - "value_counts() returns a Series indexed by label. reset_index() turns it into a 2-column DataFrame."
+      - "Sort by count descending and label ascending, then keep the first k rows with head(k)."
+    tests:
+      - args: [[{"id": 1, "label": "billing"}, {"id": 2, "label": "bug"}, {"id": 3, "label": "billing"}, {"id": 4, "label": "login"}, {"id": 5, "label": "bug"}, {"id": 6, "label": "billing"}], 2]
+        expected: [["billing", 3], ["bug", 2]]
+      - args: [[{"id": 1, "label": "x"}], 5]
+        expected: [["x", 1]]
+        explain: "Only one distinct label exists, so only one pair is returned."
+      - args: [[{"id": 1, "label": "b"}, {"id": 2, "label": "c"}, {"id": 3, "label": "a"}], 2]
+        expected: [["a", 1], ["b", 1]]
+        hidden: true
+        explain: "All counts tie, so the labels are ordered A to Z."
+      - args: [[{"id": 1, "label": "spam"}, {"id": 2, "label": "ham"}, {"id": 3, "label": "ham"}, {"id": 4, "label": "spam"}, {"id": 5, "label": "eggs"}], 3]
+        expected: [["ham", 2], ["spam", 2], ["eggs", 1]]
+        hidden: true
+      - args: [[{"id": 1, "label": "q"}, {"id": 2, "label": "q"}, {"id": 3, "label": "p"}], 1]
+        expected: [["q", 2]]
+        hidden: true
+
+  - id: pd-groupby-agg
+    topic: pd-groupby
+    title: Group By and Aggregate
+    difficulty: medium
+    mode: function
+    function: region_summary
+    packages: [numpy, pandas]
+    statement: |
+      **Split-apply-combine**: split rows into groups, apply a summary to each
+      group, combine the results into a new table. In pandas:
+
+      ```python
+      df.groupby("key").agg(total=("amount", "sum"), avg=("amount", "mean"))
+      ```
+
+      Each keyword creates an output column from `(input column, function)`.
+
+      `records` is a list of `{"region": str, "amount": number}` sales. Write
+      `region_summary(records)` that returns a dict mapping each region to a
+      dict `{"orders": count, "total": sum, "average": mean}` of its amounts.
+      `records` is never empty.
+    topics:
+      syntax: ["df.groupby(\"region\")", ".agg(name=(\"col\", \"func\"))", "df.to_dict(orient=\"index\")"]
+      math: ["count, sum, mean"]
+      concepts: ["split-apply-combine", "named aggregations"]
+    starter: |
+      import pandas as pd
+
+      def region_summary(records):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def region_summary(records):
+          df = pd.DataFrame(records)
+          summary = df.groupby("region").agg(
+              orders=("amount", "count"),
+              total=("amount", "sum"),
+              average=("amount", "mean"),
+          )
+          return summary.to_dict(orient="index")
+    hints:
+      - "Use named aggregations: orders=(\"amount\", \"count\"), and the same for sum and mean."
+      - "summary.to_dict(orient=\"index\") gives {region: {column: value}}."
+    tests:
+      - args: [[{"region": "north", "amount": 100}, {"region": "south", "amount": 50}, {"region": "north", "amount": 300}]]
+        expected: {"north": {"orders": 2, "total": 400, "average": 200.0}, "south": {"orders": 1, "total": 50, "average": 50.0}}
+      - args: [[{"region": "eu", "amount": 9.5}]]
+        expected: {"eu": {"orders": 1, "total": 9.5, "average": 9.5}}
+      - args: [[{"region": "a", "amount": 1}, {"region": "b", "amount": 2}, {"region": "a", "amount": 4}, {"region": "b", "amount": 6}, {"region": "a", "amount": 10}]]
+        expected: {"a": {"orders": 3, "total": 15, "average": 5.0}, "b": {"orders": 2, "total": 8, "average": 4.0}}
+        hidden: true
+      - args: [[{"region": "x", "amount": -5}, {"region": "x", "amount": 5}, {"region": "y", "amount": 0}]]
+        expected: {"x": {"orders": 2, "total": 0, "average": 0.0}, "y": {"orders": 1, "total": 0, "average": 0.0}}
+        hidden: true
+      - args: [[{"region": "asia", "amount": 1.25}, {"region": "asia", "amount": 2.5}, {"region": "asia", "amount": 0.25}]]
+        expected: {"asia": {"orders": 3, "total": 4.0, "average": 1.333333}}
+        hidden: true
+
+  - id: pd-group-share
+    topic: pd-groupby
+    title: Each Row's Share of Its Group
+    difficulty: medium
+    mode: function
+    function: team_share
+    packages: [numpy, pandas]
+    statement: |
+      `df.groupby("team")["points"].transform("sum")` returns a Series as long as
+      the original table, where every row holds the total of **its own** group.
+      That makes per-group ratios a one-liner.
+
+      `records` is a non-empty list of `{"player": str, "team": str, "points": number}`.
+      Write `team_share(records)` returning a list of `[player, share]` pairs in
+      the original row order, where `share = points / total points of that
+      player's team`. If a team's total is 0, every share in it is `0.0`.
+    topics:
+      syntax: ["df.groupby(\"team\")[\"points\"].transform(\"sum\")", "Series.where(cond, other)", "df[[\"a\", \"b\"]].values.tolist()"]
+      math: ["share = value / group total"]
+      concepts: ["transform keeps the original shape", "aggregate vs transform"]
+    starter: |
+      import pandas as pd
+
+      def team_share(records):
+          df = pd.DataFrame(records)
+          totals = df.groupby("team")["points"].sum()
+          pass
+    solution: |
+      import pandas as pd
+
+      def team_share(records):
+          df = pd.DataFrame(records)
+          totals = df.groupby("team")["points"].transform("sum")
+          share = (df["points"] / totals).where(totals != 0, 0.0)
+          return [[p, float(s)] for p, s in zip(df["player"], share)]
+    hints:
+      - "groupby(...).sum() gives one row per team; transform(\"sum\") gives one value per original row."
+      - "Divide, then replace the rows whose team total is 0 with 0.0 (Series.where keeps values where the condition is True)."
+    tests:
+      - args: [[{"player": "a", "team": "x", "points": 30}, {"player": "b", "team": "y", "points": 5}, {"player": "c", "team": "x", "points": 10}]]
+        expected: [["a", 0.75], ["b", 1.0], ["c", 0.25]]
+        explain: "Team x scored 40, so a has 30/40 and c has 10/40. b scored all of team y's points."
+      - args: [[{"player": "d", "team": "z", "points": 0}, {"player": "e", "team": "z", "points": 0}]]
+        expected: [["d", 0.0], ["e", 0.0]]
+      - args: [[{"player": "f", "team": "q", "points": 1}, {"player": "g", "team": "q", "points": 1}, {"player": "h", "team": "q", "points": 2}]]
+        expected: [["f", 0.25], ["g", 0.25], ["h", 0.5]]
+        hidden: true
+      - args: [[{"player": "i", "team": "r", "points": 7.5}]]
+        expected: [["i", 1.0]]
+        hidden: true
+
+  - id: pd-missing-report
+    topic: pd-missing
+    title: Missing Value Report
+    difficulty: easy
+    mode: function
+    function: missing_report
+    packages: [numpy, pandas]
+    statement: |
+      Before cleaning, measure. `df.isna()` is a table of `True`/`False` marking
+      missing cells (`None` or `NaN`), and summing it counts the missing values per
+      column.
+
+      Write `missing_report(records)` returning `[counts, worst]`:
+
+      * `counts` - a dict `{column: number of missing values}` for every column,
+      * `worst` - the name of the column with the most missing values (the first
+        such column in column order if several tie).
+
+      `records` is non-empty and all dicts have the same keys.
+    topics:
+      syntax: ["df.isna().sum()", ".to_dict()", "series.idxmax()"]
+      concepts: ["None and NaN both count as missing"]
+    starter: |
+      import pandas as pd
+
+      def missing_report(records):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def missing_report(records):
+          df = pd.DataFrame(records)
+          counts = df.isna().sum()
+          return [{k: int(v) for k, v in counts.items()}, counts.idxmax()]
+    hints:
+      - "df.isna().sum() adds up the True values in each column."
+      - "idxmax() returns the label of the largest value (the first one on ties)."
+    tests:
+      - args: [[{"a": 1, "b": null}, {"a": null, "b": null}, {"a": 3, "b": 4}]]
+        expected: [{"a": 1, "b": 2}, "b"]
+      - args: [[{"x": 1, "y": "u"}, {"x": 2, "y": "v"}]]
+        expected: [{"x": 0, "y": 0}, "x"]
+        explain: "No missing values: every count is 0 and the first column wins the tie."
+      - args: [[{"name": null, "age": 5, "city": null}, {"name": "B", "age": null, "city": null}]]
+        expected: [{"name": 1, "age": 1, "city": 2}, "city"]
+        hidden: true
+      - args: [[{"p": null, "q": null}]]
+        expected: [{"p": 1, "q": 1}, "p"]
+        hidden: true
+
+  - id: pd-missing-values
+    topic: pd-missing
+    title: Handle Missing Values
+    difficulty: medium
+    mode: function
+    function: clean_scores
+    packages: [numpy, pandas]
+    statement: |
+      Real datasets have holes. In pandas a missing value (`None` in your input)
+      becomes `NaN`. Two standard fixes:
+
+      * `df.dropna(subset=["col"])` - drop rows where a **critical** column is
+        missing,
+      * `df["col"].fillna(value)` - **impute** a less critical column, for
+        example with the column mean.
+
+      `records` is a list of `{"id": int, "name": str or None, "score": number or None}`.
+      Write `clean_scores(records)` that:
+
+      1. drops every row whose `name` is missing,
+      2. fills each missing `score` with the mean of the scores that are
+         present **in the remaining rows**,
+      3. returns a list of `[id, name, score]` rows sorted by `id`.
+
+      After step 1 at least one row remains and at least one of its scores is
+      present.
+    topics:
+      syntax: ["df.dropna(subset=[...])", "df[\"col\"].fillna(value)", "df[\"col\"].mean() skips NaN", "df.sort_values(\"id\")", "df[[\"a\", \"b\"]].values.tolist()"]
+      math: ["mean imputation"]
+      concepts: ["NaN vs None", "drop vs impute", "the order of cleaning steps changes the result"]
+    starter: |
+      import pandas as pd
+
+      def clean_scores(records):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def clean_scores(records):
+          df = pd.DataFrame(records)
+          df = df.dropna(subset=["name"])
+          df["score"] = df["score"].fillna(df["score"].mean())
+          df = df.sort_values("id")
+          return df[["id", "name", "score"]].values.tolist()
+    hints:
+      - "Drop first: the mean must be computed after the rows without a name are gone."
+      - "df[\"score\"].mean() ignores NaN automatically."
+    tests:
+      - args: [[{"id": 3, "name": "Cy", "score": 70}, {"id": 1, "name": "Ana", "score": 90}, {"id": 2, "name": null, "score": 10}, {"id": 4, "name": "Dee", "score": null}]]
+        expected: [[1, "Ana", 90.0], [3, "Cy", 70.0], [4, "Dee", 80.0]]
+        explain: "Row 2 has no name and is dropped (its 10 does not count). Dee gets the mean of 90 and 70."
+      - args: [[{"id": 1, "name": "Solo", "score": 55}]]
+        expected: [[1, "Solo", 55.0]]
+      - args: [[{"id": 5, "name": "E", "score": null}, {"id": 2, "name": "B", "score": 4}, {"id": 9, "name": "I", "score": null}, {"id": 1, "name": "A", "score": 8}]]
+        expected: [[1, "A", 8.0], [2, "B", 4.0], [5, "E", 6.0], [9, "I", 6.0]]
+        hidden: true
+      - args: [[{"id": 1, "name": null, "score": null}, {"id": 2, "name": "B", "score": 3.5}, {"id": 3, "name": null, "score": 100}]]
+        expected: [[2, "B", 3.5]]
+        hidden: true
+      - args: [[{"id": 10, "name": "J", "score": 1}, {"id": 7, "name": "G", "score": 2}, {"id": 8, "name": "H", "score": null}]]
+        expected: [[7, "G", 2.0], [8, "H", 1.5], [10, "J", 1.0]]
+        hidden: true
+
+  - id: pd-dedupe-ffill
+    topic: pd-missing
+    title: Clean a Sensor Log
+    difficulty: medium
+    mode: function
+    function: clean_log
+    packages: [numpy, pandas]
+    statement: |
+      A sensor log `records` is a list of `{"t": int, "value": number or None}`.
+      It is messy: rows can be repeated exactly, they arrive out of order, and some
+      values are missing. Write `clean_log(records)` that, **in this order**:
+
+      1. removes exact duplicate rows (`drop_duplicates()`),
+      2. sorts by `t`,
+      3. fills each missing value with the last known value before it (`ffill()`),
+      4. drops rows that are still missing (there was no earlier value),
+
+      and returns `[[t, value], ...]` with `value` as a float. Each `t` appears
+      with only one distinct value.
+    topics:
+      syntax: ["df.drop_duplicates()", "df.sort_values(\"t\")", "df[\"value\"].ffill()", "df.dropna()"]
+      concepts: ["forward fill for time series", "the order of cleaning steps matters"]
+    starter: |
+      import pandas as pd
+
+      def clean_log(records):
+          df = pd.DataFrame(records)
+          df = df.dropna()
+          return [[int(t), float(v)] for t, v in zip(df["t"], df["value"])]
+    solution: |
+      import pandas as pd
+
+      def clean_log(records):
+          df = pd.DataFrame(records)
+          df = df.drop_duplicates().sort_values("t")
+          df["value"] = df["value"].ffill()
+          df = df.dropna()
+          return [[int(t), float(v)] for t, v in zip(df["t"], df["value"])]
+    hints:
+      - "Sort before filling, or you will copy values from the wrong time."
+      - "After ffill, only leading missing values remain; dropna removes them."
+    tests:
+      - args: [[{"t": 2, "value": null}, {"t": 1, "value": 5}, {"t": 3, "value": 7}, {"t": 1, "value": 5}]]
+        expected: [[1, 5.0], [2, 5.0], [3, 7.0]]
+        explain: "The repeated t = 1 row is dropped; t = 2 copies the 5 from t = 1."
+      - args: [[{"t": 1, "value": null}, {"t": 2, "value": 4}]]
+        expected: [[2, 4.0]]
+        explain: "Nothing comes before t = 1, so that row is dropped."
+      - args: [[{"t": 5, "value": 1.5}, {"t": 9, "value": null}, {"t": 7, "value": null}, {"t": 6, "value": 2.5}]]
+        expected: [[5, 1.5], [6, 2.5], [7, 2.5], [9, 2.5]]
+        hidden: true
+      - args: [[{"t": 3, "value": 0}, {"t": 3, "value": 0}, {"t": 3, "value": 0}]]
+        expected: [[3, 0.0]]
+        hidden: true
+
+  - id: pd-concat-tables
+    topic: pd-combine
+    title: Stack Two Tables
+    difficulty: easy
+    mode: function
+    function: combine_users
+    packages: [numpy, pandas]
+    statement: |
+      Two exports of a user list overlap. `pd.concat([df1, df2])` stacks them, and
+      `drop_duplicates(subset="id", keep="first")` keeps the first copy of every id.
+
+      `old` and `new` are lists of `{"id": int, "email": str}` (either may be empty,
+      but not both). Write `combine_users(old, new)` that stacks `old` then `new`,
+      keeps the **first** row for each id (so `old` wins), sorts by id and returns
+      `[[id, email], ...]`.
+    topics:
+      syntax: ["pd.concat([a, b])", "drop_duplicates(subset=\"id\", keep=\"first\")", "sort_values(\"id\")", ".values.tolist()"]
+      concepts: ["stacking tables", "deduplicating by a key"]
+    starter: |
+      import pandas as pd
+
+      def combine_users(old, new):
+          a = pd.DataFrame(old, columns=["id", "email"])
+          b = pd.DataFrame(new, columns=["id", "email"])
+          both = pd.concat([a, b])
+          return both.values.tolist()
+    solution: |
+      import pandas as pd
+
+      def combine_users(old, new):
+          a = pd.DataFrame(old, columns=["id", "email"])
+          b = pd.DataFrame(new, columns=["id", "email"])
+          both = pd.concat([a, b]).drop_duplicates(subset="id", keep="first")
+          both = both.sort_values("id")
+          return [[int(i), e] for i, e in zip(both["id"], both["email"])]
+    hints:
+      - "columns=[...] makes an empty list still produce the right columns."
+      - "drop_duplicates(subset=\"id\") keeps the first occurrence by default."
+    tests:
+      - args: [[{"id": 2, "email": "b@x.io"}, {"id": 1, "email": "a@x.io"}], [{"id": 2, "email": "new-b@x.io"}, {"id": 3, "email": "c@x.io"}]]
+        expected: [[1, "a@x.io"], [2, "b@x.io"], [3, "c@x.io"]]
+        explain: "Id 2 appears twice; the old email is kept."
+      - args: [[], [{"id": 5, "email": "e@x.io"}]]
+        expected: [[5, "e@x.io"]]
+      - args: [[{"id": 9, "email": "z@x.io"}], []]
+        expected: [[9, "z@x.io"]]
+        hidden: true
+      - args: [[{"id": 1, "email": "p@x.io"}], [{"id": 1, "email": "q@x.io"}, {"id": 0, "email": "r@x.io"}, {"id": 0, "email": "s@x.io"}]]
+        expected: [[0, "r@x.io"], [1, "p@x.io"]]
+        hidden: true
+
+  - id: pd-merge-join
+    topic: pd-combine
+    title: Join Two Tables
+    difficulty: medium
+    mode: function
+    function: customer_spend
+    packages: [numpy, pandas]
+    statement: |
+      Data usually lives in several tables linked by an id. `pd.merge` joins
+      them:
+
+      * `how="inner"` keeps only ids found in **both** tables,
+      * `how="left"` keeps **every** row of the left table and fills the
+        missing right-hand values with `NaN`.
+
+      `customers` is a list of `{"customer_id": int, "name": str}` and `orders`
+      a list of `{"customer_id": int, "amount": number}` (possibly empty).
+      Write `customer_spend(customers, orders)` that returns a list of
+      `[name, total_spent]` for **every** customer (0 for customers without
+      orders), sorted by total spent from highest to lowest and then by name
+      A to Z. Customer names are unique.
+    topics:
+      syntax: ["pd.merge(left, right, on=\"key\", how=\"left\")", "df.groupby(...)[\"col\"].sum()", "fillna(0)", "sort_values"]
+      concepts: ["primary and foreign keys", "inner vs left join", "why a left join produces NaN"]
+    starter: |
+      import pandas as pd
+
+      def customer_spend(customers, orders):
+          c = pd.DataFrame(customers)
+          o = pd.DataFrame(orders, columns=["customer_id", "amount"])
+          pass
+    solution: |
+      import pandas as pd
+
+      def customer_spend(customers, orders):
+          c = pd.DataFrame(customers)
+          o = pd.DataFrame(orders, columns=["customer_id", "amount"])
+          totals = o.groupby("customer_id", as_index=False)["amount"].sum()
+          merged = pd.merge(c, totals, on="customer_id", how="left")
+          merged["amount"] = merged["amount"].fillna(0).astype(float)
+          merged = merged.sort_values(by=["amount", "name"], ascending=[False, True])
+          return merged[["name", "amount"]].values.tolist()
+    hints:
+      - "Sum the orders per customer_id first, so each customer has at most one row to join."
+      - "A left join from customers keeps people with no orders; their amount is NaN, so fillna(0)."
+      - "Passing columns=[...] to pd.DataFrame keeps the columns even when orders is empty."
+    tests:
+      - args: [[{"customer_id": 1, "name": "Ana"}, {"customer_id": 2, "name": "Ben"}, {"customer_id": 3, "name": "Cy"}], [{"customer_id": 2, "amount": 30}, {"customer_id": 1, "amount": 5}, {"customer_id": 2, "amount": 20}]]
+        expected: [["Ben", 50.0], ["Ana", 5.0], ["Cy", 0.0]]
+        explain: "Ben has two orders (30 + 20). Cy has none but is still listed with 0."
+      - args: [[{"customer_id": 7, "name": "Zoe"}], []]
+        expected: [["Zoe", 0.0]]
+      - args: [[{"customer_id": 1, "name": "B"}, {"customer_id": 2, "name": "A"}], [{"customer_id": 1, "amount": 10}, {"customer_id": 2, "amount": 4}, {"customer_id": 2, "amount": 6}]]
+        expected: [["A", 10.0], ["B", 10.0]]
+        hidden: true
+      - args: [[{"customer_id": 1, "name": "Al"}, {"customer_id": 2, "name": "Bo"}], [{"customer_id": 1, "amount": 2.5}, {"customer_id": 99, "amount": 1000}]]
+        expected: [["Al", 2.5], ["Bo", 0.0]]
+        hidden: true
+        explain: "Order 99 belongs to no known customer, so a left join from customers ignores it."
+      - args: [[{"customer_id": 3, "name": "C"}, {"customer_id": 1, "name": "A"}, {"customer_id": 2, "name": "B"}], [{"customer_id": 3, "amount": 1}, {"customer_id": 3, "amount": 1}, {"customer_id": 1, "amount": 3}]]
+        expected: [["A", 3.0], ["C", 2.0], ["B", 0.0]]
+        hidden: true
+
+  - id: pd-pivot-table
+    topic: pd-combine
+    title: Pivot from Long to Wide
+    difficulty: hard
+    mode: function
+    function: monthly_pivot
+    packages: [numpy, pandas]
+    statement: |
+      Logs arrive in **long** format: one row per event. Reports and model
+      features often need **wide** format: one row per entity, one column per
+      category. `df.pivot_table(index=..., columns=..., values=...,
+      aggfunc="sum", fill_value=0)` does this, summing rows that land in the
+      same cell and filling empty cells.
+
+      `records` is a list of `{"month": "YYYY-MM", "product": str, "units": int}`.
+      Write `monthly_pivot(records)` that returns a dict:
+
+      * `"months"`: the distinct months, sorted ascending,
+      * `"products"`: the distinct products, sorted ascending,
+      * `"table"`: a list of rows, one per month (same order), each holding
+        the total units per product (same order), with 0 where there were no
+        sales.
+
+      `records` is never empty.
+    topics:
+      syntax: ["df.pivot_table(index=, columns=, values=, aggfunc=\"sum\", fill_value=0)", "pivot.index.tolist()", "pivot.columns.tolist()", "pivot.values.tolist()"]
+      concepts: ["long vs wide format", "aggregating duplicates in a pivot", "a pivot's index and columns come out sorted"]
+    starter: |
+      import pandas as pd
+
+      def monthly_pivot(records):
+          df = pd.DataFrame(records)
+          pass
+    solution: |
+      import pandas as pd
+
+      def monthly_pivot(records):
+          df = pd.DataFrame(records)
+          pivot = df.pivot_table(index="month", columns="product", values="units",
+                                 aggfunc="sum", fill_value=0)
+          pivot = pivot.sort_index().sort_index(axis=1)
+          return {
+              "months": pivot.index.tolist(),
+              "products": pivot.columns.tolist(),
+              "table": pivot.values.tolist(),
+          }
+    hints:
+      - "One pivot_table call does almost everything: index=\"month\", columns=\"product\", values=\"units\"."
+      - "aggfunc=\"sum\" adds up duplicates and fill_value=0 fills empty cells."
+      - "Read the labels with pivot.index.tolist() and pivot.columns.tolist(), the numbers with pivot.values.tolist()."
+    tests:
+      - args: [[{"month": "2026-02", "product": "pen", "units": 3}, {"month": "2026-01", "product": "pen", "units": 5}, {"month": "2026-01", "product": "ink", "units": 2}, {"month": "2026-02", "product": "pen", "units": 4}]]
+        expected: {"months": ["2026-01", "2026-02"], "products": ["ink", "pen"], "table": [[2, 5], [0, 7]]}
+        explain: "February has two pen rows (3 + 4 = 7) and no ink, so that cell is 0."
+      - args: [[{"month": "2026-05", "product": "cap", "units": 1}]]
+        expected: {"months": ["2026-05"], "products": ["cap"], "table": [[1]]}
+      - args: [[{"month": "2025-12", "product": "b", "units": 1}, {"month": "2026-01", "product": "a", "units": 2}, {"month": "2025-11", "product": "c", "units": 3}]]
+        expected: {"months": ["2025-11", "2025-12", "2026-01"], "products": ["a", "b", "c"], "table": [[0, 0, 3], [0, 1, 0], [2, 0, 0]]}
+        hidden: true
+      - args: [[{"month": "2026-03", "product": "x", "units": 10}, {"month": "2026-03", "product": "x", "units": 0}, {"month": "2026-03", "product": "y", "units": 4}]]
+        expected: {"months": ["2026-03"], "products": ["x", "y"], "table": [[10, 4]]}
+        hidden: true
+      - args: [[{"month": "2026-01", "product": "z", "units": 2}, {"month": "2026-02", "product": "z", "units": 2}, {"month": "2026-02", "product": "a", "units": 1}, {"month": "2026-01", "product": "z", "units": 6}]]
+        expected: {"months": ["2026-01", "2026-02"], "products": ["a", "z"], "table": [[0, 8], [1, 2]]}
+        hidden: true

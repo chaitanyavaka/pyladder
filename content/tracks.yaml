@@ -1,0 +1,62 @@
+# The learning path. Order here is the order learners climb.
+# Each module id maps to content/<track id>/<module id>.yaml
+# Inside a module: lessons (topics) in order, each with 2+ questions.
+tracks:
+  - id: foundations
+    title: Python Foundations
+    tagline: From print() to classes, comprehensions and the standard library
+    requires: []
+    modules:
+      - output
+      - variables
+      - conditionals
+      - loops
+      - strings
+      - lists
+      - dicts-sets
+      - comprehensions
+      - functions
+      - scope-closures
+      - recursion
+      - errors
+      - modules-stdlib
+      - oop
+      - pythonic
+
+  - id: dsa
+    title: Data Structures & Algorithms
+    tagline: Every interview pattern, from sorting and arrays to graphs and dynamic programming
+    requires: [foundations]
+    modules:
+      - math-toolkit
+      - sorting
+      - arrays-hashing
+      - two-pointers
+      - sliding-window
+      - stack-queue
+      - binary-search
+      - linked-list
+      - backtracking
+      - trees
+      - heaps
+      - graphs
+      - greedy-intervals
+      - dynamic-programming
+      - dp-2d
+
+  - id: ai
+    title: AI Engineering
+    tagline: NumPy, Pandas, ML from scratch, transformers and RAG
+    requires: [foundations]
+    modules:
+      - numpy-basics
+      - linear-algebra
+      - stats-probability
+      - pandas
+      - ml-from-scratch
+      - neural-nets
+      - deep-learning-blocks
+      - nlp-llm
+      - transformers
+      - retrieval-rag
+      - llm-apps

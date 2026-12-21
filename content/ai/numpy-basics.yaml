@@ -1,0 +1,950 @@
+id: numpy-basics
+title: NumPy Basics
+summary: |
+  NumPy is the engine under every AI library. Learn to create arrays, read
+  their shape, slice them, filter them with boolean masks and replace slow
+  Python loops with fast vectorized operations and broadcasting.
+topics:
+  syntax: ["import numpy as np", "np.array", "arr.shape / arr.ndim / arr.size", "np.arange and reshape", "slicing arr[r0:r1, c0:c1]", "boolean masks arr[arr > 0]", "axis=0 vs axis=1", "np.where", "np.clip"]
+  math: ["vectors and matrices", "mean of a column"]
+  concepts: ["vectorized operations instead of loops", "broadcasting rules", "an array has ONE dtype for all elements", "functions may return a NumPy array (it is converted to a list when checked)"]
+
+lessons:
+  - id: np-arrays
+    title: "Creating arrays and reading their shape"
+    learn: |
+      A NumPy **array** is a grid of numbers that all share one type (`dtype`).
+      Build one from a list with `np.array(data)`, or generate one with
+      `np.arange(start, stop)` (like `range`), `np.linspace(a, b, num)` (`num` evenly
+      spaced points **including** `b`), `np.zeros(shape)` or `np.ones(shape)`.
+      Every array knows its `ndim` (number of axes), `shape` (length of each axis)
+      and `size` (total elements). Pitfall: `shape` is a tuple, and `np.arange`
+      stops *before* `stop` while `np.linspace` includes it.
+    example: |
+      import numpy as np
+      a = np.array([[1, 2, 3], [4, 5, 6]])
+      print(a.ndim, a.shape, a.size, a.dtype)
+      print(np.arange(0, 10, 3))
+      print(np.linspace(0, 1, 5))
+      print(np.zeros((2, 3)))
+    syntax: ["import numpy as np", "np.array(list)", "np.arange(start, stop, step)", "np.linspace(a, b, num)", "np.zeros / np.ones / np.full", ".ndim / .shape / .size / .dtype", "arr.reshape(rows, cols)"]
+    math: ["vectors (1-D) and matrices (2-D)"]
+    concepts: ["an array has ONE dtype for every element", "row-major (C) order", "arange excludes stop, linspace includes it"]
+  - id: np-indexing
+    title: "Indexing, slicing and boolean masks"
+    learn: |
+      `arr[i, j]` reads one element and `arr[r0:r1, c0:c1]` cuts out a block (stop
+      excluded, negative indices count from the end, `::2` takes every second item).
+      A comparison like `arr > 0` gives a **boolean mask** of the same shape, and
+      `arr[mask]` keeps only the `True` positions. Combine masks with `&`, `|`, `~`
+      and wrap each comparison in parentheses. Pitfall: `a > 0 & a < 5` is parsed
+      wrongly because `&` binds tighter than `>`.
+    example: |
+      import numpy as np
+      m = np.arange(1, 13).reshape(3, 4)
+      print(m[0, 1], m[-1, -1])
+      print(m[1:, ::2])
+      print(m[(m > 3) & (m % 2 == 0)])
+    syntax: ["arr[i, j]", "arr[r0:r1, c0:c1]", "step slicing arr[::2]", "arr[mask]", "(m1) & (m2), |, ~"]
+    concepts: ["slices that run past the end are shorter, never an error", "masks select elements, the result is 1-D"]
+  - id: np-aggregation
+    title: "Aggregating along an axis"
+    learn: |
+      Reductions such as `sum`, `mean`, `max`, `argmax` and `cumsum` collapse data.
+      With no `axis` they use every element. `axis=0` collapses the **rows**, giving
+      one result per column; `axis=1` collapses the **columns**, giving one result
+      per row. `argmax` returns the *position* of the largest value, which is how a
+      classifier turns per-class scores into a predicted class. Pitfall: mixing up the
+      axes; remember "axis=k is the axis that disappears".
+    example: |
+      import numpy as np
+      scores = np.array([[1, 9, 3], [7, 2, 5]])
+      print(scores.sum(), scores.sum(axis=0), scores.sum(axis=1))
+      print(scores.argmax(axis=1))
+      print(np.cumsum([3, -1, 4]))
+    syntax: ["arr.sum(axis=...)", "arr.mean / max / min", "np.argmax(arr, axis=1)", "np.cumsum", "int(np_value)"]
+    math: ["sum, mean, maximum", "running (cumulative) totals"]
+    concepts: ["axis=0 gives one value per column, axis=1 one per row", "argmax returns an index, max returns a value"]
+  - id: np-broadcasting
+    title: "Vectorized math and broadcasting"
+    learn: |
+      Arithmetic on arrays works element by element, with no loops: `a * 2`, `a + b`,
+      `np.sqrt(a)`. **Broadcasting** lets arrays of different shapes combine: shapes
+      are compared from the right, and an axis of length 1 is stretched to match.
+      So `X - X.mean(axis=0)` subtracts a `(cols,)` row from every row, and
+      `a[:, None] * b[None, :]` builds a whole table. Use `keepdims=True` to keep a
+      reduced axis so the result still broadcasts. Pitfall: `(3,)` against `(3, 1)`
+      silently becomes `(3, 3)`.
+    example: |
+      import numpy as np
+      a = np.array([1, 2, 3])
+      print(a * 10 + 1)
+      print(a[:, None] * a[None, :])
+      M = np.array([[1.0, 3.0], [2.0, 2.0]])
+      print(M / M.sum(axis=1, keepdims=True))
+    syntax: ["element-wise + - * / **", "a[:, None] and a[None, :]", "keepdims=True", "np.where(cond, a, b)", "np.clip(a, lo, hi)"]
+    math: ["element-wise operations", "outer product"]
+    concepts: ["broadcasting rules: compare shapes right to left, 1 stretches", "vectorized code replaces Python loops"]
+  - id: np-reshape
+    title: "Reshaping, stacking and transposing"
+    learn: |
+      `arr.reshape(r, c)` re-lays the same elements into a new shape; one dimension
+      may be `-1` to mean "whatever fits". `np.column_stack`, `np.hstack` and
+      `np.vstack` glue arrays together, and `arr.T` or `np.transpose(arr, axes)`
+      reorders axes. Deep learning code does this constantly: splitting data into
+      batches, adding a bias column, or converting images from (height, width,
+      channels) to (channels, height, width). Pitfall: reshape never changes the
+      number of elements, so `12` values cannot become shape `(5, 3)`.
+    example: |
+      import numpy as np
+      a = np.arange(6)
+      print(a.reshape(2, -1))
+      print(np.column_stack([a[:3], np.ones(3)]))
+      img = np.zeros((4, 5, 3))
+      print(np.transpose(img, (2, 0, 1)).shape)
+    syntax: ["arr.reshape(-1, k)", "np.column_stack / np.hstack / np.vstack", "arr.T", "np.transpose(arr, (2, 0, 1))"]
+    concepts: ["reshape keeps the element count", "channels-last vs channels-first images", "mini-batches"]
+
+questions:
+  - id: np-describe-array
+    topic: np-arrays
+    title: Describe an Array
+    difficulty: beginner
+    mode: function
+    function: describe
+    packages: [numpy]
+    statement: |
+      Every NumPy array knows three basic facts about itself:
+
+      * `ndim` - how many dimensions (axes) it has,
+      * `shape` - how long each axis is,
+      * `size` - how many elements it holds in total.
+
+      Write `describe(data)` that turns the nested Python list `data` into an
+      array with `np.array` and returns `[ndim, shape, size]`, where `shape` is
+      a **list** (not a tuple).
+
+      `data` is always "rectangular" (every inner list has the same length).
+    topics:
+      syntax: ["np.array(list)", ".ndim", ".shape", ".size", "list(tuple)"]
+      concepts: ["a nested list of depth k becomes a k-dimensional array"]
+    starter: |
+      import numpy as np
+
+      def describe(data):
+          arr = np.array(data)
+          # return [ndim, shape (as a list), size]
+          pass
+    solution: |
+      import numpy as np
+
+      def describe(data):
+          arr = np.array(data)
+          return [arr.ndim, list(arr.shape), arr.size]
+    hints:
+      - "arr.ndim, arr.shape and arr.size are attributes, not methods (no parentheses)."
+      - "arr.shape is a tuple like (2, 3). Wrap it with list(...)."
+    tests:
+      - args: [[[1, 2, 3], [4, 5, 6]]]
+        expected: [2, [2, 3], 6]
+        explain: "2 rows of 3 numbers: 2 axes, shape [2, 3], 6 elements."
+      - args: [[7, 8, 9, 10]]
+        expected: [1, [4], 4]
+      - args: [[[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 10], [11, 12]]]]
+        expected: [3, [3, 2, 2], 12]
+        hidden: true
+      - args: [[[5]]]
+        expected: [2, [1, 1], 1]
+        hidden: true
+      - args: [[]]
+        expected: [1, [0], 0]
+        hidden: true
+
+  - id: np-arange-grid
+    topic: np-arrays
+    title: Build a Number Grid
+    difficulty: beginner
+    mode: function
+    function: number_grid
+    packages: [numpy]
+    statement: |
+      `np.arange(start, stop)` makes a 1-D array of consecutive integers, and
+      `.reshape(rows, cols)` lays those numbers out row by row into a 2-D grid
+      (the total number of elements must stay the same).
+
+      Write `number_grid(start, rows, cols)` that returns a `rows x cols` array
+      filled with the consecutive integers `start, start+1, start+2, ...`,
+      left to right, top to bottom. Do it **without** Python loops.
+
+      Constraints: `1 <= rows, cols <= 20`, `-1000 <= start <= 1000`.
+    topics:
+      syntax: ["np.arange(start, stop)", "arr.reshape(rows, cols)"]
+      concepts: ["row-major (C) order", "reshape never changes the number of elements"]
+    starter: |
+      import numpy as np
+
+      def number_grid(start, rows, cols):
+          pass
+    solution: |
+      import numpy as np
+
+      def number_grid(start, rows, cols):
+          return np.arange(start, start + rows * cols).reshape(rows, cols)
+    hints:
+      - "How many numbers do you need in total? rows * cols."
+      - "np.arange stops BEFORE its stop value, so use start + rows * cols as the stop."
+    tests:
+      - args: [1, 2, 3]
+        expected: [[1, 2, 3], [4, 5, 6]]
+      - args: [0, 3, 1]
+        expected: [[0], [1], [2]]
+        explain: "A single column: each row holds one number."
+      - args: [10, 1, 4]
+        expected: [[10, 11, 12, 13]]
+        hidden: true
+      - args: [-2, 2, 2]
+        expected: [[-2, -1], [0, 1]]
+        hidden: true
+      - args: [5, 3, 3]
+        expected: [[5, 6, 7], [8, 9, 10], [11, 12, 13]]
+        hidden: true
+
+  - id: np-linspace-steps
+    topic: np-arrays
+    title: Evenly Spaced Points
+    difficulty: beginner
+    mode: function
+    function: even_points
+    packages: [numpy]
+    statement: |
+      Plots, learning-rate schedules and grids all need evenly spaced numbers.
+      `np.linspace(a, b, num)` returns `num` floats from `a` to `b`, **both ends
+      included**.
+
+      Write `even_points(a, b, num)` that returns `[points, step]`, where `points`
+      is that array and `step` is the gap between neighbouring points as a float.
+      When `num` is 1 the step is `0.0`.
+
+      Constraints: `1 <= num <= 100`.
+    topics:
+      syntax: ["np.linspace(a, b, num)", "points[1] - points[0]"]
+      math: ["(b - a) / (num - 1) gaps between num points"]
+    starter: |
+      import numpy as np
+
+      def even_points(a, b, num):
+          points = np.arange(a, b)
+          return [points, 0.0]
+    solution: |
+      import numpy as np
+
+      def even_points(a, b, num):
+          points = np.linspace(a, b, num)
+          step = float(points[1] - points[0]) if num > 1 else 0.0
+          return [points, step]
+    hints:
+      - "np.linspace includes both ends; np.arange does not."
+      - "num points have num - 1 gaps between them."
+    tests:
+      - args: [0, 1, 5]
+        expected: [[0.0, 0.25, 0.5, 0.75, 1.0], 0.25]
+        explain: "Five points from 0 to 1 leave four gaps of 0.25."
+      - args: [10, 20, 3]
+        expected: [[10.0, 15.0, 20.0], 5.0]
+      - args: [5, 5, 1]
+        expected: [[5.0], 0.0]
+        hidden: true
+      - args: [-1, 1, 2]
+        expected: [[-1.0, 1.0], 2.0]
+        hidden: true
+      - args: [3, -3, 4]
+        expected: [[3.0, 1.0, -1.0, -3.0], -2.0]
+        hidden: true
+        explain: "a can be larger than b: the step is negative."
+
+  - id: np-slice-inner
+    topic: np-indexing
+    title: Crop the Border
+    difficulty: easy
+    mode: function
+    function: crop_border
+    packages: [numpy]
+    statement: |
+      Images are 2-D arrays of pixels, and cropping is just slicing.
+      `arr[r0:r1, c0:c1]` takes rows `r0..r1-1` and columns `c0..c1-1`, and a
+      negative index counts from the end (`-1` is the last one).
+
+      Write `crop_border(matrix, k)` that removes `k` rows from the top and the
+      bottom and `k` columns from the left and the right, and returns what is
+      left as an array.
+
+      Constraints: `matrix` is a non-empty rectangular list of lists,
+      `0 <= k`. If nothing is left, return an empty result (slicing does this
+      for you). Careful: `arr[0:-0]` is empty, so `k = 0` needs thought.
+    topics:
+      syntax: ["2-D slicing arr[a:b, c:d]", "negative indices", "arr.shape[0], arr.shape[1]"]
+      concepts: ["slices that run past the end are simply shorter, never an error"]
+    starter: |
+      import numpy as np
+
+      def crop_border(matrix, k):
+          arr = np.array(matrix)
+          pass
+    solution: |
+      import numpy as np
+
+      def crop_border(matrix, k):
+          arr = np.array(matrix)
+          rows, cols = arr.shape
+          return arr[k:rows - k, k:cols - k]
+    hints:
+      - "Use the shape to compute the stop index: rows - k and cols - k."
+      - "-k does not work when k is 0, because -0 is just 0. rows - k always works."
+    tests:
+      - args: [[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], 1]
+        expected: [[6, 7], [10, 11]]
+      - args: [[[1, 2], [3, 4]], 0]
+        expected: [[1, 2], [3, 4]]
+        explain: "k = 0 removes nothing."
+      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], 1]
+        expected: [[5]]
+        hidden: true
+      - args: [[[1, 2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14, 15]], 1]
+        expected: [[7, 8, 9]]
+        hidden: true
+      - args: [[[1, 2], [3, 4]], 1]
+        expected: []
+        hidden: true
+        explain: "Removing one row from each side of a 2-row matrix leaves no rows."
+
+  - id: np-boolean-mask
+    topic: np-indexing
+    title: Filter with a Mask
+    difficulty: easy
+    mode: function
+    function: valid_readings
+    packages: [numpy]
+    statement: |
+      A comparison such as `arr > 3` produces a **boolean mask**: an array of
+      `True`/`False` the same shape as `arr`. Indexing with a mask,
+      `arr[mask]`, keeps only the elements where the mask is `True`. Combine
+      masks with `&` (and), `|` (or) and `~` (not), wrapping each comparison
+      in parentheses.
+
+      A sensor produces `readings`. Write `valid_readings(readings, low, high)`
+      that returns a 1-D array of the readings that lie in the closed range
+      `[low, high]`, in their original order.
+      Use a mask, not a loop.
+    topics:
+      syntax: ["arr >= low", "(mask1) & (mask2)", "arr[mask]"]
+      concepts: ["boolean masks", "operator precedence: & binds tighter than >="]
+    starter: |
+      import numpy as np
+
+      def valid_readings(readings, low, high):
+          arr = np.array(readings)
+          pass
+    solution: |
+      import numpy as np
+
+      def valid_readings(readings, low, high):
+          arr = np.array(readings, dtype=float)
+          mask = (arr >= low) & (arr <= high)
+          return arr[mask]
+    hints:
+      - "Build two masks: arr >= low and arr <= high."
+      - "Combine them with &, and put parentheses around each comparison."
+    tests:
+      - args: [[3.5, -1.0, 7.2, 10.5, 5.0], 0, 10]
+        expected: [3.5, 7.2, 5.0]
+      - args: [[1, 2, 3, 4, 5], 2, 4]
+        expected: [2.0, 3.0, 4.0]
+        explain: "Both ends of the range are included."
+      - args: [[100, 200], 0, 50]
+        expected: []
+        hidden: true
+      - args: [[-5, -2.5, 0, 2.5], -3, 0]
+        expected: [-2.5, 0.0]
+        hidden: true
+      - args: [[4, 4, 4], 4, 4]
+        expected: [4.0, 4.0, 4.0]
+        hidden: true
+
+  - id: np-checkerboard
+    topic: np-indexing
+    title: Checkerboard Mask
+    difficulty: easy
+    mode: function
+    function: checkerboard
+    packages: [numpy]
+    statement: |
+      Slices can skip elements: `arr[::2]` takes every second element and
+      `arr[1::2]` every second one starting at index 1. Assigning to a slice
+      changes all of those positions at once.
+
+      Write `checkerboard(rows, cols)` that returns a `rows x cols` integer array
+      where cell `(r, c)` is `1` when `r + c` is even and `0` otherwise (so the
+      top-left corner is `1`). Use slicing, not loops.
+
+      Constraints: `1 <= rows, cols <= 20`.
+    topics:
+      syntax: ["np.zeros((r, c), dtype=int)", "board[::2, ::2] = 1", "board[1::2, 1::2] = 1"]
+      concepts: ["assigning to a slice", "step slicing in two dimensions"]
+    starter: |
+      import numpy as np
+
+      def checkerboard(rows, cols):
+          board = np.zeros((rows, cols), dtype=int)
+          return board
+    solution: |
+      import numpy as np
+
+      def checkerboard(rows, cols):
+          board = np.zeros((rows, cols), dtype=int)
+          board[::2, ::2] = 1
+          board[1::2, 1::2] = 1
+          return board
+    hints:
+      - "Even rows have 1s in even columns; odd rows have 1s in odd columns."
+      - "board[::2, ::2] = 1 handles the even-even cells in one statement."
+    tests:
+      - args: [3, 3]
+        expected: [[1, 0, 1], [0, 1, 0], [1, 0, 1]]
+      - args: [1, 4]
+        expected: [[1, 0, 1, 0]]
+      - args: [4, 2]
+        expected: [[1, 0], [0, 1], [1, 0], [0, 1]]
+        hidden: true
+      - args: [1, 1]
+        expected: [[1]]
+        hidden: true
+      - args: [2, 5]
+        expected: [[1, 0, 1, 0, 1], [0, 1, 0, 1, 0]]
+        hidden: true
+
+  - id: np-axis-totals
+    topic: np-aggregation
+    title: Row Totals and Column Averages
+    difficulty: beginner
+    mode: function
+    function: axis_totals
+    packages: [numpy]
+    statement: |
+      `M` is a sales table: one row per shop, one column per day.
+
+      Write `axis_totals(M)` that returns `[shop_totals, day_means, grand_total]`:
+
+      * `shop_totals` - the sum of each **row** (one number per shop),
+      * `day_means` - the mean of each **column** as floats (one number per day),
+      * `grand_total` - the sum of everything.
+
+      `M` is a non-empty rectangular list of lists of numbers.
+    topics:
+      syntax: ["M.sum(axis=1)", "M.mean(axis=0)", "M.sum()"]
+      concepts: ["axis=1 gives one value per row", "axis=0 gives one value per column"]
+    starter: |
+      import numpy as np
+
+      def axis_totals(M):
+          M = np.array(M)
+          pass
+    solution: |
+      import numpy as np
+
+      def axis_totals(M):
+          M = np.array(M)
+          return [M.sum(axis=1), M.mean(axis=0), M.sum()]
+    hints:
+      - "The axis you pass is the one that disappears: axis=1 collapses the columns of each row."
+      - "M.sum() with no axis adds every element."
+    tests:
+      - args: [[[1, 2, 3], [4, 5, 6]]]
+        expected: [[6, 15], [2.5, 3.5, 4.5], 21]
+        explain: "Rows add to 6 and 15; columns average to 2.5, 3.5, 4.5; everything adds to 21."
+      - args: [[[10]]]
+        expected: [[10], [10.0], 10]
+      - args: [[[1, 1], [2, 2], [3, 3]]]
+        expected: [[2, 4, 6], [2.0, 2.0], 12]
+        hidden: true
+      - args: [[[0, -5, 5, 10]]]
+        expected: [[10], [0.0, -5.0, 5.0, 10.0], 10]
+        hidden: true
+      - args: [[[2.5, 0], [0, 2.5]]]
+        expected: [[2.5, 2.5], [1.25, 1.25], 5.0]
+        hidden: true
+
+  - id: np-predict-classes
+    topic: np-aggregation
+    title: Scores to Predicted Classes
+    difficulty: easy
+    mode: function
+    function: predict_classes
+    packages: [numpy]
+    statement: |
+      A classifier outputs one **score per class** for every example, so a batch of
+      predictions is a matrix with one row per example and one column per class.
+      The predicted class is the column with the highest score.
+
+      Write `predict_classes(scores)` that returns `[classes, counts]`:
+
+      * `classes` - the predicted class index for each row (if several columns
+        share the highest score, the smallest index wins, which is what
+        `np.argmax` does),
+      * `counts` - a list whose entry `k` is how many rows were predicted as class `k`,
+        for every class `0 .. n_classes-1`.
+
+      `scores` is a non-empty rectangular list of lists.
+    topics:
+      syntax: ["np.argmax(scores, axis=1)", "np.bincount(x, minlength=k)"]
+      concepts: ["argmax turns scores into a decision", "counting class frequencies"]
+    starter: |
+      import numpy as np
+
+      def predict_classes(scores):
+          S = np.array(scores, dtype=float)
+          classes = S.max(axis=1)
+          return [classes, []]
+    solution: |
+      import numpy as np
+
+      def predict_classes(scores):
+          S = np.array(scores, dtype=float)
+          classes = np.argmax(S, axis=1)
+          counts = np.bincount(classes, minlength=S.shape[1])
+          return [classes, counts]
+    hints:
+      - "max gives the best score; argmax gives its position."
+      - "np.bincount(classes, minlength=number_of_columns) counts every class, even unused ones."
+    tests:
+      - args: [[[0.1, 0.7, 0.2], [0.8, 0.1, 0.1], [0.3, 0.3, 0.4]]]
+        expected: [[1, 0, 2], [1, 1, 1]]
+      - args: [[[2, 2], [1, 5]]]
+        expected: [[0, 1], [1, 1]]
+        explain: "Row 0 ties, so the smaller index 0 wins."
+      - args: [[[-1, -3, -2]]]
+        expected: [[0], [1, 0, 0]]
+        hidden: true
+      - args: [[[0, 0, 9, 0], [0, 0, 9, 0], [1, 0, 0, 0]]]
+        expected: [[2, 2, 0], [1, 0, 2, 0]]
+        hidden: true
+      - args: [[[5], [3]]]
+        expected: [[0, 0], [2]]
+        hidden: true
+
+  - id: np-peak-balance
+    topic: np-aggregation
+    title: Running Balance and Its Peak
+    difficulty: medium
+    mode: function
+    function: balance_report
+    packages: [numpy]
+    statement: |
+      `np.cumsum` turns a list of changes into running totals: `[3, -1, 4]` becomes
+      `[3, 2, 6]`.
+
+      `changes` are the daily deposits (positive) and withdrawals (negative) of an
+      account that starts at `0`. Write `balance_report(changes)` returning
+      `[balances, peak_day, lowest_balance]`:
+
+      * `balances` - the balance after each day,
+      * `peak_day` - the index of the day with the highest balance (first one on ties),
+      * `lowest_balance` - the smallest balance reached on any day.
+
+      `changes` has at least one number. No loops.
+    topics:
+      syntax: ["np.cumsum", "np.argmax", "arr.min()", "int(...)"]
+      math: ["running totals (prefix sums)"]
+      concepts: ["turning a NumPy scalar into a Python int"]
+    starter: |
+      import numpy as np
+
+      def balance_report(changes):
+          c = np.array(changes)
+          pass
+    solution: |
+      import numpy as np
+
+      def balance_report(changes):
+          balances = np.cumsum(np.array(changes))
+          return [balances, int(np.argmax(balances)), balances.min()]
+    hints:
+      - "np.cumsum(changes) is the list of balances."
+      - "np.argmax already returns the first position of the maximum."
+    tests:
+      - args: [[3, -1, 4, -10]]
+        expected: [[3, 2, 6, -4], 2, -4]
+        explain: "Balances 3, 2, 6, -4: the peak is on day 2 and the lowest balance is -4."
+      - args: [[5]]
+        expected: [[5], 0, 5]
+      - args: [[-2, -3, 1]]
+        expected: [[-2, -5, -4], 0, -5]
+        hidden: true
+      - args: [[1, -1, 1, -1]]
+        expected: [[1, 0, 1, 0], 0, 0]
+        hidden: true
+      - args: [[0.5, 0.25, -2, 4]]
+        expected: [[0.5, 0.75, -1.25, 2.75], 3, -1.25]
+        hidden: true
+
+  - id: np-times-table
+    topic: np-broadcasting
+    title: Times Table by Broadcasting
+    difficulty: easy
+    mode: function
+    function: times_table
+    packages: [numpy]
+    statement: |
+      Broadcasting can build a whole table from two vectors. If `r` has shape
+      `(n, 1)` and `c` has shape `(1, m)`, then `r * c` has shape `(n, m)` and
+      cell `(i, j)` is `r[i] * c[j]`. Add the axis of length 1 with `a[:, None]`.
+
+      Write `times_table(rows, cols)` that returns the table whose cell `(i, j)` is
+      `rows[i] * cols[j]`. Both lists are non-empty. No loops.
+    topics:
+      syntax: ["a[:, None]", "b[None, :]", "broadcasting (n,1) * (1,m)"]
+      math: ["outer product"]
+    starter: |
+      import numpy as np
+
+      def times_table(rows, cols):
+          r = np.array(rows)
+          c = np.array(cols)
+          return r * c
+    solution: |
+      import numpy as np
+
+      def times_table(rows, cols):
+          r = np.array(rows)
+          c = np.array(cols)
+          return r[:, None] * c[None, :]
+    hints:
+      - "r[:, None] turns shape (n,) into a column of shape (n, 1)."
+      - "A column times a row broadcasts into a full (n, m) table."
+    tests:
+      - args: [[1, 2, 3], [1, 2, 3]]
+        expected: [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+      - args: [[2], [5, 6, 7]]
+        expected: [[10, 12, 14]]
+      - args: [[0, -1], [4]]
+        expected: [[0], [-4]]
+        hidden: true
+      - args: [[1, 10], [1, 2, 3]]
+        expected: [[1, 2, 3], [10, 20, 30]]
+        hidden: true
+        explain: "The lists have different lengths; the table is 2 x 3."
+      - args: [[0.5, 2], [2, 4]]
+        expected: [[1.0, 2.0], [4.0, 8.0]]
+        hidden: true
+
+  - id: np-center-columns
+    topic: np-broadcasting
+    title: Center Every Feature
+    difficulty: medium
+    mode: function
+    function: center_columns
+    packages: [numpy]
+    statement: |
+      In machine learning a dataset is a matrix `X` with one **row per example**
+      and one **column per feature**. Before training, features are often
+      *centered*: each column has its own mean subtracted, so every column ends
+      up with mean 0.
+
+      `X.mean(axis=0)` collapses the rows and gives one mean per column (a
+      shape `(cols,)` array). Thanks to **broadcasting**, `X - means` then
+      subtracts the right mean from every row, with no loop.
+
+      Write `center_columns(X)` that returns the centered matrix as floats.
+      `X` is a non-empty list of equal-length lists of numbers.
+    topics:
+      syntax: ["X.mean(axis=0)", "X - row_vector (broadcasting)"]
+      math: ["arithmetic mean"]
+      concepts: ["axis=0 runs down the rows (one result per column)", "broadcasting a (cols,) array against an (rows, cols) array"]
+    starter: |
+      import numpy as np
+
+      def center_columns(X):
+          X = np.array(X, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def center_columns(X):
+          X = np.array(X, dtype=float)
+          return X - X.mean(axis=0)
+    hints:
+      - "axis=0 gives one mean per column; axis=1 would give one per row."
+      - "X - X.mean(axis=0) works directly because the shapes broadcast."
+    tests:
+      - args: [[[1, 10], [3, 20], [5, 30]]]
+        expected: [[-2.0, -10.0], [0.0, 0.0], [2.0, 10.0]]
+        explain: "Column means are 3 and 20; subtract them from each row."
+      - args: [[[4, 4, 4]]]
+        expected: [[0.0, 0.0, 0.0]]
+      - args: [[[1.5], [2.5]]]
+        expected: [[-0.5], [0.5]]
+        hidden: true
+      - args: [[[0, 1, 2], [2, 3, 4], [4, 5, 0], [6, 7, 2]]]
+        expected: [[-3.0, -3.0, 0.0], [-1.0, -1.0, 2.0], [1.0, 1.0, -2.0], [3.0, 3.0, 0.0]]
+        hidden: true
+      - args: [[[-1, 100], [1, -100]]]
+        expected: [[-1.0, 100.0], [1.0, -100.0]]
+        hidden: true
+
+  - id: np-normalize-rows
+    topic: np-broadcasting
+    title: Turn Counts into Probabilities
+    difficulty: medium
+    mode: function
+    function: normalize_rows
+    packages: [numpy]
+    statement: |
+      Each row of `counts` records how often a word was followed by each of several
+      next words. Dividing a row by its own total turns it into probabilities that
+      sum to 1, the idea behind a bigram language model.
+
+      Write `normalize_rows(counts)` that returns a float array of the same shape in
+      which each row is divided by its row sum. A row whose sum is `0` must stay all
+      zeros (no division by zero).
+
+      Hint about shapes: `M.sum(axis=1)` has shape `(n,)`, which does **not**
+      broadcast against `(n, m)` the way you want; `keepdims=True` keeps it as
+      `(n, 1)`.
+    topics:
+      syntax: ["M.sum(axis=1, keepdims=True)", "np.where(totals == 0, 1, totals)"]
+      math: ["relative frequency = count / total"]
+      concepts: ["keepdims for broadcasting", "guarding against division by zero"]
+    starter: |
+      import numpy as np
+
+      def normalize_rows(counts):
+          M = np.array(counts, dtype=float)
+          return M / M.sum(axis=1)
+    solution: |
+      import numpy as np
+
+      def normalize_rows(counts):
+          M = np.array(counts, dtype=float)
+          totals = M.sum(axis=1, keepdims=True)
+          safe = np.where(totals == 0, 1, totals)
+          return M / safe
+    hints:
+      - "Use keepdims=True so the row sums have shape (n, 1)."
+      - "Replace zero totals by 1 before dividing: the row is all zeros anyway."
+    tests:
+      - args: [[[1, 3], [2, 2]]]
+        expected: [[0.25, 0.75], [0.5, 0.5]]
+      - args: [[[0, 0, 0], [5, 0, 5]]]
+        expected: [[0.0, 0.0, 0.0], [0.5, 0.0, 0.5]]
+        explain: "The all-zero row stays zero."
+      - args: [[[7]]]
+        expected: [[1.0]]
+        hidden: true
+      - args: [[[1, 2, 3, 4], [0, 0, 0, 2], [3, 0, 0, 0]]]
+        expected: [[0.1, 0.2, 0.3, 0.4], [0.0, 0.0, 0.0, 1.0], [1.0, 0.0, 0.0, 0.0]]
+        hidden: true
+      - args: [[[2, 6], [1, 1]]]
+        expected: [[0.25, 0.75], [0.5, 0.5]]
+        hidden: true
+
+  - id: np-where-clip
+    topic: np-broadcasting
+    title: Repair a Signal
+    difficulty: medium
+    mode: function
+    function: repair_signal
+    packages: [numpy]
+    statement: |
+      Real data is messy. `np.where(condition, a, b)` builds a new array that
+      takes `a` where the condition is `True` and `b` elsewhere, and
+      `np.clip(arr, lo, hi)` squashes every value into the range `[lo, hi]`.
+
+      A recording `signal` is a list of numbers where missing samples are
+      `None`. Write `repair_signal(signal, lo, hi)` that:
+
+      1. converts the list to a float array (`None` becomes `nan`),
+      2. replaces every missing value with the **mean of the present values**,
+      3. clips the result to `[lo, hi]`,
+
+      and returns the repaired array. At least one value is present.
+    topics:
+      syntax: ["np.array(..., dtype=float)", "np.isnan", "np.nanmean", "np.where(cond, a, b)", "np.clip(arr, lo, hi)"]
+      math: ["mean imputation"]
+      concepts: ["nan (not a number) spreads through arithmetic", "the order of cleaning steps matters"]
+    starter: |
+      import numpy as np
+
+      def repair_signal(signal, lo, hi):
+          arr = np.array(signal, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def repair_signal(signal, lo, hi):
+          arr = np.array(signal, dtype=float)
+          missing = np.isnan(arr)
+          filled = np.where(missing, np.nanmean(arr), arr)
+          return np.clip(filled, lo, hi)
+    hints:
+      - "np.array([1, None], dtype=float) gives array([1., nan]). np.isnan finds those positions."
+      - "np.nanmean ignores nan values; arr.mean() would just return nan."
+      - "Fill first, then clip: the mean is computed from the unclipped present values."
+    tests:
+      - args: [[1.0, null, 3.0, 20.0], 0, 10]
+        expected: [1.0, 8.0, 3.0, 10.0]
+        explain: "The mean of 1, 3 and 20 is 8. Then 20 is clipped down to 10."
+      - args: [[-5, 2, 4], 0, 3]
+        expected: [0.0, 2.0, 3.0]
+      - args: [[null, null, 6], -10, 10]
+        expected: [6.0, 6.0, 6.0]
+        hidden: true
+      - args: [[0.5, 0.25, null, 0.75], 0, 1]
+        expected: [0.5, 0.25, 0.5, 0.75]
+        hidden: true
+      - args: [[100, null, -100, null], -50, 50]
+        expected: [50.0, 0.0, -50.0, 0.0]
+        hidden: true
+
+  - id: np-to-batches
+    topic: np-reshape
+    title: Split Data into Mini-Batches
+    difficulty: easy
+    mode: function
+    function: to_batches
+    packages: [numpy]
+    statement: |
+      Neural networks train on **mini-batches**: small groups of examples processed
+      together. `arr.reshape(-1, k)` lays a flat array out in rows of length `k`,
+      where `-1` means "as many rows as needed".
+
+      Write `to_batches(values, batch_size)` that returns a 2-D array with
+      `batch_size` values per row. If the last batch would be incomplete, **drop**
+      the leftover values (training loops often do this).
+
+      Constraints: `1 <= batch_size`; `values` may be shorter than one batch, in
+      which case the result has shape `(0, batch_size)` (an empty list when checked).
+    topics:
+      syntax: ["len(arr) // k * k", "arr[:n]", "arr.reshape(-1, k)"]
+      concepts: ["mini-batches", "drop_last for incomplete batches"]
+    starter: |
+      import numpy as np
+
+      def to_batches(values, batch_size):
+          arr = np.array(values)
+          return arr.reshape(-1, batch_size)
+    solution: |
+      import numpy as np
+
+      def to_batches(values, batch_size):
+          arr = np.array(values)
+          usable = len(arr) // batch_size * batch_size
+          return arr[:usable].reshape(-1, batch_size)
+    hints:
+      - "Only len(values) // batch_size full batches fit."
+      - "Slice away the leftovers first, then reshape with -1."
+    tests:
+      - args: [[1, 2, 3, 4, 5, 6], 2]
+        expected: [[1, 2], [3, 4], [5, 6]]
+      - args: [[1, 2, 3, 4, 5, 6, 7], 3]
+        expected: [[1, 2, 3], [4, 5, 6]]
+        explain: "Two full batches of 3; the 7 is dropped."
+      - args: [[1, 2], 5]
+        expected: []
+        hidden: true
+      - args: [[9, 8, 7], 1]
+        expected: [[9], [8], [7]]
+        hidden: true
+      - args: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 4]
+        expected: [[0, 1, 2, 3], [4, 5, 6, 7]]
+        hidden: true
+
+  - id: np-add-bias-column
+    topic: np-reshape
+    title: Add a Bias Column
+    difficulty: easy
+    mode: function
+    function: add_bias
+    packages: [numpy]
+    statement: |
+      Many models write `y = X w + b`. A common trick folds the bias `b` into `w` by
+      adding a column of ones to `X`: then `[X | 1] @ [w, b] = X w + b`.
+
+      Write `add_bias(X)` that returns `X` (as floats) with an extra column of ones on
+      the **right**. `X` is a non-empty rectangular list of lists.
+    topics:
+      syntax: ["np.ones(n)", "np.column_stack([X, ones])", "np.hstack"]
+      concepts: ["folding the bias into the weights"]
+    starter: |
+      import numpy as np
+
+      def add_bias(X):
+          X = np.array(X, dtype=float)
+          return X
+    solution: |
+      import numpy as np
+
+      def add_bias(X):
+          X = np.array(X, dtype=float)
+          return np.column_stack([X, np.ones(len(X))])
+    hints:
+      - "np.ones(len(X)) has one 1 per row."
+      - "np.column_stack glues 1-D and 2-D arrays side by side as columns."
+    tests:
+      - args: [[[2, 3], [4, 5]]]
+        expected: [[2.0, 3.0, 1.0], [4.0, 5.0, 1.0]]
+      - args: [[[7]]]
+        expected: [[7.0, 1.0]]
+      - args: [[[1], [2], [3]]]
+        expected: [[1.0, 1.0], [2.0, 1.0], [3.0, 1.0]]
+        hidden: true
+      - args: [[[0.5, -1, 2]]]
+        expected: [[0.5, -1.0, 2.0, 1.0]]
+        hidden: true
+
+  - id: np-channels-first
+    topic: np-reshape
+    title: Channels-Last to Channels-First
+    difficulty: medium
+    mode: function
+    function: to_channels_first
+    packages: [numpy]
+    statement: |
+      Images are often stored as `(height, width, channels)` (one RGB triple per
+      pixel), but PyTorch layers expect `(channels, height, width)`.
+      `np.transpose(arr, (2, 0, 1))` builds a new array whose axis 0 is old axis 2,
+      axis 1 is old axis 0 and axis 2 is old axis 1.
+
+      Write `to_channels_first(image)` that takes a nested list of shape
+      `(H, W, C)` and returns `[array, per_channel_mean]`, where `array` has shape
+      `(C, H, W)` and `per_channel_mean` is a list of `C` floats, the mean of each
+      channel over all pixels.
+    topics:
+      syntax: ["np.transpose(arr, (2, 0, 1))", "arr.mean(axis=(1, 2))"]
+      concepts: ["channels-last vs channels-first layouts", "reducing over several axes at once"]
+    starter: |
+      import numpy as np
+
+      def to_channels_first(image):
+          img = np.array(image, dtype=float)
+          return [img.T, []]
+    solution: |
+      import numpy as np
+
+      def to_channels_first(image):
+          img = np.array(image, dtype=float)
+          chw = np.transpose(img, (2, 0, 1))
+          return [chw, chw.mean(axis=(1, 2))]
+    hints:
+      - "img.T reverses ALL axes, giving (C, W, H): close but wrong."
+      - "After transposing, each channel is chw[c]; mean over axes 1 and 2."
+    tests:
+      - args: [[[[1, 10], [2, 20]], [[3, 30], [4, 40]]]]
+        expected: [[[[1.0, 2.0], [3.0, 4.0]], [[10.0, 20.0], [30.0, 40.0]]], [2.5, 25.0]]
+        explain: "A 2 x 2 image with 2 channels: channel 0 holds 1..4, channel 1 holds 10..40."
+      - args: [[[[5, 6, 7]]]]
+        expected: [[[[5.0]], [[6.0]], [[7.0]]], [5.0, 6.0, 7.0]]
+      - args: [[[[1], [2], [3]]]]
+        expected: [[[[1.0, 2.0, 3.0]]], [2.0]]
+        hidden: true
+      - args: [[[[0, 1, 2], [3, 4, 5]], [[6, 7, 8], [9, 10, 11]], [[1, 1, 1], [2, 2, 2]]]]
+        expected: [[[[0.0, 3.0], [6.0, 9.0], [1.0, 2.0]], [[1.0, 4.0], [7.0, 10.0], [1.0, 2.0]], [[2.0, 5.0], [8.0, 11.0], [1.0, 2.0]]], [3.5, 4.16666666667, 4.83333333333]]
+        hidden: true

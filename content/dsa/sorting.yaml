@@ -1,0 +1,1099 @@
+id: sorting
+title: Sorting
+summary: |
+  Sorting is the first step of countless algorithms. Build the classic sorts
+  yourself (bubble, selection, insertion, merge, quick, counting), learn why
+  some are O(n^2) and others O(n log n), then master Python's sorted() with
+  custom keys and stability.
+topics:
+  syntax: ["a[i], a[j] = a[j], a[i] swaps", "recursion on list halves", "sorted(items, key=..., reverse=...)", "functools.cmp_to_key"]
+  math: ["O(n^2) vs O(n log n) vs O(n + k)", "inversions: pairs that are out of order", "divide and conquer: T(n) = 2T(n/2) + O(n)"]
+  concepts: ["in-place vs returning a new list", "stable sorting keeps ties in input order", "partitioning around a pivot", "sorting by a key instead of comparing by hand"]
+
+lessons:
+  - id: simple-sorts
+    title: "Bubble, selection & insertion sort"
+    learn: |
+      The three simple sorts are all O(n^2) but each has its own idea. **Bubble sort**
+      repeatedly swaps neighbours that are out of order, so big values "bubble" to the
+      end. **Selection sort** finds the smallest remaining item and swaps it into place,
+      so it makes at most n - 1 swaps. **Insertion sort** grows a sorted prefix, sliding
+      each new item left until it fits: it is very fast on nearly sorted data.
+      Pitfall: use `>` (not `>=`) when deciding to swap, or equal items change order.
+    example: |
+      nums = [5, 2, 4, 1]
+      for end in range(len(nums) - 1, 0, -1):
+          for i in range(end):
+              if nums[i] > nums[i + 1]:
+                  nums[i], nums[i + 1] = nums[i + 1], nums[i]
+          print("after pass:", nums)
+    syntax: ["nested loops over indices", "a[i], a[j] = a[j], a[i]", "range(n - 1, 0, -1)"]
+    math: ["O(n^2) comparisons", "each adjacent swap fixes exactly one inversion"]
+    concepts: ["sorted prefix / sorted suffix invariant", "best case vs worst case input"]
+  - id: merge-sort
+    title: "Merge sort"
+    learn: |
+      **Merge sort** is divide and conquer: split the list in half, sort each half
+      recursively, then **merge** the two sorted halves with two pointers, always taking
+      the smaller front item. There are log n levels of splitting and each level does
+      O(n) merging work, so it is O(n log n) in every case. Taking from the left half on
+      ties makes it **stable**. Pitfall: the base case is a list of length 0 or 1, which
+      is already sorted.
+    example: |
+      def merge(a, b):
+          out, i, j = [], 0, 0
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  out.append(a[i]); i += 1
+              else:
+                  out.append(b[j]); j += 1
+          return out + a[i:] + b[j:]
+
+      print(merge([1, 4, 9], [2, 3, 10, 11]))
+    syntax: ["mid = len(nums) // 2", "nums[:mid] and nums[mid:]", "out + a[i:] + b[j:]"]
+    math: ["T(n) = 2T(n/2) + O(n) = O(n log n)", "log2(n) levels of recursion"]
+    concepts: ["divide and conquer", "two-pointer merge", "stability"]
+  - id: quick-sort
+    title: "Quick sort & partitioning"
+    learn: |
+      **Quick sort** picks a **pivot**, **partitions** the list so smaller items sit to its
+      left and the rest to its right, then sorts both sides recursively. The partition is
+      done in place with a write pointer (Lomuto scheme): scan the range and swap every
+      item smaller than the pivot forward. Average time is O(n log n), but a bad pivot
+      every time (e.g. already sorted input with the last item as pivot) gives O(n^2).
+      Partitioning is useful on its own too: the three-way version sorts values like
+      0/1/2 in one pass.
+    example: |
+      nums = [7, 2, 9, 4, 5]
+      pivot = nums[-1]
+      write = 0
+      for i in range(len(nums) - 1):
+          if nums[i] < pivot:
+              nums[write], nums[i] = nums[i], nums[write]
+              write += 1
+      nums[write], nums[-1] = nums[-1], nums[write]
+      print(nums, "pivot", pivot, "lands at index", write)
+    syntax: ["swapping in place", "recursive helper with lo and hi bounds"]
+    math: ["average O(n log n), worst case O(n^2)"]
+    concepts: ["pivot", "partition invariant: [< pivot | >= pivot | unseen]", "three-way partition (Dutch national flag)"]
+  - id: counting-sort
+    title: "Counting sort"
+    learn: |
+      When values are small integers (scores 0..100, ages, letters), you do not need
+      comparisons at all. **Counting sort** counts how many times each value appears in a
+      list of size `k + 1`, then writes the values back in order: O(n + k) time. The same
+      "bucket by value" idea solves many problems where a value range is limited.
+      Pitfall: it only works when the range `k` is small compared to what you can store.
+    example: |
+      scores = [3, 1, 4, 1, 5, 2, 3]
+      counts = [0] * 6
+      for s in scores:
+          counts[s] += 1
+      print(counts)
+      out = []
+      for value, c in enumerate(counts):
+          out.extend([value] * c)
+      print(out)
+    syntax: ["[0] * (k + 1)", "enumerate(counts)", "list.extend([v] * c)"]
+    math: ["O(n + k) time and O(k) memory"]
+    concepts: ["bucket by value instead of comparing", "when a value range is bounded"]
+  - id: custom-keys
+    title: "Custom sort keys & stability"
+    learn: |
+      In real code you use `sorted(items, key=...)` (new list) or `items.sort(key=...)`
+      (in place). The **key** function turns each item into what should be compared;
+      return a **tuple** to sort by several things, and negate a number to flip just
+      that part. Python's sort is **stable**: items with equal keys keep their input
+      order. When the rule compares two items directly ("which goes first, a or b?"),
+      write a comparison function and wrap it with `functools.cmp_to_key`.
+    example: |
+      from functools import cmp_to_key
+      people = [("ana", 31), ("bo", 25), ("cy", 31)]
+      print(sorted(people, key=lambda p: (-p[1], p[0])))
+      print(sorted(["pear", "fig", "apple"], key=len))
+
+      def shorter_first(a, b):
+          return len(a) - len(b)
+      print(sorted(["ccc", "a", "bb"], key=cmp_to_key(shorter_first)))
+    syntax: ["sorted(items, key=lambda x: ...)", "tuple keys (a, -b)", "reverse=True", "functools.cmp_to_key"]
+    concepts: ["stability", "sort by several criteria at once", "comparator returns negative / zero / positive"]
+
+questions:
+  - id: bubble-sort-swaps
+    topic: simple-sorts
+    title: Bubble Sort and Its Swaps
+    difficulty: easy
+    mode: function
+    function: bubble_sort
+    statement: |
+      Implement **bubble sort**: repeatedly walk through the list and swap two
+      neighbours whenever the left one is **strictly greater** than the right one,
+      until a full pass makes no swap.
+
+      Write `bubble_sort(nums)` that returns `[sorted_list, swaps]`, where `swaps`
+      is the total number of neighbour swaps you performed. Do not use `sorted()`
+      or `.sort()`: the swap count shows whether you really bubbled.
+
+      **Constraints:** `0 <= len(nums) <= 500`
+    topics:
+      syntax: ["nums[i], nums[i + 1] = nums[i + 1], nums[i]", "a swapped flag to stop early"]
+      math: ["the number of swaps equals the number of out-of-order pairs"]
+    starter: |
+      def bubble_sort(nums):
+          nums = list(nums)   # work on a copy
+          swaps = 0
+          return [nums, swaps]
+    solution: |
+      def bubble_sort(nums):
+          nums = list(nums)
+          swaps = 0
+          swapped = True
+          while swapped:
+              swapped = False
+              for i in range(len(nums) - 1):
+                  if nums[i] > nums[i + 1]:
+                      nums[i], nums[i + 1] = nums[i + 1], nums[i]
+                      swaps += 1
+                      swapped = True
+          return [nums, swaps]
+    hints:
+      - "One pass: for every `i` from 0 to `len(nums) - 2`, compare `nums[i]` and `nums[i + 1]`."
+      - "Repeat passes while the previous pass swapped something."
+    tests:
+      - args: [[3, 1, 2]]
+        expected: [[1, 2, 3], 2]
+        explain: "3 swaps with 1, then 3 swaps with 2."
+      - args: [[1, 2, 3]]
+        expected: [[1, 2, 3], 0]
+      - args: [[]]
+        expected: [[], 0]
+        hidden: true
+      - args: [[5, 4, 3, 2, 1]]
+        expected: [[1, 2, 3, 4, 5], 10]
+        hidden: true
+      - args: [[2, 2, 1]]
+        expected: [[1, 2, 2], 2]
+        hidden: true
+      - args: [[4, 1, 3, 9, 7]]
+        expected: [[1, 3, 4, 7, 9], 3]
+        hidden: true
+
+  - id: selection-sort-swaps
+    topic: simple-sorts
+    title: Selection Sort
+    difficulty: easy
+    mode: function
+    function: selection_sort
+    statement: |
+      Implement **selection sort**: for each position `i` from left to right, find
+      the **smallest** value in `nums[i:]` (the **leftmost** one if there are ties)
+      and swap it into position `i`. Only swap when that smallest value is not
+      already at `i`.
+
+      Write `selection_sort(nums)` that returns `[sorted_list, swaps]`. Notice how
+      few swaps it needs compared with bubble sort.
+
+      **Constraints:** `0 <= len(nums) <= 500`
+    topics:
+      syntax: ["tracking the index of the minimum", "for j in range(i + 1, n)"]
+      math: ["at most n - 1 swaps, but always about n^2 / 2 comparisons"]
+    starter: |
+      def selection_sort(nums):
+          nums = list(nums)
+          swaps = 0
+          for i in range(len(nums)):
+              smallest = i
+              # find the index of the smallest value in nums[i:]
+          return [nums, swaps]
+    solution: |
+      def selection_sort(nums):
+          nums = list(nums)
+          swaps = 0
+          for i in range(len(nums)):
+              smallest = i
+              for j in range(i + 1, len(nums)):
+                  if nums[j] < nums[smallest]:
+                      smallest = j
+              if smallest != i:
+                  nums[i], nums[smallest] = nums[smallest], nums[i]
+                  swaps += 1
+          return [nums, swaps]
+    hints:
+      - "Use `<` (not `<=`) when looking for a new minimum, so you keep the leftmost one."
+      - "After the inner loop, swap `nums[i]` with `nums[smallest]` only if `smallest != i`."
+    tests:
+      - args: [[3, 1, 2]]
+        expected: [[1, 2, 3], 2]
+      - args: [[5, 4, 3, 2, 1]]
+        expected: [[1, 2, 3, 4, 5], 2]
+        explain: "Swap 5 with 1, then 4 with 2. Everything else is already in place."
+      - args: [[]]
+        expected: [[], 0]
+        hidden: true
+      - args: [[7]]
+        expected: [[7], 0]
+        hidden: true
+      - args: [[2, 2, 1]]
+        expected: [[1, 2, 2], 1]
+        hidden: true
+      - args: [[4, 1, 3, 9, 7]]
+        expected: [[1, 3, 4, 7, 9], 3]
+        hidden: true
+
+  - id: insertion-sort-trace
+    topic: simple-sorts
+    title: Trace Insertion Sort
+    difficulty: medium
+    mode: function
+    function: insertion_trace
+    statement: |
+      Implement **insertion sort** and record its progress. For each index `i`
+      from `1` to `len(nums) - 1`, take `nums[i]` and slide it left past every
+      item that is **strictly greater**, so `nums[0..i]` becomes sorted.
+
+      Write `insertion_trace(nums)` that returns a list of **snapshots**: a copy of
+      the whole list after each `i` is inserted (so `len(nums) - 1` snapshots, or
+      none for lists shorter than 2).
+
+      **Constraints:** `0 <= len(nums) <= 200`
+    topics:
+      syntax: ["while j >= 0 and nums[j] > key:", "nums[:] or list(nums) to copy"]
+      concepts: ["sorted prefix grows by one each step", "append a copy, not the list itself"]
+    starter: |
+      def insertion_trace(nums):
+          nums = list(nums)
+          snapshots = []
+          for i in range(1, len(nums)):
+              key = nums[i]
+              # shift bigger items right, then drop key into the gap
+              snapshots.append(nums)
+          return snapshots
+    solution: |
+      def insertion_trace(nums):
+          nums = list(nums)
+          snapshots = []
+          for i in range(1, len(nums)):
+              key = nums[i]
+              j = i - 1
+              while j >= 0 and nums[j] > key:
+                  nums[j + 1] = nums[j]
+                  j -= 1
+              nums[j + 1] = key
+              snapshots.append(nums[:])
+          return snapshots
+    hints:
+      - "Save `key = nums[i]`, then move `j` left from `i - 1`, copying `nums[j]` to `nums[j + 1]` while it is bigger than `key`."
+      - "Put `key` at `nums[j + 1]` when the loop stops."
+      - "Appending `nums` itself stores the same list many times. Append `nums[:]`."
+    tests:
+      - args: [[3, 1, 2]]
+        expected: [[1, 3, 2], [1, 2, 3]]
+      - args: [[4, 3, 2, 1]]
+        expected: [[3, 4, 2, 1], [2, 3, 4, 1], [1, 2, 3, 4]]
+      - args: [[5]]
+        expected: []
+        hidden: true
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[1, 2, 3]]
+        expected: [[1, 2, 3], [1, 2, 3]]
+        hidden: true
+      - args: [[2, 1, 2, 1]]
+        expected: [[1, 2, 2, 1], [1, 2, 2, 1], [1, 1, 2, 2]]
+        hidden: true
+
+  - id: merge-step
+    topic: merge-sort
+    title: Merge Two Sorted Lists
+    difficulty: easy
+    mode: function
+    function: merge
+    statement: |
+      Write `merge(a, b)` that takes two lists, each already sorted in
+      non-decreasing order, and returns **one** sorted list with all their items.
+
+      Use two pointers, one per list, and always take the smaller front item. When
+      the fronts are equal, take the one from `a` first. Do not call `sorted()`:
+      merging is the heart of merge sort and runs in O(len(a) + len(b)).
+
+      **Constraints:** `0 <= len(a), len(b) <= 10**4`
+    topics:
+      syntax: ["while i < len(a) and j < len(b):", "out.extend(a[i:])"]
+      concepts: ["two pointers over two lists", "leftovers after one list runs out"]
+    starter: |
+      def merge(a, b):
+          i = j = 0
+          out = []
+          return out
+    solution: |
+      def merge(a, b):
+          i = j = 0
+          out = []
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  out.append(a[i])
+                  i += 1
+              else:
+                  out.append(b[j])
+                  j += 1
+          out.extend(a[i:])
+          out.extend(b[j:])
+          return out
+    hints:
+      - "Compare `a[i]` with `b[j]`, append the smaller one and move that pointer."
+      - "When one list runs out, the rest of the other list is already sorted: add it all."
+    tests:
+      - args: [[1, 3, 5], [2, 4, 6]]
+        expected: [1, 2, 3, 4, 5, 6]
+      - args: [[], [1, 2]]
+        expected: [1, 2]
+      - args: [[1, 1], [1]]
+        expected: [1, 1, 1]
+        hidden: true
+      - args: [[-5, 0], [-10, 10]]
+        expected: [-10, -5, 0, 10]
+        hidden: true
+      - args: [[], []]
+        expected: []
+        hidden: true
+      - args: [[2, 9, 12, 30], [1, 3]]
+        expected: [1, 2, 3, 9, 12, 30]
+        hidden: true
+
+  - id: merge-sort-impl
+    topic: merge-sort
+    title: Merge Sort
+    difficulty: medium
+    mode: function
+    function: merge_sort
+    statement: |
+      Write `merge_sort(nums)` that returns a **new** sorted list (ascending) using
+      merge sort:
+
+      1. A list of length 0 or 1 is already sorted: return a copy of it.
+      2. Otherwise split it at `mid = len(nums) // 2`, merge-sort both halves
+         recursively, and merge the two sorted results.
+
+      Do not use `sorted()` or `.sort()`.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`
+
+      **Goal:** O(n log n) time.
+    topics:
+      syntax: ["recursion", "nums[:mid], nums[mid:]"]
+      math: ["log2(n) levels, O(n) work per level"]
+      concepts: ["divide and conquer", "base case"]
+    starter: |
+      def merge(a, b):
+          # your merge from the previous question
+          pass
+
+
+      def merge_sort(nums):
+          if len(nums) <= 1:
+              return list(nums)
+          mid = len(nums) // 2
+          # sort each half, then merge them
+    solution: |
+      def merge(a, b):
+          i = j = 0
+          out = []
+          while i < len(a) and j < len(b):
+              if a[i] <= b[j]:
+                  out.append(a[i])
+                  i += 1
+              else:
+                  out.append(b[j])
+                  j += 1
+          out.extend(a[i:])
+          out.extend(b[j:])
+          return out
+
+
+      def merge_sort(nums):
+          if len(nums) <= 1:
+              return list(nums)
+          mid = len(nums) // 2
+          return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))
+    hints:
+      - "`left = merge_sort(nums[:mid])` and `right = merge_sort(nums[mid:])`."
+      - "Return `merge(left, right)`."
+    tests:
+      - args: [[5, 2, 4, 6, 1, 3]]
+        expected: [1, 2, 3, 4, 5, 6]
+      - args: [[]]
+        expected: []
+      - args: [[1]]
+        expected: [1]
+        hidden: true
+      - args: [[3, 3, 1, -2, 3]]
+        expected: [-2, 1, 3, 3, 3]
+        hidden: true
+      - args: [[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, -1]]
+        expected: [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        hidden: true
+    practice:
+      - name: "LeetCode 912 · Sort an Array"
+        url: "https://leetcode.com/problems/sort-an-array/"
+
+  - id: count-inversions
+    topic: merge-sort
+    title: Count Inversions
+    difficulty: hard
+    mode: function
+    function: count_inversions
+    statement: |
+      An **inversion** is a pair of positions `i < j` with `nums[i] > nums[j]`.
+      It measures how far a list is from sorted. Write `count_inversions(nums)`
+      that returns the number of inversions.
+
+      Checking every pair is O(n^2), too slow for 10^5 items. Piggy-back on merge
+      sort instead: while merging a sorted `left` and sorted `right`, every time
+      you take an item from `right`, it is smaller than **all the items still
+      waiting in `left`**, and each of those is one inversion.
+
+      **Constraints:** `0 <= len(nums) <= 10**5`
+
+      **Goal:** O(n log n).
+    topics:
+      syntax: ["a recursive helper that returns (sorted_list, count)"]
+      math: ["inversions across the split = sum of len(left) - i when taking from right"]
+      concepts: ["augmenting a known algorithm to count while it works"]
+    starter: |
+      def count_inversions(nums):
+          def sort_count(arr):
+              # return (sorted copy of arr, inversions inside arr)
+              if len(arr) <= 1:
+                  return list(arr), 0
+              ...
+          return sort_count(nums)[1]
+    solution: |
+      def count_inversions(nums):
+          def sort_count(arr):
+              if len(arr) <= 1:
+                  return list(arr), 0
+              mid = len(arr) // 2
+              left, a = sort_count(arr[:mid])
+              right, b = sort_count(arr[mid:])
+              merged = []
+              count = a + b
+              i = j = 0
+              while i < len(left) and j < len(right):
+                  if left[i] <= right[j]:
+                      merged.append(left[i])
+                      i += 1
+                  else:
+                      merged.append(right[j])
+                      count += len(left) - i
+                      j += 1
+              merged.extend(left[i:])
+              merged.extend(right[j:])
+              return merged, count
+
+          return sort_count(nums)[1]
+    hints:
+      - "Total inversions = inversions inside the left half + inside the right half + pairs split across the halves."
+      - "In the merge, when `right[j] < left[i]`, add `len(left) - i`: all remaining left items are bigger."
+      - "Use `<=` when taking from left so equal values are not counted."
+    tests:
+      - args: [[2, 4, 1, 3, 5]]
+        expected: 3
+        explain: "(2, 1), (4, 1) and (4, 3)"
+      - args: [[1, 2, 3]]
+        expected: 0
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[1, 1, 1]]
+        expected: 0
+        hidden: true
+      - args: [[5, 4, 3, 2, 1, 0]]
+        expected: 15
+        hidden: true
+      - args: [[1, 20, 6, 4, 5]]
+        expected: 5
+        hidden: true
+
+  - id: lomuto-partition
+    topic: quick-sort
+    title: Partition Around a Pivot
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `partition(nums, lo, hi)` that uses `pivot = nums[hi]` and rearranges
+      **only** `nums[lo..hi]` (inclusive) **in place** so that:
+
+      * every item smaller than the pivot comes first,
+      * then the pivot itself,
+      * then every item greater than or equal to the pivot.
+
+      Return the pivot's final index. Items outside `lo..hi` must not move.
+
+      **Constraints:** `0 <= lo <= hi < len(nums) <= 10**4`
+
+      **Goal:** O(hi - lo) time, O(1) extra memory.
+    topics:
+      syntax: ["write pointer starting at lo", "for i in range(lo, hi):"]
+      concepts: ["partition invariant: nums[lo:write] < pivot", "move the pivot into the gap at the end"]
+    starter: |
+      def partition(nums, lo, hi):
+          pivot = nums[hi]
+          write = lo
+          # move every item < pivot to the front of the range
+          return write
+    solution: |
+      def partition(nums, lo, hi):
+          pivot = nums[hi]
+          write = lo
+          for i in range(lo, hi):
+              if nums[i] < pivot:
+                  nums[i], nums[write] = nums[write], nums[i]
+                  write += 1
+          nums[write], nums[hi] = nums[hi], nums[write]
+          return write
+    hints:
+      - "`write` marks where the next small item should go."
+      - "When `nums[i] < pivot`, swap it to `write` and move `write` forward."
+      - "Finally swap the pivot (at `hi`) into position `write` and return `write`."
+    setup: |
+      def check(nums, lo, hi):
+          before = list(nums)
+          pivot = nums[hi]
+          p = partition(nums, lo, hi)
+          assert isinstance(p, int) and lo <= p <= hi, f"returned index {p} is outside {lo}..{hi}"
+          assert nums[p] == pivot, f"nums[{p}] should be the pivot {pivot}, list is {nums}"
+          assert all(x < pivot for x in nums[lo:p]), f"left part {nums[lo:p]} has an item >= {pivot}"
+          assert all(x >= pivot for x in nums[p + 1:hi + 1]), f"right part {nums[p + 1:hi + 1]} has an item < {pivot}"
+          assert sorted(nums[lo:hi + 1]) == sorted(before[lo:hi + 1]), "items were lost or duplicated"
+          assert nums[:lo] == before[:lo] and nums[hi + 1:] == before[hi + 1:], "items outside lo..hi moved"
+          return p
+    tests:
+      - label: "partition [7, 2, 9, 4, 5] around 5 -> pivot ends at index 2"
+        code: |
+          nums = [7, 2, 9, 4, 5]
+          assert check(nums, 0, 4) == 2
+      - label: "pivot is the smallest -> index lo"
+        code: |
+          nums = [4, 8, 6, 1]
+          assert check(nums, 0, 3) == 0
+      - label: "pivot is the largest -> index hi"
+        hidden: true
+        code: |
+          nums = [3, 1, 2, 9]
+          assert check(nums, 0, 3) == 3
+      - label: "only part of the list (lo = 2, hi = 5)"
+        hidden: true
+        code: |
+          nums = [100, -100, 6, 3, 8, 5, 0, 0]
+          assert check(nums, 2, 5) == 3
+      - label: "duplicates of the pivot go right"
+        hidden: true
+        code: |
+          nums = [5, 1, 5, 5, 2, 5]
+          assert check(nums, 0, 5) == 2
+      - label: "single-item range"
+        hidden: true
+        code: |
+          nums = [9, 4, 1]
+          assert check(nums, 1, 1) == 1
+
+  - id: sort-colors-flag
+    topic: quick-sort
+    title: Three-Way Partition (0s, 1s and 2s)
+    difficulty: medium
+    mode: assert
+    statement: |
+      `nums` contains only the values `0`, `1` and `2`. Write `sort_colors(nums)`
+      that sorts it **in place** in a **single pass**, without counting first and
+      without `sort()`.
+
+      Keep three pointers: `low` (next place for a 0), `mid` (the item being
+      looked at) and `high` (next place for a 2, from the right). Everything
+      before `low` is 0, between `low` and `mid` is 1, and after `high` is 2.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`
+
+      **Goal:** O(n) time, O(1) extra memory.
+    topics:
+      syntax: ["while mid <= high:"]
+      concepts: ["three-way partition (Dutch national flag)", "do not advance mid after swapping with high"]
+    starter: |
+      def sort_colors(nums):
+          low, mid, high = 0, 0, len(nums) - 1
+          while mid <= high:
+              mid += 1
+    solution: |
+      def sort_colors(nums):
+          low, mid, high = 0, 0, len(nums) - 1
+          while mid <= high:
+              if nums[mid] == 0:
+                  nums[low], nums[mid] = nums[mid], nums[low]
+                  low += 1
+                  mid += 1
+              elif nums[mid] == 1:
+                  mid += 1
+              else:
+                  nums[mid], nums[high] = nums[high], nums[mid]
+                  high -= 1
+    hints:
+      - "0: swap with `low`, then move both `low` and `mid` forward."
+      - "1: just move `mid` forward."
+      - "2: swap with `high` and move `high` back, but keep `mid`: the item you swapped in is not checked yet."
+    tests:
+      - label: "[2, 0, 2, 1, 1, 0] -> [0, 0, 1, 1, 2, 2]"
+        code: |
+          nums = [2, 0, 2, 1, 1, 0]
+          sort_colors(nums)
+          assert nums == [0, 0, 1, 1, 2, 2], f"got {nums}"
+      - label: "[2, 1, 0] -> [0, 1, 2]"
+        code: |
+          nums = [2, 1, 0]
+          sort_colors(nums)
+          assert nums == [0, 1, 2], f"got {nums}"
+      - label: "empty list"
+        hidden: true
+        code: |
+          nums = []
+          sort_colors(nums)
+          assert nums == []
+      - label: "all twos"
+        hidden: true
+        code: |
+          nums = [2, 2, 2]
+          sort_colors(nums)
+          assert nums == [2, 2, 2]
+      - label: "the same list object is sorted in place"
+        hidden: true
+        code: |
+          nums = [1, 2, 0, 2, 0, 1, 0, 2, 1, 1]
+          same = nums
+          sort_colors(nums)
+          assert same == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], f"got {same}"
+    practice:
+      - name: "LeetCode 75 · Sort Colors"
+        url: "https://leetcode.com/problems/sort-colors/"
+
+  - id: quick-sort-inplace
+    topic: quick-sort
+    title: Quick Sort In Place
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `quick_sort(nums)` that sorts the list **in place** (ascending) with
+      quick sort. It returns nothing.
+
+      Use a recursive helper `qs(lo, hi)`: if the range has fewer than two items,
+      stop; otherwise partition `nums[lo..hi]` around a pivot (your `partition`
+      from earlier) and recurse on the part left of the pivot and the part right
+      of it. Do not use `sorted()` or `.sort()`.
+
+      **Constraints:** `0 <= len(nums) <= 2000`
+    topics:
+      syntax: ["nested helper function", "recursion with lo and hi"]
+      math: ["average O(n log n)"]
+      concepts: ["the pivot is in its final place after partitioning"]
+    starter: |
+      def partition(nums, lo, hi):
+          # your partition from the previous question
+          pass
+
+
+      def quick_sort(nums):
+          def qs(lo, hi):
+              if lo >= hi:
+                  return
+              # partition, then sort both sides
+          qs(0, len(nums) - 1)
+    solution: |
+      def partition(nums, lo, hi):
+          pivot = nums[hi]
+          write = lo
+          for i in range(lo, hi):
+              if nums[i] < pivot:
+                  nums[i], nums[write] = nums[write], nums[i]
+                  write += 1
+          nums[write], nums[hi] = nums[hi], nums[write]
+          return write
+
+
+      def quick_sort(nums):
+          def qs(lo, hi):
+              if lo >= hi:
+                  return
+              p = partition(nums, lo, hi)
+              qs(lo, p - 1)
+              qs(p + 1, hi)
+
+          qs(0, len(nums) - 1)
+    hints:
+      - "`p = partition(nums, lo, hi)` puts one item in its final place."
+      - "Then call `qs(lo, p - 1)` and `qs(p + 1, hi)`."
+    tests:
+      - label: "[3, 6, 1, 8, 2, 9, 4] gets sorted"
+        code: |
+          nums = [3, 6, 1, 8, 2, 9, 4]
+          quick_sort(nums)
+          assert nums == [1, 2, 3, 4, 6, 8, 9], f"got {nums}"
+      - label: "duplicates and negatives"
+        code: |
+          nums = [0, -3, 5, -3, 0, 5]
+          quick_sort(nums)
+          assert nums == [-3, -3, 0, 0, 5, 5], f"got {nums}"
+      - label: "empty and single-item lists"
+        hidden: true
+        code: |
+          a, b = [], [42]
+          quick_sort(a)
+          quick_sort(b)
+          assert a == [] and b == [42]
+      - label: "already sorted input"
+        hidden: true
+        code: |
+          nums = list(range(300))
+          quick_sort(nums)
+          assert nums == list(range(300))
+      - label: "sorts the same list object (in place)"
+        hidden: true
+        code: |
+          nums = [9, 7, 5, 3, 1, 2, 4, 6, 8]
+          same = nums
+          result = quick_sort(nums)
+          assert same == [1, 2, 3, 4, 5, 6, 7, 8, 9], f"got {same}"
+    practice:
+      - name: "LeetCode 912 · Sort an Array"
+        url: "https://leetcode.com/problems/sort-an-array/"
+
+  - id: counting-sort-scores
+    topic: counting-sort
+    title: Counting Sort
+    difficulty: easy
+    mode: function
+    function: counting_sort
+    statement: |
+      Every value in `scores` is an integer between `0` and `max_value`. Write
+      `counting_sort(scores, max_value)` that returns a new list with the scores
+      in ascending order, **without comparing items**: count how many times each
+      value occurs, then rebuild the list from the counts.
+
+      **Constraints:** `0 <= len(scores) <= 10**5`, `0 <= max_value <= 1000`
+
+      **Goal:** O(n + max_value).
+    topics:
+      syntax: ["counts = [0] * (max_value + 1)", "out.extend([v] * c)"]
+      math: ["O(n + k)"]
+    starter: |
+      def counting_sort(scores, max_value):
+          counts = [0] * (max_value + 1)
+          out = []
+          return out
+    solution: |
+      def counting_sort(scores, max_value):
+          counts = [0] * (max_value + 1)
+          for s in scores:
+              counts[s] += 1
+          out = []
+          for value, c in enumerate(counts):
+              out.extend([value] * c)
+          return out
+    hints:
+      - "`counts[s] += 1` for every score."
+      - "Then for each value from 0 to `max_value`, add it `counts[value]` times."
+    tests:
+      - args: [[3, 1, 4, 1, 5], 5]
+        expected: [1, 1, 3, 4, 5]
+      - args: [[], 10]
+        expected: []
+      - args: [[0, 0, 0], 0]
+        expected: [0, 0, 0]
+        hidden: true
+      - args: [[100, 0, 50, 100, 99], 100]
+        expected: [0, 50, 99, 100, 100]
+        hidden: true
+      - args: [[7], 9]
+        expected: [7]
+        hidden: true
+
+  - id: relative-sort-order
+    topic: counting-sort
+    title: Sort by Someone Else's Order
+    difficulty: medium
+    mode: function
+    function: relative_sort
+    statement: |
+      `order` is a list of **distinct** values. Write `relative_sort(items, order)`
+      that returns `items` rearranged so that:
+
+      1. values that appear in `order` come first, grouped together, in the same
+         sequence as in `order` (with all their repeats);
+      2. values that are **not** in `order` come after them, in ascending order.
+
+      **Constraints:** `0 <= len(items) <= 10**4`, `0 <= len(order) <= 1000`,
+      `0 <= items[i] <= 1000`
+
+      **Goal:** O(n + k): count the items, then emit them.
+    topics:
+      syntax: ["collections.Counter or a dict of counts", "counts.pop(value, 0)"]
+      concepts: ["counting instead of comparing", "leftover keys sorted at the end"]
+    starter: |
+      def relative_sort(items, order):
+          counts = {}
+          for x in items:
+              counts[x] = counts.get(x, 0) + 1
+          out = []
+          return out
+    solution: |
+      def relative_sort(items, order):
+          counts = {}
+          for x in items:
+              counts[x] = counts.get(x, 0) + 1
+          out = []
+          for value in order:
+              out.extend([value] * counts.pop(value, 0))
+          for value in sorted(counts):
+              out.extend([value] * counts[value])
+          return out
+    hints:
+      - "Walk through `order` and emit each value as many times as it was counted, removing it from the counts."
+      - "Whatever is left in the counts goes last, in ascending order of value."
+    tests:
+      - args: [[5, 3, 8, 3, 1, 5, 9, 0], [5, 1, 3]]
+        expected: [5, 5, 1, 3, 3, 0, 8, 9]
+      - args: [[4, 4, 2], [2, 4]]
+        expected: [2, 4, 4]
+      - args: [[7, 6, 5], []]
+        expected: [5, 6, 7]
+        hidden: true
+      - args: [[], [1, 2]]
+        expected: []
+        hidden: true
+      - args: [[10, 2, 30, 2, 0], [30]]
+        expected: [30, 0, 2, 2, 10]
+        hidden: true
+    practice:
+      - name: "LeetCode 1122 · Relative Sort Array"
+        url: "https://leetcode.com/problems/relative-sort-array/"
+
+  - id: h-index-counting
+    topic: counting-sort
+    title: Research Impact Score
+    difficulty: medium
+    mode: function
+    function: h_index
+    statement: |
+      A researcher's papers have the citation counts in `citations`. Their
+      **h-index** is the largest `h` such that at least `h` papers each have
+      **at least** `h` citations.
+
+      Write `h_index(citations)`. A paper with more than `n` citations (where `n`
+      is the number of papers) can be treated as having exactly `n`, so buckets
+      `0..n` are enough: count papers per bucket, then walk from `n` down, adding
+      up how many papers have at least that many citations.
+
+      **Constraints:** `0 <= len(citations) <= 5000`, `0 <= citations[i] <= 1000`
+
+      **Goal:** O(n) with counting (sorting first is O(n log n), also fine).
+    topics:
+      syntax: ["min(c, n) to cap a value", "for h in range(n, -1, -1):"]
+      concepts: ["buckets indexed by value", "running total from the top"]
+    starter: |
+      def h_index(citations):
+          n = len(citations)
+          buckets = [0] * (n + 1)
+          return 0
+    solution: |
+      def h_index(citations):
+          n = len(citations)
+          buckets = [0] * (n + 1)
+          for c in citations:
+              buckets[min(c, n)] += 1
+          at_least = 0
+          for h in range(n, -1, -1):
+              at_least += buckets[h]
+              if at_least >= h:
+                  return h
+          return 0
+    hints:
+      - "`buckets[min(c, n)] += 1` for each paper."
+      - "Going from `h = n` down to 0, keep a running total of papers with at least `h` citations; the first `h` where the total is `>= h` is the answer."
+    tests:
+      - args: [[3, 0, 6, 1, 5]]
+        expected: 3
+        explain: "Three papers (3, 6, 5) have at least 3 citations; there are not four with at least 4."
+      - args: [[1, 3, 1]]
+        expected: 1
+      - args: [[0, 0]]
+        expected: 0
+        hidden: true
+      - args: [[100]]
+        expected: 1
+        hidden: true
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[10, 8, 5, 4, 3]]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 274 · H-Index"
+        url: "https://leetcode.com/problems/h-index/"
+
+  - id: stable-grade-sort
+    topic: custom-keys
+    title: Rank Students by Grade
+    difficulty: easy
+    mode: function
+    function: rank_students
+    statement: |
+      `records` is a list of `[name, grade]` pairs in the order students handed
+      in their work. Write `rank_students(records)` that returns just the
+      **names**, ordered by grade from **highest to lowest**. Students with the
+      same grade must stay in their original (hand-in) order.
+
+      Python's `sorted()` is **stable**, so a single sort with the right key does
+      it.
+
+      **Constraints:** `0 <= len(records) <= 10**4`, `0 <= grade <= 100`
+    topics:
+      syntax: ["sorted(records, key=lambda r: r[1], reverse=True)", "list comprehension to pick names"]
+      concepts: ["stability keeps ties in input order"]
+    starter: |
+      def rank_students(records):
+          return [name for name, grade in records]
+    solution: |
+      def rank_students(records):
+          ranked = sorted(records, key=lambda r: -r[1])
+          return [name for name, grade in ranked]
+    hints:
+      - "Sort by the grade only; do not add the name to the key, or ties would be reordered alphabetically."
+      - "`key=lambda r: -r[1]` sorts from high to low."
+    tests:
+      - args: [[["ana", 90], ["ben", 85], ["cy", 90]]]
+        expected: ["ana", "cy", "ben"]
+        explain: "ana and cy tie on 90 and keep their hand-in order."
+      - args: [[]]
+        expected: []
+      - args: [[["x", 50]]]
+        expected: ["x"]
+        hidden: true
+      - args: [[["dan", 70], ["cat", 70], ["bob", 70]]]
+        expected: ["dan", "cat", "bob"]
+        hidden: true
+      - args: [[["a", 1], ["b", 3], ["c", 2], ["d", 3]]]
+        expected: ["b", "d", "c", "a"]
+        hidden: true
+
+  - id: frequency-sort-values
+    topic: custom-keys
+    title: Most Frequent First
+    difficulty: medium
+    mode: function
+    function: frequency_sort
+    statement: |
+      Write `frequency_sort(nums)` that returns the numbers rearranged so that
+      values occurring **more often come first**. Values with the same count are
+      ordered by value, **smallest first**. Equal values sit next to each other.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`, `-1000 <= nums[i] <= 1000`
+    topics:
+      syntax: ["collections.Counter", "tuple key: (-count[x], x)"]
+      concepts: ["sorting by several criteria with one tuple key"]
+    starter: |
+      from collections import Counter
+
+      def frequency_sort(nums):
+          count = Counter(nums)
+          return sorted(nums)
+    solution: |
+      from collections import Counter
+
+      def frequency_sort(nums):
+          count = Counter(nums)
+          return sorted(nums, key=lambda x: (-count[x], x))
+    hints:
+      - "Count every value first with `Counter`."
+      - "A key of `(-count[x], x)` sorts by count descending, then value ascending."
+    tests:
+      - args: [[4, 6, 2, 6, 4, 4, 6]]
+        expected: [4, 4, 4, 6, 6, 6, 2]
+        explain: "4 and 6 both appear 3 times, so the smaller value 4 goes first."
+      - args: [[3, 2, 1]]
+        expected: [1, 2, 3]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[5, -1, 5, -1, 3]]
+        expected: [-1, -1, 5, 5, 3]
+        hidden: true
+      - args: [[1]]
+        expected: [1]
+        hidden: true
+
+  - id: largest-number-concat
+    topic: custom-keys
+    title: Biggest Number From Pieces
+    difficulty: hard
+    mode: function
+    function: largest_number
+    statement: |
+      Given non-negative integers, arrange them side by side to form the
+      **largest possible number**, and return it as a string.
+
+      Sorting the numbers or their strings normally does not work (`"9"` must beat
+      `"10"`, and `"5"` must beat `"50"`). Compare two pieces `a` and `b` by asking
+      which concatenation is bigger, `a + b` or `b + a`, and sort with that rule
+      using `functools.cmp_to_key`. If the result starts with `"0"`, the answer is
+      just `"0"`.
+
+      **Constraints:** `1 <= len(nums) <= 100`, `0 <= nums[i] <= 10**9`
+    topics:
+      syntax: ["functools.cmp_to_key", "comparator returning -1, 0 or 1", "''.join(...)"]
+      concepts: ["custom comparison rule", "edge case: all zeros"]
+    starter: |
+      from functools import cmp_to_key
+
+      def largest_number(nums):
+          parts = [str(x) for x in nums]
+          parts.sort(reverse=True)
+          return "".join(parts)
+    solution: |
+      from functools import cmp_to_key
+
+      def largest_number(nums):
+          parts = [str(x) for x in nums]
+
+          def compare(a, b):
+              if a + b > b + a:
+                  return -1
+              if a + b < b + a:
+                  return 1
+              return 0
+
+          parts.sort(key=cmp_to_key(compare))
+          result = "".join(parts)
+          return "0" if result[0] == "0" else result
+    hints:
+      - "Work with strings: `parts = [str(x) for x in nums]`."
+      - "The comparator returns `-1` (a first) when `a + b > b + a`."
+      - "If the biggest piece is `\"0\"`, every piece is zero: return `\"0\"`."
+    tests:
+      - args: [[10, 2]]
+        expected: "210"
+      - args: [[5, 56, 50]]
+        expected: "56550"
+        explain: "\"56\" + \"5\" beats \"5\" + \"56\", and \"5\" + \"50\" beats \"50\" + \"5\"."
+      - args: [[0, 0]]
+        expected: "0"
+        hidden: true
+      - args: [[1]]
+        expected: "1"
+        hidden: true
+      - args: [[121, 12]]
+        expected: "12121"
+        hidden: true
+      - args: [[9, 91, 909]]
+        expected: "991909"
+        hidden: true
+    practice:
+      - name: "LeetCode 179 · Largest Number"
+        url: "https://leetcode.com/problems/largest-number/"

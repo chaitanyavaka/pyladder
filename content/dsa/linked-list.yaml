@@ -1,0 +1,451 @@
+id: linked-list
+title: Linked Lists
+summary: |
+  A chain of nodes where each node points to the next one. No indexing, so you
+  move pointers around instead: reversing, merging, finding the middle and
+  spotting cycles with fast and slow pointers.
+topics:
+  syntax: ["class ListNode with val and next", "None as the end of the list", "while node: node = node.next", "simultaneous assignment: prev, cur = cur, cur.next"]
+  math: ["the fast pointer moves 2 steps per 1 slow step, so it gains 1 step each round"]
+  concepts: ["pointer rewiring", "dummy (sentinel) head node to avoid special cases", "fast and slow pointers (Floyd's cycle detection)", "keeping a gap of n nodes between two pointers", "O(1) extra memory"]
+
+questions:
+  - id: reverse-linked-list
+    title: Reverse a Linked List
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `reverse_list(head)` that reverses a singly linked list **in place**
+      and returns the new head. An empty list is `None`.
+
+      Keep the `ListNode` class from the starter: the tests build lists with it.
+
+      **Constraints:** `0 <=` number of nodes `<= 5000`
+
+      **Goal:** O(n) time and O(1) extra memory (do not copy values into a
+      Python list).
+    topics:
+      syntax: ["prev, cur = None, head"]
+      concepts: ["save cur.next before you overwrite it"]
+    starter: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def reverse_list(head):
+          pass
+    solution: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def reverse_list(head):
+          prev = None
+          cur = head
+          while cur:
+              nxt = cur.next
+              cur.next = prev
+              prev = cur
+              cur = nxt
+          return prev
+    hints:
+      - "Walk the list with `prev` (starts as `None`) and `cur` (starts at `head`)."
+      - "At each node: remember `cur.next`, point `cur.next` back to `prev`, then step both forward."
+      - "When `cur` is `None`, `prev` is the new head."
+    setup: |
+      def build(values):
+          head = None
+          for v in reversed(values):
+              head = ListNode(v, head)
+          return head
+
+      def to_list(head):
+          out = []
+          while head is not None:
+              out.append(head.val)
+              head = head.next
+              if len(out) > 10000:
+                  raise AssertionError("the list seems to loop forever (a cycle)")
+          return out
+    tests:
+      - label: "reverse [1, 2, 3, 4, 5] -> [5, 4, 3, 2, 1]"
+        code: |
+          got = to_list(reverse_list(build([1, 2, 3, 4, 5])))
+          assert got == [5, 4, 3, 2, 1], f"got {got}"
+      - label: "reverse [1, 2] -> [2, 1]"
+        code: |
+          got = to_list(reverse_list(build([1, 2])))
+          assert got == [2, 1], f"got {got}"
+      - label: "reverse an empty list -> None"
+        hidden: true
+        code: |
+          assert reverse_list(None) is None
+      - label: "reverse a single node -> same node"
+        hidden: true
+        code: |
+          node = build([7])
+          assert reverse_list(node) is node and to_list(node) == [7]
+      - label: "the nodes are reused, not copied"
+        hidden: true
+        code: |
+          head = build([1, 2, 3])
+          last = head.next.next
+          assert reverse_list(head) is last, "the old last node should become the new head"
+          assert head.next is None, "the old head should now be the tail"
+    practice:
+      - name: "LeetCode 206 · Reverse Linked List"
+        url: "https://leetcode.com/problems/reverse-linked-list/"
+
+  - id: middle-of-linked-list
+    title: Middle Node
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `middle_node(head)` that returns the **middle node** of a non-empty
+      linked list. If there are two middle nodes (even length), return the
+      **second** one.
+
+      **Constraints:** `1 <=` number of nodes `<= 100`
+
+      **Goal:** one pass with a slow pointer (1 step) and a fast pointer
+      (2 steps). When fast reaches the end, slow is in the middle.
+    topics:
+      concepts: ["fast and slow pointers"]
+    starter: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def middle_node(head):
+          pass
+    solution: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def middle_node(head):
+          slow = fast = head
+          while fast and fast.next:
+              slow = slow.next
+              fast = fast.next.next
+          return slow
+    hints:
+      - "Start both `slow` and `fast` at `head`."
+      - "Loop while `fast` and `fast.next` exist: slow moves 1, fast moves 2."
+    setup: |
+      def build(values):
+          head = None
+          for v in reversed(values):
+              head = ListNode(v, head)
+          return head
+
+      def to_list(head):
+          out = []
+          while head is not None:
+              out.append(head.val)
+              head = head.next
+              if len(out) > 10000:
+                  raise AssertionError("the list seems to loop forever (a cycle)")
+          return out
+    tests:
+      - label: "[1, 2, 3, 4, 5] -> middle is 3 (returns 3 -> 4 -> 5)"
+        code: |
+          got = to_list(middle_node(build([1, 2, 3, 4, 5])))
+          assert got == [3, 4, 5], f"got {got}"
+      - label: "[1, 2, 3, 4, 5, 6] -> second middle is 4"
+        code: |
+          got = to_list(middle_node(build([1, 2, 3, 4, 5, 6])))
+          assert got == [4, 5, 6], f"got {got}"
+      - label: "single node -> itself"
+        hidden: true
+        code: |
+          head = build([9])
+          assert middle_node(head) is head
+      - label: "[1, 2] -> 2"
+        hidden: true
+        code: |
+          head = build([1, 2])
+          assert middle_node(head) is head.next
+      - label: "returns the actual node, not a copy"
+        hidden: true
+        code: |
+          head = build([10, 20, 30])
+          assert middle_node(head) is head.next
+    practice:
+      - name: "LeetCode 876 · Middle of the Linked List"
+        url: "https://leetcode.com/problems/middle-of-the-linked-list/"
+
+  - id: merge-two-sorted-lists
+    title: Merge Two Sorted Lists
+    difficulty: easy
+    mode: assert
+    statement: |
+      `a` and `b` are heads of two linked lists, each sorted in non-decreasing
+      order (either may be `None`). Write `merge_two(a, b)` that splices their
+      nodes together into **one sorted list** and returns its head.
+
+      **Constraints:** each list has `0..50` nodes
+
+      **Goal:** O(n + m), reusing the existing nodes. A **dummy head** node makes
+      the code much simpler.
+    topics:
+      syntax: ["dummy = tail = ListNode()", "tail.next = a or b"]
+      concepts: ["dummy head node", "merge step of merge sort"]
+    starter: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def merge_two(a, b):
+          pass
+    solution: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def merge_two(a, b):
+          dummy = tail = ListNode()
+          while a and b:
+              if a.val <= b.val:
+                  tail.next, a = a, a.next
+              else:
+                  tail.next, b = b, b.next
+              tail = tail.next
+          tail.next = a or b
+          return dummy.next
+    hints:
+      - "Create a dummy node and a `tail` pointer that starts at it."
+      - "While both lists have nodes, attach the smaller one to `tail` and advance that list."
+      - "When one list runs out, attach the rest of the other. Return `dummy.next`."
+    setup: |
+      def build(values):
+          head = None
+          for v in reversed(values):
+              head = ListNode(v, head)
+          return head
+
+      def to_list(head):
+          out = []
+          while head is not None:
+              out.append(head.val)
+              head = head.next
+              if len(out) > 10000:
+                  raise AssertionError("the list seems to loop forever (a cycle)")
+          return out
+    tests:
+      - label: "merge [1, 2, 4] and [1, 3, 4] -> [1, 1, 2, 3, 4, 4]"
+        code: |
+          got = to_list(merge_two(build([1, 2, 4]), build([1, 3, 4])))
+          assert got == [1, 1, 2, 3, 4, 4], f"got {got}"
+      - label: "merge [] and [0] -> [0]"
+        code: |
+          got = to_list(merge_two(None, build([0])))
+          assert got == [0], f"got {got}"
+      - label: "merge two empty lists -> None"
+        hidden: true
+        code: |
+          assert merge_two(None, None) is None
+      - label: "merge [5] and [1, 2, 3] -> [1, 2, 3, 5]"
+        hidden: true
+        code: |
+          got = to_list(merge_two(build([5]), build([1, 2, 3])))
+          assert got == [1, 2, 3, 5], f"got {got}"
+      - label: "merge [-3, 0, 10] and [] -> [-3, 0, 10]"
+        hidden: true
+        code: |
+          got = to_list(merge_two(build([-3, 0, 10]), None))
+          assert got == [-3, 0, 10], f"got {got}"
+      - label: "nodes are reused, not copied"
+        hidden: true
+        code: |
+          a = build([1, 4]); b = build([2])
+          originals = {id(a), id(a.next), id(b)}
+          head = merge_two(a, b)
+          seen = set()
+          while head:
+              seen.add(id(head)); head = head.next
+          assert seen == originals, "build the result from the original nodes"
+    practice:
+      - name: "LeetCode 21 · Merge Two Sorted Lists"
+        url: "https://leetcode.com/problems/merge-two-sorted-lists/"
+
+  - id: linked-list-cycle
+    title: Does the List Loop?
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `has_cycle(head)` that returns `True` if following `next` pointers
+      from `head` eventually comes back to a node already visited (a cycle), and
+      `False` if it reaches `None`.
+
+      **Constraints:** `0 <=` number of nodes `<= 10**4`
+
+      **Goal:** O(n) time and **O(1) extra memory** with Floyd's tortoise and
+      hare. (A set of visited nodes works too, but uses O(n) memory.)
+    topics:
+      math: ["inside a loop, the fast pointer closes the gap by 1 each step, so it must land on slow"]
+      concepts: ["Floyd's cycle detection", "comparing nodes by identity with is"]
+    starter: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def has_cycle(head):
+          pass
+    solution: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def has_cycle(head):
+          slow = fast = head
+          while fast and fast.next:
+              slow = slow.next
+              fast = fast.next.next
+              if slow is fast:
+                  return True
+          return False
+    hints:
+      - "Move `slow` one step and `fast` two steps at a time."
+      - "If `fast` hits `None`, there is no cycle. If `slow is fast` at some point, there is one."
+    setup: |
+      def build_cycle(values, pos):
+          """Build a list; the last node points back to index pos (-1 = no cycle)."""
+          nodes = [ListNode(v) for v in values]
+          for i in range(len(nodes) - 1):
+              nodes[i].next = nodes[i + 1]
+          if pos >= 0 and nodes:
+              nodes[-1].next = nodes[pos]
+          return nodes[0] if nodes else None
+    tests:
+      - label: "[3, 2, 0, -4] with the tail linked to index 1 -> True"
+        code: |
+          assert has_cycle(build_cycle([3, 2, 0, -4], 1)) is True
+      - label: "[1, 2, 3] with no cycle -> False"
+        code: |
+          assert has_cycle(build_cycle([1, 2, 3], -1)) is False
+      - label: "empty list -> False"
+        hidden: true
+        code: |
+          assert has_cycle(None) is False
+      - label: "one node pointing to itself -> True"
+        hidden: true
+        code: |
+          assert has_cycle(build_cycle([1], 0)) is True
+      - label: "two nodes, no cycle -> False"
+        hidden: true
+        code: |
+          assert has_cycle(build_cycle([1, 2], -1)) is False
+      - label: "long list looping back to the start -> True"
+        hidden: true
+        code: |
+          assert has_cycle(build_cycle(list(range(1000)), 0)) is True
+    practice:
+      - name: "LeetCode 141 · Linked List Cycle"
+        url: "https://leetcode.com/problems/linked-list-cycle/"
+
+  - id: remove-nth-from-end
+    title: Remove the N-th Node From the End
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `remove_nth_from_end(head, n)` that removes the `n`-th node counting
+      **from the end** (`n = 1` is the last node) and returns the head of the
+      changed list.
+
+      **Constraints:** `1 <= n <=` number of nodes `<= 30`
+
+      **Goal:** a single pass. Move a `fast` pointer `n` steps ahead, then move
+      `fast` and `slow` together; when `fast` reaches the end, `slow` sits just
+      before the node to delete. A dummy head handles removing the first node.
+    topics:
+      syntax: ["slow.next = slow.next.next to unlink a node"]
+      concepts: ["two pointers with a fixed gap", "dummy head node"]
+    starter: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def remove_nth_from_end(head, n):
+          pass
+    solution: |
+      class ListNode:
+          def __init__(self, val=0, next=None):
+              self.val = val
+              self.next = next
+
+
+      def remove_nth_from_end(head, n):
+          dummy = ListNode(0, head)
+          fast = slow = dummy
+          for _ in range(n):
+              fast = fast.next
+          while fast.next:
+              fast = fast.next
+              slow = slow.next
+          slow.next = slow.next.next
+          return dummy.next
+    hints:
+      - "Put a dummy node before `head`, and start both pointers there."
+      - "Move `fast` forward `n` times. Then move both until `fast.next` is `None`."
+      - "Now `slow.next` is the node to remove: `slow.next = slow.next.next`."
+    setup: |
+      def build(values):
+          head = None
+          for v in reversed(values):
+              head = ListNode(v, head)
+          return head
+
+      def to_list(head):
+          out = []
+          while head is not None:
+              out.append(head.val)
+              head = head.next
+              if len(out) > 10000:
+                  raise AssertionError("the list seems to loop forever (a cycle)")
+          return out
+    tests:
+      - label: "[1, 2, 3, 4, 5], n = 2 -> [1, 2, 3, 5]"
+        code: |
+          got = to_list(remove_nth_from_end(build([1, 2, 3, 4, 5]), 2))
+          assert got == [1, 2, 3, 5], f"got {got}"
+      - label: "[1], n = 1 -> empty list"
+        code: |
+          got = to_list(remove_nth_from_end(build([1]), 1))
+          assert got == [], f"got {got}"
+      - label: "[1, 2], n = 1 -> [1]"
+        hidden: true
+        code: |
+          got = to_list(remove_nth_from_end(build([1, 2]), 1))
+          assert got == [1], f"got {got}"
+      - label: "[1, 2], n = 2 (remove the head) -> [2]"
+        hidden: true
+        code: |
+          got = to_list(remove_nth_from_end(build([1, 2]), 2))
+          assert got == [2], f"got {got}"
+      - label: "[10, 20, 30, 40], n = 4 -> [20, 30, 40]"
+        hidden: true
+        code: |
+          got = to_list(remove_nth_from_end(build([10, 20, 30, 40]), 4))
+          assert got == [20, 30, 40], f"got {got}"
+    practice:
+      - name: "LeetCode 19 · Remove Nth Node From End of List"
+        url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"

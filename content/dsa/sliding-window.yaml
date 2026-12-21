@@ -1,0 +1,285 @@
+id: sliding-window
+title: Sliding Window
+summary: |
+  Look at a contiguous slice of a list or string, then slide it: add what
+  enters on the right, remove what leaves on the left. Fixed-size windows and
+  grow/shrink windows solve most "best subarray / substring" questions in O(n).
+topics:
+  syntax: ["for right in range(len(s)):", "while <window invalid>: left += 1", "dict counts with dict.get(ch, 0)", "float('inf') as a starting minimum"]
+  math: ["sum of a new window = old sum + entering - leaving", "window length = right - left + 1", "amortized O(n): each index enters and leaves the window at most once"]
+  concepts: ["fixed-size window", "variable-size window (expand right, shrink left)", "keeping window state (sum, counts, last-seen index) up to date in O(1)"]
+
+questions:
+  - id: max-sum-window-k
+    title: Best Window of Size K
+    difficulty: easy
+    mode: function
+    function: max_window_sum
+    statement: |
+      Return the largest sum of any **k consecutive** elements of `nums`.
+
+      **Constraints:** `1 <= k <= len(nums) <= 10**5`, values may be negative.
+
+      **Goal:** O(n). Recomputing every window from scratch costs O(n * k);
+      instead update the previous window's sum.
+    topics:
+      syntax: ["sum(nums[:k]) for the first window"]
+      math: ["new_sum = old_sum + nums[i] - nums[i - k]"]
+      concepts: ["fixed-size sliding window"]
+    starter: |
+      def max_window_sum(nums, k):
+          pass
+    solution: |
+      def max_window_sum(nums, k):
+          window = sum(nums[:k])
+          best = window
+          for i in range(k, len(nums)):
+              window += nums[i] - nums[i - k]
+              best = max(best, window)
+          return best
+    hints:
+      - "Compute the sum of the first `k` numbers once."
+      - "Slide one step: add the number entering on the right, subtract the one leaving on the left."
+    tests:
+      - args: [[2, 1, 5, 1, 3, 2], 3]
+        expected: 9
+        explain: "5 + 1 + 3"
+      - args: [[4], 1]
+        expected: 4
+      - args: [[-1, -2, -3, -4], 2]
+        expected: -3
+        hidden: true
+      - args: [[1, 2, 3], 3]
+        expected: 6
+        hidden: true
+      - args: [[5, -10, 6, 6, -1, 7], 2]
+        expected: 12
+        hidden: true
+    practice:
+      - name: "LeetCode 643 · Maximum Average Subarray I"
+        url: "https://leetcode.com/problems/maximum-average-subarray-i/"
+
+  - id: best-time-stock
+    title: Buy Low, Sell High
+    difficulty: easy
+    mode: function
+    function: max_profit
+    statement: |
+      `prices[i]` is a stock's price on day `i`. You may buy **once** and then
+      sell **once on a later day**. Return the largest profit you can make, or
+      `0` if no profit is possible.
+
+      **Constraints:** `1 <= len(prices) <= 10**5`, `0 <= prices[i] <= 10**4`
+
+      **Goal:** one pass, O(n), O(1) memory.
+    topics:
+      concepts: ["track the cheapest price seen so far (the window's left edge)", "best answer so far"]
+    starter: |
+      def max_profit(prices):
+          pass
+    solution: |
+      def max_profit(prices):
+          lowest = prices[0]
+          best = 0
+          for p in prices:
+              lowest = min(lowest, p)
+              best = max(best, p - lowest)
+          return best
+    hints:
+      - "If you sell today, the best day to have bought is the cheapest day before today."
+      - "Keep `lowest` and `best` as you walk through the prices."
+    tests:
+      - args: [[7, 1, 5, 3, 6, 4]]
+        expected: 5
+        explain: "buy at 1, sell at 6"
+      - args: [[7, 6, 4, 3, 1]]
+        expected: 0
+      - args: [[5]]
+        expected: 0
+        hidden: true
+      - args: [[2, 4, 1, 7]]
+        expected: 6
+        hidden: true
+      - args: [[3, 3, 3]]
+        expected: 0
+        hidden: true
+      - args: [[2, 9, 1, 3]]
+        expected: 7
+        hidden: true
+    practice:
+      - name: "LeetCode 121 · Best Time to Buy and Sell Stock"
+        url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
+
+  - id: longest-unique-substring
+    title: Longest Substring Without Repeats
+    difficulty: medium
+    mode: function
+    function: longest_unique
+    statement: |
+      Return the length of the longest **substring** (contiguous characters) of
+      `s` in which no character appears twice.
+
+      **Constraints:** `0 <= len(s) <= 5 * 10**4`; letters, digits, symbols and spaces.
+
+      **Goal:** O(n) with a variable-size window.
+    topics:
+      syntax: ["dict: character -> last index seen", "max()"]
+      concepts: ["variable-size window", "jump the left edge past the previous copy of a repeated character"]
+    starter: |
+      def longest_unique(s):
+          pass
+    solution: |
+      def longest_unique(s):
+          last = {}
+          left = 0
+          best = 0
+          for right, ch in enumerate(s):
+              if ch in last and last[ch] >= left:
+                  left = last[ch] + 1
+              last[ch] = right
+              best = max(best, right - left + 1)
+          return best
+    hints:
+      - "Grow the window one character at a time on the right."
+      - "If the new character is already inside the window, move `left` to just after its previous position."
+      - "Remember each character's last index in a dict."
+    tests:
+      - args: ["abcabcbb"]
+        expected: 3
+        explain: "\"abc\""
+      - args: ["bbbbb"]
+        expected: 1
+      - args: [""]
+        expected: 0
+        hidden: true
+      - args: ["pwwkew"]
+        expected: 3
+        hidden: true
+      - args: ["abba"]
+        expected: 2
+        hidden: true
+      - args: ["a b c!"]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 3 · Longest Substring Without Repeating Characters"
+        url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
+
+  - id: min-subarray-sum
+    title: Shortest Subarray Reaching a Target
+    difficulty: medium
+    mode: function
+    function: min_subarray_len
+    statement: |
+      All values in `nums` are **positive**. Return the length of the shortest
+      contiguous subarray whose sum is **at least** `target`. If no subarray
+      reaches it, return `0`.
+
+      **Constraints:** `1 <= target <= 10**9`, `0 <= len(nums) <= 10**5`, `1 <= nums[i] <= 10**4`
+
+      **Goal:** O(n). Because every value is positive, growing the window
+      always raises the sum and shrinking always lowers it.
+    topics:
+      syntax: ["float('inf')"]
+      concepts: ["expand right until valid, then shrink left while still valid", "why positive values make the window monotonic"]
+    starter: |
+      def min_subarray_len(target, nums):
+          pass
+    solution: |
+      def min_subarray_len(target, nums):
+          left = 0
+          total = 0
+          best = float("inf")
+          for right, x in enumerate(nums):
+              total += x
+              while total >= target:
+                  best = min(best, right - left + 1)
+                  total -= nums[left]
+                  left += 1
+          return 0 if best == float("inf") else best
+    hints:
+      - "Add `nums[right]` to a running total."
+      - "While the total is at least `target`, record the window length and remove `nums[left]`."
+    tests:
+      - args: [7, [2, 3, 1, 2, 4, 3]]
+        expected: 2
+        explain: "[4, 3]"
+      - args: [11, [1, 1, 1, 1]]
+        expected: 0
+      - args: [4, [1, 4, 4]]
+        expected: 1
+        hidden: true
+      - args: [5, []]
+        expected: 0
+        hidden: true
+      - args: [15, [1, 2, 3, 4, 5]]
+        expected: 5
+        hidden: true
+      - args: [11, [1, 2, 3, 4, 5]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 209 · Minimum Size Subarray Sum"
+        url: "https://leetcode.com/problems/minimum-size-subarray-sum/"
+
+  - id: char-replacement
+    title: Longest Repeat After K Changes
+    difficulty: medium
+    mode: function
+    function: character_replacement
+    statement: |
+      `s` contains uppercase letters. You may change **at most `k`** characters
+      to any other uppercase letter. Return the length of the longest substring
+      that can be made of one repeated letter.
+
+      **Constraints:** `0 <= len(s) <= 10**5`, `0 <= k <= len(s)`
+
+      **Goal:** O(n * 26) or O(n).
+
+      Key idea: a window is fixable when
+      `window_length - (count of its most common letter) <= k`.
+    topics:
+      syntax: ["dict counts or [0] * 26 with ord(ch) - ord('A')", "max(counts.values())"]
+      math: ["changes needed = length - most frequent count"]
+      concepts: ["variable-size window with a validity condition"]
+    starter: |
+      def character_replacement(s, k):
+          pass
+    solution: |
+      def character_replacement(s, k):
+          counts = {}
+          left = 0
+          top = 0
+          best = 0
+          for right, ch in enumerate(s):
+              counts[ch] = counts.get(ch, 0) + 1
+              top = max(top, counts[ch])
+              while (right - left + 1) - top > k:
+                  counts[s[left]] -= 1
+                  left += 1
+              best = max(best, right - left + 1)
+          return best
+    hints:
+      - "Keep letter counts for the current window."
+      - "If `window length - most common count > k`, the window needs too many changes: shrink it from the left."
+      - "It is fine to never decrease your 'most common count' variable; the answer only grows when it grows."
+    tests:
+      - args: ["ABAB", 2]
+        expected: 4
+      - args: ["AABABBA", 1]
+        expected: 4
+      - args: ["", 0]
+        expected: 0
+        hidden: true
+      - args: ["AAAA", 0]
+        expected: 4
+        hidden: true
+      - args: ["ABCDE", 1]
+        expected: 2
+        hidden: true
+      - args: ["ABBB", 0]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 424 · Longest Repeating Character Replacement"
+        url: "https://leetcode.com/problems/longest-repeating-character-replacement/"

@@ -1,0 +1,791 @@
+id: greedy-intervals
+title: Greedy & Intervals
+summary: |
+  Greedy algorithms make the locally best choice and never look back; the hard
+  part is convincing yourself that is safe. Interval problems (meetings,
+  bookings, ranges) almost always start with "sort by start" or "sort by end".
+topics:
+  syntax: ["intervals.sort(key=lambda iv: iv[0])", "sorted(..., key=...)", "result[-1][1] = max(result[-1][1], end) to extend the last interval", "unpacking: for start, end in intervals"]
+  math: ["two intervals [a, b] and [c, d] overlap when a < d and c < b", "sorting costs O(n log n)"]
+  concepts: ["greedy choice and why it is safe (exchange argument)", "sort by start to merge, sort by end to keep the most intervals", "sweep line: process events in time order", "tracking the farthest reachable point"]
+
+lessons:
+  - id: greedy-choice
+    title: "The greedy choice"
+    learn: |
+      A **greedy** algorithm makes the choice that looks best right now and never
+      undoes it. It is correct only when you can argue that the greedy choice is
+      never worse than any other (the *exchange argument*: swap the greedy choice
+      into any optimal answer and it stays optimal). Sorting first is very common,
+      because it puts the "obviously best next item" at the front.
+      **Pitfall:** greedy feels right far more often than it is right. Try a small
+      counter-example by hand before trusting it.
+    example: |
+      # Give each child the smallest cookie that satisfies them
+      greed, cookies = sorted([1, 3, 2]), sorted([1, 2])
+      child = 0
+      for size in cookies:
+          if child < len(greed) and size >= greed[child]:
+              child += 1
+      print("happy children:", child)
+    syntax: ["list.sort() / sorted()", "two indices walking two sorted lists", "running counters"]
+    math: ["sum(gain) >= sum(cost) as a feasibility test"]
+    concepts: ["locally best choice", "exchange argument: why greedy is safe", "spending the most specific resource first"]
+  - id: greedy-merge
+    title: "Sorting and merging intervals"
+    learn: |
+      An interval is a pair `[start, end]`. Two intervals `[a, b]` and `[c, d]`
+      overlap when `a < d and c < b` (decide whether touching counts!). After you
+      **sort by start**, an interval can only overlap the one just before it, so a
+      single left-to-right pass is enough: either extend the last kept interval or
+      start a new one.
+      **Pitfall:** when extending, use `max(last_end, end)`: a long interval can
+      swallow several shorter ones that come after it.
+    example: |
+      intervals = sorted([[8, 10], [1, 3], [2, 6]])
+      merged = [intervals[0]]
+      for start, end in intervals[1:]:
+          if start <= merged[-1][1]:
+              merged[-1][1] = max(merged[-1][1], end)
+          else:
+              merged.append([start, end])
+      print(merged)
+    syntax: ["intervals.sort(key=lambda iv: iv[0])", "result[-1][1] = max(result[-1][1], end)", "for start, end in intervals"]
+    math: ["[a, b] and [c, d] overlap when a < d and c < b"]
+    concepts: ["sort by start, then compare with the last kept interval", "touching vs overlapping"]
+  - id: greedy-scheduling
+    title: "Interval scheduling and sweep lines"
+    learn: |
+      To keep the **most** non-overlapping intervals (or hit them with the fewest
+      points), sort by **end** time and always keep the interval that finishes
+      first: it leaves the most room for the rest. To count how many intervals are
+      active at once (rooms needed), use a **sweep line**: turn each interval into
+      a `+1` event at its start and a `-1` event at its end, sort the events and
+      track the running total.
+      **Pitfall:** sorting by start instead of end gives wrong answers for
+      "keep as many as possible" problems.
+    example: |
+      meetings = [[1, 4], [2, 3], [3, 6], [5, 7]]
+      meetings.sort(key=lambda m: m[1])  # earliest finish first
+      kept, last_end = [], float("-inf")
+      for start, end in meetings:
+          if start >= last_end:
+              kept.append([start, end])
+              last_end = end
+      print(kept)
+    syntax: ["sort(key=lambda iv: iv[1])", "float('-inf') as 'nothing yet'", "heapq or sorted event lists"]
+    math: ["the most intervals you can keep = n - fewest removals"]
+    concepts: ["earliest-finish-first greedy", "sweep line over sorted events", "maximum overlap = rooms needed"]
+  - id: greedy-reach
+    title: "Reach and jump problems"
+    learn: |
+      Many array problems ask "how far can I get?". Instead of trying every path,
+      walk left to right and keep **the farthest point reachable so far**. If you
+      are ever standing past it, you are stuck. Counting the *fewest* jumps is the
+      same idea done in layers: everything reachable with `k` jumps forms a window,
+      and the next window ends at the farthest point any of them can reach.
+      **Pitfall:** do not simulate every jump length; that is exponential.
+    example: |
+      nums = [2, 3, 1, 1, 4]
+      reach = 0
+      for i, jump in enumerate(nums):
+          if i > reach:
+              print("stuck at", i)
+              break
+          reach = max(reach, i + jump)
+      print("farthest reach:", reach)
+    syntax: ["enumerate(nums)", "max(reach, i + nums[i])", "dict of last positions: {ch: i for i, ch in enumerate(s)}"]
+    math: ["windows (layers) of reachable indices"]
+    concepts: ["farthest-reach greedy", "BFS by layers without a queue", "extending the current window to a known end"]
+
+questions:
+  - id: gr-assign-cookies
+    topic: greedy-choice
+    title: Cookies for Children
+    difficulty: easy
+    mode: function
+    function: max_content
+    statement: |
+      Child `i` is happy with any cookie of size **at least** `greed[i]`. You have
+      cookies of the sizes in `cookies`, and each child gets **at most one** cookie
+      (each cookie goes to at most one child). Return the **largest number of
+      happy children**.
+
+      **Constraints:** `0 <= len(greed), len(cookies) <= 3 * 10**4`, all values between `1` and `2**31 - 1`
+
+      **Goal:** O(n log n): sort both lists and match the least greedy child with
+      the smallest cookie that satisfies them.
+    topics:
+      syntax: ["sorted()", "two indices i, j"]
+      concepts: ["never waste a big cookie on a child a small cookie would satisfy"]
+    starter: |
+      def max_content(greed, cookies):
+          pass
+    solution: |
+      def max_content(greed, cookies):
+          greed, cookies = sorted(greed), sorted(cookies)
+          child = 0
+          for size in cookies:
+              if child < len(greed) and size >= greed[child]:
+                  child += 1
+          return child
+    hints:
+      - "Sort children by greed and cookies by size."
+      - "Walk through the cookies from small to large. If the current cookie satisfies the least greedy unfed child, give it to them; otherwise the cookie is useless."
+    tests:
+      - args: [[1, 2, 3], [1, 1]]
+        expected: 1
+        explain: "only the child with greed 1 can be satisfied"
+      - args: [[1, 2], [1, 2, 3]]
+        expected: 2
+      - args: [[], [1, 2]]
+        expected: 0
+        hidden: true
+      - args: [[5, 10], [1, 2, 3]]
+        expected: 0
+        hidden: true
+      - args: [[10, 9, 8, 7], [5, 6, 7, 8]]
+        expected: 2
+        hidden: true
+      - args: [[1, 1, 1], [1, 1, 1, 1]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 455 · Assign Cookies"
+        url: "https://leetcode.com/problems/assign-cookies/"
+
+  - id: gr-lemonade-change
+    topic: greedy-choice
+    title: Making Change at a Lemonade Stand
+    difficulty: easy
+    mode: function
+    function: can_give_change
+    statement: |
+      Every drink costs `5`. Customers arrive in the order of `bills` and each pays
+      with a single `5`, `10` or `20` note. You start with **no money at all** and
+      must hand back the exact change (using notes you have collected so far)
+      immediately.
+
+      Return `True` if you can give every customer correct change, `False` otherwise.
+
+      **Constraints:** `0 <= len(bills) <= 10**5`, each bill is `5`, `10` or `20`
+
+      **Goal:** O(n). Count your `5` and `10` notes. When you must give `15` change,
+      decide greedily which notes to hand over.
+    topics:
+      syntax: ["if / elif chains", "two counters"]
+      concepts: ["fives are the most flexible note, so keep them when you can"]
+    starter: |
+      def can_give_change(bills):
+          fives = tens = 0
+          # handle each bill in order
+          pass
+    solution: |
+      def can_give_change(bills):
+          fives = tens = 0
+          for bill in bills:
+              if bill == 5:
+                  fives += 1
+              elif bill == 10:
+                  if fives == 0:
+                      return False
+                  fives -= 1
+                  tens += 1
+              else:
+                  if tens > 0 and fives > 0:
+                      tens -= 1
+                      fives -= 1
+                  elif fives >= 3:
+                      fives -= 3
+                  else:
+                      return False
+          return True
+    hints:
+      - "A `10` needs one `5` back. A `20` needs `15` back: either `10 + 5` or `5 + 5 + 5`."
+      - "Prefer `10 + 5`: a `5` can pay for anything later, a `10` cannot."
+    tests:
+      - args: [[5, 5, 5, 10, 20]]
+        expected: true
+      - args: [[5, 5, 10, 10, 20]]
+        expected: false
+        explain: "the last customer needs 15 back but you only hold two 10s"
+      - args: [[]]
+        expected: true
+        hidden: true
+      - args: [[10]]
+        expected: false
+        hidden: true
+      - args: [[5, 5, 5, 5, 10, 20, 10, 10]]
+        expected: true
+        explain: "only works if the 20 is changed with 10 + 5"
+        hidden: true
+      - args: [[5, 5, 5, 5, 20, 20]]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 860 · Lemonade Change"
+        url: "https://leetcode.com/problems/lemonade-change/"
+
+  - id: gr-gas-station
+    topic: greedy-choice
+    title: Round Trip Fuel Stop
+    difficulty: medium
+    mode: function
+    function: start_station
+    statement: |
+      Stations `0 .. n-1` sit on a circular road. At station `i` you can fill up
+      `gas[i]` units, and driving from station `i` to station `i + 1` (station
+      `n - 1` drives to station `0`) burns `cost[i]` units. Your tank is unlimited
+      but starts **empty**.
+
+      Return the index of the station where you can start and drive the full circle
+      once, or `-1` if no such station exists. The inputs guarantee the answer is
+      unique when it exists.
+
+      **Constraints:** `1 <= n <= 10**5`, `0 <= gas[i], cost[i] <= 10**4`
+
+      **Goal:** O(n), one pass. Trying every start is O(n^2).
+    topics:
+      math: ["a full circle is possible only if sum(gas) >= sum(cost)"]
+      concepts: ["if you run dry between start and i, no station in that stretch can be the start either"]
+    starter: |
+      def start_station(gas, cost):
+          pass
+    solution: |
+      def start_station(gas, cost):
+          if sum(gas) < sum(cost):
+              return -1
+          start, tank = 0, 0
+          for i in range(len(gas)):
+              tank += gas[i] - cost[i]
+              if tank < 0:
+                  start = i + 1
+                  tank = 0
+          return start
+    hints:
+      - "If the total gas is less than the total cost, the answer is `-1`."
+      - "Drive from a candidate start keeping `tank`. If it drops below 0 at station `i`, every station from the start to `i` fails too, so try `i + 1` next with an empty tank."
+    tests:
+      - args: [[1, 2, 3, 4, 5], [3, 4, 5, 1, 2]]
+        expected: 3
+      - args: [[2, 3, 4], [3, 4, 3]]
+        expected: -1
+      - args: [[5], [4]]
+        expected: 0
+        hidden: true
+      - args: [[3, 1, 1], [1, 2, 2]]
+        expected: 0
+        hidden: true
+      - args: [[1, 2], [2, 1]]
+        expected: 1
+        hidden: true
+      - args: [[2, 0, 1, 4], [1, 3, 2, 1]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 134 · Gas Station"
+        url: "https://leetcode.com/problems/gas-station/"
+
+  - id: can-attend-meetings
+    topic: greedy-merge
+    title: Can One Person Attend Every Meeting?
+    difficulty: easy
+    mode: function
+    function: can_attend
+    statement: |
+      Each item of `intervals` is a meeting `[start, end]`. Return `True` if one
+      person can attend **all** of them, i.e. no two meetings overlap. A meeting
+      that ends at time `t` does **not** clash with one that starts at `t`.
+
+      **Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`
+
+      **Goal:** O(n log n): sort by start time, then compare neighbours.
+    topics:
+      syntax: ["sorted(intervals)", "zip(a, a[1:]) to look at neighbours (optional)"]
+      concepts: ["after sorting, only adjacent meetings can clash first"]
+    starter: |
+      def can_attend(intervals):
+          pass
+    solution: |
+      def can_attend(intervals):
+          intervals = sorted(intervals)
+          for i in range(1, len(intervals)):
+              if intervals[i][0] < intervals[i - 1][1]:
+                  return False
+          return True
+    hints:
+      - "Sort the meetings by start time."
+      - "Then a clash exists exactly when some meeting starts before the previous one ends."
+    tests:
+      - args: [[[0, 30], [5, 10], [15, 20]]]
+        expected: false
+      - args: [[[7, 10], [2, 4]]]
+        expected: true
+      - args: [[]]
+        expected: true
+        hidden: true
+      - args: [[[1, 2], [2, 3], [3, 4]]]
+        expected: true
+        explain: "back-to-back meetings are fine"
+        hidden: true
+      - args: [[[5, 8], [1, 6]]]
+        expected: false
+        hidden: true
+
+  - id: merge-intervals
+    topic: greedy-merge
+    title: Merge Overlapping Intervals
+    difficulty: medium
+    mode: function
+    function: merge_intervals
+    statement: |
+      Merge all overlapping intervals in `intervals` (each is `[start, end]`) and
+      return the result **sorted by start**. Intervals that only touch, like
+      `[1, 4]` and `[4, 5]`, also merge (into `[1, 5]`).
+
+      **Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start <= end <= 10**4`
+
+      **Goal:** O(n log n): sort by start, then either extend the last merged
+      interval or start a new one.
+    topics:
+      syntax: ["intervals.sort(key=lambda iv: iv[0])", "merged[-1][1] = max(merged[-1][1], end)"]
+      concepts: ["sort by start, then sweep once"]
+    starter: |
+      def merge_intervals(intervals):
+          pass
+    solution: |
+      def merge_intervals(intervals):
+          merged = []
+          for start, end in sorted(intervals):
+              if merged and start <= merged[-1][1]:
+                  merged[-1][1] = max(merged[-1][1], end)
+              else:
+                  merged.append([start, end])
+          return merged
+    hints:
+      - "After sorting by start, an interval overlaps the previous merged one exactly when its start is `<=` that interval's end."
+      - "When they overlap, the merged end is the larger of the two ends (one interval may contain the other)."
+    tests:
+      - args: [[[1, 3], [2, 6], [8, 10], [15, 18]]]
+        expected: [[1, 6], [8, 10], [15, 18]]
+      - args: [[[1, 4], [4, 5]]]
+        expected: [[1, 5]]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[[1, 10], [2, 3], [4, 5]]]
+        expected: [[1, 10]]
+        hidden: true
+      - args: [[[5, 6], [1, 2], [3, 4]]]
+        expected: [[1, 2], [3, 4], [5, 6]]
+        hidden: true
+      - args: [[[2, 3], [1, 2], [6, 9], [4, 6]]]
+        expected: [[1, 3], [4, 9]]
+        hidden: true
+    practice:
+      - name: "LeetCode 56 · Merge Intervals"
+        url: "https://leetcode.com/problems/merge-intervals/"
+
+  - id: insert-interval
+    topic: greedy-merge
+    title: Insert an Interval
+    difficulty: medium
+    mode: function
+    function: insert_interval
+    statement: |
+      `intervals` is sorted by start and contains **no overlaps**. Insert
+      `new` (`[start, end]`) and return the list, still sorted and without
+      overlaps (merge where needed; touching intervals merge too).
+
+      **Constraints:** `0 <= len(intervals) <= 10**4`
+
+      **Goal:** O(n) without re-sorting. Three phases: copy intervals that end
+      before `new` starts, merge every interval that overlaps `new`, copy the rest.
+    topics:
+      syntax: ["while i < n and ...: i += 1 (three loops sharing one index)"]
+      concepts: ["intervals fully left, overlapping, fully right"]
+    starter: |
+      def insert_interval(intervals, new):
+          pass
+    solution: |
+      def insert_interval(intervals, new):
+          result = []
+          i, n = 0, len(intervals)
+          start, end = new
+          while i < n and intervals[i][1] < start:
+              result.append(intervals[i])
+              i += 1
+          while i < n and intervals[i][0] <= end:
+              start = min(start, intervals[i][0])
+              end = max(end, intervals[i][1])
+              i += 1
+          result.append([start, end])
+          result.extend(intervals[i:])
+          return result
+    hints:
+      - "First copy every interval whose end is smaller than `new`'s start."
+      - "Then, while an interval starts at or before `new`'s end, swallow it: widen `new` to cover it."
+      - "Append the widened interval, then everything that is left."
+    tests:
+      - args: [[[1, 3], [6, 9]], [2, 5]]
+        expected: [[1, 5], [6, 9]]
+      - args: [[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]]
+        expected: [[1, 2], [3, 10], [12, 16]]
+      - args: [[], [5, 7]]
+        expected: [[5, 7]]
+        hidden: true
+      - args: [[[1, 5]], [6, 8]]
+        expected: [[1, 5], [6, 8]]
+        hidden: true
+      - args: [[[3, 5]], [0, 1]]
+        expected: [[0, 1], [3, 5]]
+        hidden: true
+      - args: [[[1, 2], [5, 6]], [2, 5]]
+        expected: [[1, 6]]
+        hidden: true
+    practice:
+      - name: "LeetCode 57 · Insert Interval"
+        url: "https://leetcode.com/problems/insert-interval/"
+
+  - id: gr-min-arrows
+    topic: greedy-scheduling
+    title: Fewest Arrows to Pop Every Balloon
+    difficulty: medium
+    mode: function
+    function: min_arrows
+    statement: |
+      Each balloon is a horizontal range `[x_start, x_end]`. An arrow shot straight
+      up at position `x` pops every balloon with `x_start <= x <= x_end` (touching
+      the edge counts). Return the **fewest arrows** that pop all the balloons.
+
+      **Constraints:** `0 <= len(points) <= 10**5`, `-2**31 <= x_start <= x_end < 2**31`
+
+      **Goal:** O(n log n). Sort by end and shoot each arrow as far right as
+      possible.
+    topics:
+      syntax: ["points.sort(key=lambda p: p[1])"]
+      concepts: ["shoot at the end of the balloon that finishes first", "one arrow covers every balloon starting at or before it"]
+    starter: |
+      def min_arrows(points):
+          pass
+    solution: |
+      def min_arrows(points):
+          arrows = 0
+          last = float("-inf")
+          for start, end in sorted(points, key=lambda p: p[1]):
+              if start > last:
+                  arrows += 1
+                  last = end
+          return arrows
+    hints:
+      - "Sort balloons by their right end."
+      - "Shoot the first arrow at the right end of the first balloon. Any later balloon that starts at or before that point is already popped; the first one that starts after it needs a new arrow at its own end."
+    tests:
+      - args: [[[10, 16], [2, 8], [1, 6], [7, 12]]]
+        expected: 2
+        explain: "arrows at x = 6 and x = 12"
+      - args: [[[1, 2], [3, 4], [5, 6], [7, 8]]]
+        expected: 4
+      - args: [[[1, 2], [2, 3], [3, 4], [4, 5]]]
+        expected: 2
+        explain: "touching counts: arrows at 2 and 4"
+        hidden: true
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[[1, 10]]]
+        expected: 1
+        hidden: true
+      - args: [[[-5, 5], [-3, -1], [0, 2], [4, 9]]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 452 · Minimum Number of Arrows to Burst Balloons"
+        url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+
+  - id: non-overlapping-intervals
+    topic: greedy-scheduling
+    title: Fewest Removals for No Overlap
+    difficulty: medium
+    mode: function
+    function: erase_overlap
+    statement: |
+      Return the **minimum number of intervals to remove** so that the remaining
+      intervals do not overlap. Intervals that only touch (`[1, 2]` and
+      `[2, 3]`) do not overlap.
+
+      **Constraints:** `0 <= len(intervals) <= 10**5`
+
+      **Goal:** O(n log n). Equivalent question: how many intervals can you
+      **keep**? Greedy: sort by **end** time and always keep the interval that
+      finishes first. It leaves the most room for the rest.
+    topics:
+      syntax: ["sorted(intervals, key=lambda iv: iv[1])"]
+      concepts: ["activity selection: earliest finish time first", "answer = total - kept"]
+    starter: |
+      def erase_overlap(intervals):
+          pass
+    solution: |
+      def erase_overlap(intervals):
+          kept = 0
+          last_end = float("-inf")
+          for start, end in sorted(intervals, key=lambda iv: iv[1]):
+              if start >= last_end:
+                  kept += 1
+                  last_end = end
+          return len(intervals) - kept
+    hints:
+      - "Sort by end time."
+      - "Keep an interval if it starts at or after the end of the last kept interval. Count how many you keep."
+      - "The answer is the number you could NOT keep."
+    tests:
+      - args: [[[1, 2], [2, 3], [3, 4], [1, 3]]]
+        expected: 1
+      - args: [[[1, 2], [1, 2], [1, 2]]]
+        expected: 2
+      - args: [[[1, 2], [2, 3]]]
+        expected: 0
+        hidden: true
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[[1, 100], [11, 22], [1, 11], [2, 12]]]
+        expected: 2
+        hidden: true
+      - args: [[[-5, -1], [-3, 0], [0, 4]]]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 435 · Non-overlapping Intervals"
+        url: "https://leetcode.com/problems/non-overlapping-intervals/"
+
+  - id: min-meeting-rooms
+    topic: greedy-scheduling
+    title: How Many Rooms?
+    difficulty: hard
+    mode: function
+    function: min_meeting_rooms
+    statement: |
+      Each item of `intervals` is a meeting `[start, end]`. Return the **minimum
+      number of rooms** needed so that every meeting gets a room. A room freed
+      at time `t` can host a meeting starting at `t`.
+
+      **Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`
+
+      **Goal:** O(n log n). Two good approaches:
+
+      * **Sweep line:** sort all start times and all end times separately and
+        walk through them like a timeline, counting rooms in use.
+      * **Heap:** sort by start; keep a min-heap of end times of rooms in use.
+    topics:
+      syntax: ["sorted(s for s, _ in intervals)", "heapq (alternative approach)"]
+      concepts: ["sweep line over events", "the answer is the maximum number of meetings happening at once"]
+    starter: |
+      def min_meeting_rooms(intervals):
+          pass
+    solution: |
+      def min_meeting_rooms(intervals):
+          starts = sorted(s for s, _ in intervals)
+          ends = sorted(e for _, e in intervals)
+          rooms = best = 0
+          j = 0
+          for s in starts:
+              while j < len(ends) and ends[j] <= s:
+                  rooms -= 1
+                  j += 1
+              rooms += 1
+              best = max(best, rooms)
+          return best
+    hints:
+      - "The answer is the largest number of meetings running at the same moment."
+      - "Sort starts and ends separately. For each start (in order), first release every room whose meeting ended at or before it, then take a room."
+    tests:
+      - args: [[[0, 30], [5, 10], [15, 20]]]
+        expected: 2
+      - args: [[[7, 10], [2, 4]]]
+        expected: 1
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[[1, 5], [5, 10], [10, 15]]]
+        expected: 1
+        hidden: true
+      - args: [[[1, 10], [2, 9], [3, 8], [4, 7]]]
+        expected: 4
+        hidden: true
+      - args: [[[1, 4], [2, 5], [6, 8], [7, 9], [3, 6]]]
+        expected: 3
+        hidden: true
+
+  - id: jump-game
+    topic: greedy-reach
+    title: Can You Reach the End?
+    difficulty: medium
+    mode: function
+    function: can_jump
+    statement: |
+      You stand on index `0` of `nums`. From index `i` you may jump forward
+      **up to** `nums[i]` positions. Return `True` if you can reach the **last
+      index**.
+
+      **Constraints:** `1 <= len(nums) <= 10**4`, `0 <= nums[i] <= 10**5`
+
+      **Goal:** O(n) greedy: walk left to right keeping the **farthest index you
+      can reach so far**. If you ever stand beyond it, you are stuck.
+    topics:
+      syntax: ["max()", "enumerate(nums)"]
+      concepts: ["farthest-reach greedy", "why you never need to try individual jump lengths"]
+    starter: |
+      def can_jump(nums):
+          pass
+    solution: |
+      def can_jump(nums):
+          reach = 0
+          for i, jump in enumerate(nums):
+              if i > reach:
+                  return False
+              reach = max(reach, i + jump)
+          return True
+    hints:
+      - "Keep `reach`, the farthest index reachable using the positions seen so far."
+      - "If the current index is greater than `reach`, you can never get here: return False."
+    tests:
+      - args: [[2, 3, 1, 1, 4]]
+        expected: true
+      - args: [[3, 2, 1, 0, 4]]
+        expected: false
+        explain: "every route lands on index 3, which has jump length 0"
+      - args: [[0]]
+        expected: true
+        hidden: true
+      - args: [[0, 1]]
+        expected: false
+        hidden: true
+      - args: [[1, 1, 1, 1, 1]]
+        expected: true
+        hidden: true
+      - args: [[5, 0, 0, 0, 0, 0, 1]]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 55 · Jump Game"
+        url: "https://leetcode.com/problems/jump-game/"
+
+  - id: gr-jump-game-min
+    topic: greedy-reach
+    title: Fewest Jumps to the End
+    difficulty: medium
+    mode: function
+    function: min_jumps
+    statement: |
+      You start at index `0` of `nums`; from index `i` you may jump forward **up
+      to** `nums[i]` positions. The last index is guaranteed to be reachable.
+      Return the **fewest jumps** needed to land on the last index.
+
+      **Constraints:** `1 <= len(nums) <= 10**4`, `0 <= nums[i] <= 1000`
+
+      **Goal:** O(n) greedy. Think of the indices reachable with `k` jumps as a
+      window; the next window ends at the farthest point reachable from inside it.
+    topics:
+      syntax: ["for i in range(len(nums) - 1)"]
+      concepts: ["layers of reachability (BFS without a queue)", "jump only when you reach the end of the current window"]
+    starter: |
+      def min_jumps(nums):
+          pass
+    solution: |
+      def min_jumps(nums):
+          jumps = 0
+          window_end = 0
+          farthest = 0
+          for i in range(len(nums) - 1):
+              farthest = max(farthest, i + nums[i])
+              if i == window_end:
+                  jumps += 1
+                  window_end = farthest
+          return jumps
+    hints:
+      - "Keep `farthest`, the best reach from any index seen so far, and `window_end`, the end of what the current number of jumps can reach."
+      - "When `i` reaches `window_end`, you must jump again: count it and set `window_end = farthest`."
+      - "Loop only up to the second-to-last index: once you stand on the last index you are done."
+    tests:
+      - args: [[2, 3, 1, 1, 4]]
+        expected: 2
+        explain: "0 -> 1 -> 4"
+      - args: [[2, 3, 0, 1, 4]]
+        expected: 2
+      - args: [[0]]
+        expected: 0
+        hidden: true
+      - args: [[1, 1, 1, 1]]
+        expected: 3
+        hidden: true
+      - args: [[5, 1, 1, 1, 1, 1]]
+        expected: 1
+        hidden: true
+      - args: [[1, 2, 1, 1, 1]]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 45 · Jump Game II"
+        url: "https://leetcode.com/problems/jump-game-ii/"
+
+  - id: gr-partition-labels
+    topic: greedy-reach
+    title: Split a String into Letter-Private Parts
+    difficulty: medium
+    mode: function
+    function: partition_labels
+    statement: |
+      Cut the lowercase string `s` into **as many pieces as possible** so that
+      every letter appears in **only one** piece. Return the list of piece lengths,
+      from left to right.
+
+      **Constraints:** `1 <= len(s) <= 500`, lowercase letters only
+
+      **Goal:** O(n). First record the **last index** of every letter. Then walk the
+      string, extending the current piece's end to the last index of each letter
+      you meet; when you reach that end, cut.
+    topics:
+      syntax: ["{ch: i for i, ch in enumerate(s)} keeps the last index", "result.append(end - start + 1)"]
+      concepts: ["a piece must reach the last occurrence of every letter inside it", "same 'extend the reach' idea as jump game"]
+    starter: |
+      def partition_labels(s):
+          pass
+    solution: |
+      def partition_labels(s):
+          last = {ch: i for i, ch in enumerate(s)}
+          sizes = []
+          start = end = 0
+          for i, ch in enumerate(s):
+              end = max(end, last[ch])
+              if i == end:
+                  sizes.append(end - start + 1)
+                  start = i + 1
+          return sizes
+    hints:
+      - "Build a dict from each letter to the last index where it appears."
+      - "Keep `end = max(end, last[ch])` while scanning. When `i == end`, nothing inside the current piece appears later, so close the piece."
+    tests:
+      - args: ["abcadefgdhih"]
+        expected: [4, 5, 3]
+        explain: "\"abca\" | \"defgd\" | \"hih\""
+      - args: ["abac"]
+        expected: [3, 1]
+      - args: ["a"]
+        expected: [1]
+        hidden: true
+      - args: ["abc"]
+        expected: [1, 1, 1]
+        hidden: true
+      - args: ["ababcbacadefegdehijhklij"]
+        expected: [9, 7, 8]
+        hidden: true
+      - args: ["eccbbbbdec"]
+        expected: [10]
+        hidden: true
+      - args: ["caedbdedda"]
+        expected: [1, 9]
+        hidden: true
+    practice:
+      - name: "LeetCode 763 · Partition Labels"
+        url: "https://leetcode.com/problems/partition-labels/"

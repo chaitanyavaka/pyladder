@@ -1,0 +1,406 @@
+id: errors
+title: Errors & Exceptions
+summary: |
+  Real programs meet bad input, missing keys and impossible math. Learn to
+  catch exceptions with try / except, run clean-up code with else and
+  finally, raise your own errors, and define custom exception types.
+topics:
+  syntax: ["try: ... except SomeError: ...", "except (A, B):", "else: runs only when no exception happened", "finally: always runs", "raise ValueError(\"message\")", "class MyError(Exception): pass", "except SomeError as e:"]
+  concepts: ["common built-in exceptions: ValueError, TypeError, ZeroDivisionError, KeyError, IndexError", "catch only the errors you expect (never a bare except:)", "failing loudly with a clear message beats returning garbage", "EAFP: \"easier to ask forgiveness than permission\""]
+
+questions:
+  - id: safe-divide
+    title: Safe Division
+    difficulty: beginner
+    mode: function
+    function: safe_divide
+    statement: |
+      Write `safe_divide(a, b)` that returns `a / b`. If `b` is zero, Python raises a
+      `ZeroDivisionError`; catch it and return `None` instead.
+
+      Use `try` / `except`, not an `if` check, to practise exception handling.
+    topics:
+      syntax: ["try / except ZeroDivisionError", "return None"]
+      concepts: ["an exception stops the try block immediately and jumps to except"]
+    starter: |
+      def safe_divide(a, b):
+          return a / b
+    solution: |
+      def safe_divide(a, b):
+          try:
+              return a / b
+          except ZeroDivisionError:
+              return None
+    hints:
+      - "Put the risky division inside a try block."
+      - "In the except ZeroDivisionError block, return None."
+    tests:
+      - args: [10, 4]
+        expected: 2.5
+      - args: [1, 0]
+        expected: null
+        explain: "Dividing by zero gives back None instead of crashing."
+      - args: [0, 5]
+        expected: 0.0
+        hidden: true
+      - args: [-9, 3]
+        expected: -3.0
+        hidden: true
+      - args: [0, 0]
+        expected: null
+        hidden: true
+
+  - id: parse-int-or-default
+    title: Parse a Number or Fall Back
+    difficulty: easy
+    mode: function
+    function: parse_int
+    statement: |
+      Write `parse_int(text, default=0)` that converts `text` to an integer with `int()`.
+      If the text is not a valid whole number, `int()` raises `ValueError`; in that case
+      return `default`.
+
+      Note that `int()` already ignores surrounding spaces and accepts a leading `+` or `-`.
+    topics:
+      syntax: ["try / except ValueError", "default arguments"]
+      concepts: ["int(\"3.5\") and int(\"\") both raise ValueError"]
+    starter: |
+      def parse_int(text, default=0):
+          return int(text)
+    solution: |
+      def parse_int(text, default=0):
+          try:
+              return int(text)
+          except ValueError:
+              return default
+    hints:
+      - "Wrap int(text) in try, and catch ValueError."
+    tests:
+      - args: ["42"]
+        expected: 42
+      - args: ["forty-two", -1]
+        expected: -1
+      - args: [" -7 "]
+        expected: -7
+        hidden: true
+      - args: ["3.5"]
+        expected: 0
+        hidden: true
+      - args: [""]
+        expected: 0
+        hidden: true
+      - args: ["+12", 99]
+        expected: 12
+        hidden: true
+
+  - id: sum-valid-numbers
+    title: Skip the Bad Data
+    difficulty: easy
+    mode: function
+    function: sum_valid
+    statement: |
+      A sensor sends readings as strings, but some are garbage. Write `sum_valid(readings)`
+      that adds up every reading that `float()` can convert and counts the ones it cannot.
+
+      Return a list `[total, skipped]` where `total` is a float and `skipped` is an int.
+    topics:
+      syntax: ["try / except inside a loop", "float()"]
+      concepts: ["one bad item should not stop the whole loop", "continue processing after an exception"]
+    starter: |
+      def sum_valid(readings):
+          total = 0.0
+          skipped = 0
+          for r in readings:
+              total += float(r)
+          return [total, skipped]
+    solution: |
+      def sum_valid(readings):
+          total = 0.0
+          skipped = 0
+          for r in readings:
+              try:
+                  total += float(r)
+              except ValueError:
+                  skipped += 1
+          return [total, skipped]
+    hints:
+      - "Put the try / except inside the for loop, around just the conversion."
+      - "When conversion fails, count it and let the loop move on."
+    tests:
+      - args: [["1.5", "oops", "2", "", "-0.5"]]
+        expected: [3.0, 2]
+      - args: [[]]
+        expected: [0.0, 0]
+        hidden: true
+      - args: [["n/a", "?"]]
+        expected: [0.0, 2]
+        hidden: true
+      - args: [["1e3", " 4 "]]
+        expected: [1004.0, 0]
+        hidden: true
+
+  - id: division-trace
+    title: Trace try / except / else / finally
+    difficulty: medium
+    mode: function
+    function: trace_divide
+    statement: |
+      Write `trace_divide(a, b)` that returns a list of strings recording what happened:
+
+      * Try to compute `a // b`.
+      * If `b` is 0, record `"zero"`.
+      * If `a` or `b` is not a number (Python raises `TypeError`), record `"type"`.
+      * If no error happened, record `"ok <result>"`, e.g. `"ok 3"`. Do this in an **`else`** block.
+      * **Always** record `"done"` last, in a **`finally`** block.
+    topics:
+      syntax: ["several except clauses", "else after except", "finally"]
+      concepts: ["else runs only when the try block raised nothing", "finally runs no matter what happened"]
+    starter: |
+      def trace_divide(a, b):
+          log = []
+          log.append(f"ok {a // b}")
+          return log
+    solution: |
+      def trace_divide(a, b):
+          log = []
+          try:
+              result = a // b
+          except ZeroDivisionError:
+              log.append("zero")
+          except TypeError:
+              log.append("type")
+          else:
+              log.append(f"ok {result}")
+          finally:
+              log.append("done")
+          return log
+    hints:
+      - "You can write one except clause per exception type."
+      - "The else block sees variables created in try, and only runs if nothing failed."
+      - "Put log.append(\"done\") in finally."
+    tests:
+      - args: [7, 2]
+        expected: ["ok 3", "done"]
+      - args: [7, 0]
+        expected: ["zero", "done"]
+      - args: ["7", 2]
+        expected: ["type", "done"]
+        hidden: true
+      - args: [-7, 2]
+        expected: ["ok -4", "done"]
+        hidden: true
+        explain: "// rounds down, toward minus infinity."
+      - args: [0, 5]
+        expected: ["ok 0", "done"]
+        hidden: true
+
+  - id: validate-age
+    title: Raise Your Own Errors
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `check_age(age)` that validates an age and returns a label.
+
+      * If `age` is not an `int` (or it is a `bool`, which Python secretly treats as an int),
+        raise `TypeError`.
+      * If `age` is negative or greater than 150, raise `ValueError` with a helpful message.
+      * Otherwise return `"minor"` for ages under 18 and `"adult"` for 18 and above.
+    topics:
+      syntax: ["raise TypeError(\"...\")", "raise ValueError(\"...\")", "isinstance(x, int)"]
+      concepts: ["validate inputs at the start of a function (guard clauses)", "bool is a subclass of int", "choose the error type that describes the problem"]
+    starter: |
+      def check_age(age):
+          if age < 18:
+              return "minor"
+          return "adult"
+    solution: |
+      def check_age(age):
+          if isinstance(age, bool) or not isinstance(age, int):
+              raise TypeError("age must be an integer")
+          if age < 0 or age > 150:
+              raise ValueError(f"age out of range: {age}")
+          if age < 18:
+              return "minor"
+          return "adult"
+    hints:
+      - "Do the checks first, before computing the label."
+      - "isinstance(True, int) is True, so check for bool explicitly."
+    tests:
+      - label: "17 is a minor and 18 is an adult"
+        code: |
+          assert check_age(17) == "minor"
+          assert check_age(18) == "adult"
+      - label: "a negative age raises ValueError"
+        code: |
+          try:
+              check_age(-1)
+          except ValueError:
+              pass
+          else:
+              assert False, "check_age(-1) should raise ValueError"
+      - label: "151 raises ValueError but 150 and 0 are fine"
+        code: |
+          assert check_age(150) == "adult"
+          assert check_age(0) == "minor"
+          try:
+              check_age(151)
+          except ValueError:
+              pass
+          else:
+              assert False, "check_age(151) should raise ValueError"
+        hidden: true
+      - label: "a string or float raises TypeError"
+        code: |
+          for bad in ["20", 20.5, None]:
+              try:
+                  check_age(bad)
+              except TypeError:
+                  pass
+              else:
+                  assert False, f"check_age({bad!r}) should raise TypeError"
+        hidden: true
+      - label: "True raises TypeError"
+        code: |
+          try:
+              check_age(True)
+          except TypeError:
+              pass
+          else:
+              assert False, "check_age(True) should raise TypeError"
+        hidden: true
+
+  - id: safe-nested-get
+    title: Dig Through Nested Data
+    difficulty: medium
+    mode: function
+    function: dig
+    statement: |
+      JSON data from the web is often dicts inside lists inside dicts. Write
+      `dig(data, path, default=None)` that follows `path` (a list of dict keys and list
+      indexes) one step at a time, e.g. `dig(data, ["user", "tags", 0])` means
+      `data["user"]["tags"][0]`.
+
+      If **any** step fails (missing key, index out of range, or indexing into something
+      that cannot be indexed that way), return `default`.
+    topics:
+      syntax: ["except (KeyError, IndexError, TypeError):", "looping over a path and re-assigning a variable"]
+      concepts: ["one try block can guard a whole sequence of steps", "different failures can be handled the same way"]
+    starter: |
+      def dig(data, path, default=None):
+          current = data
+          for step in path:
+              current = current[step]
+          return current
+    solution: |
+      def dig(data, path, default=None):
+          current = data
+          try:
+              for step in path:
+                  current = current[step]
+          except (KeyError, IndexError, TypeError):
+              return default
+          return current
+    hints:
+      - "Walking the path is a simple loop: current = current[step]."
+      - "Which errors can that line raise? A missing key, a bad index, or indexing a number."
+    tests:
+      - args: [{"user": {"name": "Ada", "tags": ["admin", "dev"]}}, ["user", "tags", 1]]
+        expected: "dev"
+      - args: [{"user": {"name": "Ada"}}, ["user", "email"], "unknown"]
+        expected: "unknown"
+      - args: [{"a": [1, 2]}, ["a", 5]]
+        expected: null
+        hidden: true
+      - args: [{"a": 3}, ["a", "b"], 0]
+        expected: 0
+        hidden: true
+        explain: "3[\"b\"] raises TypeError."
+      - args: [{"a": 1}, []]
+        expected: {"a": 1}
+        hidden: true
+        explain: "An empty path returns the data itself."
+      - args: [[{"x": [10, 20]}], [0, "x", -1]]
+        expected: 20
+        hidden: true
+
+  - id: custom-exception
+    title: Custom Exceptions
+    difficulty: hard
+    mode: assert
+    statement: |
+      Define your own exception type and use it.
+
+      1. Create `InsufficientFundsError`, a subclass of `Exception`.
+      2. Write `withdraw(balance, amount)` that returns the new balance `balance - amount`.
+         * If `amount` is zero or negative, raise `ValueError`.
+         * If `amount` is greater than `balance`, raise `InsufficientFundsError` whose message
+           is exactly `need <shortfall> more`, e.g. `need 30 more`.
+      3. Write `try_withdraw(balance, amount)` that calls `withdraw` and returns the new
+         balance, but if an `InsufficientFundsError` happens it returns the **error message**
+         (a string) instead. `ValueError` must **not** be caught by `try_withdraw`.
+    topics:
+      syntax: ["class InsufficientFundsError(Exception): pass", "raise MyError(message)", "except MyError as e: str(e)"]
+      concepts: ["custom exceptions make errors specific and easy to catch", "catching one exception type lets others propagate", "an exception's message is str(e)"]
+    starter: |
+      def withdraw(balance, amount):
+          return balance - amount
+    solution: |
+      class InsufficientFundsError(Exception):
+          pass
+
+
+      def withdraw(balance, amount):
+          if amount <= 0:
+              raise ValueError("amount must be positive")
+          if amount > balance:
+              raise InsufficientFundsError(f"need {amount - balance} more")
+          return balance - amount
+
+
+      def try_withdraw(balance, amount):
+          try:
+              return withdraw(balance, amount)
+          except InsufficientFundsError as e:
+              return str(e)
+    hints:
+      - "A custom exception can be as short as: class InsufficientFundsError(Exception): pass"
+      - "Pass the message when raising: raise InsufficientFundsError(f\"need {x} more\")."
+      - "In try_withdraw, `except InsufficientFundsError as e:` gives you the error object; str(e) is its message."
+    tests:
+      - label: "a normal withdrawal returns the new balance"
+        code: |
+          assert withdraw(100, 30) == 70
+          assert withdraw(50, 50) == 0
+      - label: "InsufficientFundsError is an Exception subclass"
+        code: |
+          assert issubclass(InsufficientFundsError, Exception)
+      - label: "overdrawing raises InsufficientFundsError with the shortfall"
+        code: |
+          try:
+              withdraw(20, 50)
+          except InsufficientFundsError as e:
+              assert str(e) == "need 30 more", str(e)
+          else:
+              assert False, "withdraw(20, 50) should raise InsufficientFundsError"
+        hidden: true
+      - label: "a non-positive amount raises ValueError"
+        code: |
+          for bad in [0, -5]:
+              try:
+                  withdraw(100, bad)
+              except ValueError:
+                  pass
+              else:
+                  assert False, f"withdraw(100, {bad}) should raise ValueError"
+        hidden: true
+      - label: "try_withdraw returns the message, and lets ValueError through"
+        code: |
+          assert try_withdraw(10, 4) == 6
+          assert try_withdraw(10, 25) == "need 15 more"
+          try:
+              try_withdraw(10, -1)
+          except ValueError:
+              pass
+          else:
+              assert False, "try_withdraw should not swallow ValueError"
+        hidden: true

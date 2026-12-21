@@ -1,0 +1,891 @@
+id: loops
+title: Loops
+summary: |
+  Repeat work without repeating code. Use for loops with range(), while loops
+  that run until a condition changes, break and continue, accumulators, and
+  loops inside loops.
+topics:
+  syntax: ["for i in range(start, stop, step)", "while condition:", "break and continue", "augmented assignment (+=, *=, //=)", "nested loops", "print(..., end=\" \")"]
+  math: ["sum of 1..n", "factorial n!", "divisibility and primes", "extracting digits with % 10 and // 10"]
+  concepts: ["accumulator variables (start at 0 for sums, 1 for products)", "loop counters", "range(stop) excludes stop", "avoiding infinite loops"]
+
+lessons:
+  - id: for-range
+    title: "for loops and range()"
+    learn: |
+      A `for` loop runs its indented block once for every value it is given.
+      `range(n)` gives `0, 1, ..., n-1`, `range(a, b)` gives `a` up to **but not
+      including** `b`, and `range(a, b, step)` jumps by `step` (a negative step counts
+      down). The loop variable (`i` below) holds the current value on each pass. If you
+      don't need it, call it `_`. Pitfall: `range(1, 10)` stops at 9: to include `n`,
+      write `range(1, n + 1)`.
+    example: |
+      for i in range(3):
+          print("pass", i)
+      for i in range(10, 0, -3):
+          print(i, end=" ")
+      print()
+    syntax: ["for i in range(n):", "range(start, stop, step)", "print(..., end=\" \")"]
+    concepts: ["range stops before its end value", "off-by-one errors", "if inside a loop"]
+  - id: accumulators
+    title: "Accumulators: sums, products and counts"
+    learn: |
+      Many loops build up an answer step by step in an **accumulator** variable created
+      *before* the loop: a sum starts at `0` and grows with `total += x`, a product
+      starts at `1` and grows with `product *= x`, and a counter starts at `0` and does
+      `count += 1` whenever something interesting happens. After the loop, the
+      accumulator holds the final answer. Pitfall: creating the accumulator *inside*
+      the loop resets it on every pass.
+    example: |
+      total = 0
+      count_even = 0
+      for x in range(1, 6):
+          total += x
+          if x % 2 == 0:
+              count_even += 1
+      print(total, count_even)
+    syntax: ["+=, *=, -=", "for _ in range(n): x = int(input())"]
+    math: ["sum 1 + 2 + ... + n", "factorial n!", "divisors: d divides n when n % d == 0"]
+    concepts: ["initialise before the loop, update inside, use after", "a product starts at 1, a sum at 0"]
+  - id: while-loops
+    title: "while loops"
+    learn: |
+      `while condition:` repeats its block **as long as** the condition stays true. Use it
+      when you don't know in advance how many steps you need: "keep doubling until we pass
+      the target" or "keep removing digits until none are left". Something inside the loop
+      must eventually make the condition false. Pitfall: forgetting to update the
+      variable in the condition gives an **infinite loop**.
+    example: |
+      n = 5274
+      digits = 0
+      while n > 0:
+          n //= 10
+          digits += 1
+      print("digits:", digits)
+    syntax: ["while condition:", "//= and %= to shrink a number"]
+    math: ["n % 10 is the last digit, n // 10 drops it", "doubling: 1, 2, 4, 8, ..."]
+    concepts: ["the condition is checked before every pass", "each pass must move toward the stop condition"]
+  - id: break-continue
+    title: "break, continue and loop else"
+    learn: |
+      `break` leaves the loop **immediately**; `continue` skips the rest of the current
+      pass and jumps to the next one. A common pattern is `while True:` with a `break`
+      when a stop signal arrives (for example, the user types `0`). Loops can also have
+      an `else:` block that runs only if the loop finished **without** hitting `break`,
+      which is perfect for "searched everything and found nothing". Pitfall: code after
+      `continue` in the same pass never runs.
+    example: |
+      for n in range(1, 10):
+          if n % 3 == 0:
+              continue
+          if n > 7:
+              break
+          print(n, end=" ")
+      print()
+      for d in range(2, 5):
+          if 7 % d == 0:
+              print("found a divisor")
+              break
+      else:
+          print("no divisor between 2 and 4")
+    syntax: ["break", "continue", "while True:", "for ... else:"]
+    math: ["prime test: check divisors up to √n"]
+    concepts: ["sentinel value to stop reading input", "stop early once the answer is known"]
+  - id: nested-loops
+    title: "Nested loops and patterns"
+    learn: |
+      A loop inside another loop runs **completely** for every pass of the outer loop:
+      with 3 outer and 4 inner passes, the inner body runs 12 times. The outer loop
+      usually picks a row and the inner loop walks across that row, which is exactly how
+      you print grids, tables and star patterns. Work out a formula for each row (how many
+      spaces, how many stars) before writing code. Pitfall: use different variable names
+      (`i`, `j`) for the two loops.
+    example: |
+      for i in range(1, 4):
+          for j in range(1, 4):
+              print(i * j, end="\t")
+          print()
+      for i in range(1, 4):
+          print(" " * (3 - i) + "*" * i)
+    syntax: ["for i ...: for j ...:", "print() to end a row", "\" \" * k and \"*\" * k"]
+    math: ["row i has 2i - 1 stars in a pyramid", "an n × n grid has n² cells"]
+    concepts: ["outer loop = rows, inner loop = columns", "find the pattern per row first"]
+
+questions:
+  - id: count-up
+    topic: for-range
+    title: Count Up
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print every whole number from 1 to `n`, one per line.
+
+      **Input format:** one integer `n` (0 ≤ n ≤ 1000). If `n` is 0, print nothing.
+
+      **Output format:** `n` lines: 1, 2, ..., n.
+    topics:
+      syntax: ["for loop", "range(1, n + 1)"]
+      concepts: ["range stops before its end value"]
+    starter: |
+      n = int(input())
+      for i in range(n):
+          print(i)
+    solution: |
+      n = int(input())
+      for i in range(1, n + 1):
+          print(i)
+    hints:
+      - "range(n) gives 0, 1, ..., n-1. Where should it start and stop?"
+      - "range(1, n + 1) gives 1 to n."
+    tests:
+      - input: "5"
+        output: "1\n2\n3\n4\n5"
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "0"
+        output: ""
+        hidden: true
+      - input: "12"
+        output: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12"
+        hidden: true
+
+  - id: running-total
+    topic: accumulators
+    title: Total and Average
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read `n` numbers and report their total and average.
+
+      **Input format:** the first line is `n` (1 ≤ n ≤ 1000). Each of the next `n`
+      lines holds one integer.
+
+      **Output format:** two lines:
+      ```
+      Total: <sum>
+      Average: <average rounded to 2 decimals>
+      ```
+    topics:
+      syntax: ["for _ in range(n)", "+= to accumulate", "f-string :.2f"]
+      math: ["average = sum / count"]
+      concepts: ["accumulator pattern: start at 0, add inside the loop"]
+    starter: |
+      n = int(input())
+      total = 0
+    solution: |
+      n = int(input())
+      total = 0
+      for _ in range(n):
+          total += int(input())
+      print(f"Total: {total}")
+      print(f"Average: {total / n:.2f}")
+    hints:
+      - "Call input() once per loop iteration to read the next number."
+      - "Keep a running total that starts at 0 and grows with +=."
+    tests:
+      - input: "3\n4\n5\n9"
+        output: "Total: 18\nAverage: 6.00"
+      - input: "1\n-7"
+        output: "Total: -7\nAverage: -7.00"
+        hidden: true
+      - input: "4\n1\n2\n3\n4"
+        output: "Total: 10\nAverage: 2.50"
+        hidden: true
+      - input: "3\n0\n0\n1"
+        output: "Total: 1\nAverage: 0.33"
+        hidden: true
+
+  - id: multiplication-table
+    topic: for-range
+    title: Multiplication Table
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print the multiplication table of `n` from 1 to 10.
+
+      **Input format:** one integer `n` (-1000 ≤ n ≤ 1000).
+
+      **Output format:** 10 lines of the form `n x i = product`, for i = 1..10.
+    topics:
+      syntax: ["for loop over range(1, 11)", "f-strings"]
+    starter: |
+      n = int(input())
+    solution: |
+      n = int(input())
+      for i in range(1, 11):
+          print(f"{n} x {i} = {n * i}")
+    hints:
+      - "Loop i from 1 to 10 and print one line per i."
+    tests:
+      - input: "7"
+        output: "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
+      - input: "0"
+        output: "0 x 1 = 0\n0 x 2 = 0\n0 x 3 = 0\n0 x 4 = 0\n0 x 5 = 0\n0 x 6 = 0\n0 x 7 = 0\n0 x 8 = 0\n0 x 9 = 0\n0 x 10 = 0"
+        hidden: true
+      - input: "-3"
+        output: "-3 x 1 = -3\n-3 x 2 = -6\n-3 x 3 = -9\n-3 x 4 = -12\n-3 x 5 = -15\n-3 x 6 = -18\n-3 x 7 = -21\n-3 x 8 = -24\n-3 x 9 = -27\n-3 x 10 = -30"
+        hidden: true
+
+  - id: liftoff-countdown
+    topic: for-range
+    title: Countdown to Liftoff
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Count down from `n` to 1, one number per line, then print `Liftoff!`.
+      Use `range()` with a **negative step**.
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 1000).
+
+      **Output format:** `n` lines with the numbers, then `Liftoff!`.
+    topics:
+      syntax: ["range(n, 0, -1)"]
+      concepts: ["the stop value is excluded, so stop at 0 to include 1"]
+    starter: |
+      n = int(input())
+      for i in range(n):
+          print(i)
+      print("Liftoff!")
+    solution: |
+      n = int(input())
+      for i in range(n, 0, -1):
+          print(i)
+      print("Liftoff!")
+    hints:
+      - "range(start, stop, step) with step -1 counts down."
+      - "range(n, 0, -1) gives n, n-1, ..., 1 (0 is excluded)."
+    tests:
+      - input: "3"
+        output: "3\n2\n1\nLiftoff!"
+      - input: "1"
+        output: "1\nLiftoff!"
+        hidden: true
+      - input: "10"
+        output: "10\n9\n8\n7\n6\n5\n4\n3\n2\n1\nLiftoff!"
+        hidden: true
+
+  - id: fizzbuzz
+    topic: for-range
+    title: FizzBuzz
+    difficulty: easy
+    mode: stdout
+    statement: |
+      For every number from 1 to `n`, print one line:
+
+      * `FizzBuzz` if the number is divisible by both 3 and 5,
+      * `Fizz` if it is divisible by 3 only,
+      * `Buzz` if it is divisible by 5 only,
+      * otherwise the number itself.
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 1000).
+
+      **Output format:** `n` lines.
+    topics:
+      syntax: ["for loop", "if / elif / else inside a loop"]
+      math: ["divisible by 3 and 5 means divisible by 15"]
+      concepts: ["the most specific condition must be checked first"]
+    starter: |
+      n = int(input())
+      for i in range(1, n + 1):
+          print(i)
+    solution: |
+      n = int(input())
+      for i in range(1, n + 1):
+          if i % 15 == 0:
+              print("FizzBuzz")
+          elif i % 3 == 0:
+              print("Fizz")
+          elif i % 5 == 0:
+              print("Buzz")
+          else:
+              print(i)
+    hints:
+      - "If you check % 3 first, 15 will print Fizz instead of FizzBuzz."
+      - "Test the both-divisible case before the single ones."
+    tests:
+      - input: "5"
+        output: "1\n2\nFizz\n4\nBuzz"
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "15"
+        output: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz"
+        hidden: true
+      - input: "16"
+        output: "1\n2\nFizz\n4\nBuzz\nFizz\n7\n8\nFizz\nBuzz\n11\nFizz\n13\n14\nFizzBuzz\n16"
+        hidden: true
+
+  - id: factorial-loop
+    topic: accumulators
+    title: Factorial
+    difficulty: easy
+    mode: stdout
+    statement: |
+      The factorial of `n`, written n!, is the product 1 × 2 × ... × n. By definition 0! = 1.
+
+      **Input format:** one integer `n` (0 ≤ n ≤ 50).
+
+      **Output format:** the value of n!. (Python integers never overflow, so big answers are fine.)
+    topics:
+      syntax: ["*= in a loop"]
+      math: ["factorial definition", "0! = 1"]
+      concepts: ["a product accumulator starts at 1, not 0"]
+    starter: |
+      n = int(input())
+      result = 0
+    solution: |
+      n = int(input())
+      result = 1
+      for i in range(2, n + 1):
+          result *= i
+      print(result)
+    hints:
+      - "Starting a product at 0 makes everything 0. Start at 1."
+      - "Multiply result by each number from 2 to n."
+    tests:
+      - input: "5"
+        output: "120"
+      - input: "0"
+        output: "1"
+        hidden: true
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "20"
+        output: "2432902008176640000"
+        hidden: true
+      - input: "30"
+        output: "265252859812191058636308480000000"
+        hidden: true
+
+  - id: count-divisors-loop
+    topic: accumulators
+    title: List the Divisors
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A divisor of `n` is a whole number `d` from 1 to `n` with no remainder when
+      `n` is divided by `d`. List every divisor of `n`, then count them and add them up.
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 10^5).
+
+      **Output format:** three lines:
+      ```
+      Divisors: <all divisors in increasing order, separated by spaces>
+      Count: <how many>
+      Sum: <their total>
+      ```
+    topics:
+      syntax: ["print(x, end=\" \") to stay on one line", "print() to finish the line", "two accumulators in one loop"]
+      math: ["d divides n when n % d == 0", "a prime has exactly 2 divisors"]
+    starter: |
+      n = int(input())
+      count = 0
+      total = 0
+      print("Divisors:", end=" ")
+    solution: |
+      n = int(input())
+      count = 0
+      total = 0
+      print("Divisors:", end=" ")
+      for d in range(1, n + 1):
+          if n % d == 0:
+              print(d, end=" ")
+              count += 1
+              total += d
+      print()
+      print(f"Count: {count}")
+      print(f"Sum: {total}")
+    hints:
+      - "Loop d over 1..n and test n % d == 0."
+      - "When d is a divisor: print it with end=\" \", add 1 to count and d to total."
+      - "Call print() once after the loop to finish the Divisors line."
+    tests:
+      - input: "12"
+        output: "Divisors: 1 2 3 4 6 12\nCount: 6\nSum: 28"
+      - input: "1"
+        output: "Divisors: 1\nCount: 1\nSum: 1"
+        hidden: true
+      - input: "13"
+        output: "Divisors: 1 13\nCount: 2\nSum: 14"
+        hidden: true
+        explain: "13 is prime: only 1 and 13 divide it."
+      - input: "28"
+        output: "Divisors: 1 2 4 7 14 28\nCount: 6\nSum: 56"
+        hidden: true
+      - input: "100000"
+        output: "Divisors: 1 2 4 5 8 10 16 20 25 32 40 50 80 100 125 160 200 250 400 500 625 800 1000 1250 2000 2500 3125 4000 5000 6250 10000 12500 20000 25000 50000 100000\nCount: 36\nSum: 246078"
+        hidden: true
+
+  - id: double-until
+    topic: while-loops
+    title: Bacteria Doubling
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      A colony of bacteria **doubles** every hour. Starting from `start` bacteria, how
+      many whole hours pass until there are **at least** `target` bacteria?
+
+      **Input format:** two lines: `start` (1 ≤ start ≤ 10^9) and `target` (1 ≤ target ≤ 10^18).
+
+      **Output format:** two lines:
+      ```
+      Hours: <hours needed>
+      Population: <population at that moment>
+      ```
+      If `start` already reaches the target, the answer is 0 hours.
+    topics:
+      syntax: ["while condition:", "*= 2", "a counter += 1"]
+      math: ["repeated doubling grows like 2^hours"]
+      concepts: ["a while loop when the number of steps is unknown", "the loop may run zero times"]
+    starter: |
+      population = int(input())
+      target = int(input())
+      hours = 0
+    solution: |
+      population = int(input())
+      target = int(input())
+      hours = 0
+      while population < target:
+          population *= 2
+          hours += 1
+      print(f"Hours: {hours}")
+      print(f"Population: {population}")
+    hints:
+      - "Keep looping while the population is still below the target."
+      - "Inside the loop: double the population and add one hour."
+    tests:
+      - input: "3\n20"
+        output: "Hours: 3\nPopulation: 24"
+        explain: "3 → 6 → 12 → 24: three doublings to reach at least 20."
+      - input: "50\n10"
+        output: "Hours: 0\nPopulation: 50"
+        hidden: true
+      - input: "5\n5"
+        output: "Hours: 0\nPopulation: 5"
+        hidden: true
+      - input: "1\n1000000000000000000"
+        output: "Hours: 60\nPopulation: 1152921504606846976"
+        hidden: true
+      - input: "7\n8"
+        output: "Hours: 1\nPopulation: 14"
+        hidden: true
+
+  - id: collatz-steps-loop
+    topic: while-loops
+    title: The 3n + 1 Journey
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Start from a positive integer `n` and repeat until `n` becomes 1:
+
+      * if `n` is even, divide it by 2,
+      * if `n` is odd, replace it with `3n + 1`.
+
+      Mathematicians believe every start eventually reaches 1 (the Collatz conjecture).
+      Count the steps and record the largest value seen along the way (including the start).
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 10^6).
+
+      **Output format:** two lines: `Steps: <count>` and `Peak: <largest value>`.
+    topics:
+      syntax: ["while n != 1:", "if / else inside a loop", "n //= 2"]
+      math: ["even/odd with % 2", "tracking a running maximum"]
+      concepts: ["use // (not /) so n stays an integer", "update the peak after every change"]
+    starter: |
+      n = int(input())
+      steps = 0
+      peak = n
+      # repeat until n is 1: halve even numbers, 3n + 1 for odd ones
+      print(f"Steps: {steps}")
+      print(f"Peak: {peak}")
+    solution: |
+      n = int(input())
+      steps = 0
+      peak = n
+      while n != 1:
+          if n % 2 == 0:
+              n //= 2
+          else:
+              n = 3 * n + 1
+          steps += 1
+          if n > peak:
+              peak = n
+      print(f"Steps: {steps}")
+      print(f"Peak: {peak}")
+    hints:
+      - "Inside the loop decide even or odd with n % 2 == 0."
+      - "Use n //= 2 so n stays a whole number."
+      - "After each step, if n > peak, update peak."
+    tests:
+      - input: "6"
+        output: "Steps: 8\nPeak: 16"
+        explain: "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1"
+      - input: "1"
+        output: "Steps: 0\nPeak: 1"
+        hidden: true
+      - input: "27"
+        output: "Steps: 111\nPeak: 9232"
+        hidden: true
+      - input: "16"
+        output: "Steps: 4\nPeak: 16"
+        hidden: true
+      - input: "837799"
+        output: "Steps: 524\nPeak: 2974984576"
+        hidden: true
+
+  - id: digit-sum-reverse
+    topic: while-loops
+    title: Digit Sum and Reverse
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Using **arithmetic only** (no string conversion), find the sum of the digits of
+      a non-negative integer and the number written backwards.
+
+      **Input format:** one integer `n` (0 ≤ n ≤ 10^18).
+
+      **Output format:** two lines: the digit sum, then the reversed number as an
+      integer (so leading zeros disappear: 120 reversed is 21).
+    topics:
+      syntax: ["while n > 0:", "//= and %"]
+      math: ["n % 10 is the last digit", "n // 10 drops the last digit", "building a number: rev = rev * 10 + digit"]
+      concepts: ["while loops that shrink a value until it reaches 0", "the special case n = 0"]
+    starter: |
+      n = int(input())
+      digit_sum = 0
+      reversed_n = 0
+    solution: |
+      n = int(input())
+      digit_sum = 0
+      reversed_n = 0
+      while n > 0:
+          digit = n % 10
+          digit_sum += digit
+          reversed_n = reversed_n * 10 + digit
+          n //= 10
+      print(digit_sum)
+      print(reversed_n)
+    hints:
+      - "Peel digits off the right end with % 10 and remove them with // 10."
+      - "To append a digit to the reversed number, multiply it by 10 and add the digit."
+    tests:
+      - input: "1234"
+        output: "10\n4321"
+      - input: "0"
+        output: "0\n0"
+        hidden: true
+      - input: "1200"
+        output: "3\n21"
+        hidden: true
+      - input: "7"
+        output: "7\n7"
+        hidden: true
+      - input: "1000000000000000000"
+        output: "1\n1"
+        hidden: true
+
+  - id: skip-multiples
+    topic: break-continue
+    title: Skip the Multiples
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print the numbers from 1 to `n`, one per line, but **skip** every multiple of `k`.
+      Use `continue` to skip.
+
+      **Input format:** two lines: `n` (1 ≤ n ≤ 1000) and `k` (1 ≤ k ≤ 1000).
+
+      **Output format:** the remaining numbers, one per line (possibly none).
+    topics:
+      syntax: ["continue"]
+      math: ["multiple of k: i % k == 0"]
+    starter: |
+      n = int(input())
+      k = int(input())
+      for i in range(1, n + 1):
+          print(i)
+    solution: |
+      n = int(input())
+      k = int(input())
+      for i in range(1, n + 1):
+          if i % k == 0:
+              continue
+          print(i)
+    hints:
+      - "Inside the loop, check whether i is a multiple of k first."
+      - "If it is, continue jumps straight to the next number, so print() is skipped."
+    tests:
+      - input: "10\n3"
+        output: "1\n2\n4\n5\n7\n8\n10"
+      - input: "5\n1"
+        output: ""
+        hidden: true
+        explain: "Every number is a multiple of 1, so nothing is printed."
+      - input: "4\n10"
+        output: "1\n2\n3\n4"
+        hidden: true
+      - input: "12\n4"
+        output: "1\n2\n3\n5\n6\n7\n9\n10\n11"
+        hidden: true
+
+  - id: sentinel-sum
+    topic: break-continue
+    title: Stop at Zero
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Read integers one per line until you read `0`. The `0` is only a stop signal: it is
+      not part of the data. Report how many numbers came before it, their sum, and the
+      largest of them.
+
+      **Input format:** one integer per line; the last line is `0` (at most 10^4 numbers
+      before it, each between -10^6 and 10^6 and not 0).
+
+      **Output format:** three lines:
+      ```
+      Count: <count>
+      Sum: <sum>
+      Max: <largest, or none if there were no numbers>
+      ```
+    topics:
+      syntax: ["while True:", "break"]
+      concepts: ["sentinel value", "the first value must initialise the maximum", "handle the no-data case (count == 0)"]
+    starter: |
+      count = 0
+      total = 0
+      largest = 0
+      while True:
+          x = int(input())
+          count += 1
+          total += x
+    solution: |
+      count = 0
+      total = 0
+      largest = None
+      while True:
+          x = int(input())
+          if x == 0:
+              break
+          count += 1
+          total += x
+          if count == 1 or x > largest:
+              largest = x
+      print(f"Count: {count}")
+      print(f"Sum: {total}")
+      if count == 0:
+          print("Max: none")
+      else:
+          print(f"Max: {largest}")
+    hints:
+      - "Check for 0 right after reading, and break before counting it."
+      - "The first number is always the largest so far: update largest when count == 1 or x > largest."
+      - "Numbers can be negative, so starting largest at 0 would be wrong."
+    tests:
+      - input: "5\n-2\n9\n0"
+        output: "Count: 3\nSum: 12\nMax: 9"
+      - input: "0"
+        output: "Count: 0\nSum: 0\nMax: none"
+        hidden: true
+      - input: "-5\n-3\n-9\n0"
+        output: "Count: 3\nSum: -17\nMax: -3"
+        hidden: true
+        explain: "All numbers are negative, so the largest is -3, not 0."
+      - input: "7\n0"
+        output: "Count: 1\nSum: 7\nMax: 7"
+        hidden: true
+      - input: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n0"
+        output: "Count: 10\nSum: 55\nMax: 10"
+        hidden: true
+
+  - id: prime-check
+    topic: break-continue
+    title: Is It Prime?
+    difficulty: medium
+    mode: stdout
+    statement: |
+      A prime is a whole number greater than 1 whose only divisors are 1 and itself.
+
+      **Input format:** one integer `n` (-10^6 ≤ n ≤ 10^12).
+
+      **Output format:** `Prime` or `Not prime`.
+
+      Numbers up to 10^12 are allowed, so checking every divisor up to `n` is far too
+      slow. You only need to test divisors `d` while `d * d <= n`.
+    topics:
+      syntax: ["while loop with a condition", "break"]
+      math: ["prime numbers", "if n has a divisor, it has one ≤ √n", "numbers ≤ 1 are not prime"]
+      concepts: ["stop early once the answer is known"]
+    starter: |
+      n = int(input())
+      is_prime = True
+    solution: |
+      n = int(input())
+      is_prime = n > 1
+      d = 2
+      while d * d <= n:
+          if n % d == 0:
+              is_prime = False
+              break
+          d += 1
+      if is_prime:
+          print("Prime")
+      else:
+          print("Not prime")
+    hints:
+      - "0, 1 and negative numbers are never prime."
+      - "If n = a × b, one of a or b is at most √n, so stop when d * d > n."
+      - "As soon as you find one divisor, break out of the loop."
+    tests:
+      - input: "29"
+        output: "Prime"
+      - input: "1"
+        output: "Not prime"
+        hidden: true
+      - input: "2"
+        output: "Prime"
+        hidden: true
+      - input: "49"
+        output: "Not prime"
+        hidden: true
+      - input: "-7"
+        output: "Not prime"
+        hidden: true
+      - input: "999966000289"
+        output: "Not prime"
+        hidden: true
+      - input: "1000000007"
+        output: "Prime"
+        hidden: true
+
+  - id: number-triangle
+    topic: nested-loops
+    title: Number Triangle
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print a triangle with `n` rows. Row `i` (counting from 1) contains the numbers
+      `1 2 ... i` separated by single spaces. Use a loop inside a loop.
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 30).
+
+      **Output format:** `n` lines. Trailing spaces do not matter.
+    topics:
+      syntax: ["nested for loops", "print(j, end=\" \")", "print() to end a row"]
+      concepts: ["the inner loop's range depends on the outer variable"]
+    starter: |
+      n = int(input())
+      for i in range(1, n + 1):
+          print(i)
+    solution: |
+      n = int(input())
+      for i in range(1, n + 1):
+          for j in range(1, i + 1):
+              print(j, end=" ")
+          print()
+    hints:
+      - "The outer loop picks the row i; the inner loop prints 1 to i."
+      - "Inside, print(j, end=\" \") keeps numbers on one line; after the inner loop, print() moves to the next line."
+    tests:
+      - input: "3"
+        output: "1\n1 2\n1 2 3"
+      - input: "1"
+        output: "1"
+        hidden: true
+      - input: "12"
+        output: "1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n1 2 3 4 5 6 7\n1 2 3 4 5 6 7 8\n1 2 3 4 5 6 7 8 9\n1 2 3 4 5 6 7 8 9 10\n1 2 3 4 5 6 7 8 9 10 11\n1 2 3 4 5 6 7 8 9 10 11 12"
+        hidden: true
+
+  - id: times-grid
+    topic: nested-loops
+    title: Times Table Grid
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Print the full `n × n` multiplication grid: the cell in row `i`, column `j` (both
+      counting from 1) holds `i * j`. Every cell is **right-aligned in a field 4
+      characters wide**, so the columns line up, and cells follow each other with no
+      extra separator.
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 31).
+
+      **Output format:** `n` lines. Leading spaces matter; trailing spaces do not.
+    topics:
+      syntax: ["f\"{value:4d}\" or f\"{value:>4}\"", "print(..., end=\"\")", "nested for loops"]
+      math: ["multiplication table", "n² cells in total"]
+    starter: |
+      n = int(input())
+      for i in range(1, n + 1):
+          for j in range(1, n + 1):
+              print(i * j, end=" ")
+          print()
+    solution: |
+      n = int(input())
+      for i in range(1, n + 1):
+          for j in range(1, n + 1):
+              print(f"{i * j:4d}", end="")
+          print()
+    hints:
+      - "f\"{x:4d}\" pads x with spaces on the left to width 4."
+      - "Use end=\"\" so the padded cells sit right next to each other."
+    tests:
+      - input: "3"
+        output: "   1   2   3\n   2   4   6\n   3   6   9"
+      - input: "1"
+        output: "   1"
+        hidden: true
+      - input: "5"
+        output: "   1   2   3   4   5\n   2   4   6   8  10\n   3   6   9  12  15\n   4   8  12  16  20\n   5  10  15  20  25"
+        hidden: true
+      - input: "31"
+        output: "   1   2   3   4   5   6   7   8   9  10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30  31\n   2   4   6   8  10  12  14  16  18  20  22  24  26  28  30  32  34  36  38  40  42  44  46  48  50  52  54  56  58  60  62\n   3   6   9  12  15  18  21  24  27  30  33  36  39  42  45  48  51  54  57  60  63  66  69  72  75  78  81  84  87  90  93\n   4   8  12  16  20  24  28  32  36  40  44  48  52  56  60  64  68  72  76  80  84  88  92  96 100 104 108 112 116 120 124\n   5  10  15  20  25  30  35  40  45  50  55  60  65  70  75  80  85  90  95 100 105 110 115 120 125 130 135 140 145 150 155\n   6  12  18  24  30  36  42  48  54  60  66  72  78  84  90  96 102 108 114 120 126 132 138 144 150 156 162 168 174 180 186\n   7  14  21  28  35  42  49  56  63  70  77  84  91  98 105 112 119 126 133 140 147 154 161 168 175 182 189 196 203 210 217\n   8  16  24  32  40  48  56  64  72  80  88  96 104 112 120 128 136 144 152 160 168 176 184 192 200 208 216 224 232 240 248\n   9  18  27  36  45  54  63  72  81  90  99 108 117 126 135 144 153 162 171 180 189 198 207 216 225 234 243 252 261 270 279\n  10  20  30  40  50  60  70  80  90 100 110 120 130 140 150 160 170 180 190 200 210 220 230 240 250 260 270 280 290 300 310\n  11  22  33  44  55  66  77  88  99 110 121 132 143 154 165 176 187 198 209 220 231 242 253 264 275 286 297 308 319 330 341\n  12  24  36  48  60  72  84  96 108 120 132 144 156 168 180 192 204 216 228 240 252 264 276 288 300 312 324 336 348 360 372\n  13  26  39  52  65  78  91 104 117 130 143 156 169 182 195 208 221 234 247 260 273 286 299 312 325 338 351 364 377 390 403\n  14  28  42  56  70  84  98 112 126 140 154 168 182 196 210 224 238 252 266 280 294 308 322 336 350 364 378 392 406 420 434\n  15  30  45  60  75  90 105 120 135 150 165 180 195 210 225 240 255 270 285 300 315 330 345 360 375 390 405 420 435 450 465\n  16  32  48  64  80  96 112 128 144 160 176 192 208 224 240 256 272 288 304 320 336 352 368 384 400 416 432 448 464 480 496\n  17  34  51  68  85 102 119 136 153 170 187 204 221 238 255 272 289 306 323 340 357 374 391 408 425 442 459 476 493 510 527\n  18  36  54  72  90 108 126 144 162 180 198 216 234 252 270 288 306 324 342 360 378 396 414 432 450 468 486 504 522 540 558\n  19  38  57  76  95 114 133 152 171 190 209 228 247 266 285 304 323 342 361 380 399 418 437 456 475 494 513 532 551 570 589\n  20  40  60  80 100 120 140 160 180 200 220 240 260 280 300 320 340 360 380 400 420 440 460 480 500 520 540 560 580 600 620\n  21  42  63  84 105 126 147 168 189 210 231 252 273 294 315 336 357 378 399 420 441 462 483 504 525 546 567 588 609 630 651\n  22  44  66  88 110 132 154 176 198 220 242 264 286 308 330 352 374 396 418 440 462 484 506 528 550 572 594 616 638 660 682\n  23  46  69  92 115 138 161 184 207 230 253 276 299 322 345 368 391 414 437 460 483 506 529 552 575 598 621 644 667 690 713\n  24  48  72  96 120 144 168 192 216 240 264 288 312 336 360 384 408 432 456 480 504 528 552 576 600 624 648 672 696 720 744\n  25  50  75 100 125 150 175 200 225 250 275 300 325 350 375 400 425 450 475 500 525 550 575 600 625 650 675 700 725 750 775\n  26  52  78 104 130 156 182 208 234 260 286 312 338 364 390 416 442 468 494 520 546 572 598 624 650 676 702 728 754 780 806\n  27  54  81 108 135 162 189 216 243 270 297 324 351 378 405 432 459 486 513 540 567 594 621 648 675 702 729 756 783 810 837\n  28  56  84 112 140 168 196 224 252 280 308 336 364 392 420 448 476 504 532 560 588 616 644 672 700 728 756 784 812 840 868\n  29  58  87 116 145 174 203 232 261 290 319 348 377 406 435 464 493 522 551 580 609 638 667 696 725 754 783 812 841 870 899\n  30  60  90 120 150 180 210 240 270 300 330 360 390 420 450 480 510 540 570 600 630 660 690 720 750 780 810 840 870 900 930\n  31  62  93 124 155 186 217 248 279 310 341 372 403 434 465 496 527 558 589 620 651 682 713 744 775 806 837 868 899 930 961"
+        hidden: true
+
+  - id: star-pyramid
+    topic: nested-loops
+    title: Star Pyramid
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Print a centered pyramid of stars with `n` rows. Row `i` (counting from 1)
+      has `2*i - 1` stars, pushed right by `n - i` spaces. For n = 3:
+
+      ```
+        *
+       ***
+      *****
+      ```
+
+      Then, under it, print the same pyramid **upside down** (its widest row is
+      printed again first).
+
+      **Input format:** one integer `n` (1 ≤ n ≤ 50).
+
+      **Output format:** `2n` lines. Trailing spaces do not matter.
+    topics:
+      syntax: ["range(n, 0, -1) to count down", "string repetition \" \" * k"]
+      math: ["row i has 2i − 1 stars", "row i has n − i leading spaces"]
+      concepts: ["find the formula for each row, then loop over rows"]
+    starter: |
+      n = int(input())
+      for i in range(1, n + 1):
+          print("*" * i)
+    solution: |
+      n = int(input())
+      for i in range(1, n + 1):
+          print(" " * (n - i) + "*" * (2 * i - 1))
+      for i in range(n, 0, -1):
+          print(" " * (n - i) + "*" * (2 * i - 1))
+    hints:
+      - "Write down, for each row number i, how many spaces and stars it has."
+      - "For the upside-down half, loop i from n down to 1 with range(n, 0, -1)."
+    tests:
+      - input: "2"
+        output: " *\n***\n***\n *"
+      - input: "1"
+        output: "*\n*"
+        hidden: true
+      - input: "4"
+        output: "   *\n  ***\n *****\n*******\n*******\n *****\n  ***\n   *"
+        hidden: true

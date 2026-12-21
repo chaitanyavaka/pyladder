@@ -1,0 +1,285 @@
+"""PyLadder test harness.
+
+Runs a learner's code against a question's test cases and returns a JSON
+report. The same file runs in the browser (inside Pyodide) and locally
+(tools/build_content.py uses it to validate every reference solution), so
+both always judge answers the same way.
+"""
+
+import copy
+import io
+import json
+import linecache
+import math
+import sys
+import traceback
+
+FILENAME = "<your code>"
+MAX_TEXT = 20_000
+
+
+# ---------------------------------------------------------------- helpers
+
+def _clip(text):
+    if text is None:
+        return None
+    if len(text) > MAX_TEXT:
+        return text[:MAX_TEXT] + "\n... (output truncated)"
+    return text
+
+
+def _format_error(exc):
+    """A short traceback that only shows the learner's own lines."""
+    if isinstance(exc, SyntaxError):
+        return "".join(traceback.format_exception_only(type(exc), exc)).rstrip()
+    frames = [f for f in traceback.extract_tb(exc.__traceback__) if f.filename == FILENAME]
+    lines = []
+    if frames:
+        lines.append("Traceback (most recent call last):\n")
+        lines.extend(traceback.format_list(frames))
+    lines.extend(traceback.format_exception_only(type(exc), exc))
+    return "".join(lines).rstrip()
+
+
+def _normalize(value):
+    """Turn numpy / pandas / tuples / sets into plain comparable Python."""
+    if hasattr(value, "tolist") and not isinstance(value, (str, bytes)):
+        try:
+            return _normalize(value.tolist())
+        except Exception:
+            pass
+    if hasattr(value, "item") and type(value).__module__.startswith("numpy"):
+        try:
+            return value.item()
+        except Exception:
+            pass
+    if isinstance(value, (list, tuple)):
+        return [_normalize(v) for v in value]
+    if isinstance(value, (set, frozenset)):
+        items = [_normalize(v) for v in value]
+        try:
+            return sorted(items)
+        except TypeError:
+            return sorted(items, key=repr)
+    if isinstance(value, dict):
+        return {k: _normalize(v) for k, v in value.items()}
+    return value
+
+
+def _equal(got, expected):
+    if isinstance(expected, bool) or isinstance(got, bool):
+        return type(got) is type(expected) and got == expected
+    if expected is None or got is None:
+        return got is expected
+    if isinstance(expected, (int, float)) and isinstance(got, (int, float)):
+        if isinstance(expected, float) or isinstance(got, float):
+            if math.isnan(expected) and math.isnan(got):
+                return True
+            return math.isclose(got, expected, rel_tol=1e-6, abs_tol=1e-6)
+        return got == expected
+    if isinstance(expected, list) and isinstance(got, list):
+        return len(got) == len(expected) and all(_equal(g, e) for g, e in zip(got, expected))
+    if isinstance(expected, dict) and isinstance(got, dict):
+        return got.keys() == expected.keys() and all(_equal(got[k], expected[k]) for k in expected)
+    return type(got) is type(expected) and got == expected
+
+
+def _sorted_any(items):
+    try:
+        return sorted(items)
+    except TypeError:
+        return sorted(items, key=repr)
+
+
+def _compare(got, expected, mode):
+    got = _normalize(got)
+    expected = _normalize(expected)
+    if mode == "unordered" and isinstance(got, list) and isinstance(expected, list):
+        return _equal(_sorted_any(got), _sorted_any(expected))
+    if mode == "unordered_nested" and isinstance(got, list) and isinstance(expected, list):
+        g = [_sorted_any(x) if isinstance(x, list) else x for x in got]
+        e = [_sorted_any(x) if isinstance(x, list) else x for x in expected]
+        return _equal(_sorted_any(g), _sorted_any(e))
+    return _equal(got, expected)
+
+
+def _clean_stdout(text):
+    lines = [line.rstrip() for line in text.replace("\r\n", "\n").split("\n")]
+    while lines and lines[-1] == "":
+        lines.pop()
+    return "\n".join(lines)
+
+
+def _show(value):
+    try:
+        return repr(_normalize(value))
+    except Exception:
+        return repr(value)
+
+
+class _Sandbox:
+    """Runs code with captured stdout and a fake stdin."""
+
+    def __init__(self, stdin_text=""):
+        self.stdin = io.StringIO(stdin_text or "")
+        self.out = io.StringIO()
+
+    def _input(self, prompt=""):
+        # Prompts are not echoed: judges compare only what you print.
+        line = self.stdin.readline()
+        if line == "":
+            raise EOFError("EOF when reading a line (your code asked for more input than the test gives)")
+        return line.rstrip("\n")
+
+    def __enter__(self):
+        self._saved = (sys.stdout, sys.stderr, sys.stdin)
+        sys.stdout = self.out
+        sys.stderr = self.out
+        sys.stdin = self.stdin
+        return self
+
+    def __exit__(self, *exc):
+        sys.stdout, sys.stderr, sys.stdin = self._saved
+        return False
+
+    def namespace(self):
+        return {"__name__": "__main__", "input": self._input}
+
+
+def _register_source(code):
+    linecache.cache[FILENAME] = (len(code), None, code.splitlines(True), FILENAME)
+
+
+def _exec_user(code, sandbox):
+    ns = sandbox.namespace()
+    exec(compile(code, FILENAME, "exec"), ns)
+    return ns
+
+
+# ---------------------------------------------------------------- runners
+
+def _run_stdout_test(code, test):
+    sandbox = _Sandbox(test.get("input", ""))
+    error = None
+    with sandbox:
+        try:
+            _exec_user(code, sandbox)
+        except SystemExit:
+            pass
+        except BaseException as exc:  # noqa: BLE001 - report everything
+            error = _format_error(exc)
+    got = _clean_stdout(sandbox.out.getvalue())
+    expected = _clean_stdout(str(test.get("output", "")))
+    return {
+        "passed": error is None and got == expected,
+        "input": test.get("input", ""),
+        "expected": expected,
+        "got": _clip(got),
+        "stdout": None,
+        "error": error,
+    }
+
+
+def _run_function_test(code, test, job):
+    name = job["function"]
+    sandbox = _Sandbox()
+    error = None
+    got_repr = None
+    passed = False
+    args = test.get("args", [])
+    with sandbox:
+        try:
+            ns = _exec_user(code, sandbox)
+            fn = ns.get(name)
+            if not callable(fn):
+                raise NameError(f"Function '{name}' was not found. Keep the function name from the starter code.")
+            got = fn(*copy.deepcopy(args))
+            got_repr = _show(got)
+            passed = _compare(got, test.get("expected"), job.get("compare", "exact"))
+        except BaseException as exc:  # noqa: BLE001
+            error = _format_error(exc)
+    call = f"{name}({', '.join(_show(a) for a in args)})"
+    return {
+        "passed": passed and error is None,
+        "input": call,
+        "expected": _show(test.get("expected")),
+        "got": _clip(got_repr),
+        "stdout": _clip(_clean_stdout(sandbox.out.getvalue())) or None,
+        "error": error,
+    }
+
+
+def _run_assert_test(code, test, job):
+    sandbox = _Sandbox()
+    error = None
+    test_code = test["code"]
+    with sandbox:
+        try:
+            ns = _exec_user(code, sandbox)
+        except BaseException as exc:  # noqa: BLE001
+            error = _format_error(exc)
+        else:
+            try:
+                if job.get("setup"):
+                    exec(compile(job["setup"], "<test setup>", "exec"), ns)
+                exec(compile(test_code, "<test>", "exec"), ns)
+            except AssertionError as exc:
+                msg = str(exc).strip()
+                error = "AssertionError" + (f": {msg}" if msg else ": the check above was False")
+            except BaseException as exc:  # noqa: BLE001
+                frames = [f for f in traceback.extract_tb(exc.__traceback__) if f.filename == FILENAME]
+                if frames:
+                    error = _format_error(exc)
+                else:
+                    error = "".join(traceback.format_exception_only(type(exc), exc)).rstrip()
+    return {
+        "passed": error is None,
+        "input": test.get("label") or test_code,
+        "expected": "check passes",
+        "got": "check passes" if error is None else "check failed",
+        "stdout": _clip(_clean_stdout(sandbox.out.getvalue())) or None,
+        "error": error,
+    }
+
+
+def run_job(job_json):
+    """Entry point. job = {mode, code, tests, function?, compare?, setup?}."""
+    job = json.loads(job_json) if isinstance(job_json, str) else job_json
+    code = job.get("code", "")
+    _register_source(code)
+    try:
+        compile(code, FILENAME, "exec")
+    except SyntaxError as exc:
+        err = _format_error(exc)
+        results = [{"passed": False, "input": "", "expected": "", "got": None, "stdout": None, "error": err}
+                   for _ in job["tests"]]
+        return json.dumps({"results": results, "syntaxError": err})
+
+    results = []
+    for test in job["tests"]:
+        mode = job["mode"]
+        if mode == "stdout":
+            r = _run_stdout_test(code, test)
+        elif mode == "function":
+            r = _run_function_test(code, test, job)
+        elif mode == "assert":
+            r = _run_assert_test(code, test, job)
+        else:
+            raise ValueError(f"unknown mode {mode}")
+        results.append(r)
+    return json.dumps({"results": results, "syntaxError": None})
+
+
+def run_playground(code, stdin_text=""):
+    """Run code freely (no tests) and return its output."""
+    _register_source(code)
+    sandbox = _Sandbox(stdin_text)
+    error = None
+    with sandbox:
+        try:
+            _exec_user(code, sandbox)
+        except SystemExit:
+            pass
+        except BaseException as exc:  # noqa: BLE001
+            error = _format_error(exc)
+    return json.dumps({"stdout": _clip(sandbox.out.getvalue()), "error": error})

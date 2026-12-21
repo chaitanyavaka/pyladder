@@ -1,0 +1,993 @@
+id: recursion
+title: Recursion
+summary: |
+  A recursive function solves a problem by calling itself on a smaller
+  version of the same problem. Master the base case and the recursive step
+  here, and trees, backtracking and dynamic programming will feel natural later.
+topics:
+  syntax: ["a function calling itself", "early return for the base case", "isinstance(x, list)"]
+  math: ["recurrence relations (n! = n × (n−1)!)", "Euclid's algorithm gcd(a, b) = gcd(b, a % b)", "fast exponentiation: bⁿ = (b^(n/2))²", "2ⁿ binary strings of length n", "Hanoi needs 2ⁿ − 1 moves"]
+  concepts: ["every recursion needs a base case that stops it", "each call must move toward the base case", "the call stack and RecursionError", "trust the recursive call (the \"leap of faith\")"]
+
+lessons:
+  - id: base-recursive
+    title: "Base case and recursive case"
+    learn: |
+      A **recursive** function calls itself on a smaller version of the problem. Every
+      recursive function needs two parts: a **base case** that answers the smallest input
+      directly (and stops the recursion), and a **recursive case** that does a little work
+      and trusts a call on a smaller input to do the rest. Pitfall: if the input never
+      reaches the base case, Python stops with `RecursionError: maximum recursion depth
+      exceeded`.
+    example: |
+      def countdown(n):
+          if n == 0:            # base case
+              return ["liftoff"]
+          return [n] + countdown(n - 1)   # recursive case
+
+      print(countdown(3))
+
+      def factorial(n):
+          return 1 if n == 0 else n * factorial(n - 1)
+
+      print(factorial(5))
+    syntax: ["a function calling itself", "if base_case: return answer"]
+    math: ["recurrence relations: n! = n × (n − 1)!", "1 + 2 + ... + n = n + (1 + ... + (n − 1))"]
+    concepts: ["every recursion needs a base case", "each call must move toward the base case", "the call stack and RecursionError"]
+
+  - id: rec-numbers
+    title: "Recursion on numbers"
+    learn: |
+      Numbers shrink naturally: `n - 1`, `n // 10` (drop the last digit) or `a % b` all get
+      smaller, so they make good recursive steps. `n % 10` gives the last digit and
+      `n // 10` the rest, which lets you process digits recursively. Euclid's algorithm,
+      `gcd(a, b) = gcd(b, a % b)`, is one of the oldest recursive algorithms. Pitfall: make
+      sure negative or zero inputs also reach a base case.
+    example: |
+      def digit_count(n):
+          if n < 10:
+              return 1
+          return 1 + digit_count(n // 10)
+
+      def gcd(a, b):
+          return a if b == 0 else gcd(b, a % b)
+
+      print(digit_count(90210), gcd(48, 18))
+    syntax: ["n // 10 and n % 10", "returning a value built from the recursive result"]
+    math: ["Euclid's algorithm gcd(a, b) = gcd(b, a % b)", "binary: n = 2 × (n // 2) + n % 2"]
+    concepts: ["shrinking a number toward a base case"]
+
+  - id: rec-sequences
+    title: "Recursion on strings and lists"
+    learn: |
+      A string or list is "its first element plus the rest", so many problems become: handle
+      `s[0]`, recurse on `s[1:]`, and use the empty sequence as the base case. Palindromes
+      peel off both ends with `s[1:-1]`. When items can themselves be lists, loop over them
+      and recurse **only** into the ones that are lists (`isinstance(x, list)`). Pitfall:
+      slicing copies the list every call, which is fine for learning but slow for huge inputs.
+    example: |
+      def length(items):
+          if not items:
+              return 0
+          return 1 + length(items[1:])
+
+      def reverse(s):
+          return "" if s == "" else reverse(s[1:]) + s[0]
+
+      print(length([4, 5, 6]), reverse("abc"))
+    syntax: ["s[0], s[1:], s[1:-1], s[-1]", "isinstance(x, list)"]
+    concepts: ["the empty sequence as a base case", "recursing into nested structures"]
+
+  - id: divide-conquer
+    title: "Divide and conquer"
+    learn: |
+      **Divide and conquer** splits a problem into halves (or a few sub-problems), solves each
+      recursively, and **combines** the answers. Halving the input each time means only about
+      log₂(n) levels of calls, which is why fast power and merge sort are so fast. The Tower
+      of Hanoi solves n disks by solving n − 1 disks twice. Pitfall: compute each
+      sub-result once and store it in a variable; calling the same recursion twice can make
+      the work explode.
+    example: |
+      def biggest(nums):
+          if len(nums) == 1:
+              return nums[0]
+          mid = len(nums) // 2
+          left = biggest(nums[:mid])
+          right = biggest(nums[mid:])
+          return left if left > right else right
+
+      print(biggest([3, 9, 2, 7, 5]))
+    syntax: ["mid = len(items) // 2", "items[:mid] and items[mid:]", "store a recursive result in a variable"]
+    math: ["halving gives about log₂(n) levels", "b^(2k) = (b^k)²", "Hanoi needs 2ⁿ − 1 moves"]
+    concepts: ["split, solve, combine", "trust the recursive call (the \"leap of faith\")"]
+
+  - id: memoization
+    title: "Memoization with lru_cache"
+    learn: |
+      Some recursions solve the **same** sub-problem again and again: plain recursive
+      Fibonacci calls `fib(30)` over a million times. **Memoization** stores each answer the
+      first time and reuses it. Python does it for you: put `@lru_cache(maxsize=None)` (from
+      `functools`) on the line above `def`, and repeated calls return instantly. This is the
+      heart of dynamic programming. Pitfall: arguments must be hashable (ints, strings,
+      tuples), not lists.
+    example: |
+      from functools import lru_cache
+
+      @lru_cache(maxsize=None)
+      def fib(n):
+          if n < 2:
+              return n
+          return fib(n - 1) + fib(n - 2)
+
+      print(fib(80))
+    syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None) above def", "or a dict memo: if n in memo: return memo[n]"]
+    math: ["Fibonacci F(n) = F(n−1) + F(n−2)", "counting paths: ways(n) = ways(n−1) + ways(n−2) + ..."]
+    concepts: ["overlapping sub-problems", "memoization turns exponential time into linear", "cached arguments must be hashable"]
+
+  - id: rec-generate
+    title: "Generating combinations"
+    learn: |
+      Recursion can **build** every possible answer: all binary strings, all subsets, all ways
+      to choose items. The pattern: make one choice (put a `0` or a `1`, take an item or
+      skip it), recurse to make the remaining choices, and collect the results. The base case
+      is "no choices left", which returns one finished answer (often an empty one). Pitfall:
+      the number of answers grows very fast (2ⁿ), so keep n small.
+    example: |
+      def subsets(items):
+          if not items:
+              return [[]]
+          rest = subsets(items[1:])
+          return rest + [[items[0]] + s for s in rest]
+
+      print(subsets([1, 2, 3]))
+    syntax: ["list comprehension over the recursive result", "for each choice: recurse, then combine"]
+    math: ["2ⁿ subsets / binary strings", "C(n, k) ways to choose k of n items"]
+    concepts: ["one choice per level", "the empty answer as base case"]
+
+questions:
+  - id: factorial-recursive
+    topic: base-recursive
+    title: Recursive Factorial
+    difficulty: beginner
+    mode: function
+    function: factorial
+    statement: |
+      Write `factorial(n)` **recursively** (no loops): n! = n × (n − 1)!, with 0! = 1.
+
+      **Constraints:** 0 ≤ n ≤ 18.
+    topics:
+      syntax: ["a function that calls itself"]
+      math: ["n! = n × (n − 1)!", "0! = 1"]
+      concepts: ["base case + recursive case"]
+    starter: |
+      def factorial(n):
+          # base case?
+          # recursive case?
+          pass
+    solution: |
+      def factorial(n):
+          if n == 0:
+              return 1
+          return n * factorial(n - 1)
+    hints:
+      - "What is the smallest n whose answer you know without any work?"
+      - "For bigger n, return n times the factorial of n - 1."
+    tests:
+      - args: [5]
+        expected: 120
+      - args: [0]
+        expected: 1
+        hidden: true
+      - args: [1]
+        expected: 1
+        hidden: true
+      - args: [18]
+        expected: 6402373705728000
+        hidden: true
+
+  - id: sum-list-recursive
+    topic: rec-sequences
+    title: Recursive Sum
+    difficulty: easy
+    mode: function
+    function: sum_list
+    statement: |
+      Write `sum_list(nums)` that returns the sum of a list of numbers **without loops and
+      without `sum()`**: the sum of a list is its first element plus the sum of the rest.
+
+      **Constraints:** 0 ≤ len(nums) ≤ 200. The sum of an empty list is 0.
+    topics:
+      syntax: ["nums[0] and nums[1:]"]
+      concepts: ["shrinking the input on every call", "the empty list as base case"]
+    starter: |
+      def sum_list(nums):
+          pass
+    solution: |
+      def sum_list(nums):
+          if not nums:
+              return 0
+          return nums[0] + sum_list(nums[1:])
+    hints:
+      - "The base case is the empty list."
+      - "nums[1:] is the list without its first element."
+    tests:
+      - args: [[4, 1, 7]]
+        expected: 12
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[-3]]
+        expected: -3
+        hidden: true
+      - args: [[1, -1, 1, -1, 100]]
+        expected: 100
+        hidden: true
+
+  - id: palindrome-recursive
+    topic: rec-sequences
+    title: Recursive Palindrome
+    difficulty: easy
+    mode: function
+    function: is_palindrome
+    statement: |
+      Write `is_palindrome(s)` that returns `True` if the string reads the same both ways,
+      **using recursion instead of reversing the string**: a string is a palindrome if its
+      first and last characters match and the middle part is also a palindrome.
+
+      Compare characters exactly (case matters). **Constraints:** 0 ≤ len(s) ≤ 300.
+    topics:
+      syntax: ["s[0], s[-1], s[1:-1]", "returning a boolean"]
+      concepts: ["two base cases: length 0 and length 1", "returning False early as soon as a mismatch is found"]
+    starter: |
+      def is_palindrome(s):
+          return False
+    solution: |
+      def is_palindrome(s):
+          if len(s) <= 1:
+              return True
+          if s[0] != s[-1]:
+              return False
+          return is_palindrome(s[1:-1])
+    hints:
+      - "Strings of length 0 or 1 are always palindromes."
+      - "If the ends match, the answer depends only on s[1:-1]."
+    tests:
+      - args: ["racecar"]
+        expected: true
+      - args: ["abca"]
+        expected: false
+      - args: [""]
+        expected: true
+        hidden: true
+      - args: ["Aa"]
+        expected: false
+        hidden: true
+      - args: ["abba"]
+        expected: true
+        hidden: true
+
+  - id: gcd-recursive
+    topic: rec-numbers
+    title: Euclid's GCD
+    difficulty: easy
+    mode: function
+    function: gcd
+    statement: |
+      The greatest common divisor of two numbers is the largest number that divides both.
+      Euclid noticed that `gcd(a, b) == gcd(b, a % b)` and that `gcd(a, 0) == a`.
+
+      Write `gcd(a, b)` recursively using that rule (don't use `math.gcd`).
+
+      **Constraints:** 0 ≤ a, b ≤ 10^15 and not both zero.
+    topics:
+      math: ["greatest common divisor", "Euclid's algorithm", "a % b is always smaller than b"]
+      concepts: ["recursion where the arguments swap and shrink"]
+    starter: |
+      def gcd(a, b):
+          pass
+    solution: |
+      def gcd(a, b):
+          if b == 0:
+              return a
+          return gcd(b, a % b)
+    hints:
+      - "The base case is b == 0."
+      - "Otherwise return gcd(b, a % b)."
+    tests:
+      - args: [48, 18]
+        expected: 6
+      - args: [17, 5]
+        expected: 1
+        hidden: true
+      - args: [0, 9]
+        expected: 9
+        hidden: true
+      - args: [9, 0]
+        expected: 9
+        hidden: true
+      - args: [1000000000000000, 600000000000000]
+        expected: 200000000000000
+        hidden: true
+
+  - id: fast-power
+    topic: divide-conquer
+    title: Fast Power
+    difficulty: medium
+    mode: function
+    function: power
+    statement: |
+      Write `power(base, exp)` that returns base^exp for an integer `exp ≥ 0`, **without**
+      using `**` or `pow()`.
+
+      Multiplying `base` by itself `exp` times is too slow (and recurses too deeply) when
+      `exp` is huge. Instead use **halving**:
+
+      * if `exp` is even, base^exp = (base^(exp/2))²
+      * if `exp` is odd, base^exp = base × base^(exp−1)
+
+      **Constraints:** -10 ≤ base ≤ 10, 0 ≤ exp ≤ 2000, and the answer fits in ±2^53 (about 9 × 10^15).
+    topics:
+      syntax: ["store the recursive result in a variable to reuse it"]
+      math: ["exponent rules: b^(2k) = (b^k)²", "x^0 = 1"]
+      concepts: ["divide and conquer: O(log n) calls instead of O(n)", "never make the same recursive call twice"]
+    starter: |
+      def power(base, exp):
+          if exp == 0:
+              return 1
+          return base * power(base, exp - 1)
+    solution: |
+      def power(base, exp):
+          if exp == 0:
+              return 1
+          if exp % 2 == 0:
+              half = power(base, exp // 2)
+              return half * half
+          return base * power(base, exp - 1)
+    hints:
+      - "Base case: anything to the power 0 is 1."
+      - "For an even exponent, compute power(base, exp // 2) once and multiply it by itself."
+      - "Calling power(base, exp // 2) twice would throw away the speed-up."
+    tests:
+      - args: [2, 10]
+        expected: 1024
+      - args: [5, 0]
+        expected: 1
+        hidden: true
+      - args: [-3, 3]
+        expected: -27
+        hidden: true
+      - args: [0, 5]
+        expected: 0
+        hidden: true
+      - args: [2, 50]
+        expected: 1125899906842624
+        hidden: true
+      - args: [1, 2000]
+        expected: 1
+        hidden: true
+        explain: "A huge exponent: one multiplication per step would recurse 2000 levels deep."
+      - args: [-1, 1999]
+        expected: -1
+        hidden: true
+
+  - id: flatten-nested
+    topic: rec-sequences
+    title: Flatten a Nested List
+    difficulty: medium
+    mode: function
+    function: flatten
+    statement: |
+      A nested list can contain numbers **and other lists**, which can contain more lists,
+      to any depth. Write `flatten(items)` that returns a single flat list of all the
+      numbers, in left-to-right order.
+
+      **Constraints:** nesting depth ≤ 50; up to 1000 numbers in total.
+    topics:
+      syntax: ["isinstance(x, list)", "list.extend()"]
+      concepts: ["recursing on each element that is itself a list", "combining a loop with recursion"]
+    starter: |
+      def flatten(items):
+          return items
+    solution: |
+      def flatten(items):
+          result = []
+          for item in items:
+              if isinstance(item, list):
+                  result.extend(flatten(item))
+              else:
+                  result.append(item)
+          return result
+    hints:
+      - "Loop over the items. A number can be appended directly."
+      - "If an item is a list, flatten it recursively and add all of its numbers."
+    tests:
+      - args: [[1, [2, [3, 4]], 5]]
+        expected: [1, 2, 3, 4, 5]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[[[[]]]]]
+        expected: []
+        hidden: true
+      - args: [[[1], [], [[2]], 3]]
+        expected: [1, 2, 3]
+        hidden: true
+      - args: [[7, 8]]
+        expected: [7, 8]
+        hidden: true
+
+  - id: binary-strings
+    topic: rec-generate
+    title: All Binary Strings
+    difficulty: medium
+    mode: function
+    function: binary_strings
+    statement: |
+      Write `binary_strings(n)` that returns a list of **every** string of length `n` made
+      of the characters `0` and `1`, in increasing order (`"00"`, `"01"`, `"10"`, `"11"`).
+
+      For `n = 0` the only such string is the empty string, so return `[""]`.
+
+      **Constraints:** 0 ≤ n ≤ 12.
+    topics:
+      syntax: ["list comprehension over the recursive result"]
+      math: ["there are 2ⁿ binary strings of length n"]
+      concepts: ["build the answer for n from the answer for n − 1", "first-digit-0 strings come before first-digit-1 strings"]
+    starter: |
+      def binary_strings(n):
+          return []
+    solution: |
+      def binary_strings(n):
+          if n == 0:
+              return [""]
+          shorter = binary_strings(n - 1)
+          return ["0" + s for s in shorter] + ["1" + s for s in shorter]
+    hints:
+      - "Every string of length n is '0' or '1' followed by a string of length n - 1."
+      - "Put all the strings starting with 0 first, then all the strings starting with 1."
+    tests:
+      - args: [2]
+        expected: ["00", "01", "10", "11"]
+      - args: [0]
+        expected: [""]
+        hidden: true
+      - args: [1]
+        expected: ["0", "1"]
+        hidden: true
+      - args: [3]
+        expected: ["000", "001", "010", "011", "100", "101", "110", "111"]
+        hidden: true
+
+  - id: tower-of-hanoi
+    topic: divide-conquer
+    title: Tower of Hanoi
+    difficulty: hard
+    mode: function
+    function: hanoi
+    statement: |
+      Three pegs are named `A`, `B` and `C`. Peg `A` holds `n` disks, largest at the bottom.
+      Move the whole tower to peg `C`, one disk at a time, never placing a larger disk on a
+      smaller one.
+
+      Write `hanoi(n, source="A", target="C", spare="B")` that returns the list of moves of
+      the **optimal** solution, each move written as a string like `"A->C"`.
+
+      **Constraints:** 0 ≤ n ≤ 12. The optimal solution has exactly 2ⁿ − 1 moves (and for
+      n = 0 there are no moves).
+    topics:
+      syntax: ["default arguments in recursive functions", "joining lists with +"]
+      math: ["T(n) = 2·T(n − 1) + 1 = 2ⁿ − 1"]
+      concepts: ["solve n disks by moving n − 1 disks out of the way twice", "the roles of the pegs swap between recursive calls"]
+    starter: |
+      def hanoi(n, source="A", target="C", spare="B"):
+          return [source + "->" + target]
+    solution: |
+      def hanoi(n, source="A", target="C", spare="B"):
+          if n == 0:
+              return []
+          moves = hanoi(n - 1, source, spare, target)
+          moves.append(f"{source}->{target}")
+          moves += hanoi(n - 1, spare, target, source)
+          return moves
+    hints:
+      - "To move n disks, first move the top n - 1 disks to the spare peg."
+      - "Then move the biggest disk straight to the target."
+      - "Finally move the n - 1 disks from the spare peg onto the target, using the source as the helper."
+    tests:
+      - args: [2]
+        expected: ["A->B", "A->C", "B->C"]
+      - args: [0]
+        expected: []
+        hidden: true
+      - args: [1]
+        expected: ["A->C"]
+        hidden: true
+      - args: [3]
+        expected: ["A->C", "A->B", "C->B", "A->C", "B->A", "B->C", "A->C"]
+        hidden: true
+      - args: [1, "X", "Y", "Z"]
+        expected: ["X->Y"]
+        hidden: true
+
+  # ---------------------------------------------------------- new questions
+  - id: rec-countdown
+    topic: base-recursive
+    title: Countdown List
+    difficulty: beginner
+    mode: function
+    function: countdown
+    statement: |
+      Write `countdown(n)` **recursively** (no loops) that returns the list
+      `[n, n-1, ..., 1]`. For `n = 0` return an empty list.
+
+      **Constraints:** 0 ≤ n ≤ 300.
+    topics:
+      syntax: ["[n] + countdown(n - 1)"]
+      concepts: ["base case n == 0 returns []"]
+    starter: |
+      def countdown(n):
+          return [n]
+    solution: |
+      def countdown(n):
+          if n == 0:
+              return []
+          return [n] + countdown(n - 1)
+    hints:
+      - "What should countdown(0) return?"
+      - "countdown(n) is [n] followed by countdown(n - 1)."
+    tests:
+      - args: [3]
+        expected: [3, 2, 1]
+      - args: [0]
+        expected: []
+        hidden: true
+      - args: [1]
+        expected: [1]
+        hidden: true
+      - args: [6]
+        expected: [6, 5, 4, 3, 2, 1]
+        hidden: true
+
+  - id: rec-sum-to-n
+    topic: base-recursive
+    title: Sum 1 to n Recursively
+    difficulty: easy
+    mode: function
+    function: sum_to
+    statement: |
+      Write `sum_to(n)` that returns `1 + 2 + ... + n` using recursion only (no loops, no
+      `sum()`, no formula). For `n ≤ 0` return `0`.
+
+      **Constraints:** -10 ≤ n ≤ 500.
+    topics:
+      math: ["sum_to(n) = n + sum_to(n − 1)"]
+      concepts: ["a base case that also catches negative inputs"]
+    starter: |
+      def sum_to(n):
+          return n + sum_to(n - 1)
+    solution: |
+      def sum_to(n):
+          if n <= 0:
+              return 0
+          return n + sum_to(n - 1)
+    hints:
+      - "Without a base case the starter recurses forever."
+      - "Use n <= 0 so negative numbers stop too."
+    tests:
+      - args: [4]
+        expected: 10
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [-5]
+        expected: 0
+        hidden: true
+      - args: [500]
+        expected: 125250
+        hidden: true
+
+  - id: rec-digit-sum
+    topic: rec-numbers
+    title: Digit Sum by Recursion
+    difficulty: easy
+    mode: function
+    function: digit_sum_rec
+    statement: |
+      Write `digit_sum_rec(n)` that returns the sum of the digits of a non-negative integer
+      using recursion and arithmetic only: no `str()`, no loops.
+
+      The last digit is `n % 10` and the remaining digits are `n // 10`.
+
+      **Constraints:** 0 ≤ n ≤ 10^18.
+    topics:
+      syntax: ["n % 10", "n // 10"]
+      math: ["n % 10 is the last digit"]
+    starter: |
+      def digit_sum_rec(n):
+          return n % 10
+    solution: |
+      def digit_sum_rec(n):
+          if n < 10:
+              return n
+          return n % 10 + digit_sum_rec(n // 10)
+    hints:
+      - "A single digit (n < 10) is its own digit sum."
+      - "Otherwise add the last digit to the digit sum of n // 10."
+    tests:
+      - args: [9045]
+        expected: 18
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [7]
+        expected: 7
+        hidden: true
+      - args: [999999999999999999]
+        expected: 162
+        hidden: true
+
+  - id: rec-to-binary
+    topic: rec-numbers
+    title: Decimal to Binary
+    difficulty: medium
+    mode: function
+    function: to_binary
+    statement: |
+      Write `to_binary(n)` that returns the binary representation of a non-negative integer
+      as a string, **recursively** and without `bin()` or `format()`.
+
+      The last binary digit is `n % 2`, and the digits before it are the binary form of
+      `n // 2`.
+
+      **Constraints:** 0 ≤ n ≤ 10^15.
+    topics:
+      syntax: ["to_binary(n // 2) + str(n % 2)"]
+      math: ["n = 2 × (n // 2) + n % 2"]
+      concepts: ["two base cases: 0 and 1"]
+    starter: |
+      def to_binary(n):
+          return str(n % 2)
+    solution: |
+      def to_binary(n):
+          if n < 2:
+              return str(n)
+          return to_binary(n // 2) + str(n % 2)
+    hints:
+      - "0 and 1 are already single binary digits."
+      - "Build the prefix recursively, then append str(n % 2)."
+    tests:
+      - args: [10]
+        expected: "1010"
+      - args: [0]
+        expected: "0"
+        hidden: true
+      - args: [1]
+        expected: "1"
+        hidden: true
+      - args: [255]
+        expected: "11111111"
+        hidden: true
+      - args: [1024]
+        expected: "10000000000"
+        hidden: true
+
+  - id: rec-reverse-string
+    topic: rec-sequences
+    title: Reverse a String Recursively
+    difficulty: easy
+    mode: function
+    function: reverse
+    statement: |
+      Write `reverse(s)` that returns `s` reversed, using recursion only: no slicing with a
+      negative step (`[::-1]`), no `reversed()`, no loops.
+
+      **Constraints:** 0 ≤ len(s) ≤ 300.
+    topics:
+      syntax: ["reverse(s[1:]) + s[0]"]
+      concepts: ["the empty string as base case"]
+    starter: |
+      def reverse(s):
+          return s
+    solution: |
+      def reverse(s):
+          if s == "":
+              return ""
+          return reverse(s[1:]) + s[0]
+    hints:
+      - "The reverse of s is the reverse of the rest, followed by the first character."
+    tests:
+      - args: ["hello"]
+        expected: "olleh"
+      - args: [""]
+        expected: ""
+        hidden: true
+      - args: ["a"]
+        expected: "a"
+        hidden: true
+      - args: ["Ab, c!"]
+        expected: "!c ,bA"
+        hidden: true
+
+  - id: rec-max-halves
+    topic: divide-conquer
+    title: Maximum by Halving
+    difficulty: easy
+    mode: function
+    function: biggest
+    statement: |
+      Write `biggest(nums)` that returns the largest number using **divide and conquer**:
+      split the list into two halves, find the biggest of each half recursively, and return
+      the larger of the two. Don't use `max()` or `sorted()`.
+
+      **Constraints:** 1 ≤ len(nums) ≤ 2000.
+    topics:
+      syntax: ["mid = len(nums) // 2", "nums[:mid], nums[mid:]"]
+      concepts: ["split, solve, combine", "recursion depth is only about log₂(n)"]
+    starter: |
+      def biggest(nums):
+          return nums[0]
+    solution: |
+      def biggest(nums):
+          if len(nums) == 1:
+              return nums[0]
+          mid = len(nums) // 2
+          left = biggest(nums[:mid])
+          right = biggest(nums[mid:])
+          return left if left > right else right
+    hints:
+      - "A list of one number: that number is the biggest."
+      - "Otherwise recurse on both halves and compare the two answers."
+    tests:
+      - args: [[3, 9, 2, 7, 5]]
+        expected: 9
+      - args: [[42]]
+        expected: 42
+        hidden: true
+      - args: [[-5, -2, -9]]
+        expected: -2
+        hidden: true
+      - args: [[1, 2, 3, 4, 5, 6, 7, 8, 100]]
+        expected: 100
+        hidden: true
+
+  - id: rec-fib-memo
+    topic: memoization
+    title: Fast Fibonacci with a Cache
+    difficulty: easy
+    mode: function
+    function: fib
+    statement: |
+      Write `fib(n)` that returns the n-th Fibonacci number, where `fib(0) = 0`, `fib(1) = 1`
+      and `fib(n) = fib(n-1) + fib(n-2)`.
+
+      Keep the natural recursive definition but add **memoization** (for example
+      `@lru_cache(maxsize=None)`), because the plain version would take longer than the age
+      of the universe for `n = 90`.
+
+      **Constraints:** 0 ≤ n ≤ 90.
+    topics:
+      syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None)"]
+      math: ["F(n) = F(n−1) + F(n−2)"]
+      concepts: ["overlapping sub-problems"]
+    starter: |
+      def fib(n):
+          if n < 2:
+              return 1
+          return fib(n - 1) + fib(n - 2)
+    solution: |
+      from functools import lru_cache
+
+      @lru_cache(maxsize=None)
+      def fib(n):
+          if n < 2:
+              return n
+          return fib(n - 1) + fib(n - 2)
+    hints:
+      - "Check the base cases: fib(0) is 0, not 1."
+      - "Put @lru_cache(maxsize=None) on the line just above def fib."
+    tests:
+      - args: [10]
+        expected: 55
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [1]
+        expected: 1
+        hidden: true
+      - args: [50]
+        expected: 12586269025
+        hidden: true
+      - args: [78]
+        expected: 8944394323791464
+        hidden: true
+
+  - id: rec-climb-three
+    topic: memoization
+    title: Stairs with 1, 2 or 3 Steps
+    difficulty: medium
+    mode: function
+    function: ways
+    statement: |
+      You climb a staircase of `n` steps, taking 1, 2 or 3 steps at a time. Write `ways(n)`
+      that returns how many different orders of steps reach the top exactly. `ways(0)` is
+      `1` (do nothing).
+
+      Think recursively: the last move was 1, 2 or 3 steps. Then memoize.
+
+      **Constraints:** 0 ≤ n ≤ 50.
+    topics:
+      math: ["ways(n) = ways(n−1) + ways(n−2) + ways(n−3)"]
+      concepts: ["negative n means overshooting: 0 ways", "memoize to avoid exponential time"]
+    starter: |
+      def ways(n):
+          if n <= 1:
+              return 1
+          return ways(n - 1) + ways(n - 2)
+    solution: |
+      from functools import lru_cache
+
+      @lru_cache(maxsize=None)
+      def ways(n):
+          if n < 0:
+              return 0
+          if n == 0:
+              return 1
+          return ways(n - 1) + ways(n - 2) + ways(n - 3)
+    hints:
+      - "If n is negative you overshot: 0 ways. If n is 0 you arrived: 1 way."
+      - "Add the three possibilities for the last move, and cache the function."
+    tests:
+      - args: [4]
+        expected: 7
+        explain: "1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2, 1+3, 3+1."
+      - args: [0]
+        expected: 1
+        hidden: true
+      - args: [3]
+        expected: 4
+        hidden: true
+      - args: [10]
+        expected: 274
+        hidden: true
+      - args: [50]
+        expected: 10562230626642
+        hidden: true
+
+  - id: rec-grid-paths
+    topic: memoization
+    title: Paths Through a Grid
+    difficulty: medium
+    mode: function
+    function: grid_paths
+    statement: |
+      A robot starts in the top-left cell of a grid with `rows` rows and `cols` columns and
+      wants to reach the bottom-right cell. It can only move **right** or **down**. Write
+      `grid_paths(rows, cols)` that returns the number of different paths.
+
+      Use recursion with memoization, not a formula.
+
+      **Constraints:** 1 ≤ rows, cols ≤ 16.
+    topics:
+      math: ["paths(r, c) = paths(r − 1, c) + paths(r, c − 1)", "a single row or column has exactly one path"]
+      concepts: ["memoizing a function of two arguments"]
+    starter: |
+      def grid_paths(rows, cols):
+          return rows * cols
+    solution: |
+      from functools import lru_cache
+
+      @lru_cache(maxsize=None)
+      def grid_paths(rows, cols):
+          if rows == 1 or cols == 1:
+              return 1
+          return grid_paths(rows - 1, cols) + grid_paths(rows, cols - 1)
+    hints:
+      - "The robot's first move is either down (rows − 1 left) or right (cols − 1 left)."
+      - "lru_cache works with several arguments too."
+    tests:
+      - args: [3, 3]
+        expected: 6
+      - args: [1, 1]
+        expected: 1
+        hidden: true
+      - args: [2, 5]
+        expected: 5
+        hidden: true
+      - args: [16, 16]
+        expected: 155117520
+        hidden: true
+
+  - id: rec-choose-k
+    topic: rec-generate
+    title: Choose k of n
+    difficulty: medium
+    mode: function
+    function: choose
+    statement: |
+      Write `choose(n, k)` that returns every way to pick `k` different numbers from
+      `1..n`, each as an increasing list, with the lists in **lexicographic** order
+      (`[1, 2]` before `[1, 3]` before `[2, 3]`).
+
+      Think recursively about the number `n`: either it is not picked (choose k from n − 1),
+      or it is picked (choose k − 1 from n − 1, then add n at the end).
+
+      **Constraints:** 0 ≤ k ≤ n ≤ 12.
+    topics:
+      math: ["C(n, k) = C(n−1, k) + C(n−1, k−1)"]
+      concepts: ["base cases: k == 0 gives [[]]; k > n gives []"]
+    starter: |
+      def choose(n, k):
+          return [list(range(1, k + 1))]
+    solution: |
+      def choose(n, k):
+          if k == 0:
+              return [[]]
+          if k > n:
+              return []
+          without_n = choose(n - 1, k)
+          with_n = [combo + [n] for combo in choose(n - 1, k - 1)]
+          return sorted(without_n + with_n)
+    hints:
+      - "choose(n, 0) is one empty selection: [[]]."
+      - "Combine the 'without n' and 'with n' lists, then sort them (lists compare lexicographically)."
+    tests:
+      - args: [4, 2]
+        expected: [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]
+      - args: [3, 0]
+        expected: [[]]
+        hidden: true
+      - args: [3, 3]
+        expected: [[1, 2, 3]]
+        hidden: true
+      - args: [2, 3]
+        expected: []
+        hidden: true
+      - args: [5, 1]
+        expected: [[1], [2], [3], [4], [5]]
+        hidden: true
+
+  - id: rec-compositions
+    topic: rec-generate
+    title: Write n as 1s and 2s
+    difficulty: hard
+    mode: function
+    function: compositions
+    statement: |
+      Write `compositions(n)` that returns every way to write `n` as an **ordered** sum of 1s
+      and 2s, each written like `"1+2+1"`, sorted in normal string order.
+
+      For `n = 0` return `[""]` (the empty sum).
+
+      **Constraints:** 0 ≤ n ≤ 15.
+    topics:
+      syntax: ["\"1+\" + rest", "sorted() on strings"]
+      math: ["the count of answers follows the Fibonacci numbers"]
+      concepts: ["the first term is 1 or 2; recurse on what's left", "joining pieces without a trailing +"]
+    starter: |
+      def compositions(n):
+          return ["+".join(["1"] * n)]
+    solution: |
+      def compositions(n):
+          if n == 0:
+              return [""]
+          result = []
+          for first in (1, 2):
+              if first <= n:
+                  for rest in compositions(n - first):
+                      result.append(str(first) + ("+" + rest if rest else ""))
+          return sorted(result)
+    hints:
+      - "Choose the first term (1 or 2, if it fits), then get all compositions of what's left."
+      - "When the rest is the empty string, don't add a \"+\"."
+    tests:
+      - args: [3]
+        expected: ["1+1+1", "1+2", "2+1"]
+      - args: [0]
+        expected: [""]
+        hidden: true
+      - args: [1]
+        expected: ["1"]
+        hidden: true
+      - args: [4]
+        expected: ["1+1+1+1", "1+1+2", "1+2+1", "2+1+1", "2+2"]
+        hidden: true

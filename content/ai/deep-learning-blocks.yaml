@@ -1,0 +1,1021 @@
+id: deep-learning-blocks
+title: Deep Learning Building Blocks
+summary: |
+  The parts every modern network is assembled from, written by hand in
+  NumPy: convolutions and pooling, batch/layer/RMS normalization, the SGD,
+  momentum and Adam optimizers with learning-rate schedules, dropout and
+  weight initialization, and the mini-batch training loop with early
+  stopping.
+topics:
+  syntax: ["np.pad", "array slicing x[r:r+k, c:c+k]", "mean/var with axis= and keepdims=True", "np.sqrt", "math.cos / math.pi", "range(0, n, step)"]
+  math: ["output size floor((n + 2p - k) / s) + 1", "mean and variance", "exponential moving averages", "bias correction 1 - β^t", "cosine curve", "variance of a sum of random variables"]
+  concepts: ["convolution as a sliding dot product", "normalizing activations", "optimizers as update rules", "regularization", "epochs and mini-batches", "training vs evaluation mode"]
+
+lessons:
+  - id: conv-pool
+    title: "Convolutions and pooling"
+    learn: |
+      A **convolution** slides a small `k × k` kernel over an image and, at each
+      position, takes the dot product of the kernel with the patch under it
+      (deep-learning libraries do not flip the kernel, so it is really
+      *cross-correlation*). **Padding** `p` adds a border of zeros and **stride** `s`
+      is how far the kernel jumps, so the output side is
+      `floor((n + 2p - k) / s) + 1`. **Pooling** shrinks a feature map by taking the
+      max (or average) of each window. Pitfall: forgetting the `+ 1` or using
+      `/` instead of `//` in the size formula.
+    example: |
+      import numpy as np
+      img = np.arange(16).reshape(4, 4)
+      k = np.array([[1, 0], [0, -1]])
+      out = [[int(np.sum(img[r:r+2, c:c+2] * k)) for c in range(0, 3, 1)] for r in range(3)]
+      print(out)
+      print("output size:", (4 + 2 * 0 - 2) // 1 + 1)
+    syntax: ["np.pad(x, p)", "x[r:r+k, c:c+k]", "np.sum(patch * kernel)", "integer division //"]
+    math: ["floor((n + 2p - k) / s) + 1", "dot product of two patches"]
+    concepts: ["kernel / filter", "stride and padding", "max pooling vs average pooling", "local receptive field"]
+  - id: normalization
+    title: "Batch norm, layer norm and RMSNorm"
+    learn: |
+      Normalization keeps activations at a healthy scale so deep networks train.
+      All variants compute `x_hat = (x - mean) / sqrt(var + eps)` and then
+      `y = gamma * x_hat + beta` with learned `gamma` (scale) and `beta` (shift).
+      **Batch norm** takes mean and variance of each *feature* over the batch
+      (axis 0); **layer norm** takes them over the features of each *example*
+      (axis 1), which is what transformers use; **RMSNorm** (Llama) skips the mean:
+      `y = gamma * x / sqrt(mean(x²) + eps)`. Pitfall: use the biased variance
+      (divide by n, `np.var`'s default), and do not forget `eps`.
+    example: |
+      import numpy as np
+      X = np.array([[1.0, 10.0], [3.0, 30.0]])
+      print("per feature:", X.mean(axis=0), X.var(axis=0))
+      print("per row:", X.mean(axis=1, keepdims=True).ravel())
+    syntax: ["X.mean(axis=0)", "X.var(axis=1, keepdims=True)", "np.sqrt(var + eps)"]
+    math: ["mean", "biased variance (divide by n)", "root mean square"]
+    concepts: ["batch statistics vs per-example statistics", "learned scale gamma and shift beta", "eps for numerical safety"]
+  - id: optimizers
+    title: "Optimizers: momentum, Adam and LR schedules"
+    learn: |
+      Plain **SGD** updates `w = w - lr * g`. **Momentum** keeps a velocity
+      `v = beta * v + g` and steps `w = w - lr * v`, smoothing noisy gradients.
+      **Adam** keeps two moving averages, `m = b1*m + (1-b1)*g` and
+      `v = b2*v + (1-b2)*g²`, divides out their start-up bias
+      (`m_hat = m / (1 - b1^t)`, `v_hat = v / (1 - b2^t)`) and steps
+      `w = w - lr * m_hat / (sqrt(v_hat) + eps)`. A **learning-rate schedule** such
+      as linear warmup then cosine decay changes `lr` over training. Pitfall: the
+      step counter `t` starts at 1, not 0, or the bias correction divides by zero.
+    example: |
+      import math
+      w, v = 1.0, 0.0
+      for g in [0.5, 0.5, 0.5]:
+          v = 0.9 * v + g
+          w = w - 0.1 * v
+          print(round(w, 4), round(v, 4))
+      print("cos(pi) =", math.cos(math.pi))
+    syntax: ["element-wise numpy arithmetic", "g ** 2 and np.sqrt", "for t, g in enumerate(grads, start=1)", "math.cos(math.pi * x)"]
+    math: ["exponential moving average", "bias correction 1 - β^t", "cosine from 1 down to -1"]
+    concepts: ["velocity / momentum", "per-parameter adaptive step sizes", "warmup and decay"]
+  - id: regularization-init
+    title: "Dropout, weight decay and initialization"
+    learn: |
+      **Dropout** zeroes random activations while training. With *inverted*
+      dropout the survivors are divided by `1 - p` (keep probability) so the
+      expected value is unchanged and nothing needs rescaling at evaluation time,
+      when dropout does nothing. **L2 weight decay** adds `lam/2 * Σ w²` to the loss,
+      which adds `lam * w` to each gradient. **Initialization** picks random
+      weights with the right spread: Xavier/Glorot uses variance
+      `2 / (fan_in + fan_out)` (uniform limit `sqrt(6 / (fan_in + fan_out))`), He
+      uses std `sqrt(2 / fan_in)` for ReLU layers. Pitfall: applying dropout at
+      evaluation time.
+    example: |
+      import numpy as np
+      x = np.array([1.0, 2.0, 3.0, 4.0])
+      mask = np.array([1, 0, 1, 1])
+      print("train:", x * mask / (1 - 0.25))
+      print("He std for fan_in=256:", np.sqrt(2 / 256))
+    syntax: ["x * mask / (1 - p)", "np.sqrt", "list of arrays"]
+    math: ["expected value of a masked sum", "variance of a uniform U(-a, a) is a²/3", "derivative of lam/2·w² is lam·w"]
+    concepts: ["train vs eval mode", "keeping activation variance stable", "fan_in / fan_out", "weight decay shrinks weights"]
+  - id: batching
+    title: "Mini-batches, epochs and early stopping"
+    learn: |
+      Training rarely uses the whole dataset per step. An **epoch** is one pass
+      over the data, split into **mini-batches** of `batch_size` examples (the last
+      batch may be smaller); each batch gives one gradient step. The order is
+      usually shuffled each epoch with a permutation of indices. **Early stopping**
+      watches the validation loss and stops when it has not improved for
+      `patience` epochs, keeping the best epoch. Pitfall: dropping the last
+      partial batch by accident with a wrong `range` bound.
+    example: |
+      items = ["a", "b", "c", "d", "e"]
+      order = [4, 0, 3, 1, 2]
+      for start in range(0, len(order), 2):
+          print([items[i] for i in order[start:start + 2]])
+    syntax: ["range(0, n, batch_size)", "slicing order[start:start + bs]", "X[idx] with an index list"]
+    math: ["mean squared error and its gradient", "number of batches = ceil(n / batch_size)"]
+    concepts: ["epoch", "mini-batch gradient descent", "validation loss", "patience"]
+
+questions:
+  # ---------------- conv-pool ----------------
+  - id: dl-conv-output-size
+    topic: conv-pool
+    title: Convolution Output Size
+    difficulty: easy
+    mode: function
+    function: conv_output_size
+    statement: |
+      Before writing a CNN you must know the shape of every feature map. For an
+      input of side `n`, kernel side `k`, zero padding `p` on each side and
+      stride `s`, the output side is
+
+      `floor((n + 2p - k) / s) + 1`
+
+      Write `conv_output_size(n, k, p, s)` returning that integer. Inputs always
+      give an output of at least 1.
+    topics:
+      syntax: ["integer division //"]
+      math: ["floor division"]
+      concepts: ["'same' padding keeps the size when p = (k - 1) / 2 and s = 1"]
+    starter: |
+      def conv_output_size(n, k, p, s):
+          pass
+    solution: |
+      def conv_output_size(n, k, p, s):
+          return (n + 2 * p - k) // s + 1
+    hints:
+      - "Padding adds p cells on both sides, so the padded side is n + 2p."
+      - "Use // for the floor division, then add 1."
+    tests:
+      - args: [5, 3, 0, 1]
+        expected: 3
+        explain: "A 3-wide kernel fits in 3 positions of a 5-wide input."
+      - args: [32, 3, 1, 1]
+        expected: 32
+        explain: "'Same' padding: the size is unchanged."
+      - args: [7, 3, 0, 2]
+        expected: 3
+        hidden: true
+      - args: [6, 3, 0, 2]
+        expected: 2
+        hidden: true
+        explain: "(6 - 3) / 2 = 1.5 is floored to 1."
+      - args: [224, 7, 3, 2]
+        expected: 112
+        hidden: true
+      - args: [4, 4, 0, 1]
+        expected: 1
+        hidden: true
+
+  - id: dl-conv2d
+    topic: conv-pool
+    title: 2-D Convolution with Stride and Padding
+    difficulty: medium
+    mode: function
+    function: conv2d
+    packages: [numpy]
+    statement: |
+      Implement a single-channel 2-D convolution (cross-correlation, as in
+      PyTorch: the kernel is **not** flipped).
+
+      Write `conv2d(image, kernel, stride, padding)`:
+
+      1. Pad the image with `padding` rows/columns of zeros on every side.
+      2. Slide the `kh × kw` kernel from the top-left corner, moving `stride`
+         cells at a time, and at each position output the sum of the
+         element-wise product of kernel and patch.
+
+      Return the float output array of shape
+      `((H + 2p - kh) // s + 1, (W + 2p - kw) // s + 1)`.
+    topics:
+      syntax: ["np.pad(x, padding)", "nested for loops over output positions", "x[r:r + kh, c:c + kw]"]
+      math: ["sliding dot product"]
+      concepts: ["cross-correlation vs convolution", "stride skips positions"]
+    starter: |
+      import numpy as np
+
+      def conv2d(image, kernel, stride, padding):
+          x = np.pad(np.array(image, dtype=float), padding)
+          k = np.array(kernel, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def conv2d(image, kernel, stride, padding):
+          x = np.pad(np.array(image, dtype=float), padding)
+          k = np.array(kernel, dtype=float)
+          kh, kw = k.shape
+          oh = (x.shape[0] - kh) // stride + 1
+          ow = (x.shape[1] - kw) // stride + 1
+          out = np.zeros((oh, ow))
+          for i in range(oh):
+              for j in range(ow):
+                  r, c = i * stride, j * stride
+                  out[i, j] = np.sum(x[r:r + kh, c:c + kw] * k)
+          return out
+    hints:
+      - "np.pad(x, p) adds p zeros on all four sides of a 2-D array."
+      - "Output cell (i, j) looks at the patch starting at row i·stride, column j·stride."
+      - "np.sum(patch * k) is the dot product of patch and kernel."
+    tests:
+      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 0], [0, 1]], 1, 0]
+        expected: [[6.0, 8.0], [12.0, 14.0]]
+        explain: "Top-left: 1·1 + 5·1 = 6. The kernel adds each cell to its lower-right neighbour."
+      - args: [[[1, 2], [3, 4]], [[1, 1, 1], [1, 1, 1], [1, 1, 1]], 1, 1]
+        expected: [[10.0, 10.0], [10.0, 10.0]]
+        explain: "With padding 1 every 3×3 window covers the whole 2×2 image."
+      - args: [[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], [[1, -1], [-1, 1]], 2, 0]
+        expected: [[0.0, 0.0], [0.0, 0.0]]
+        hidden: true
+      - args: [[[0, 1, 0], [1, 1, 1], [0, 1, 0]], [[1]], 1, 1]
+        expected: [[0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0, 0.0], [0.0, 1.0, 1.0, 1.0, 0.0], [0.0, 0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0]]
+        hidden: true
+        explain: "A 1×1 kernel with padding just copies the image inside a zero border."
+      - args: [[[3, 1, 0, 2, 5], [1, 4, 2, 0, 1], [0, 2, 6, 1, 3], [2, 0, 1, 3, 0], [1, 1, 0, 2, 4]], [[0.5, 0, -0.5], [1, 0, -1], [0.5, 0, -0.5]], 2, 1]
+        expected: [[-3.0, 1.0, 2.0], [-4.0, 1.5, 2.5], [-1.0, -2.5, 3.5]]
+        hidden: true
+        explain: "A Sobel-like edge detector with stride 2 and padding 1."
+
+  - id: dl-pool2d
+    topic: conv-pool
+    title: Max and Average Pooling
+    difficulty: medium
+    mode: function
+    function: pool2d
+    packages: [numpy]
+    statement: |
+      **Pooling** shrinks a feature map: each output cell summarizes one
+      `size × size` window. Windows start at row/column `0, stride, 2·stride, ...`
+      and must fit entirely inside the input (no padding), so the output side is
+      `(n - size) // stride + 1`.
+
+      Write `pool2d(x, size, stride, mode)` where `mode` is `"max"` or `"avg"`.
+      Return the float output array.
+    topics:
+      syntax: ["window.max() / window.mean()", "x[r:r + size, c:c + size]"]
+      concepts: ["downsampling", "translation invariance", "overlapping windows when stride < size"]
+    starter: |
+      import numpy as np
+
+      def pool2d(x, size, stride, mode):
+          x = np.array(x, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def pool2d(x, size, stride, mode):
+          x = np.array(x, dtype=float)
+          oh = (x.shape[0] - size) // stride + 1
+          ow = (x.shape[1] - size) // stride + 1
+          out = np.zeros((oh, ow))
+          for i in range(oh):
+              for j in range(ow):
+                  window = x[i * stride:i * stride + size, j * stride:j * stride + size]
+                  out[i, j] = window.max() if mode == "max" else window.mean()
+          return out
+    hints:
+      - "The loops are the same as in conv2d; only the per-window operation changes."
+      - "window.max() or window.mean() depending on mode."
+    tests:
+      - args: [[[1, 3, 2, 4], [5, 6, 1, 0], [7, 2, 9, 8], [0, 1, 3, 4]], 2, 2, "max"]
+        expected: [[6.0, 4.0], [7.0, 9.0]]
+        explain: "Four non-overlapping 2×2 windows; keep the largest value of each."
+      - args: [[[1, 3, 2, 4], [5, 6, 1, 0], [7, 2, 9, 8], [0, 1, 3, 4]], 2, 2, "avg"]
+        expected: [[3.75, 1.75], [2.5, 6.0]]
+      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2, 1, "max"]
+        expected: [[5.0, 6.0], [8.0, 9.0]]
+        hidden: true
+        explain: "Stride 1 < size 2: windows overlap."
+      - args: [[[-1, -2, -3, -4, -5]], 1, 2, "avg"]
+        expected: [[-1.0, -3.0, -5.0]]
+        hidden: true
+      - args: [[[1, 2, 3, 4, 5], [6, 7, 8, 9, 10], [11, 12, 13, 14, 15], [16, 17, 18, 19, 20], [21, 22, 23, 24, 25]], 3, 2, "avg"]
+        expected: [[7.0, 9.0], [17.0, 19.0]]
+        hidden: true
+      - args: [[[-5, -1], [-3, -7]], 2, 2, "max"]
+        expected: [[-1.0]]
+        hidden: true
+        explain: "Max of all-negative values is still the least negative one, not 0."
+
+  # ---------------- normalization ----------------
+  - id: dl-batch-norm
+    topic: normalization
+    title: Batch Normalization (Forward, Training Mode)
+    difficulty: easy
+    mode: function
+    function: batch_norm
+    packages: [numpy]
+    statement: |
+      **Batch norm** normalizes each feature (column) using statistics of the
+      current batch:
+
+      ```
+      mean = mean of each column            (over the n rows)
+      var  = biased variance of each column (divide by n)
+      x_hat = (X - mean) / sqrt(var + eps)
+      out   = gamma * x_hat + beta
+      ```
+
+      `X` is `n × d`, `gamma` and `beta` have length `d`. Write
+      `batch_norm(X, gamma, beta, eps)` returning the `n × d` output.
+    topics:
+      syntax: ["X.mean(axis=0)", "X.var(axis=0)", "broadcasting a length-d vector over rows"]
+      math: ["standardization z = (x - μ) / σ"]
+      concepts: ["batch statistics", "a constant column becomes beta"]
+    starter: |
+      import numpy as np
+
+      def batch_norm(X, gamma, beta, eps):
+          X = np.array(X, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def batch_norm(X, gamma, beta, eps):
+          X = np.array(X, dtype=float)
+          mean = X.mean(axis=0)
+          var = X.var(axis=0)
+          x_hat = (X - mean) / np.sqrt(var + eps)
+          return np.array(gamma) * x_hat + np.array(beta)
+    hints:
+      - "axis=0 collapses the rows, giving one statistic per column."
+      - "np.var divides by n by default, which is what batch norm uses."
+    tests:
+      - args: [[[1, 2], [3, 6]], [1, 1], [0, 0], 0.0]
+        expected: [[-1.0, -1.0], [1.0, 1.0]]
+        explain: "Each column has two values, so they become -1 and +1."
+      - args: [[[1, 2], [3, 6]], [2, 0.5], [1, -1], 0.0]
+        expected: [[-1.0, -1.5], [3.0, -0.5]]
+        explain: "gamma scales and beta shifts each column after normalizing."
+      - args: [[[5, 1], [5, 2], [5, 3]], [1, 1], [0.5, 0], 1.0e-5]
+        expected: [[0.5, -1.224736], [0.5, 0.0], [0.5, 1.224736]]
+        hidden: true
+        explain: "A constant column has variance 0: eps avoids dividing by zero and the column becomes beta."
+      - args: [[[0.5, -1.0, 2.0], [1.5, 0.0, 2.5], [-0.5, 3.0, 1.0], [2.5, 1.0, 0.5]], [1.0, 2.0, 0.5], [0.0, 0.1, -0.2], 1.0e-5]
+        expected: [[-0.447212, -2.266427, 0.116225], [0.447212, -0.914183, 0.43245], [-1.341635, 3.142548, -0.516225], [1.341635, 0.438061, -0.83245]]
+        hidden: true
+      - args: [[[10, 20, 30]], [1, 1, 1], [0, 0, 0], 1.0e-5]
+        expected: [[0.0, 0.0, 0.0]]
+        hidden: true
+        explain: "A batch of one example normalizes to all zeros: a reason batch norm struggles with tiny batches."
+
+  - id: dl-layer-norm
+    topic: normalization
+    title: Layer Normalization
+    difficulty: medium
+    mode: function
+    function: layer_norm
+    packages: [numpy]
+    statement: |
+      Transformers use **layer norm**: the same formula as batch norm, but the
+      mean and (biased) variance are taken over the features of **each row**,
+      so every example is normalized on its own and the batch size does not
+      matter:
+
+      `out = gamma * (x - mean_row) / sqrt(var_row + eps) + beta`
+
+      Write `layer_norm(X, gamma, beta, eps)` for `X` of shape `n × d`
+      (`gamma`, `beta` of length `d`).
+    topics:
+      syntax: ["X.mean(axis=1, keepdims=True)", "X.var(axis=1, keepdims=True)"]
+      concepts: ["per-example statistics", "keepdims makes an n×1 column that broadcasts across features"]
+    starter: |
+      import numpy as np
+
+      def layer_norm(X, gamma, beta, eps):
+          X = np.array(X, dtype=float)
+          mean = X.mean(axis=0)
+          return X - mean
+    solution: |
+      import numpy as np
+
+      def layer_norm(X, gamma, beta, eps):
+          X = np.array(X, dtype=float)
+          mean = X.mean(axis=1, keepdims=True)
+          var = X.var(axis=1, keepdims=True)
+          return np.array(gamma) * (X - mean) / np.sqrt(var + eps) + np.array(beta)
+    hints:
+      - "Use axis=1 for row statistics."
+      - "Without keepdims=True the shapes (n,) and (n, d) do not broadcast the way you want."
+    tests:
+      - args: [[[1, 2, 3]], [1, 1, 1], [0, 0, 0], 0.0]
+        expected: [[-1.224745, 0.0, 1.224745]]
+        explain: "Mean 2, variance 2/3, so the row becomes [-1.2247, 0, 1.2247]."
+      - args: [[[1, 2, 3], [10, 10, 40]], [1, 1, 1], [0, 0, 0], 0.0]
+        expected: [[-1.224745, 0.0, 1.224745], [-0.707107, -0.707107, 1.414214]]
+        explain: "Each row is normalized independently of the other."
+      - args: [[[2, 4], [7, 7]], [1, 3], [0, 1], 1.0e-5]
+        expected: [[-0.999995, 3.999985], [0.0, 1.0]]
+        hidden: true
+      - args: [[[0.5, -1.5, 2.0, 1.0], [3.0, 3.5, -2.0, 0.0], [1.0, 1.0, 1.0, 5.0]], [1.0, 0.5, 2.0, 1.5], [0.1, 0.0, -0.1, 0.2], 1.0e-5]
+        expected: [[0.1, -0.784462, 2.253386, 0.788347], [0.934621, 0.528594, -2.882072, -0.551159], [-0.477349, -0.288675, -1.254699, 2.798072]]
+        hidden: true
+      - args: [[[100, 101]], [1, 1], [0, 0], 1.0e-5]
+        expected: [[-0.99998, 0.99998]]
+        hidden: true
+
+  - id: dl-rms-norm
+    topic: normalization
+    title: RMSNorm
+    difficulty: medium
+    mode: function
+    function: rms_norm
+    packages: [numpy]
+    statement: |
+      Llama-style models replace layer norm with the cheaper **RMSNorm**. It does
+      not subtract the mean and has no `beta`; it only rescales each row by its
+      root mean square:
+
+      `out = gamma * x / sqrt(mean(x²) + eps)`   (mean over the row's features)
+
+      Write `rms_norm(X, gamma, eps)` for `X` of shape `n × d`.
+    topics:
+      syntax: ["(X ** 2).mean(axis=1, keepdims=True)"]
+      math: ["root mean square √(mean(x²))"]
+      concepts: ["RMSNorm keeps the sign pattern and direction of each row"]
+    starter: |
+      import numpy as np
+
+      def rms_norm(X, gamma, eps):
+          X = np.array(X, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def rms_norm(X, gamma, eps):
+          X = np.array(X, dtype=float)
+          rms = np.sqrt((X ** 2).mean(axis=1, keepdims=True) + eps)
+          return np.array(gamma) * X / rms
+    hints:
+      - "Square, take the row mean with keepdims=True, add eps, take the square root."
+      - "Divide X by that column of RMS values, then multiply by gamma."
+    tests:
+      - args: [[[3, 4]], [1, 1], 0.0]
+        expected: [[0.848528, 1.131371]]
+        explain: "mean(x²) = (9 + 16) / 2 = 12.5, RMS ≈ 3.5355."
+      - args: [[[1, 1, 1, 1], [2, -2, 2, -2]], [1, 1, 1, 1], 0.0]
+        expected: [[1.0, 1.0, 1.0, 1.0], [1.0, -1.0, 1.0, -1.0]]
+        explain: "Both rows have the same pattern of magnitudes, so both normalize to ±1."
+      - args: [[[0, 0, 0]], [1, 1, 1], 1.0e-6]
+        expected: [[0.0, 0.0, 0.0]]
+        hidden: true
+        explain: "eps keeps an all-zero row from dividing 0 by 0."
+      - args: [[[0.5, -1.0, 2.0], [1.0, 3.0, -1.0]], [2.0, 1.0, 0.5], 1.0e-5]
+        expected: [[0.755927, -0.755927, 0.755927], [1.044465, 1.566697, -0.261116]]
+        hidden: true
+      - args: [[[10, 20, 30, 40]], [0.5, 0.5, 0.5, 0.5], 1.0e-5]
+        expected: [[0.182574, 0.365148, 0.547723, 0.730297]]
+        hidden: true
+
+  # ---------------- optimizers ----------------
+  - id: dl-sgd-momentum
+    topic: optimizers
+    title: SGD with Momentum
+    difficulty: easy
+    mode: function
+    function: sgd_momentum
+    packages: [numpy]
+    statement: |
+      Momentum remembers the direction it has been moving in. Starting from
+      weights `w` and velocity `v = 0`, for each gradient `g` in `grads` (one per
+      step):
+
+      ```
+      v = beta * v + g
+      w = w - lr * v
+      ```
+
+      Write `sgd_momentum(w, grads, lr, beta)` returning the final weights
+      (a float array shaped like `w`). With `beta = 0` this is plain SGD.
+    topics:
+      syntax: ["np.zeros_like(w)", "for g in grads"]
+      math: ["exponential accumulation of gradients"]
+      concepts: ["velocity", "momentum speeds up consistent directions"]
+    starter: |
+      import numpy as np
+
+      def sgd_momentum(w, grads, lr, beta):
+          w = np.array(w, dtype=float)
+          v = np.zeros_like(w)
+          return w
+    solution: |
+      import numpy as np
+
+      def sgd_momentum(w, grads, lr, beta):
+          w = np.array(w, dtype=float)
+          v = np.zeros_like(w)
+          for g in grads:
+              v = beta * v + np.array(g, dtype=float)
+              w = w - lr * v
+          return w
+    hints:
+      - "Update v first, then use the new v to update w."
+      - "Convert each gradient with np.array(g, dtype=float)."
+    tests:
+      - args: [[1.0], [[0.5], [0.5], [0.5]], 0.1, 0.9]
+        expected: [0.7195]
+        explain: "v grows 0.5 → 0.95 → 1.355, so w moves 0.05, 0.095 and 0.1355."
+      - args: [[1.0, -1.0], [[1, -1], [1, -1]], 0.5, 0.0]
+        expected: [0.0, 0.0]
+        explain: "beta = 0 is plain SGD."
+      - args: [[0.0, 0.0], [], 0.1, 0.9]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: [[2.0, 3.0, -1.0], [[1.0, 0.0, -2.0], [-0.5, 1.0, 1.0], [0.2, -0.3, 0.4], [1.0, 1.0, 1.0]], 0.05, 0.8]
+        expected: [1.8454, 2.855, -0.9128]
+        hidden: true
+      - args: [[5.0], [[1.0], [-1.0], [1.0], [-1.0]], 1.0, 0.5]
+        expected: [4.375]
+        hidden: true
+        explain: "Gradients that flip sign partly cancel inside the velocity."
+
+  - id: dl-adam
+    topic: optimizers
+    title: The Adam Optimizer
+    difficulty: medium
+    mode: function
+    function: adam
+    packages: [numpy]
+    statement: |
+      **Adam** adapts the step size of every parameter. Start with `m = v = 0`
+      and, for step `t = 1, 2, ...` with gradient `g`:
+
+      ```
+      m = b1 * m + (1 - b1) * g
+      v = b2 * v + (1 - b2) * g²
+      m_hat = m / (1 - b1^t)
+      v_hat = v / (1 - b2^t)
+      w = w - lr * m_hat / (sqrt(v_hat) + eps)
+      ```
+
+      Write `adam(w, grads, lr, b1, b2, eps)` that applies one step per gradient
+      in `grads` and returns the final weights.
+    topics:
+      syntax: ["enumerate(grads, start=1)", "g ** 2", "np.sqrt"]
+      math: ["exponential moving averages", "bias correction"]
+      concepts: ["first moment (mean) and second moment (uncentered variance)", "the first Adam step moves each weight by about lr, whatever the gradient's size"]
+    starter: |
+      import numpy as np
+
+      def adam(w, grads, lr, b1, b2, eps):
+          w = np.array(w, dtype=float)
+          m = np.zeros_like(w)
+          v = np.zeros_like(w)
+          for g in grads:
+              w = w - lr * np.array(g, dtype=float)
+          return w
+    solution: |
+      import numpy as np
+
+      def adam(w, grads, lr, b1, b2, eps):
+          w = np.array(w, dtype=float)
+          m = np.zeros_like(w)
+          v = np.zeros_like(w)
+          for t, g in enumerate(grads, start=1):
+              g = np.array(g, dtype=float)
+              m = b1 * m + (1 - b1) * g
+              v = b2 * v + (1 - b2) * g ** 2
+              m_hat = m / (1 - b1 ** t)
+              v_hat = v / (1 - b2 ** t)
+              w = w - lr * m_hat / (np.sqrt(v_hat) + eps)
+          return w
+    hints:
+      - "Keep m and v outside the loop; t must start at 1."
+      - "After step 1, m_hat = g and v_hat = g², so the step is lr · g / |g|."
+    tests:
+      - args: [[1.0, 1.0], [[0.1, -100.0]], 0.01, 0.9, 0.999, 1.0e-8]
+        expected: [0.99, 1.01]
+        explain: "After bias correction the first step is lr · sign(g) for both weights, however large g is."
+      - args: [[0.5], [[1.0], [1.0], [1.0]], 0.1, 0.9, 0.999, 1.0e-8]
+        expected: [0.2]
+        explain: "A constant gradient gives m_hat = g and v_hat = g² every step: three steps of 0.1."
+      - args: [[1.0, 2.0, 3.0], [[0.5, -0.2, 0.0], [0.3, 0.1, 0.0], [-0.4, 0.2, 0.0]], 0.05, 0.9, 0.999, 1.0e-8]
+        expected: [0.889696, 2.049682, 3.0]
+        hidden: true
+        explain: "A zero gradient never moves the weight."
+      - args: [[0.0, 0.0], [[1.0, 2.0], [-1.0, 2.0], [1.0, 2.0], [-1.0, 2.0]], 0.1, 0.5, 0.9, 1.0e-8]
+        expected: [-0.07619, -0.4]
+        hidden: true
+      - args: [[-1.0], [[2.0], [0.5], [-1.0], [3.0], [0.0]], 0.01, 0.9, 0.999, 1.0e-8]
+        expected: [-1.032554]
+        hidden: true
+
+  - id: dl-warmup-cosine
+    topic: optimizers
+    title: Warmup + Cosine Learning-Rate Schedule
+    difficulty: medium
+    mode: function
+    function: lr_at
+    statement: |
+      Large models are trained with a schedule: the learning rate ramps up
+      linearly during warmup, then follows half a cosine down to a floor.
+      For step `step` (starting at 0):
+
+      * if `step < warmup_steps`: `lr = max_lr * (step + 1) / warmup_steps`
+      * if `step >= total_steps`: `lr = min_lr`
+      * otherwise, with `progress = (step - warmup_steps) / (total_steps - warmup_steps)`:
+        `lr = min_lr + 0.5 * (max_lr - min_lr) * (1 + cos(pi * progress))`
+
+      Write `lr_at(step, max_lr, min_lr, warmup_steps, total_steps)` returning a
+      float. `0 <= warmup_steps < total_steps`.
+    topics:
+      syntax: ["import math", "math.cos, math.pi", "if / elif / else"]
+      math: ["cos(0) = 1, cos(π) = -1", "linear interpolation"]
+      concepts: ["warmup stabilizes early training", "decay for fine convergence"]
+    starter: |
+      import math
+
+      def lr_at(step, max_lr, min_lr, warmup_steps, total_steps):
+          return max_lr
+    solution: |
+      import math
+
+      def lr_at(step, max_lr, min_lr, warmup_steps, total_steps):
+          if step < warmup_steps:
+              return max_lr * (step + 1) / warmup_steps
+          if step >= total_steps:
+              return min_lr
+          progress = (step - warmup_steps) / (total_steps - warmup_steps)
+          return min_lr + 0.5 * (max_lr - min_lr) * (1 + math.cos(math.pi * progress))
+    hints:
+      - "Check the warmup case first, then the 'finished' case."
+      - "At progress 0 the cosine part equals max_lr; at progress 1 it equals min_lr."
+    tests:
+      - args: [0, 0.001, 0.0, 10, 100]
+        expected: 0.0001
+        explain: "Warmup step 0 uses 1/10 of the maximum."
+      - args: [55, 0.001, 0.0, 10, 100]
+        expected: 0.0005
+        explain: "Halfway through the decay, cos(π/2) = 0, so the rate is halfway between max and min."
+      - args: [10, 0.001, 0.0001, 10, 100]
+        expected: 0.001
+        hidden: true
+        explain: "The first step after warmup is exactly max_lr."
+      - args: [100, 0.001, 0.0001, 10, 100]
+        expected: 0.0001
+        hidden: true
+      - args: [30, 0.5, 0.05, 0, 40]
+        expected: 0.115901
+        hidden: true
+        explain: "No warmup: the cosine starts at step 0."
+      - args: [9, 0.002, 0.0, 10, 50]
+        expected: 0.002
+        hidden: true
+
+  # ---------------- regularization-init ----------------
+  - id: dl-dropout
+    topic: regularization-init
+    title: Inverted Dropout
+    difficulty: easy
+    mode: function
+    function: dropout
+    packages: [numpy]
+    statement: |
+      Dropout randomly zeroes activations during training. To keep the test
+      deterministic the random **mask** is given (1 = keep, 0 = drop); `p` is
+      the drop probability that produced it.
+
+      Write `dropout(x, mask, p, training)`:
+
+      * training: return `x * mask / (1 - p)` (inverted dropout scales up the
+        survivors so the expected activation is unchanged),
+      * not training: return `x` unchanged (as floats).
+    topics:
+      syntax: ["x * mask / (1 - p)", "if training:"]
+      math: ["expected value: (1 - p) · x / (1 - p) = x"]
+      concepts: ["training vs evaluation mode", "why we scale at training time, not at test time"]
+    starter: |
+      import numpy as np
+
+      def dropout(x, mask, p, training):
+          x = np.array(x, dtype=float)
+          return x * np.array(mask)
+    solution: |
+      import numpy as np
+
+      def dropout(x, mask, p, training):
+          x = np.array(x, dtype=float)
+          if not training:
+              return x
+          return x * np.array(mask) / (1 - p)
+    hints:
+      - "In evaluation mode dropout is the identity."
+      - "Divide by the keep probability 1 - p, not by p."
+    tests:
+      - args: [[1.0, 2.0, 3.0, 4.0], [1, 0, 1, 1], 0.25, true]
+        expected: [1.333333, 0.0, 4.0, 5.333333]
+        explain: "Survivors are divided by 0.75."
+      - args: [[1.0, 2.0, 3.0, 4.0], [1, 0, 1, 1], 0.25, false]
+        expected: [1.0, 2.0, 3.0, 4.0]
+        explain: "At evaluation time nothing is dropped and nothing is scaled."
+      - args: [[[0.5, -1.0], [2.0, 4.0]], [[0, 1], [1, 0]], 0.5, true]
+        expected: [[0.0, -2.0], [4.0, 0.0]]
+        hidden: true
+      - args: [[3, 3, 3], [0, 0, 0], 0.9, true]
+        expected: [0.0, 0.0, 0.0]
+        hidden: true
+      - args: [[[1, 2], [3, 4]], [[1, 1], [1, 1]], 0.2, true]
+        expected: [[1.25, 2.5], [3.75, 5.0]]
+        hidden: true
+
+  - id: dl-weight-init
+    topic: regularization-init
+    title: Xavier and He Initialization Scales
+    difficulty: easy
+    mode: function
+    function: init_scales
+    statement: |
+      Good initial weights keep the variance of activations roughly the same
+      from layer to layer. For a layer with `fan_in` inputs and `fan_out`
+      outputs, return `[xavier_limit, xavier_std, he_std]` where
+
+      * `xavier_limit = sqrt(6 / (fan_in + fan_out))` - Glorot uniform samples
+        from `U(-limit, limit)`,
+      * `xavier_std = sqrt(2 / (fan_in + fan_out))` - Glorot normal,
+      * `he_std = sqrt(2 / fan_in)` - He (Kaiming) normal, for ReLU layers.
+
+      Write `init_scales(fan_in, fan_out)`.
+    topics:
+      syntax: ["math.sqrt"]
+      math: ["variance of U(-a, a) is a²/3", "so a = √(3·Var) = √(6 / (fan_in + fan_out))"]
+      concepts: ["vanishing / exploding activations", "ReLU halves the variance, so He uses 2/fan_in"]
+    starter: |
+      import math
+
+      def init_scales(fan_in, fan_out):
+          return [0.0, 0.0, 0.0]
+    solution: |
+      import math
+
+      def init_scales(fan_in, fan_out):
+          xavier_limit = math.sqrt(6 / (fan_in + fan_out))
+          xavier_std = math.sqrt(2 / (fan_in + fan_out))
+          he_std = math.sqrt(2 / fan_in)
+          return [xavier_limit, xavier_std, he_std]
+    hints:
+      - "Three one-line formulas with math.sqrt."
+      - "He depends only on fan_in."
+    tests:
+      - args: [3, 3]
+        expected: [1.0, 0.57735, 0.816497]
+        explain: "xavier_limit = √(6/6) = 1, xavier_std = √(2/6), he_std = √(2/3)."
+      - args: [784, 256]
+        expected: [0.075955, 0.043853, 0.050508]
+      - args: [1, 1]
+        expected: [1.732051, 1.0, 1.414214]
+        hidden: true
+      - args: [512, 512]
+        expected: [0.076547, 0.044194, 0.0625]
+        hidden: true
+      - args: [4096, 11008]
+        expected: [0.019931, 0.011507, 0.022097]
+        hidden: true
+
+  - id: dl-l2-regularization
+    topic: regularization-init
+    title: L2 Weight Decay
+    difficulty: medium
+    mode: function
+    function: l2_regularize
+    packages: [numpy]
+    statement: |
+      L2 regularization discourages large weights by adding a penalty to the
+      loss:
+
+      `total_loss = loss + (lam / 2) * Σ over all weight matrices of Σ w²`
+
+      The derivative of `(lam/2)·w²` is `lam·w`, so each gradient gains a
+      `lam * W` term: `new_grad = grad + lam * W`.
+
+      Write `l2_regularize(loss, weights, grads, lam)` where `weights` and
+      `grads` are lists of matrices with matching shapes. Return
+      `[total_loss, new_grads]` (`new_grads` a list of float arrays). (Biases
+      are usually not regularized, so the caller only passes weight matrices.)
+    topics:
+      syntax: ["zip(weights, grads)", "np.sum(W ** 2)", "list comprehension of arrays"]
+      math: ["d/dw (λ/2)·w² = λ·w"]
+      concepts: ["weight decay", "penalties trade data fit for smaller weights"]
+    starter: |
+      import numpy as np
+
+      def l2_regularize(loss, weights, grads, lam):
+          return [loss, [np.array(g, dtype=float) for g in grads]]
+    solution: |
+      import numpy as np
+
+      def l2_regularize(loss, weights, grads, lam):
+          Ws = [np.array(W, dtype=float) for W in weights]
+          penalty = 0.5 * lam * sum(np.sum(W ** 2) for W in Ws)
+          new_grads = [np.array(g, dtype=float) + lam * W for W, g in zip(Ws, grads)]
+          return [float(loss + penalty), new_grads]
+    hints:
+      - "Sum the squares of every weight matrix, then multiply by lam / 2."
+      - "Each new gradient is grad + lam * W (same shape)."
+    tests:
+      - args: [1.0, [[[1, 2], [3, 4]]], [[[0, 0], [0, 0]]], 0.1]
+        expected: [2.5, [[[0.1, 0.2], [0.3, 0.4]]]]
+        explain: "Σw² = 30, penalty = 0.05 · 30 = 1.5. The gradients are just 0.1·W."
+      - args: [0.5, [[[1, -1]], [[2], [0]]], [[[0.1, 0.2]], [[0.3], [0.4]]], 0.0]
+        expected: [0.5, [[[0.1, 0.2]], [[0.3], [0.4]]]]
+        explain: "lam = 0 changes nothing."
+      - args: [2.0, [[[0.5, -0.5, 1.0]], [[2.0], [-1.0], [0.0]]], [[[0.1, 0.1, 0.1]], [[-0.2], [0.3], [0.5]]], 0.01]
+        expected: [2.0325, [[[0.105, 0.095, 0.11]], [[-0.18], [0.29], [0.5]]]]
+        hidden: true
+      - args: [0.0, [[[0, 0], [0, 0]]], [[[1, 2], [3, 4]]], 5.0]
+        expected: [0.0, [[[1.0, 2.0], [3.0, 4.0]]]]
+        hidden: true
+      - args: [3.25, [[[10]]], [[[-1]]], 0.2]
+        expected: [13.25, [[[1.0]]]]
+        hidden: true
+
+  # ---------------- batching ----------------
+  - id: dl-make-batches
+    topic: batching
+    title: Split an Epoch into Mini-Batches
+    difficulty: easy
+    mode: function
+    function: make_batches
+    statement: |
+      Each epoch visits every example once, in the order given by a
+      permutation `order` of the indices `0 .. n-1` (in real training it is a
+      fresh random shuffle each epoch; here it is given).
+
+      Write `make_batches(items, order, batch_size)` returning the list of
+      batches: consecutive groups of `batch_size` items taken in `order`. The
+      last batch holds whatever is left and may be smaller. No items gives
+      `[]`.
+    topics:
+      syntax: ["range(0, len(order), batch_size)", "order[start:start + batch_size]", "[items[i] for i in ...]"]
+      math: ["number of batches = ceil(n / batch_size)"]
+      concepts: ["epoch", "shuffling", "partial last batch"]
+    starter: |
+      def make_batches(items, order, batch_size):
+          batches = []
+          return batches
+    solution: |
+      def make_batches(items, order, batch_size):
+          batches = []
+          for start in range(0, len(order), batch_size):
+              batches.append([items[i] for i in order[start:start + batch_size]])
+          return batches
+    hints:
+      - "range(0, len(order), batch_size) gives every batch's starting position."
+      - "Slicing past the end of a list is safe and gives the shorter last batch."
+    tests:
+      - args: [["a", "b", "c", "d", "e"], [4, 0, 3, 1, 2], 2]
+        expected: [["e", "a"], ["d", "b"], ["c"]]
+        explain: "Items are visited as e, a, d, b, c; the last batch has one item."
+      - args: [[10, 20, 30, 40], [0, 1, 2, 3], 4]
+        expected: [[10, 20, 30, 40]]
+      - args: [[], [], 3]
+        expected: []
+        hidden: true
+      - args: [[1, 2, 3], [2, 1, 0], 5]
+        expected: [[3, 2, 1]]
+        hidden: true
+      - args: [["x", "y", "z", "w", "v", "u", "t"], [6, 5, 4, 3, 2, 1, 0], 3]
+        expected: [["t", "u", "v"], ["w", "z", "y"], ["x"]]
+        hidden: true
+
+  - id: dl-early-stopping
+    topic: batching
+    title: Early Stopping with Patience
+    difficulty: easy
+    mode: function
+    function: early_stopping
+    statement: |
+      Validation loss usually falls, flattens, then rises as the model
+      overfits. **Early stopping** tracks the best loss so far:
+
+      * an epoch **improves** if its loss is `< best - min_delta` (the first
+        epoch always improves); then it becomes the best and the "bad epochs"
+        counter resets to 0,
+      * otherwise the counter goes up by 1; when it reaches `patience`,
+        training stops at that epoch.
+
+      `val_losses[i]` is the loss after epoch `i`. Write
+      `early_stopping(val_losses, patience, min_delta)` returning
+      `[best_epoch, stop_epoch]`. If training never stops early,
+      `stop_epoch` is the last epoch. There is at least one loss.
+    topics:
+      syntax: ["enumerate(val_losses)", "float('inf')", "early return from a loop"]
+      concepts: ["overfitting", "patience", "restore the best checkpoint, not the last one"]
+    starter: |
+      def early_stopping(val_losses, patience, min_delta):
+          return [0, len(val_losses) - 1]
+    solution: |
+      def early_stopping(val_losses, patience, min_delta):
+          best = float("inf")
+          best_epoch = 0
+          bad = 0
+          for epoch, loss in enumerate(val_losses):
+              if loss < best - min_delta:
+                  best = loss
+                  best_epoch = epoch
+                  bad = 0
+              else:
+                  bad += 1
+                  if bad >= patience:
+                      return [best_epoch, epoch]
+          return [best_epoch, len(val_losses) - 1]
+    hints:
+      - "Start best at float('inf') so the first epoch always improves."
+      - "Return as soon as the bad-epoch counter reaches patience."
+    tests:
+      - args: [[1.0, 0.8, 0.7, 0.72, 0.75, 0.9, 0.6], 3, 0.0]
+        expected: [2, 5]
+        explain: "Best is epoch 2 (0.7). Epochs 3, 4, 5 do not improve, so training stops at 5 and never sees the 0.6."
+      - args: [[0.9, 0.8, 0.7, 0.6], 2, 0.0]
+        expected: [3, 3]
+        explain: "Always improving: no early stop."
+      - args: [[0.5, 0.49, 0.48, 0.3], 2, 0.05]
+        expected: [0, 2]
+        hidden: true
+        explain: "0.49 and 0.48 are not better than 0.5 by more than min_delta 0.05."
+      - args: [[2.0], 1, 0.0]
+        expected: [0, 0]
+        hidden: true
+      - args: [[1.0, 1.0, 0.5, 0.5, 0.4, 0.45, 0.41], 2, 0.0]
+        expected: [4, 6]
+        hidden: true
+        explain: "An equal loss is not an improvement."
+
+  - id: dl-minibatch-training
+    topic: batching
+    title: Mini-Batch Gradient Descent for Linear Regression
+    difficulty: hard
+    mode: function
+    function: train_linear
+    packages: [numpy]
+    statement: |
+      Put it together: train `y ≈ X w + b` with mini-batch gradient descent on
+      the mean squared error. For each of `epochs` epochs, walk through the
+      rows **in their given order** in batches of `batch_size` (last batch may
+      be smaller). For each batch `(Xb, yb)` with `m` rows:
+
+      ```
+      err = Xb w + b - yb
+      dw  = (2 / m) * Xbᵀ err
+      db  = (2 / m) * sum(err)
+      w   = w - lr * dw
+      b   = b - lr * db
+      ```
+
+      After each epoch record the MSE on the **full** dataset:
+      `mean((X w + b - y)²)`.
+
+      Write `train_linear(X, y, w, b, lr, batch_size, epochs)` returning
+      `[w, b, losses]` (final weights array, final bias float, list of epoch
+      losses).
+    topics:
+      syntax: ["X[start:start + batch_size]", "Xb.T @ err", "np.mean"]
+      math: ["gradient of MSE: (2/m)·Xᵀ(Xw + b - y)"]
+      concepts: ["one update per batch, not per epoch", "loss curve per epoch", "batch_size = n is full-batch gradient descent"]
+    starter: |
+      import numpy as np
+
+      def train_linear(X, y, w, b, lr, batch_size, epochs):
+          X = np.array(X, dtype=float)
+          y = np.array(y, dtype=float)
+          w = np.array(w, dtype=float)
+          losses = []
+          return [w, float(b), losses]
+    solution: |
+      import numpy as np
+
+      def train_linear(X, y, w, b, lr, batch_size, epochs):
+          X = np.array(X, dtype=float)
+          y = np.array(y, dtype=float)
+          w = np.array(w, dtype=float)
+          b = float(b)
+          losses = []
+          for _ in range(epochs):
+              for start in range(0, len(X), batch_size):
+                  Xb = X[start:start + batch_size]
+                  yb = y[start:start + batch_size]
+                  m = len(Xb)
+                  err = Xb @ w + b - yb
+                  w = w - lr * (2 / m) * (Xb.T @ err)
+                  b = b - lr * (2 / m) * err.sum()
+              losses.append(float(np.mean((X @ w + b - y) ** 2)))
+          return [w, b, losses]
+    hints:
+      - "Two loops: epochs outside, batches inside."
+      - "Use m = len(Xb) (the actual batch size), so the smaller last batch is averaged correctly."
+      - "Compute the full-data loss after the inner loop finishes."
+    tests:
+      - args: [[[1], [2]], [2, 4], [0], 0, 0.1, 2, 1]
+        expected: [[1.0], 0.6, [1.06]]
+        explain: "One full batch: err = [-2, -4], dw = -10, db = -6, so w = 1.0, b = 0.6."
+      - args: [[[1], [2]], [2, 4], [0], 0, 0.1, 1, 1]
+        expected: [[1.52], 0.96, [0.1152]]
+        explain: "batch_size 1 makes two smaller updates in the same epoch."
+      - args: [[[1, 0], [0, 1], [1, 1], [2, 1]], [1, 2, 3, 4], [0, 0], 0, 0.05, 2, 3]
+        expected: [[0.934499, 0.769284], 0.793262, [1.938245, 0.630031, 0.324277]]
+        hidden: true
+      - args: [[[0.5], [1.5], [-1.0], [2.0], [0.0]], [1.0, 3.0, -2.0, 4.0, 0.0], [0.5], 0.5, 0.1, 2, 4]
+        expected: [[1.860941], 0.194072, [0.549651, 0.19264, 0.079956, 0.034285]]
+        hidden: true
+        explain: "5 rows in batches of 2: the third batch has a single row."
+      - args: [[[1], [2], [3]], [3, 5, 7], [2], 1, 0.01, 3, 2]
+        expected: [[2.0], 1.0, [0.0, 0.0]]
+        hidden: true
+        explain: "Starting at the exact solution, the gradients are zero and nothing moves."

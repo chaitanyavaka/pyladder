@@ -1,0 +1,995 @@
+id: modules-stdlib
+title: Modules & the Standard Library
+summary: |
+  Python ships with "batteries included": hundreds of ready-made modules. Learn the
+  three import styles, then put math, datetime, collections, itertools, functools,
+  string and statistics to work so you stop re-inventing the wheel.
+
+lessons:
+  - id: imports-math
+    title: "Importing modules & the math module"
+    learn: |
+      A **module** is a file of Python code you can reuse. `import math` loads it and you use
+      its names with a prefix (`math.sqrt(16)`); `from math import sqrt, pi` copies chosen names
+      in so you can write `sqrt(16)`; `import statistics as st` gives a module a shorter alias.
+      `math` has constants (`pi`, `inf`) and functions like `sqrt`, `floor` (round down),
+      `ceil` (round up), `gcd` (greatest common divisor) and `isclose` for comparing floats.
+      Pitfall: never compare floats with `==` (`0.1 + 0.2 == 0.3` is `False`); use
+      `math.isclose(a, b)` instead.
+    example: |
+      import math
+      from math import sqrt, pi
+      import math as m
+
+      print(sqrt(16), round(pi, 4))
+      print(math.floor(7.9), math.ceil(7.1), math.floor(-2.5))
+      print(m.gcd(12, 18))
+      print(0.1 + 0.2 == 0.3, math.isclose(0.1 + 0.2, 0.3))
+    syntax: ["import math", "from math import sqrt, pi", "import module as alias", "math.floor / math.ceil", "math.gcd(a, b)", "math.isclose(a, b)"]
+    math: ["π and circle formulas", "rounding down vs up (floor/ceil)", "greatest common divisor", "Pythagoras a² + b² = c²"]
+    concepts: ["a module is a reusable file of code", "floating-point numbers are approximate"]
+  - id: dates-times
+    title: "Dates with datetime and timedelta"
+    learn: |
+      `from datetime import date, timedelta` gives you calendar-aware dates.
+      `date(2024, 3, 1)` builds one and `date.fromisoformat("2024-03-01")` parses the standard
+      `YYYY-MM-DD` text. Subtracting two dates gives a `timedelta` whose `.days` is the gap;
+      adding `timedelta(days=30)` moves forward, correctly handling month ends and leap years.
+      `.strftime("%d %b %Y")` formats a date and `.weekday()` gives 0 for Monday … 6 for Sunday.
+      Pitfall: `date.today()` changes every day, so code that should be testable takes the
+      date as a parameter instead.
+    example: |
+      from datetime import date, timedelta
+
+      start = date.fromisoformat("2024-02-27")
+      print(start + timedelta(days=3))        # leap year!
+      print((date(2024, 12, 25) - start).days)
+      print(start.strftime("%A %d %B %Y"), start.weekday())
+      print(start.isoformat(), start.year, start.month)
+    syntax: ["from datetime import date, timedelta", "date.fromisoformat('YYYY-MM-DD')", "date2 - date1 → timedelta", "timedelta(days=n)", ".strftime(format)", ".isoformat()", ".weekday()"]
+    math: ["leap years", "counting days between dates"]
+    concepts: ["dates are objects, not strings", "pass 'today' in as a parameter to keep code testable"]
+  - id: collections
+    title: "collections: Counter, defaultdict, deque, OrderedDict"
+    learn: |
+      The `collections` module has upgraded containers. `Counter(items)` counts things and
+      `.most_common(k)` gives the top k; Counters can even be added and subtracted.
+      `defaultdict(list)` creates a missing key's value automatically, so
+      `groups[key].append(x)` just works. `deque` is a list with fast appends and pops at
+      **both** ends, and `deque(maxlen=k)` keeps only the last k items. `OrderedDict` adds
+      `move_to_end(key)` for reordering. Pitfall: reading a missing key in a defaultdict
+      *creates* it, which can surprise you when you only wanted to check.
+    example: |
+      from collections import Counter, defaultdict, deque, OrderedDict
+
+      c = Counter("mississippi")
+      print(c.most_common(2))
+      groups = defaultdict(list)
+      for word in ["apple", "avocado", "banana"]:
+          groups[word[0]].append(word)
+      print(dict(groups))
+      last3 = deque(maxlen=3)
+      for n in range(6):
+          last3.append(n)
+      print(list(last3))
+      od = OrderedDict(a=1, b=2, c=3)
+      od.move_to_end("a")
+      print(list(od))
+    syntax: ["Counter(iterable)", ".most_common(k)", "Counter + Counter", "defaultdict(list)", "deque(maxlen=k)", "appendleft / popleft", "OrderedDict.move_to_end(key)"]
+    concepts: ["choose the container that fits the job", "fixed-size sliding history", "counting with dicts"]
+  - id: itertools-functools
+    title: "itertools & functools"
+    learn: |
+      `itertools` builds iterators for common looping patterns: `combinations(items, 2)` gives
+      every pair (order ignored), `permutations` cares about order, `product` is a nested loop,
+      and `accumulate(nums)` yields running totals (or running max with `accumulate(nums, max)`).
+      `functools.reduce(f, items)` folds a list into one value, and putting `@lru_cache` above a
+      function remembers previous results, turning slow recursion fast. Pitfall: itertools
+      functions return lazy iterators; wrap them in `list(...)` to see or reuse the values.
+    example: |
+      from itertools import combinations, permutations, accumulate, product
+      from functools import reduce, lru_cache
+
+      print(list(combinations("ABC", 2)))
+      print(len(list(permutations("ABC"))), list(product([0, 1], repeat=2)))
+      print(list(accumulate([3, 1, 4, 1, 5])), list(accumulate([3, 1, 4, 1, 5], max)))
+      print(reduce(lambda a, b: a * b, [1, 2, 3, 4]))
+
+      @lru_cache(maxsize=None)
+      def fib(n):
+          return n if n < 2 else fib(n - 1) + fib(n - 2)
+      print(fib(80))
+    syntax: ["itertools.combinations(items, r)", "itertools.permutations", "itertools.product", "itertools.accumulate(items, func)", "functools.reduce(func, items)", "@functools.lru_cache"]
+    math: ["n choose 2 = n(n−1)/2 pairs", "running totals / prefix sums"]
+    concepts: ["lazy iterators", "memoisation: cache results of pure functions"]
+  - id: string-statistics
+    title: "The string and statistics modules"
+    learn: |
+      The `string` module holds handy constants: `string.ascii_lowercase` (`'abc…z'`),
+      `string.digits` and `string.punctuation`. Combine them with `str.maketrans` and
+      `.translate()` to delete or replace many characters at once. The `statistics` module
+      computes `mean`, `median`, `mode` and standard deviation (`pstdev` for a whole population,
+      `stdev` for a sample). Pitfall: `statistics.mean([])` raises `StatisticsError`, so handle
+      empty data first.
+    example: |
+      import string
+      import statistics as st
+
+      print(string.ascii_lowercase[:5], string.digits)
+      table = str.maketrans("", "", string.punctuation)
+      print("Hi! How's it, going?".translate(table))
+      data = [2, 4, 4, 4, 5, 5, 7, 9]
+      print(st.mean(data), st.median(data), st.mode(data), st.pstdev(data))
+    syntax: ["string.ascii_lowercase", "string.punctuation", "str.maketrans(x, y, delete)", "s.translate(table)", "statistics.mean / median / mode", "statistics.pstdev"]
+    math: ["mean, median, mode", "standard deviation"]
+    concepts: ["use library constants instead of typing alphabets by hand"]
+
+questions:
+  - id: std-circle-measures
+    topic: imports-math
+    title: Circle Measurements
+    difficulty: beginner
+    mode: function
+    function: circle_measures
+    statement: |
+      Write `circle_measures(radius)` that returns a list `[area, circumference]` for a circle,
+      each **rounded to 2 decimal places**. Use `math.pi`, not 3.14.
+
+      * area = π·r², circumference = 2·π·r
+      * `0 ≤ radius ≤ 10⁶`
+    topics:
+      syntax: ["import math", "math.pi", "round(x, 2)"]
+      math: ["area = πr²", "circumference = 2πr"]
+    starter: |
+      def circle_measures(radius):
+          pi = 3.14
+          return [pi * radius ** 2, 2 * pi * radius]
+    solution: |
+      import math
+
+
+      def circle_measures(radius):
+          area = math.pi * radius ** 2
+          circumference = 2 * math.pi * radius
+          return [round(area, 2), round(circumference, 2)]
+    hints:
+      - "Put `import math` at the top of your code, then use math.pi."
+      - "Round each value with round(value, 2)."
+    tests:
+      - args: [1]
+        expected: [3.14, 6.28]
+      - args: [2.5]
+        expected: [19.63, 15.71]
+      - args: [0]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: [10]
+        expected: [314.16, 62.83]
+        hidden: true
+      - args: [100]
+        expected: [31415.93, 628.32]
+        hidden: true
+
+  - id: std-pages-needed
+    topic: imports-math
+    title: Pages and Full Boxes
+    difficulty: beginner
+    mode: function
+    function: pages_needed
+    statement: |
+      A shop shows `per_page` products on each page, and packs `per_box` products into
+      shipping boxes.
+
+      Write `pages_needed(items, per_page, per_box)` that returns `[pages, full_boxes]`:
+
+      * `pages`: how many pages are needed to show all items (a partly filled page still counts).
+      * `full_boxes`: how many boxes can be **completely** filled.
+
+      Use `math.ceil` and `math.floor` (try `from math import ceil, floor`).
+      `0 ≤ items ≤ 10⁹`, `per_page, per_box ≥ 1`.
+    topics:
+      syntax: ["from math import ceil, floor"]
+      math: ["ceil rounds up, floor rounds down"]
+    starter: |
+      def pages_needed(items, per_page, per_box):
+          return [items // per_page, items // per_box]
+    solution: |
+      from math import ceil, floor
+
+
+      def pages_needed(items, per_page, per_box):
+          return [ceil(items / per_page), floor(items / per_box)]
+    hints:
+      - "Pages round UP: 21 items at 10 per page needs 3 pages."
+      - "Boxes round DOWN: only completely filled boxes count."
+    tests:
+      - args: [21, 10, 6]
+        expected: [3, 3]
+        explain: "21 items fill 2 pages and part of a 3rd; 21 ÷ 6 = 3.5 → 3 full boxes."
+      - args: [20, 10, 5]
+        expected: [2, 4]
+      - args: [0, 10, 3]
+        expected: [0, 0]
+        hidden: true
+      - args: [1, 50, 2]
+        expected: [1, 0]
+        hidden: true
+      - args: [999999999, 1000, 7]
+        expected: [1000000, 142857142]
+        hidden: true
+
+  - id: std-simplify-fraction
+    topic: imports-math
+    title: Simplify a Fraction
+    difficulty: easy
+    mode: function
+    function: simplify
+    statement: |
+      Write `simplify(num, den)` that returns the fraction `num/den` in lowest terms as a list
+      `[n, d]`.
+
+      * Divide both parts by their greatest common divisor (`math.gcd`).
+      * The denominator in the answer is always positive; any minus sign goes on the numerator.
+      * A zero numerator gives `[0, 1]`.
+      * `den ≠ 0`, `|num|, |den| ≤ 10¹²`.
+    topics:
+      syntax: ["math.gcd(a, b)", "integer division //"]
+      math: ["greatest common divisor", "equivalent fractions"]
+    starter: |
+      import math
+
+
+      def simplify(num, den):
+          g = math.gcd(num, den)
+          return [num / g, den / g]
+    solution: |
+      import math
+
+
+      def simplify(num, den):
+          if den < 0:
+              num, den = -num, -den
+          g = math.gcd(num, den)
+          return [num // g, den // g]
+    hints:
+      - "Use // so the answer stays an int: 6 / 3 is 2.0, but 6 // 3 is 2."
+      - "If den is negative, flip the sign of both numbers first."
+      - "math.gcd(0, d) is d, so 0/d becomes 0/1 on its own."
+    tests:
+      - args: [6, 8]
+        expected: [3, 4]
+      - args: [10, -4]
+        expected: [-5, 2]
+        explain: "Move the minus to the top: -10/4, then divide by gcd 2."
+      - args: [0, 7]
+        expected: [0, 1]
+        hidden: true
+      - args: [-3, -9]
+        expected: [1, 3]
+        hidden: true
+      - args: [7, 13]
+        expected: [7, 13]
+        hidden: true
+      - args: [123456789012, 3]
+        expected: [41152263004, 1]
+        hidden: true
+
+  - id: std-right-triangle
+    topic: imports-math
+    title: Is It a Right Triangle?
+    difficulty: easy
+    mode: function
+    function: is_right_triangle
+    statement: |
+      Write `is_right_triangle(a, b, c)` that returns `True` if three side lengths (in any
+      order) form a right triangle, else `False`.
+
+      * The sides can be floats, so compare with `math.isclose` (default tolerance), never `==`.
+      * Any side ≤ 0 means it is not a triangle: return `False`.
+    topics:
+      syntax: ["math.isclose(x, y)", "sorted()"]
+      math: ["Pythagoras: a² + b² = c² where c is the longest side"]
+      concepts: ["floating-point rounding errors"]
+    starter: |
+      def is_right_triangle(a, b, c):
+          return a ** 2 + b ** 2 == c ** 2
+    solution: |
+      import math
+
+
+      def is_right_triangle(a, b, c):
+          x, y, z = sorted([a, b, c])
+          if x <= 0:
+              return False
+          return math.isclose(x ** 2 + y ** 2, z ** 2)
+    hints:
+      - "Sort the sides first so the longest is last."
+      - "0.3² + 0.4² is 0.25000000000000006, not 0.25, which is why == fails."
+    tests:
+      - args: [3, 4, 5]
+        expected: true
+      - args: [5, 3, 4]
+        expected: true
+      - args: [0.3, 0.4, 0.5]
+        expected: true
+        hidden: true
+      - args: [2, 3, 4]
+        expected: false
+        hidden: true
+      - args: [0, 0, 0]
+        expected: false
+        hidden: true
+      - args: [1, 1, 1.4142135623730951]
+        expected: true
+        hidden: true
+
+  - id: std-days-between
+    topic: dates-times
+    title: Days Between Two Dates
+    difficulty: easy
+    mode: function
+    function: days_between
+    statement: |
+      Write `days_between(start, end)` where both arguments are dates written as
+      `"YYYY-MM-DD"` strings. Return the number of days from `start` to `end`
+      (negative if `end` is earlier).
+
+      Use `date.fromisoformat` and date subtraction; don't count days by hand.
+    topics:
+      syntax: ["from datetime import date", "date.fromisoformat(text)", "(d2 - d1).days"]
+      math: ["leap years have 366 days"]
+    starter: |
+      def days_between(start, end):
+          y1, m1, d1 = start.split("-")
+          y2, m2, d2 = end.split("-")
+          return int(d2) - int(d1)
+    solution: |
+      from datetime import date
+
+
+      def days_between(start, end):
+          return (date.fromisoformat(end) - date.fromisoformat(start)).days
+    hints:
+      - "date.fromisoformat(\"2024-03-01\") turns the text into a date object."
+      - "Subtracting dates gives a timedelta; its .days attribute is the answer."
+    tests:
+      - args: ["2024-01-01", "2024-01-31"]
+        expected: 30
+      - args: ["2024-02-28", "2024-03-01"]
+        expected: 2
+        explain: "2024 is a leap year, so February has a 29th."
+      - args: ["2023-02-28", "2023-03-01"]
+        expected: 1
+        hidden: true
+      - args: ["2025-01-10", "2024-12-31"]
+        expected: -10
+        hidden: true
+      - args: ["2000-01-01", "2000-01-01"]
+        expected: 0
+        hidden: true
+      - args: ["1999-12-31", "2025-06-15"]
+        expected: 9298
+        hidden: true
+
+  - id: std-due-date
+    topic: dates-times
+    title: Library Due Date
+    difficulty: easy
+    mode: function
+    function: due_date
+    statement: |
+      A library lends books for `loan_days` days. Write `due_date(borrowed, loan_days)` that
+      takes the borrow date as `"YYYY-MM-DD"` and returns the due date formatted like
+      `"Fri 15 Mar 2024"` (short weekday, day with 2 digits, short month, year).
+
+      **But** the library is closed on Sundays: if the due date lands on a Sunday, move it to
+      the following Monday.
+    topics:
+      syntax: ["timedelta(days=n)", "strftime('%a %d %b %Y')", ".weekday() (Sunday is 6)"]
+      concepts: ["date arithmetic across month and year ends"]
+    starter: |
+      from datetime import date, timedelta
+
+
+      def due_date(borrowed, loan_days):
+          d = date.fromisoformat(borrowed) + timedelta(days=loan_days)
+          return d.isoformat()
+    solution: |
+      from datetime import date, timedelta
+
+
+      def due_date(borrowed, loan_days):
+          d = date.fromisoformat(borrowed) + timedelta(days=loan_days)
+          if d.weekday() == 6:
+              d += timedelta(days=1)
+          return d.strftime("%a %d %b %Y")
+    hints:
+      - "Add timedelta(days=loan_days) to the borrow date."
+      - "d.weekday() == 6 means Sunday; add one more day in that case."
+      - "Format with d.strftime(\"%a %d %b %Y\")."
+    tests:
+      - args: ["2024-03-01", 14]
+        expected: "Fri 15 Mar 2024"
+      - args: ["2024-03-03", 7]
+        expected: "Mon 11 Mar 2024"
+        explain: "3 + 7 = Sunday 10 March, so it moves to Monday."
+      - args: ["2024-12-20", 21]
+        expected: "Fri 10 Jan 2025"
+        hidden: true
+      - args: ["2024-02-20", 10]
+        expected: "Fri 01 Mar 2024"
+        hidden: true
+      - args: ["2023-05-01", 0]
+        expected: "Mon 01 May 2023"
+        hidden: true
+
+  - id: std-age-on-date
+    topic: dates-times
+    title: Age on a Given Day
+    difficulty: medium
+    mode: function
+    function: age_on
+    statement: |
+      Write `age_on(birth, on)` returning a person's age in **whole years** on the date `on`.
+      Both dates are `"YYYY-MM-DD"` strings and `on` is never before `birth`.
+
+      Someone born on 29 February has their birthday on 1 March in non-leap years (so on
+      28 February they have not had it yet).
+    topics:
+      syntax: ["date.fromisoformat", "date attributes .year .month .day", "tuple comparison (m, d) < (m, d)"]
+      math: ["subtract one year if the birthday hasn't happened yet"]
+      concepts: ["why days / 365 is wrong (leap years)"]
+    starter: |
+      from datetime import date
+
+
+      def age_on(birth, on):
+          days = (date.fromisoformat(on) - date.fromisoformat(birth)).days
+          return days // 365
+    solution: |
+      from datetime import date
+
+
+      def age_on(birth, on):
+          b = date.fromisoformat(birth)
+          d = date.fromisoformat(on)
+          age = d.year - b.year
+          if (d.month, d.day) < (b.month, b.day):
+              age -= 1
+          return age
+    hints:
+      - "Start with on.year - birth.year, then subtract 1 if the birthday hasn't come yet this year."
+      - "Compare (month, day) tuples: (3, 14) < (6, 1) is True."
+    tests:
+      - args: ["2000-06-15", "2024-06-14"]
+        expected: 23
+      - args: ["2000-06-15", "2024-06-15"]
+        expected: 24
+      - args: ["2004-02-29", "2023-02-28"]
+        expected: 18
+        hidden: true
+      - args: ["2004-02-29", "2023-03-01"]
+        expected: 19
+        hidden: true
+      - args: ["2020-01-01", "2020-12-31"]
+        expected: 0
+        hidden: true
+      - args: ["1950-12-31", "2025-01-01"]
+        expected: 74
+        hidden: true
+
+  - id: std-inventory-merge
+    topic: collections
+    title: Merge Two Inventories
+    difficulty: easy
+    mode: function
+    function: merge_inventory
+    statement: |
+      Two warehouses list their stock as lists of item names (one entry per unit), and a list
+      of items that were sold.
+
+      Write `merge_inventory(a, b, sold)` that returns a dict `{item: count}` of what is left
+      after combining both warehouses and removing the sold units. Items whose count drops to
+      0 (or below) must not appear. Keys can be in any order.
+
+      Use `collections.Counter`: `Counter + Counter` adds counts and `Counter - Counter`
+      subtracts them, dropping anything ≤ 0.
+    topics:
+      syntax: ["from collections import Counter", "Counter(list)", "c1 + c2, c1 - c2", "dict(counter)"]
+      concepts: ["multisets: counting with dicts"]
+    starter: |
+      def merge_inventory(a, b, sold):
+          stock = {}
+          for item in a + b:
+              stock[item] = 1
+          return stock
+    solution: |
+      from collections import Counter
+
+
+      def merge_inventory(a, b, sold):
+          return dict(Counter(a) + Counter(b) - Counter(sold))
+    hints:
+      - "Counter([\"pen\", \"pen\", \"cup\"]) is {'pen': 2, 'cup': 1}."
+      - "Counter subtraction already removes items that reach 0."
+    tests:
+      - args: [["pen", "pen", "cup"], ["cup", "ink"], ["pen"]]
+        expected: {"pen": 1, "cup": 2, "ink": 1}
+      - args: [["a"], ["a"], ["a", "a"]]
+        expected: {}
+      - args: [[], [], []]
+        expected: {}
+        hidden: true
+      - args: [["x", "y"], [], ["z", "z"]]
+        expected: {"x": 1, "y": 1}
+        hidden: true
+      - args: [["m", "m", "m"], ["m", "n"], ["m", "m", "n"]]
+        expected: {"m": 2}
+        hidden: true
+
+  - id: std-students-by-grade
+    topic: collections
+    title: Group Students by Grade
+    difficulty: easy
+    mode: function
+    function: by_grade
+    statement: |
+      Given a list of `[name, grade]` pairs, write `by_grade(records)` that returns a dict
+      mapping each grade to the **alphabetically sorted** list of student names with that grade.
+
+      Use a `defaultdict(list)` so you never have to check whether a key exists.
+    topics:
+      syntax: ["from collections import defaultdict", "defaultdict(list)", "groups[key].append(x)", "dict(defaultdict)"]
+      concepts: ["grouping values by a key"]
+    starter: |
+      def by_grade(records):
+          groups = {}
+          for name, grade in records:
+              groups[grade].append(name)
+          return groups
+    solution: |
+      from collections import defaultdict
+
+
+      def by_grade(records):
+          groups = defaultdict(list)
+          for name, grade in records:
+              groups[grade].append(name)
+          return {grade: sorted(names) for grade, names in groups.items()}
+    hints:
+      - "With a normal dict, groups[grade].append fails the first time a grade appears."
+      - "defaultdict(list) creates an empty list for new keys automatically."
+      - "Sort each list before returning."
+    tests:
+      - args: [[["Zoe", "A"], ["Ann", "B"], ["Max", "A"]]]
+        expected: {"A": ["Max", "Zoe"], "B": ["Ann"]}
+      - args: [[]]
+        expected: {}
+      - args: [[["Bo", "C"]]]
+        expected: {"C": ["Bo"]}
+        hidden: true
+      - args: [[["b", "A"], ["a", "A"], ["c", "A"], ["d", "F"]]]
+        expected: {"A": ["a", "b", "c"], "F": ["d"]}
+        hidden: true
+
+  - id: std-moving-average
+    topic: collections
+    title: Moving Average with a deque
+    difficulty: medium
+    mode: function
+    function: moving_average
+    statement: |
+      A sensor sends readings one at a time. After each reading, report the average of the
+      **last `k` readings** (or of all readings so far, if there are fewer than `k`).
+
+      Write `moving_average(readings, k)` returning the list of averages, each rounded to
+      2 decimals. Use `deque(maxlen=k)` to hold the window.
+
+      * `1 ≤ k`, `0 ≤ len(readings) ≤ 10⁵`
+    topics:
+      syntax: ["deque(maxlen=k)", "window.append(x)", "sum(window) / len(window)"]
+      concepts: ["sliding window", "a full deque with maxlen drops its oldest item automatically"]
+    starter: |
+      from collections import deque
+
+
+      def moving_average(readings, k):
+          window = deque()
+          result = []
+          for r in readings:
+              window.append(r)
+              result.append(round(sum(window) / len(window), 2))
+          return result
+    solution: |
+      from collections import deque
+
+
+      def moving_average(readings, k):
+          window = deque(maxlen=k)
+          total = 0
+          result = []
+          for r in readings:
+              if len(window) == k:
+                  total -= window[0]
+              window.append(r)
+              total += r
+              result.append(round(total / len(window), 2))
+          return result
+    hints:
+      - "deque(maxlen=k) keeps only the newest k items."
+      - "For speed, keep a running total: subtract the item about to fall out before appending."
+    tests:
+      - args: [[1, 2, 3, 4, 5], 3]
+        expected: [1.0, 1.5, 2.0, 3.0, 4.0]
+      - args: [[10, 20], 1]
+        expected: [10.0, 20.0]
+      - args: [[], 4]
+        expected: []
+        hidden: true
+      - args: [[5, 1, 0], 5]
+        expected: [5.0, 3.0, 2.0]
+        hidden: true
+      - args: [[1, 2, 2], 2]
+        expected: [1.0, 1.5, 2.0]
+        hidden: true
+
+  - id: std-recently-used
+    topic: collections
+    title: Recently Viewed Pages
+    difficulty: medium
+    mode: function
+    function: recent_pages
+    statement: |
+      A browser keeps a "recently viewed" list. Given the pages visited in order, write
+      `recent_pages(visits, k)` that returns the `k` most recently viewed **distinct** pages,
+      most recent first. Visiting a page again moves it back to the front.
+
+      Use an `OrderedDict` and its `move_to_end` method (or any approach that is linear time).
+      `1 ≤ k`, up to 10⁵ visits.
+    topics:
+      syntax: ["from collections import OrderedDict", "od.move_to_end(key)", "reversed(od)"]
+      concepts: ["recency ordering (the idea behind an LRU cache)"]
+    starter: |
+      def recent_pages(visits, k):
+          return visits[-k:][::-1]
+    solution: |
+      from collections import OrderedDict
+
+
+      def recent_pages(visits, k):
+          seen = OrderedDict()
+          for page in visits:
+              seen[page] = True
+              seen.move_to_end(page)
+          return list(reversed(seen))[:k]
+    hints:
+      - "Store each page as a key; after storing, move_to_end(page) puts it at the newest end."
+      - "Reverse the keys to get most-recent-first, then take the first k."
+    tests:
+      - args: [["home", "news", "home", "shop"], 2]
+        expected: ["shop", "home"]
+      - args: [["a", "b", "c"], 5]
+        expected: ["c", "b", "a"]
+      - args: [["a", "a", "a"], 2]
+        expected: ["a"]
+        hidden: true
+      - args: [[], 3]
+        expected: []
+        hidden: true
+      - args: [["x", "y", "z", "x", "y"], 3]
+        expected: ["y", "x", "z"]
+        hidden: true
+
+  - id: std-team-pairs
+    topic: itertools-functools
+    title: Every Possible Pair
+    difficulty: easy
+    mode: function
+    function: team_pairs
+    statement: |
+      Write `team_pairs(names)` that returns every possible pair of different people as a list
+      of `[a, b]` lists. Generate them with `itertools.combinations`, so they come out in the
+      order of the input list and each pair appears once.
+
+      Names are unique.
+    topics:
+      syntax: ["from itertools import combinations", "combinations(items, 2)", "list(...) around an iterator"]
+      math: ["n people make n(n−1)/2 pairs"]
+    starter: |
+      def team_pairs(names):
+          pairs = []
+          for a in names:
+              for b in names:
+                  pairs.append([a, b])
+          return pairs
+    solution: |
+      from itertools import combinations
+
+
+      def team_pairs(names):
+          return [list(pair) for pair in combinations(names, 2)]
+    hints:
+      - "combinations(names, 2) yields tuples like ('Ann', 'Bo')."
+      - "Convert each tuple to a list in a comprehension."
+    tests:
+      - args: [["Ann", "Bo", "Cy"]]
+        expected: [["Ann", "Bo"], ["Ann", "Cy"], ["Bo", "Cy"]]
+      - args: [["Solo"]]
+        expected: []
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [["a", "b", "c", "d"]]
+        expected: [["a", "b"], ["a", "c"], ["a", "d"], ["b", "c"], ["b", "d"], ["c", "d"]]
+        hidden: true
+
+  - id: std-running-max
+    topic: itertools-functools
+    title: Running Totals and Records
+    difficulty: easy
+    mode: function
+    function: running_stats
+    statement: |
+      Write `running_stats(nums)` that returns `[totals, records, product]`:
+
+      * `totals`: the running sum after each number (`itertools.accumulate`).
+      * `records`: the highest value seen so far after each number (`accumulate(nums, max)`).
+      * `product`: all numbers multiplied together using `functools.reduce`
+        (the product of an empty list is `1`).
+    topics:
+      syntax: ["itertools.accumulate(nums)", "accumulate(nums, max)", "functools.reduce(f, items, initial)", "lambda a, b: a * b"]
+      math: ["prefix sums", "running maximum"]
+    starter: |
+      from itertools import accumulate
+
+
+      def running_stats(nums):
+          return [list(accumulate(nums)), nums, 0]
+    solution: |
+      from itertools import accumulate
+      from functools import reduce
+
+
+      def running_stats(nums):
+          totals = list(accumulate(nums))
+          records = list(accumulate(nums, max))
+          product = reduce(lambda a, b: a * b, nums, 1)
+          return [totals, records, product]
+    hints:
+      - "accumulate takes an optional function: accumulate(nums, max)."
+      - "reduce(f, items, 1) starts from 1, which also handles an empty list."
+    tests:
+      - args: [[3, 1, 4, 1, 5]]
+        expected: [[3, 4, 8, 9, 14], [3, 3, 4, 4, 5], 60]
+      - args: [[]]
+        expected: [[], [], 1]
+      - args: [[-2, -5, 3]]
+        expected: [[-2, -7, -4], [-2, -2, 3], 30]
+        hidden: true
+      - args: [[7]]
+        expected: [[7], [7], 7]
+        hidden: true
+
+  - id: std-grid-paths-cache
+    topic: itertools-functools
+    title: Grid Paths with lru_cache
+    difficulty: medium
+    mode: function
+    function: grid_paths
+    statement: |
+      A robot starts in the top-left cell of a `rows × cols` grid and may only move **right**
+      or **down**. Some cells are blocked. Write `grid_paths(rows, cols, blocked)` returning
+      how many different paths reach the bottom-right cell.
+
+      * `blocked` is a list of `[r, c]` cells (0-based) that cannot be entered. If the start or
+        end is blocked, the answer is 0.
+      * `1 ≤ rows, cols ≤ 25`, so plain recursion is far too slow: cache it with
+        `@lru_cache(maxsize=None)` from `functools`.
+    topics:
+      syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None)", "a nested helper function", "set of tuples for fast lookups"]
+      math: ["paths(r, c) = paths(r−1, c) + paths(r, c−1)"]
+      concepts: ["memoisation turns exponential recursion into polynomial time", "cached arguments must be hashable"]
+    starter: |
+      from functools import lru_cache
+
+
+      def grid_paths(rows, cols, blocked):
+          walls = {tuple(cell) for cell in blocked}
+
+          def paths(r, c):
+              # paths into (r, c) = paths from above + paths from the left
+              # remember: blocked cells and cells outside the grid have 0 paths
+              return 0
+
+          return paths(rows - 1, cols - 1)
+    solution: |
+      from functools import lru_cache
+
+
+      def grid_paths(rows, cols, blocked):
+          walls = {tuple(cell) for cell in blocked}
+
+          @lru_cache(maxsize=None)
+          def paths(r, c):
+              if r < 0 or c < 0 or (r, c) in walls:
+                  return 0
+              if r == 0 and c == 0:
+                  return 1
+              return paths(r - 1, c) + paths(r, c - 1)
+
+          return paths(rows - 1, cols - 1)
+    hints:
+      - "Count paths into cell (r, c) as the paths into the cell above plus the cell to the left."
+      - "Turn blocked into a set of tuples, and return 0 for blocked or out-of-grid cells."
+      - "Decorate the inner helper with @lru_cache(maxsize=None) so each cell is computed once."
+    tests:
+      - args: [3, 3, []]
+        expected: 6
+      - args: [3, 3, [[1, 1]]]
+        expected: 2
+        explain: "Blocking the centre leaves only the two paths around the edge."
+      - args: [1, 1, []]
+        expected: 1
+        hidden: true
+      - args: [2, 2, [[0, 0]]]
+        expected: 0
+        hidden: true
+      - args: [18, 18, []]
+        expected: 2333606220
+        hidden: true
+      - args: [25, 25, [[12, 12]]]
+        expected: 24935144010764
+        hidden: true
+
+  - id: std-pangram
+    topic: string-statistics
+    title: Pangram Checker
+    difficulty: easy
+    mode: function
+    function: missing_letters
+    statement: |
+      A **pangram** uses every letter of the alphabet at least once. Write
+      `missing_letters(text)` that returns a string of the letters **not** used in `text`,
+      in alphabetical order (an empty string means it is a pangram). Ignore case and
+      anything that isn't a letter a–z.
+
+      Use `string.ascii_lowercase` instead of typing the alphabet.
+    topics:
+      syntax: ["import string", "string.ascii_lowercase", "set(text.lower())", "''.join(...)"]
+    starter: |
+      import string
+
+
+      def missing_letters(text):
+          return string.ascii_lowercase
+    solution: |
+      import string
+
+
+      def missing_letters(text):
+          used = set(text.lower())
+          return "".join(ch for ch in string.ascii_lowercase if ch not in used)
+    hints:
+      - "Lower-case the text and turn it into a set for fast lookups."
+      - "Loop over string.ascii_lowercase and keep letters that are not in the set."
+    tests:
+      - args: ["The quick brown fox jumps over the lazy dog"]
+        expected: ""
+      - args: ["Hello, World!"]
+        expected: "abcfgijkmnpqstuvxyz"
+      - args: [""]
+        expected: "abcdefghijklmnopqrstuvwxyz"
+        hidden: true
+      - args: ["Pack my box with FIVE dozen liquor jugs."]
+        expected: ""
+        hidden: true
+      - args: ["abc123 XYZ"]
+        expected: "defghijklmnopqrstuvw"
+        hidden: true
+
+  - id: std-strip-punctuation
+    topic: string-statistics
+    title: Clean Words for Counting
+    difficulty: easy
+    mode: function
+    function: clean_words
+    statement: |
+      Write `clean_words(text)` that lower-cases `text`, deletes every character in
+      `string.punctuation`, and returns the list of words (split on whitespace).
+
+      Use `str.maketrans("", "", string.punctuation)` and `text.translate(table)`.
+    topics:
+      syntax: ["string.punctuation", "str.maketrans('', '', chars_to_delete)", "s.translate(table)", "s.split()"]
+      concepts: ["normalising text before counting words"]
+    starter: |
+      import string
+
+
+      def clean_words(text):
+          return text.split()
+    solution: |
+      import string
+
+      TABLE = str.maketrans("", "", string.punctuation)
+
+
+      def clean_words(text):
+          return text.lower().translate(TABLE).split()
+    hints:
+      - "The third argument of str.maketrans lists characters to delete."
+      - "Chain the steps: text.lower().translate(table).split()."
+    tests:
+      - args: ["Hello, world! Hello?"]
+        expected: ["hello", "world", "hello"]
+      - args: ["It's 5 o'clock -- time (for) tea."]
+        expected: ["its", "5", "oclock", "time", "for", "tea"]
+      - args: ["   "]
+        expected: []
+        hidden: true
+      - args: ["...!!!"]
+        expected: []
+        hidden: true
+      - args: ["Email: A.B@C.com\tNOW"]
+        expected: ["email", "abccom", "now"]
+        hidden: true
+
+  - id: std-score-summary
+    topic: string-statistics
+    title: Exam Score Summary
+    difficulty: medium
+    mode: function
+    function: score_summary
+    statement: |
+      Write `score_summary(scores)` that returns a dict describing a list of exam scores:
+
+      * `"mean"`, `"median"` and `"stdev"` (population standard deviation, `statistics.pstdev`),
+        each rounded to 2 decimals;
+      * `"mode"`: the most common score (`statistics.mode`; on a tie it returns the one seen
+        first);
+      * `"count"`: the number of scores.
+
+      For an empty list return `{"count": 0}` only (the statistics functions would raise).
+    topics:
+      syntax: ["import statistics", "statistics.mean / median / mode / pstdev", "round(x, 2)"]
+      math: ["mean", "median", "mode", "population standard deviation"]
+      concepts: ["guarding against empty input"]
+    starter: |
+      import statistics
+
+
+      def score_summary(scores):
+          return {
+              "count": len(scores),
+              "mean": statistics.mean(scores),
+          }
+    solution: |
+      import statistics
+
+
+      def score_summary(scores):
+          if not scores:
+              return {"count": 0}
+          return {
+              "count": len(scores),
+              "mean": round(statistics.mean(scores), 2),
+              "median": round(statistics.median(scores), 2),
+              "mode": statistics.mode(scores),
+              "stdev": round(statistics.pstdev(scores), 2),
+          }
+    hints:
+      - "Handle the empty list first and return {\"count\": 0}."
+      - "statistics.pstdev([2, 4, 4, 4, 5, 5, 7, 9]) is 2.0."
+    tests:
+      - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
+        expected: {"count": 8, "mean": 5.0, "median": 4.5, "mode": 4, "stdev": 2.0}
+      - args: [[]]
+        expected: {"count": 0}
+      - args: [[70]]
+        expected: {"count": 1, "mean": 70, "median": 70, "mode": 70, "stdev": 0.0}
+        hidden: true
+      - args: [[90, 80, 80, 90, 85]]
+        expected: {"count": 5, "mean": 85, "median": 85, "mode": 90, "stdev": 4.47}
+        hidden: true
+      - args: [[1, 2, 3, 4]]
+        expected: {"count": 4, "mean": 2.5, "median": 2.5, "mode": 1, "stdev": 1.12}
+        hidden: true

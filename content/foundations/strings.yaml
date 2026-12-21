@@ -1,0 +1,965 @@
+id: strings
+title: Strings
+summary: |
+  Text is everywhere: names, messages, files, web pages. Learn to index and
+  slice strings, loop over their characters, and use the most useful string
+  methods to search, split, join and transform text.
+topics:
+  syntax: ["len(s)", "indexing s[0], s[-1]", "slicing s[start:stop:step], s[::-1]", "for ch in s:", "in operator for substrings", "methods: lower, upper, strip, split, join, replace, count, find, isalpha, isdigit, isalnum", "ord() and chr()"]
+  math: ["modulo % to wrap around an alphabet"]
+  concepts: ["strings are immutable: methods return new strings", "indexes start at 0; negative indexes count from the end", "building a result string piece by piece"]
+
+lessons:
+  - id: index-slice
+    title: "Indexing and slicing"
+    learn: |
+      A string is a sequence of characters, each with a position (**index**) starting at
+      `0`. `s[0]` is the first character and `s[-1]` the last; `len(s)` is the length, so
+      the last index is `len(s) - 1`. A **slice** `s[start:stop]` copies the characters
+      from `start` up to but not including `stop`; leave a side out to go to the edge, and
+      add a step for jumps: `s[::2]` takes every second character and `s[::-1]` reverses.
+      Pitfall: `s[len(s)]` is an `IndexError`, but slices never fail: `"abc"[1:100]` is `"bc"`.
+    example: |
+      s = "Python"
+      print(len(s), s[0], s[-1])
+      print(s[0:3], s[3:], s[-2:])
+      print(s[::2], s[::-1])
+    syntax: ["len(s)", "s[i], s[-1]", "s[start:stop:step]", "s[::-1]"]
+    math: ["the middle index of a string is len(s) // 2"]
+    concepts: ["indexes start at 0", "the stop index is excluded", "negative indexes count from the end"]
+  - id: string-methods
+    title: "String methods: clean, search, split and join"
+    learn: |
+      Strings come with **methods**, called with a dot: `s.upper()`, `s.lower()`,
+      `s.strip()` (remove surrounding spaces), `s.replace("a", "b")`, `s.count("x")`,
+      `s.find("x")` (index or `-1`) and `s.startswith("x")`. `"x" in s` tests for a
+      substring. `s.split()` cuts text into a **list** of words (you can loop over it,
+      index it and slice it just like a string), and `" ".join(words)` glues them back
+      with a separator. Pitfall: strings are **immutable**: `s.upper()` returns a new
+      string and leaves `s` unchanged, so write `s = s.upper()` to keep the result.
+    example: |
+      s = "  Hello, World  "
+      t = s.strip()
+      print("[" + t + "]", t.upper(), t.replace("World", "Python"))
+      print(t.find("o"), t.count("l"), "World" in t)
+      words = "the zen of python".split()
+      print(words, "-".join(words))
+    syntax: [".upper() .lower() .strip()", ".replace(old, new)", ".count() .find() .startswith()", "sub in s", ".split() and sep.join(words)"]
+    concepts: ["methods return new strings (strings are immutable)", "split gives a list of words; join is its opposite", "find returns -1 when missing"]
+  - id: iterate-count
+    title: "Looping over characters and counting"
+    learn: |
+      `for ch in s:` visits every character in order, which is the natural way to count or
+      inspect them. When you also need the position, loop over the indexes with
+      `for i in range(len(s)):` and read `s[i]`. Combine loops with an accumulator to
+      count matches, or with a "best so far" variable to find the longest or largest.
+      Pitfall: comparisons are case-sensitive, so `"A" == "a"` is `False`; call
+      `.lower()` first when case should not matter.
+    example: |
+      text = "Banana"
+      count = 0
+      for ch in text.lower():
+          if ch == "a":
+              count += 1
+      print("a appears", count, "times")
+      for i in range(len(text)):
+          if text[i] == "n":
+              print("n at index", i)
+    syntax: ["for ch in s:", "for i in range(len(s)):", "ch in \"aeiou\""]
+    concepts: ["counting with an accumulator", "tracking the best value so far", "case-insensitive by lowering first"]
+  - id: build-strings
+    title: "Building and transforming strings"
+    learn: |
+      Because strings can't be changed in place, you transform text by **building a new
+      string**: start with `result = ""` and add pieces with `result += piece` as you loop.
+      Decide piece by piece what to add: an upper-cased letter, a count, or nothing at all
+      (to filter characters out). For word-level changes, `split()` the text, work on the
+      list of words, then `join()` it back. Pitfall: remember the last piece. Patterns that
+      write something when a value *changes* often need one final write after the loop.
+    example: |
+      word = "banana"
+      result = ""
+      for i in range(len(word)):
+          if i % 2 == 0:
+              result += word[i].upper()
+          else:
+              result += word[i]
+      print(result)
+      print(" ".join("one two three".split()[::-1]))
+    syntax: ["result = \"\" then result += ...", "str(n) to add numbers", "\" \".join(words[::-1])"]
+    concepts: ["filter: only add the characters you want", "transform: add a changed version", "palindrome: s == s[::-1]"]
+  - id: checks-ascii
+    title: "Character checks and ord() / chr()"
+    learn: |
+      Methods like `ch.isalpha()`, `ch.isdigit()`, `ch.isalnum()`, `ch.isupper()`,
+      `ch.islower()` and `ch.isspace()` answer yes/no questions about characters (or whole
+      strings). Underneath, every character is a number (its Unicode code point):
+      `ord("A")` is `65`, `ord("a")` is `97`, and `chr(98)` turns `98` back into `"b"`.
+      That turns letter tricks into arithmetic: `ord(ch) - ord("a")` gives a letter's
+      position 0–25. Pitfall: `"5".isdigit()` is `True` but `"-5".isdigit()` is `False`.
+    example: |
+      for ch in "aZ7 !":
+          print(repr(ch), ch.isalpha(), ch.isdigit(), ch.isspace())
+      print(ord("A"), ord("a"), chr(66))
+      print(chr(ord("c") + 1))
+      print((ord("y") - ord("a") + 3) % 26)
+    syntax: [".isalpha() .isdigit() .isalnum()", ".isupper() .islower() .isspace()", "ord(ch)", "chr(code)"]
+    math: ["letter position = ord(ch) - ord(\"a\")", "wrap around with % 26"]
+    concepts: ["characters are stored as numbers", "uppercase and lowercase letters have different codes"]
+
+questions:
+  - id: string-basics
+    topic: index-slice
+    title: Inspect a Word
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a word and print four facts about it, each on its own line:
+
+      1. its length,
+      2. its first character,
+      3. its last character,
+      4. the word reversed.
+
+      **Input format:** one line with a non-empty word (no spaces, at most 100 characters).
+
+      **Output format:** four lines, as above.
+    topics:
+      syntax: ["len()", "s[0] and s[-1]", "s[::-1] reverses a string"]
+      concepts: ["index 0 is the first character"]
+    starter: |
+      word = input()
+    solution: |
+      word = input()
+      print(len(word))
+      print(word[0])
+      print(word[-1])
+      print(word[::-1])
+    hints:
+      - "Negative indexes count from the end: s[-1] is the last character."
+      - "A slice with step -1, s[::-1], walks the string backwards."
+    tests:
+      - input: "python"
+        output: "6\np\nn\nnohtyp"
+      - input: "a"
+        output: "1\na\na\na"
+        hidden: true
+      - input: "Racecar"
+        output: "7\nR\nr\nracecaR"
+        hidden: true
+      - input: "12345"
+        output: "5\n1\n5\n54321"
+        hidden: true
+
+  - id: slice-parts
+    topic: index-slice
+    title: Slice It Up
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a word and print four slices of it, each on its own line:
+
+      1. the first 3 characters,
+      2. the last 3 characters,
+      3. every second character, starting with the first,
+      4. the word without its first and last character.
+
+      **Input format:** one word, 3 to 100 characters, no spaces.
+
+      **Output format:** four lines. (For a 3-letter word, line 4 is just the middle letter.)
+    topics:
+      syntax: ["s[:3]", "s[-3:]", "s[::2]", "s[1:-1]"]
+      concepts: ["leaving out start or stop means \"from the edge\""]
+    starter: |
+      word = input()
+      print(word[0:2])
+    solution: |
+      word = input()
+      print(word[:3])
+      print(word[-3:])
+      print(word[::2])
+      print(word[1:-1])
+    hints:
+      - "word[:3] is the same as word[0:3]; the stop index 3 is not included."
+      - "Negative numbers count from the end: word[-3:] is the last three."
+      - "A third number in a slice is the step: word[::2]."
+    tests:
+      - input: "keyboard"
+        output: "key\nard\nkyor\neyboar"
+      - input: "cat"
+        output: "cat\ncat\nct\na"
+        hidden: true
+      - input: "abcdefghij"
+        output: "abc\nhij\nacegi\nbcdefghi"
+        hidden: true
+      - input: "Python3"
+        output: "Pyt\non3\nPto3\nython"
+        hidden: true
+
+  - id: middle-character
+    topic: index-slice
+    title: The Middle of a Word
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Print the middle of a word. If the length is **odd**, that is the single middle
+      character; if it is **even**, it is the two middle characters.
+
+      **Input format:** one word (1 to 1000 characters, no spaces).
+
+      **Output format:** one line with the middle character(s).
+    topics:
+      syntax: ["len(s) // 2", "s[i]", "s[i - 1:i + 1]"]
+      math: ["odd/even length with % 2", "middle index = length // 2"]
+    starter: |
+      word = input()
+      mid = len(word) / 2
+      print(word[mid])
+    solution: |
+      word = input()
+      mid = len(word) // 2
+      if len(word) % 2 == 1:
+          print(word[mid])
+      else:
+          print(word[mid - 1:mid + 1])
+    hints:
+      - "Indexes must be whole numbers, so use // not /."
+      - "For 'python' (length 6), mid = 3 and the middle two are at indexes 2 and 3: word[2:4]."
+    tests:
+      - input: "pencil"
+        output: "nc"
+      - input: "apple"
+        output: "p"
+      - input: "x"
+        output: "x"
+        hidden: true
+      - input: "ab"
+        output: "ab"
+        hidden: true
+      - input: "abcdefghijklmnopqrstuvwxyz"
+        output: "mn"
+        hidden: true
+
+  - id: count-vowels
+    topic: iterate-count
+    title: Count the Vowels
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Count how many vowels (`a e i o u`, upper or lower case) appear in a line of text.
+
+      **Input format:** one line of text (it may contain spaces, digits and punctuation; length 1–1000).
+
+      **Output format:** the number of vowels.
+    topics:
+      syntax: ["for ch in text:", "ch in \"aeiou\"", ".lower()"]
+      concepts: ["counting with an accumulator", "case-insensitive comparison by lowering first"]
+    starter: |
+      text = input()
+      count = 0
+    solution: |
+      text = input()
+      count = 0
+      for ch in text.lower():
+          if ch in "aeiou":
+              count += 1
+      print(count)
+    hints:
+      - "Loop over the characters one at a time."
+      - "Lowercase the text first so 'A' and 'a' are treated the same."
+    tests:
+      - input: "Hello World"
+        output: "3"
+      - input: "AEIOU aeiou"
+        output: "10"
+        hidden: true
+      - input: "rhythm"
+        output: "0"
+        hidden: true
+      - input: "Python 3.12 is AWESOME!"
+        output: "6"
+        hidden: true
+
+  - id: char-positions
+    topic: iterate-count
+    title: Where Does It Appear?
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Find every position (0-based index) where a given character appears in a line of
+      text. The search is case-sensitive.
+
+      **Input format:** line 1 is the text (1–1000 characters, may contain spaces); line 2
+      is a single character to look for.
+
+      **Output format:** two lines:
+      ```
+      Positions: <indexes separated by spaces, or none>
+      Count: <how many>
+      ```
+    topics:
+      syntax: ["for i in range(len(s)):", "s[i] == ch", "building the output in a string"]
+      concepts: ["you need the index, so loop over positions, not characters", "special output when nothing is found"]
+    starter: |
+      text = input()
+      target = input()
+      positions = ""
+      count = 0
+    solution: |
+      text = input()
+      target = input()
+      positions = ""
+      count = 0
+      for i in range(len(text)):
+          if text[i] == target:
+              positions += " " + str(i)
+              count += 1
+      if count == 0:
+          print("Positions: none")
+      else:
+          print("Positions:" + positions)
+      print(f"Count: {count}")
+    hints:
+      - "Loop over i in range(len(text)) and compare text[i] with the target."
+      - "Collect the matches in a string: positions += \" \" + str(i)."
+      - "If count is still 0 after the loop, print none."
+    tests:
+      - input: "banana bread\na"
+        output: "Positions: 1 3 5 10\nCount: 4"
+      - input: "Hello\nh"
+        output: "Positions: none\nCount: 0"
+        hidden: true
+        explain: "Case matters: 'H' is not 'h'."
+      - input: "a b c\n "
+        output: "Positions: 1 3\nCount: 2"
+        hidden: true
+      - input: "zzz\nz"
+        output: "Positions: 0 1 2\nCount: 3"
+        hidden: true
+
+  - id: alternate-case
+    topic: build-strings
+    title: aLtErNaTiNg CaSe
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Build a new version of a word where characters at **even** indexes (0, 2, 4, ...)
+      are uppercase and characters at **odd** indexes are lowercase.
+
+      **Input format:** one word made of letters (1–1000 characters).
+
+      **Output format:** the transformed word.
+    topics:
+      syntax: ["result = \"\"", "result += ...", "ch.upper() / ch.lower()"]
+      concepts: ["build a new string because strings are immutable", "index parity with i % 2"]
+    starter: |
+      word = input()
+      result = ""
+      print(word.upper())
+    solution: |
+      word = input()
+      result = ""
+      for i in range(len(word)):
+          if i % 2 == 0:
+              result += word[i].upper()
+          else:
+              result += word[i].lower()
+      print(result)
+    hints:
+      - "Loop over the indexes so you know whether each position is even or odd."
+      - "Add word[i].upper() or word[i].lower() to result."
+    tests:
+      - input: "python"
+        output: "PyThOn"
+      - input: "HELLO"
+        output: "HeLlO"
+        hidden: true
+      - input: "a"
+        output: "A"
+        hidden: true
+      - input: "MixedCASEletters"
+        output: "MiXeDcAsElEtTeRs"
+        hidden: true
+
+  - id: reverse-word-order
+    topic: build-strings
+    title: Reverse the Word Order
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Reverse the **order of the words** in a sentence (the words themselves stay as they
+      are). The input may have extra spaces at the ends or between words; the output must
+      have exactly one space between words and none at the ends.
+
+      **Input format:** one line with at least one word.
+
+      **Output format:** the words in reverse order.
+    topics:
+      syntax: [".split()", "words[::-1]", "\" \".join(words)"]
+      concepts: ["split → rearrange → join", "split() with no argument ignores extra spaces"]
+    starter: |
+      sentence = input()
+      print(sentence[::-1])
+    solution: |
+      sentence = input()
+      words = sentence.split()
+      print(" ".join(words[::-1]))
+    hints:
+      - "sentence[::-1] reverses the letters too. Work with a list of words instead."
+      - "sentence.split() gives the words; [::-1] reverses a list just like a string; join puts them back."
+    tests:
+      - input: "the sky is blue"
+        output: "blue is sky the"
+      - input: "  hello   world  "
+        output: "world hello"
+        hidden: true
+      - input: "single"
+        output: "single"
+        hidden: true
+      - input: "Python is fun 2"
+        output: "2 fun is Python"
+        hidden: true
+
+  - id: is-palindrome-text
+    topic: build-strings
+    title: Palindrome Sentence
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A palindrome reads the same forwards and backwards. Decide if a line of text is a
+      palindrome when you **ignore case and everything that is not a letter or digit**.
+
+      **Input format:** one line of text (length 1–1000).
+
+      **Output format:** `YES` or `NO`.
+
+      A line with no letters or digits at all counts as a palindrome.
+    topics:
+      syntax: [".isalnum()", ".lower()", "s[::-1]", "string concatenation in a loop"]
+      concepts: ["clean the data first, then compare", "palindrome: s == reversed s"]
+    starter: |
+      text = input()
+    solution: |
+      text = input()
+      cleaned = ""
+      for ch in text:
+          if ch.isalnum():
+              cleaned += ch.lower()
+      if cleaned == cleaned[::-1]:
+          print("YES")
+      else:
+          print("NO")
+    hints:
+      - "Build a new string that keeps only letters and digits, all lowercase."
+      - "Then compare that string with its reverse."
+    tests:
+      - input: "Never odd or even"
+        output: "YES"
+      - input: "Python"
+        output: "NO"
+        hidden: true
+      - input: "A man, a plan, a canal: Panama!"
+        output: "YES"
+        hidden: true
+      - input: "!!!"
+        output: "YES"
+        hidden: true
+      - input: "ab2a"
+        output: "NO"
+        hidden: true
+      - input: "No 'x' in Nixon"
+        output: "YES"
+        hidden: true
+
+  - id: clean-and-shout
+    topic: string-methods
+    title: Clean and Shout
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Tidy up a line of text with string methods. First remove the spaces at both ends,
+      then print four versions of the cleaned text:
+
+      1. the cleaned text inside square brackets, like `[some text]`,
+      2. all uppercase,
+      3. all lowercase,
+      4. with every space replaced by an underscore `_`.
+
+      **Input format:** one line containing at least one non-space character.
+
+      **Output format:** four lines.
+    topics:
+      syntax: [".strip()", ".upper()", ".lower()", ".replace(\" \", \"_\")"]
+      concepts: ["methods return new strings; save the result in a variable"]
+    starter: |
+      text = input()
+      text.strip()
+      print("[" + text + "]")
+    solution: |
+      text = input().strip()
+      print("[" + text + "]")
+      print(text.upper())
+      print(text.lower())
+      print(text.replace(" ", "_"))
+    hints:
+      - "text.strip() does not change text; it returns a new string. Write text = text.strip()."
+      - "replace(\" \", \"_\") swaps every space for an underscore."
+    tests:
+      - input: "   Hello World   "
+        output: "[Hello World]\nHELLO WORLD\nhello world\nHello_World"
+      - input: "python"
+        output: "[python]\nPYTHON\npython\npython"
+        hidden: true
+      - input: "  Machine Learning 101 "
+        output: "[Machine Learning 101]\nMACHINE LEARNING 101\nmachine learning 101\nMachine_Learning_101"
+        hidden: true
+      - input: "a  b"
+        output: "[a  b]\nA  B\na  b\na__b"
+        hidden: true
+        explain: "Only the ends are stripped; the two inner spaces stay (and both become _)."
+
+  - id: word-search-stats
+    topic: string-methods
+    title: Search Inside Text
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Search a piece of text for a smaller string (the **pattern**). The search is
+      case-sensitive and counts non-overlapping occurrences.
+
+      **Input format:** line 1 is the text; line 2 is the pattern (at least 1 character).
+
+      **Output format:** four lines:
+      ```
+      Found: <True/False>
+      Count: <number of occurrences>
+      First index: <index of the first occurrence, or -1>
+      Starts with it: <True/False>
+      ```
+    topics:
+      syntax: ["pattern in text", "text.count(pattern)", "text.find(pattern)", "text.startswith(pattern)"]
+      concepts: ["find returns -1 when the pattern is missing", "count does not count overlapping matches"]
+    starter: |
+      text = input()
+      pattern = input()
+      print("Found:", pattern in text)
+    solution: |
+      text = input()
+      pattern = input()
+      print("Found:", pattern in text)
+      print("Count:", text.count(pattern))
+      print("First index:", text.find(pattern))
+      print("Starts with it:", text.startswith(pattern))
+    hints:
+      - "Each line is one method call: count, find, startswith."
+      - "find gives the index of the first match, or -1 when there is none."
+    tests:
+      - input: "the cat sat on the mat\nat"
+        output: "Found: True\nCount: 3\nFirst index: 5\nStarts with it: False"
+      - input: "banana\nban"
+        output: "Found: True\nCount: 1\nFirst index: 0\nStarts with it: True"
+        hidden: true
+      - input: "Python\npython"
+        output: "Found: False\nCount: 0\nFirst index: -1\nStarts with it: False"
+        hidden: true
+        explain: "Upper and lower case are different, so it is not found."
+      - input: "aaaa\naa"
+        output: "Found: True\nCount: 2\nFirst index: 0\nStarts with it: True"
+        hidden: true
+        explain: "count does not overlap: 'aa' fits twice in 'aaaa'."
+
+  - id: tidy-title-case
+    topic: string-methods
+    title: Tidy Title Case
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Clean up a messy title:
+
+      * remove extra spaces (the words must end up separated by exactly one space, with
+        no spaces at the start or end),
+      * make the first letter of each word uppercase and the rest lowercase.
+
+      Words are separated by spaces only and contain only letters.
+
+      **Input format:** one line containing at least one word.
+
+      **Output format:** the tidy title.
+    topics:
+      syntax: [".split() with no argument splits on any run of spaces", "\" \".join(words)", ".upper(), .lower()", "slicing word[1:]"]
+      concepts: ["split → transform each piece → join back"]
+    starter: |
+      title = input()
+      print(title)
+    solution: |
+      title = input()
+      words = title.split()
+      fixed = ""
+      for w in words:
+          fixed += w[0].upper() + w[1:].lower() + " "
+      print(fixed.strip())
+    hints:
+      - "text.split() (with no argument) breaks the text into words and throws away all the extra spaces."
+      - "For one word: word[0].upper() + word[1:].lower()."
+    tests:
+      - input: "  the   zen OF   python "
+        output: "The Zen Of Python"
+      - input: "hello"
+        output: "Hello"
+        hidden: true
+      - input: "A b C"
+        output: "A B C"
+        hidden: true
+      - input: "mACHINE LEARNING"
+        output: "Machine Learning"
+        hidden: true
+
+  - id: longest-word
+    topic: iterate-count
+    title: Longest Word
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Find the longest word in a sentence. If several words share the greatest
+      length, report the **first** of them.
+
+      Words are separated by single spaces and contain only letters.
+
+      **Input format:** one line with at least one word.
+
+      **Output format:** two lines: the longest word, then its length.
+    topics:
+      syntax: [".split()", "for word in words:", "len()"]
+      concepts: ["tracking the best value seen so far", "> versus >= decides how ties are broken"]
+    starter: |
+      sentence = input()
+      best = ""
+    solution: |
+      sentence = input()
+      best = ""
+      for word in sentence.split():
+          if len(word) > len(best):
+              best = word
+      print(best)
+      print(len(best))
+    hints:
+      - "Keep the best word so far and replace it only when you find a strictly longer one."
+      - "Using >= instead of > would keep the last tie instead of the first."
+    tests:
+      - input: "I love writing Python code"
+        output: "writing\n7"
+      - input: "cat dog emu"
+        output: "cat\n3"
+        hidden: true
+        explain: "All are length 3; the first one wins."
+      - input: "supercalifragilistic"
+        output: "supercalifragilistic\n20"
+        hidden: true
+      - input: "a bb ccc dd eee"
+        output: "ccc\n3"
+        hidden: true
+
+  - id: char-codes
+    topic: checks-ascii
+    title: Secret Character Codes
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Every character has a number code. For each character of a word, print the
+      character and its code from `ord()`. Then print the character whose code is one
+      more than the code of the word's last character, using `chr()`.
+
+      **Input format:** one word (1–50 characters, no spaces).
+
+      **Output format:** one line `<char> <code>` per character, then a final line
+      `Next after last: <char>`.
+    topics:
+      syntax: ["ord(ch)", "chr(code)"]
+      math: ["'A' is 65, 'a' is 97, '0' is 48"]
+    starter: |
+      word = input()
+      for ch in word:
+          print(ch)
+    solution: |
+      word = input()
+      for ch in word:
+          print(ch, ord(ch))
+      print("Next after last:", chr(ord(word[-1]) + 1))
+    hints:
+      - "ord(\"a\") is 97."
+      - "chr(ord(ch) + 1) is the character right after ch."
+    tests:
+      - input: "Hi"
+        output: "H 72\ni 105\nNext after last: j"
+      - input: "a"
+        output: "a 97\nNext after last: b"
+        hidden: true
+      - input: "Az09"
+        output: "A 65\nz 122\n0 48\n9 57\nNext after last: :"
+        hidden: true
+        explain: "The character after '9' is ':'."
+      - input: "code"
+        output: "c 99\no 111\nd 100\ne 101\nNext after last: f"
+        hidden: true
+
+  - id: classify-characters
+    topic: checks-ascii
+    title: Letters, Digits, Spaces, Others
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Count the different kinds of characters in a line of text: letters, digits,
+      spaces, and everything else. Also count how many letters are uppercase.
+
+      **Input format:** one line of text (1–1000 characters).
+
+      **Output format:** five lines:
+      ```
+      Letters: <n>
+      Uppercase: <n>
+      Digits: <n>
+      Spaces: <n>
+      Other: <n>
+      ```
+    topics:
+      syntax: [".isalpha()", ".isupper()", ".isdigit()", "ch == \" \""]
+      concepts: ["several counters in one loop", "an if/elif chain puts each character in exactly one group"]
+    starter: |
+      text = input()
+      letters = 0
+      upper = 0
+      digits = 0
+      spaces = 0
+      other = 0
+    solution: |
+      text = input()
+      letters = 0
+      upper = 0
+      digits = 0
+      spaces = 0
+      other = 0
+      for ch in text:
+          if ch.isalpha():
+              letters += 1
+              if ch.isupper():
+                  upper += 1
+          elif ch.isdigit():
+              digits += 1
+          elif ch == " ":
+              spaces += 1
+          else:
+              other += 1
+      print(f"Letters: {letters}")
+      print(f"Uppercase: {upper}")
+      print(f"Digits: {digits}")
+      print(f"Spaces: {spaces}")
+      print(f"Other: {other}")
+    hints:
+      - "Use if / elif / else so each character lands in exactly one of letters, digits, spaces or other."
+      - "Uppercase letters are also letters: check isupper() inside the isalpha() branch."
+    tests:
+      - input: "Hello World 2026!"
+        output: "Letters: 10\nUppercase: 2\nDigits: 4\nSpaces: 2\nOther: 1"
+      - input: "12345"
+        output: "Letters: 0\nUppercase: 0\nDigits: 5\nSpaces: 0\nOther: 0"
+        hidden: true
+      - input: "!@# $%"
+        output: "Letters: 0\nUppercase: 0\nDigits: 0\nSpaces: 1\nOther: 5"
+        hidden: true
+      - input: "PyLadder v2.0 - Learn PYTHON"
+        output: "Letters: 20\nUppercase: 9\nDigits: 2\nSpaces: 4\nOther: 2"
+        hidden: true
+
+  - id: password-rules-check
+    topic: checks-ascii
+    title: Password Rule Checker
+    difficulty: medium
+    mode: stdout
+    statement: |
+      A sign-up form accepts a password only if it follows **all** of these rules:
+
+      1. at least 8 characters long,
+      2. contains at least one lowercase letter,
+      3. contains at least one uppercase letter,
+      4. contains at least one digit,
+      5. contains no spaces.
+
+      If every rule passes, print `Strong`. Otherwise print one line for **each** broken
+      rule, in the order above, using exactly these messages:
+      `Too short`, `No lowercase letter`, `No uppercase letter`, `No digit`, `Contains a space`.
+
+      **Input format:** one line (the password, 1–100 characters, may contain spaces).
+
+      **Output format:** `Strong`, or the list of problems.
+    topics:
+      syntax: ["boolean flags: has_digit = False", ".islower() .isupper() .isdigit()", "several independent if statements"]
+      concepts: ["scan once, set flags, then report", "separate ifs (not elif) so every problem is reported"]
+    starter: |
+      pw = input()
+      has_lower = False
+      has_upper = False
+      has_digit = False
+      has_space = False
+      for ch in pw:
+          pass
+      print("Strong")
+    solution: |
+      pw = input()
+      has_lower = False
+      has_upper = False
+      has_digit = False
+      has_space = False
+      for ch in pw:
+          if ch.islower():
+              has_lower = True
+          elif ch.isupper():
+              has_upper = True
+          elif ch.isdigit():
+              has_digit = True
+          elif ch == " ":
+              has_space = True
+      problems = 0
+      if len(pw) < 8:
+          print("Too short")
+          problems += 1
+      if not has_lower:
+          print("No lowercase letter")
+          problems += 1
+      if not has_upper:
+          print("No uppercase letter")
+          problems += 1
+      if not has_digit:
+          print("No digit")
+          problems += 1
+      if has_space:
+          print("Contains a space")
+          problems += 1
+      if problems == 0:
+          print("Strong")
+    hints:
+      - "Start four flags at False and switch them to True while scanning the characters."
+      - "After the loop, check each rule with its own if (not elif) so several problems can be printed."
+      - "Count the problems; print Strong only when the count is 0."
+    tests:
+      - input: "Secur3Pass"
+        output: "Strong"
+      - input: "abc"
+        output: "Too short\nNo uppercase letter\nNo digit"
+      - input: "ALLUPPERCASE1"
+        output: "No lowercase letter"
+        hidden: true
+      - input: "Has Space 123"
+        output: "Contains a space"
+        hidden: true
+      - input: "!!!!!!!!"
+        output: "No lowercase letter\nNo uppercase letter\nNo digit"
+        hidden: true
+      - input: "aB3"
+        output: "Too short"
+        hidden: true
+
+  - id: caesar-cipher
+    topic: checks-ascii
+    title: Caesar Cipher
+    difficulty: medium
+    mode: stdout
+    statement: |
+      In a Caesar cipher every letter is shifted forward through the alphabet by `k`
+      places, wrapping around from `z` back to `a`.
+
+      * Lowercase letters stay lowercase and uppercase stay uppercase.
+      * Anything that is not an English letter (spaces, digits, punctuation) is left unchanged.
+      * `k` may be negative (shift backwards) or larger than 26.
+
+      **Input format:** line 1 is the message; line 2 is the integer `k` (-1000 ≤ k ≤ 1000).
+
+      **Output format:** the encrypted message.
+    topics:
+      syntax: ["ord(ch) gives a character's code", "chr(code) turns a code back into a character", "\"a\" <= ch <= \"z\""]
+      math: ["(position + k) % 26 wraps around the alphabet", "Python's % always returns a non-negative result for a positive divisor"]
+      concepts: ["convert letter → number → shift → letter"]
+    starter: |
+      message = input()
+      k = int(input())
+      result = ""
+    solution: |
+      message = input()
+      k = int(input())
+      result = ""
+      for ch in message:
+          if "a" <= ch <= "z":
+              result += chr((ord(ch) - ord("a") + k) % 26 + ord("a"))
+          elif "A" <= ch <= "Z":
+              result += chr((ord(ch) - ord("A") + k) % 26 + ord("A"))
+          else:
+              result += ch
+      print(result)
+    hints:
+      - "ord(ch) - ord('a') turns 'a'..'z' into 0..25."
+      - "Add k, take % 26, then add ord('a') back and use chr()."
+    tests:
+      - input: "Hello, World!\n3"
+        output: "Khoor, Zruog!"
+      - input: "xyz\n2"
+        output: "zab"
+        hidden: true
+      - input: "abc\n-1"
+        output: "zab"
+        hidden: true
+      - input: "Python 3\n26"
+        output: "Python 3"
+        hidden: true
+      - input: "Attack at Dawn\n-1000"
+        output: "Ohhoqy oh Rokb"
+        hidden: true
+
+  - id: run-length-encode
+    topic: build-strings
+    title: Compress Repeated Letters
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Shrink a string by replacing every run of the same character with the character
+      followed by the length of the run. Every run gets a count, even a run of 1.
+
+      **Input format:** one line with a non-empty string of letters (length 1–10^4).
+
+      **Output format:** the compressed string.
+    topics:
+      syntax: ["indexing s[i] inside a for/while loop", "str(n)"]
+      concepts: ["comparing each character with the previous one", "do not forget to output the final run after the loop"]
+    starter: |
+      s = input()
+      result = ""
+    solution: |
+      s = input()
+      result = ""
+      count = 1
+      for i in range(1, len(s)):
+          if s[i] == s[i - 1]:
+              count += 1
+          else:
+              result += s[i - 1] + str(count)
+              count = 1
+      result += s[-1] + str(count)
+      print(result)
+    hints:
+      - "Walk through the string keeping a counter for the current run."
+      - "When the character changes, write the previous character and its count, then reset the counter."
+      - "After the loop ends, the last run has not been written yet."
+    tests:
+      - input: "aaabccdddd"
+        output: "a3b1c2d4"
+      - input: "z"
+        output: "z1"
+        hidden: true
+      - input: "abc"
+        output: "a1b1c1"
+        hidden: true
+      - input: "aaaaaaaaaaaa"
+        output: "a12"
+        hidden: true
+      - input: "aAaa"
+        output: "a1A1a2"
+        hidden: true
+        explain: "Upper and lower case letters are different characters."

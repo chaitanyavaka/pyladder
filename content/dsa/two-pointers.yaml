@@ -1,0 +1,332 @@
+id: two-pointers
+title: Two Pointers
+summary: |
+  Two indexes walking through the same list, either from both ends towards
+  the middle or one fast and one slow. On sorted data this replaces a nested
+  loop with a single O(n) sweep and O(1) extra memory.
+topics:
+  syntax: ["while left < right:", "str.isalnum() and str.lower()", "in-place swaps: a[i], a[j] = a[j], a[i]", "list.sort()"]
+  math: ["why a sorted order lets you discard one side safely", "O(n^2) for 3sum: sort + two pointers per element"]
+  concepts: ["opposite-end pointers", "fast/slow (read/write) pointers for in-place edits", "skipping duplicates", "greedy move: always move the pointer that cannot improve the answer"]
+
+questions:
+  - id: valid-palindrome
+    title: Valid Palindrome
+    difficulty: easy
+    mode: function
+    function: is_palindrome
+    statement: |
+      A phrase is a palindrome if, after **ignoring everything that is not a
+      letter or digit** and **ignoring case**, it reads the same forwards and
+      backwards.
+
+      Return `True` if string `s` is such a palindrome. An empty string (or one
+      with no letters/digits) counts as a palindrome.
+
+      **Constraints:** `0 <= len(s) <= 2 * 10**5`
+
+      **Goal:** O(n) time and O(1) extra memory with one pointer at each end (no
+      building of a cleaned copy).
+    topics:
+      syntax: ["str.isalnum()", "str.lower()", "while left < right"]
+      concepts: ["opposite-end pointers that skip characters"]
+    starter: |
+      def is_palindrome(s):
+          pass
+    solution: |
+      def is_palindrome(s):
+          left, right = 0, len(s) - 1
+          while left < right:
+              if not s[left].isalnum():
+                  left += 1
+              elif not s[right].isalnum():
+                  right -= 1
+              elif s[left].lower() != s[right].lower():
+                  return False
+              else:
+                  left += 1
+                  right -= 1
+          return True
+    hints:
+      - "Start `left` at 0 and `right` at the last index."
+      - "If either pointer sits on a non-alphanumeric character, move just that pointer. Otherwise compare lowercase versions and move both."
+    tests:
+      - args: ["A man, a plan, a canal: Panama"]
+        expected: true
+      - args: ["race a car"]
+        expected: false
+      - args: [" "]
+        expected: true
+        hidden: true
+      - args: [""]
+        expected: true
+        hidden: true
+      - args: ["0P"]
+        expected: false
+        hidden: true
+      - args: ["No 'x' in Nixon"]
+        expected: true
+        hidden: true
+    practice:
+      - name: "LeetCode 125 · Valid Palindrome"
+        url: "https://leetcode.com/problems/valid-palindrome/"
+
+  - id: two-sum-sorted
+    title: Two Sum on a Sorted List
+    difficulty: easy
+    mode: function
+    function: two_sum_sorted
+    statement: |
+      `nums` is sorted in **non-decreasing** order. Find two different positions
+      `i < j` with `nums[i] + nums[j] == target` and return `[i, j]` (0-based).
+      Exactly one answer exists.
+
+      **Constraints:** `2 <= len(nums) <= 3 * 10**4`, values may be negative.
+
+      **Goal:** O(n) time and O(1) extra memory (no dictionary this time).
+    topics:
+      concepts: ["if the sum is too small, only moving left can increase it", "if it is too big, only moving right can decrease it"]
+    starter: |
+      def two_sum_sorted(nums, target):
+          pass
+    solution: |
+      def two_sum_sorted(nums, target):
+          left, right = 0, len(nums) - 1
+          while left < right:
+              total = nums[left] + nums[right]
+              if total == target:
+                  return [left, right]
+              if total < target:
+                  left += 1
+              else:
+                  right -= 1
+          return []
+    hints:
+      - "Put one pointer at the smallest value and one at the largest."
+      - "Sum too small? Move `left` right. Too big? Move `right` left."
+    tests:
+      - args: [[2, 7, 11, 15], 9]
+        expected: [0, 1]
+      - args: [[1, 3, 4, 5, 7, 11], 9]
+        expected: [2, 3]
+      - args: [[-1, 0], -1]
+        expected: [0, 1]
+        hidden: true
+      - args: [[1, 2, 3, 4, 4, 9, 56, 90], 8]
+        expected: [3, 4]
+        hidden: true
+      - args: [[-10, -3, 0, 5, 9], 6]
+        expected: [1, 4]
+        hidden: true
+    practice:
+      - name: "LeetCode 167 · Two Sum II - Input Array Is Sorted"
+        url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
+
+  - id: remove-duplicates-sorted
+    title: Remove Duplicates In Place
+    difficulty: easy
+    mode: assert
+    statement: |
+      `nums` is sorted in non-decreasing order. Rearrange it **in place** so that
+      each distinct value appears once, in the original order, at the front of
+      the list. Return `k`, the number of distinct values.
+
+      The first `k` items of `nums` must hold the distinct values; what is left
+      after position `k` does not matter. Do not create a new list.
+
+      **Constraints:** `0 <= len(nums) <= 3 * 10**4`
+
+      **Goal:** O(n) time, O(1) extra memory, with a slow *write* pointer and a
+      fast *read* pointer.
+    topics:
+      syntax: ["modifying a list passed into a function (lists are mutable)"]
+      concepts: ["read/write pointers", "in-place algorithms"]
+    starter: |
+      def remove_duplicates(nums):
+          # modify nums in place and return k
+          pass
+    solution: |
+      def remove_duplicates(nums):
+          write = 0
+          for read in range(len(nums)):
+              if read == 0 or nums[read] != nums[read - 1]:
+                  nums[write] = nums[read]
+                  write += 1
+          return write
+    hints:
+      - "`write` points at the next free slot for a new distinct value."
+      - "Copy `nums[read]` to `nums[write]` only when it differs from the previous value."
+    tests:
+      - label: "[1, 1, 2] -> k = 2, front is [1, 2]"
+        code: |
+          nums = [1, 1, 2]
+          k = remove_duplicates(nums)
+          assert k == 2, f"expected k = 2, got {k}"
+          assert nums[:k] == [1, 2], f"front of list is {nums[:k]}"
+      - label: "[0,0,1,1,1,2,2,3,3,4] -> k = 5, front is [0,1,2,3,4]"
+        code: |
+          nums = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4]
+          k = remove_duplicates(nums)
+          assert k == 5, f"expected k = 5, got {k}"
+          assert nums[:k] == [0, 1, 2, 3, 4], f"front of list is {nums[:k]}"
+      - label: "empty list -> k = 0"
+        hidden: true
+        code: |
+          nums = []
+          assert remove_duplicates(nums) == 0
+      - label: "all the same [7,7,7,7] -> k = 1"
+        hidden: true
+        code: |
+          nums = [7, 7, 7, 7]
+          k = remove_duplicates(nums)
+          assert k == 1 and nums[:1] == [7]
+      - label: "already distinct [-2,-1,3] stays the same"
+        hidden: true
+        code: |
+          nums = [-2, -1, 3]
+          k = remove_duplicates(nums)
+          assert k == 3 and nums == [-2, -1, 3]
+      - label: "the same list object is modified (no new list)"
+        hidden: true
+        code: |
+          nums = [1, 1, 1, 2, 3, 3]
+          same = nums
+          k = remove_duplicates(nums)
+          assert k == 3 and same[:3] == [1, 2, 3]
+    practice:
+      - name: "LeetCode 26 · Remove Duplicates from Sorted Array"
+        url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
+
+  - id: container-most-water
+    title: Container With Most Water
+    difficulty: medium
+    mode: function
+    function: max_area
+    statement: |
+      `heights[i]` is the height of a vertical wall standing at x-position `i`.
+      Choose two walls; together with the x-axis they hold water. The amount is
+      `(distance between the walls) * (height of the shorter wall)`.
+
+      Return the **largest amount** of water any pair of walls can hold.
+
+      **Constraints:** `2 <= len(heights) <= 10**5`, `0 <= heights[i] <= 10**4`
+
+      **Goal:** O(n). Start with the widest pair and move inwards.
+    topics:
+      syntax: ["min() and max()"]
+      math: ["area = width * min(h1, h2)"]
+      concepts: ["greedy pointer move: always move the shorter wall, because keeping it can never give a bigger area"]
+    starter: |
+      def max_area(heights):
+          pass
+    solution: |
+      def max_area(heights):
+          left, right = 0, len(heights) - 1
+          best = 0
+          while left < right:
+              width = right - left
+              best = max(best, width * min(heights[left], heights[right]))
+              if heights[left] < heights[right]:
+                  left += 1
+              else:
+                  right -= 1
+          return best
+    hints:
+      - "Begin with `left = 0`, `right = len - 1`: the widest possible container."
+      - "Moving the taller wall inwards can only make things worse (width shrinks, height is still capped by the shorter wall). So move the shorter one."
+    tests:
+      - args: [[1, 8, 6, 2, 5, 4, 8, 3, 7]]
+        expected: 49
+        explain: "walls at index 1 (height 8) and 8 (height 7): width 7 * height 7"
+      - args: [[1, 1]]
+        expected: 1
+      - args: [[4, 3, 2, 1, 4]]
+        expected: 16
+        hidden: true
+      - args: [[1, 2, 1]]
+        expected: 2
+        hidden: true
+      - args: [[0, 0, 0]]
+        expected: 0
+        hidden: true
+      - args: [[2, 3, 10, 5, 7, 8, 9]]
+        expected: 36
+        hidden: true
+    practice:
+      - name: "LeetCode 11 · Container With Most Water"
+        url: "https://leetcode.com/problems/container-with-most-water/"
+
+  - id: three-sum
+    title: Three Sum to Zero
+    difficulty: medium
+    mode: function
+    function: three_sum
+    compare: unordered_nested
+    statement: |
+      Return every **distinct triplet** of values `[a, b, c]` from `nums` (taken
+      from three different positions) with `a + b + c == 0`.
+
+      No triplet may appear twice in your answer (`[-1, 0, 1]` and `[0, -1, 1]`
+      are the same triplet). The order of triplets, and of values inside a
+      triplet, does not matter.
+
+      **Constraints:** `0 <= len(nums) <= 3000`, values may be negative.
+
+      **Goal:** O(n^2): sort first, then for each element run the two-pointer
+      search from *Two Sum on a Sorted List* on the rest.
+    topics:
+      syntax: ["nums.sort()", "continue to skip duplicates"]
+      concepts: ["fix one element, two-pointer the rest", "skipping equal neighbours to avoid duplicate answers"]
+    starter: |
+      def three_sum(nums):
+          pass
+    solution: |
+      def three_sum(nums):
+          nums = sorted(nums)
+          n = len(nums)
+          result = []
+          for i in range(n - 2):
+              if i > 0 and nums[i] == nums[i - 1]:
+                  continue
+              if nums[i] > 0:
+                  break
+              left, right = i + 1, n - 1
+              while left < right:
+                  total = nums[i] + nums[left] + nums[right]
+                  if total < 0:
+                      left += 1
+                  elif total > 0:
+                      right -= 1
+                  else:
+                      result.append([nums[i], nums[left], nums[right]])
+                      left += 1
+                      right -= 1
+                      while left < right and nums[left] == nums[left - 1]:
+                          left += 1
+          return result
+    hints:
+      - "Sort the list. For each index `i`, look for two numbers after it that sum to `-nums[i]`."
+      - "Skip `i` when `nums[i] == nums[i - 1]`, and after finding a triplet, move `left` past equal values. That removes duplicates."
+    tests:
+      - args: [[-1, 0, 1, 2, -1, -4]]
+        expected: [[-1, -1, 2], [-1, 0, 1]]
+      - args: [[0, 1, 1]]
+        expected: []
+      - args: [[0, 0, 0]]
+        expected: [[0, 0, 0]]
+        hidden: true
+      - args: [[0, 0, 0, 0]]
+        expected: [[0, 0, 0]]
+        hidden: true
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[-2, 0, 1, 1, 2]]
+        expected: [[-2, 0, 2], [-2, 1, 1]]
+        hidden: true
+      - args: [[3, -2, 1, 0, -1, 2, -3]]
+        expected: [[-3, 0, 3], [-3, 1, 2], [-2, -1, 3], [-2, 0, 2], [-1, 0, 1]]
+        hidden: true
+    practice:
+      - name: "LeetCode 15 · 3Sum"
+        url: "https://leetcode.com/problems/3sum/"

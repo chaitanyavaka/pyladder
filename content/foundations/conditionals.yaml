@@ -1,0 +1,759 @@
+id: conditionals
+title: Conditionals
+summary: |
+  Teach your program to make decisions. Compare values, combine conditions
+  with and / or / not, and choose a path with if, elif and else.
+topics:
+  syntax: ["if / elif / else", "indentation defines a block", "comparison operators == != < <= > >=", "logical operators and, or, not", "chained comparisons (0 < x < 10)"]
+  math: ["modulo % to test divisibility", "triangle inequality", "signs of coordinates"]
+  concepts: ["booleans True and False", "only the first matching branch runs", "order of checks matters"]
+
+lessons:
+  - id: if-else
+    title: "if and else"
+    learn: |
+      `if condition:` runs the indented block below it **only** when the condition is
+      `True`. Add `else:` for what to do otherwise: exactly one of the two blocks runs.
+      The block is everything indented under the line ending in `:` (use 4 spaces).
+      An `if` without an `else` is fine too: when the condition is false, nothing happens
+      and the program just continues. Pitfall: `if x = 5:` is a syntax error; comparing
+      needs `==`.
+    example: |
+      temperature = 31
+      if temperature > 30:
+          print("Hot day!")
+          print("Drink water.")
+      else:
+          print("Nice weather.")
+      print("This line always runs.")
+    syntax: ["if condition:", "else:", "4-space indentation", "== vs ="]
+    math: ["even numbers: n % 2 == 0"]
+    concepts: ["exactly one branch of if/else runs", "the indented block belongs to the if"]
+  - id: elif-chains
+    title: "Choosing between many: elif"
+    learn: |
+      When there are more than two outcomes, chain them with `elif` ("else if"). Python
+      tests the conditions **top to bottom** and runs only the **first** branch whose
+      condition is true; the final `else` catches everything left. Because later branches
+      are only reached when earlier ones failed, you can often write `elif score >= 80`
+      instead of `elif 80 <= score < 90`. Pitfall: using several separate `if`s instead
+      of `elif` can run more than one branch.
+    example: |
+      score = 84
+      if score >= 90:
+          print("A")
+      elif score >= 80:
+          print("B")
+      elif score >= 70:
+          print("C")
+      else:
+          print("Keep going")
+    syntax: ["if / elif / elif / else", "chained comparisons 13 <= age <= 19"]
+    concepts: ["only the first true branch runs", "order the checks from most specific / highest to lowest", "handle invalid input first"]
+  - id: logical-ops
+    title: "Combining conditions: and, or, not"
+    learn: |
+      `a and b` is true only when **both** sides are true; `a or b` is true when **at
+      least one** is; `not a` flips true and false. Use parentheses to make the grouping
+      obvious: `(x > 0 and y > 0) or z == 0`. Without parentheses, `not` binds first, then
+      `and`, then `or`. Pitfall: `if ch == "a" or "e":` is always true, because `"e"` on
+      its own counts as true; write `ch == "a" or ch == "e"`.
+    example: |
+      age = 20
+      has_ticket = True
+      if age >= 18 and has_ticket:
+          print("Welcome in")
+      day = "Sunday"
+      if day == "Saturday" or day == "Sunday":
+          print("Weekend!")
+      if not has_ticket:
+          print("Buy a ticket first")
+    syntax: ["and", "or", "not", "parentheses in conditions"]
+    math: ["truth tables for and / or / not", "the 4 / 100 / 400 leap-year rule"]
+    concepts: ["each side of and/or must be a full comparison", "precedence: not, then and, then or"]
+  - id: nested-ternary
+    title: "Nested conditions and one-line if"
+    learn: |
+      An `if` can sit inside another `if`: the inner check only happens when the outer one
+      passed. That is handy when a second question only makes sense after the first, but
+      deep nesting gets hard to read, so prefer `elif` or `and` when you can. For a quick
+      choice between two **values**, Python has a one-line *conditional expression*:
+      `label = "even" if n % 2 == 0 else "odd"`. Pitfall: deal with special cases (zero,
+      equal values, invalid input) before the general ones.
+    example: |
+      n = 3
+      word = "item" if n == 1 else "items"
+      print(n, word)
+      x, y = 2, -5
+      if x > 0:
+          if y > 0:
+              print("top right")
+          else:
+              print("bottom right")
+    syntax: ["value_if_true if condition else value_if_false", "if inside if"]
+    math: ["coordinate quadrants", "triangle inequality"]
+    concepts: ["special cases first", "flatten nesting with elif / and when possible"]
+
+questions:
+  - id: absolute-value-if
+    topic: if-else
+    title: Absolute Value
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      The **absolute value** of a number is its distance from zero: 5 stays 5, and -5
+      becomes 5. Compute it with an `if` statement (**do not use the built-in `abs()`**).
+
+      **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
+
+      **Output format:** the absolute value of `n`.
+    topics:
+      syntax: ["if without else", "n = -n"]
+      math: ["absolute value |n|"]
+    starter: |
+      n = int(input())
+      print(n)
+    solution: |
+      n = int(input())
+      if n < 0:
+          n = -n
+      print(n)
+    hints:
+      - "Only negative numbers need changing."
+      - "if n < 0: n = -n   (put the assignment on its own indented line)"
+    tests:
+      - input: "-5"
+        output: "5"
+      - input: "8"
+        output: "8"
+      - input: "0"
+        output: "0"
+        hidden: true
+      - input: "-1000000000"
+        output: "1000000000"
+        hidden: true
+
+  - id: pass-or-fail
+    topic: if-else
+    title: Pass or Fail
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      An exam is passed with a score of **40 or more**. Read a score and say whether the
+      student passed, then print a second line that is always shown.
+
+      **Input format:** one integer score (0 ≤ score ≤ 100).
+
+      **Output format:** two lines: `Pass` or `Fail`, then `Score: <score>`.
+    topics:
+      syntax: ["if / else", ">="]
+      concepts: ["code after the if/else (not indented) always runs", "the boundary value 40 must pass"]
+    starter: |
+      score = int(input())
+    solution: |
+      score = int(input())
+      if score >= 40:
+          print("Pass")
+      else:
+          print("Fail")
+      print(f"Score: {score}")
+    hints:
+      - "\"40 or more\" is score >= 40, not score > 40."
+      - "The Score line is outside (not indented under) the if/else."
+    tests:
+      - input: "72"
+        output: "Pass\nScore: 72"
+      - input: "39"
+        output: "Fail\nScore: 39"
+      - input: "40"
+        output: "Pass\nScore: 40"
+        hidden: true
+        explain: "Exactly 40 is a pass."
+      - input: "0"
+        output: "Fail\nScore: 0"
+        hidden: true
+      - input: "100"
+        output: "Pass\nScore: 100"
+        hidden: true
+
+  - id: even-or-odd
+    topic: if-else
+    title: Even or Odd
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Decide whether a whole number is even or odd.
+
+      **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
+
+      **Output format:** `Even` or `Odd`.
+    topics:
+      syntax: ["if / else", "== comparison"]
+      math: ["a number is even when n % 2 == 0"]
+    starter: |
+      n = int(input())
+    solution: |
+      n = int(input())
+      if n % 2 == 0:
+          print("Even")
+      else:
+          print("Odd")
+    hints:
+      - "The remainder when dividing by 2 tells you everything."
+      - "if n % 2 == 0: ... else: ..."
+    tests:
+      - input: "4"
+        output: "Even"
+      - input: "7"
+        output: "Odd"
+      - input: "0"
+        output: "Even"
+        hidden: true
+        explain: "0 divides evenly by 2."
+      - input: "-3"
+        output: "Odd"
+        hidden: true
+      - input: "1000000000"
+        output: "Even"
+        hidden: true
+
+  - id: largest-of-three
+    topic: logical-ops
+    title: Largest of Three
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read three integers and print the largest one. **Do not use the built-in `max()`**
+      for this one: practice writing the comparisons yourself.
+
+      **Input format:** three lines, one integer each.
+
+      **Output format:** the largest value.
+    topics:
+      syntax: ["if / elif / else", "and", ">= comparison"]
+      concepts: ["handle ties: equal values must still work"]
+    starter: |
+      a = int(input())
+      b = int(input())
+      c = int(input())
+    solution: |
+      a = int(input())
+      b = int(input())
+      c = int(input())
+      if a >= b and a >= c:
+          print(a)
+      elif b >= c:
+          print(b)
+      else:
+          print(c)
+    hints:
+      - "a is the largest if it is at least as big as both b and c."
+      - "If a is not the largest, you only need to compare b with c."
+    tests:
+      - input: "3\n9\n5"
+        output: "9"
+      - input: "-1\n-7\n-3"
+        output: "-1"
+        hidden: true
+      - input: "4\n4\n4"
+        output: "4"
+        hidden: true
+      - input: "2\n8\n8"
+        output: "8"
+        hidden: true
+      - input: "10\n1\n20"
+        output: "20"
+        hidden: true
+
+  - id: sign-of-number
+    topic: elif-chains
+    title: Positive, Negative or Zero
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Say whether a number is positive, negative, or exactly zero.
+
+      **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
+
+      **Output format:** `Positive`, `Negative` or `Zero`.
+    topics:
+      syntax: ["if / elif / else"]
+      concepts: ["three outcomes need an elif", "zero is neither positive nor negative"]
+    starter: |
+      n = int(input())
+      if n > 0:
+          print("Positive")
+      else:
+          print("Negative")
+    solution: |
+      n = int(input())
+      if n > 0:
+          print("Positive")
+      elif n < 0:
+          print("Negative")
+      else:
+          print("Zero")
+    hints:
+      - "There are three possible answers, so you need three branches."
+      - "if ... elif ... else: the else catches the one case left over."
+    tests:
+      - input: "15"
+        output: "Positive"
+      - input: "-3"
+        output: "Negative"
+      - input: "0"
+        output: "Zero"
+        hidden: true
+      - input: "-1000000000"
+        output: "Negative"
+        hidden: true
+      - input: "1"
+        output: "Positive"
+        hidden: true
+
+  - id: grade-band
+    topic: elif-chains
+    title: Grade Bands
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Turn an exam score into a letter grade:
+
+      | score | grade |
+      |---|---|
+      | 90–100 | A |
+      | 80–89 | B |
+      | 70–79 | C |
+      | 60–69 | D |
+      | 0–59 | F |
+
+      If the score is outside 0–100, print `Invalid`.
+
+      **Input format:** one integer score.
+
+      **Output format:** one of `A`, `B`, `C`, `D`, `F`, `Invalid`.
+    topics:
+      syntax: ["if / elif / ... / else chains", "or", "chained comparisons"]
+      concepts: ["check the invalid case first", "elif branches are tested top to bottom"]
+    starter: |
+      score = int(input())
+    solution: |
+      score = int(input())
+      if score < 0 or score > 100:
+          print("Invalid")
+      elif score >= 90:
+          print("A")
+      elif score >= 80:
+          print("B")
+      elif score >= 70:
+          print("C")
+      elif score >= 60:
+          print("D")
+      else:
+          print("F")
+    hints:
+      - "Handle the Invalid case before anything else."
+      - "Because elif stops at the first match, checking score >= 90, then >= 80, ... is enough."
+    tests:
+      - input: "85"
+        output: "B"
+      - input: "100"
+        output: "A"
+        hidden: true
+      - input: "90"
+        output: "A"
+        hidden: true
+      - input: "59"
+        output: "F"
+        hidden: true
+      - input: "0"
+        output: "F"
+        hidden: true
+      - input: "101"
+        output: "Invalid"
+        hidden: true
+
+  - id: ticket-price
+    topic: elif-chains
+    title: Cinema Ticket Price
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A cinema prices tickets by age:
+
+      | age | ticket |
+      |---|---|
+      | 0–2 | `Free` |
+      | 3–12 | `Child: $5` |
+      | 13–64 | `Adult: $12` |
+      | 65 and over | `Senior: $7` |
+
+      A negative age prints `Invalid age`.
+
+      **Input format:** one integer age (-100 ≤ age ≤ 150).
+
+      **Output format:** one line from the table (or `Invalid age`).
+    topics:
+      syntax: ["if / elif / elif / elif / else"]
+      concepts: ["check the invalid case first", "boundaries: is 12 a child? is 13?"]
+    starter: |
+      age = int(input())
+      if age < 13:
+          print("Child: $5")
+    solution: |
+      age = int(input())
+      if age < 0:
+          print("Invalid age")
+      elif age <= 2:
+          print("Free")
+      elif age <= 12:
+          print("Child: $5")
+      elif age <= 64:
+          print("Adult: $12")
+      else:
+          print("Senior: $7")
+    hints:
+      - "Start with the invalid case, then go up through the age bands in order."
+      - "Once age < 0 has failed, elif age <= 2 only catches ages 0, 1 and 2."
+    tests:
+      - input: "8"
+        output: "Child: $5"
+      - input: "30"
+        output: "Adult: $12"
+      - input: "2"
+        output: "Free"
+        hidden: true
+      - input: "12"
+        output: "Child: $5"
+        hidden: true
+      - input: "13"
+        output: "Adult: $12"
+        hidden: true
+      - input: "65"
+        output: "Senior: $7"
+        hidden: true
+      - input: "-1"
+        output: "Invalid age"
+        hidden: true
+
+  - id: vowel-or-consonant
+    topic: logical-ops
+    title: Vowel or Consonant?
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a single lowercase letter and say whether it is a vowel (`a`, `e`, `i`, `o`,
+      `u`) or a consonant. Use `or` to combine the checks.
+
+      **Input format:** one lowercase English letter.
+
+      **Output format:** `Vowel` or `Consonant`.
+    topics:
+      syntax: ["or", "== on strings"]
+      concepts: ["each side of or needs its own comparison: ch == \"a\" or ch == \"e\""]
+    starter: |
+      ch = input()
+      if ch == "a" or "e" or "i" or "o" or "u":
+          print("Vowel")
+      else:
+          print("Consonant")
+    solution: |
+      ch = input()
+      if ch == "a" or ch == "e" or ch == "i" or ch == "o" or ch == "u":
+          print("Vowel")
+      else:
+          print("Consonant")
+    hints:
+      - "The starter always prints Vowel. Why? \"e\" on its own is a non-empty string, which counts as True."
+      - "Write the full comparison every time: ch == \"a\" or ch == \"e\" or ..."
+    tests:
+      - input: "e"
+        output: "Vowel"
+      - input: "z"
+        output: "Consonant"
+      - input: "a"
+        output: "Vowel"
+        hidden: true
+      - input: "u"
+        output: "Vowel"
+        hidden: true
+      - input: "y"
+        output: "Consonant"
+        hidden: true
+
+  - id: picnic-decision
+    topic: logical-ops
+    title: Picnic Planner
+    difficulty: easy
+    mode: stdout
+    statement: |
+      We go on a picnic only when **all** of these are true:
+
+      * it is the weekend,
+      * it is **not** raining,
+      * the temperature is between 15 and 30 degrees (both included).
+
+      **Input format:** three lines: the temperature (integer), `yes`/`no` for "is it
+      raining?", and `yes`/`no` for "is it the weekend?".
+
+      **Output format:** `Picnic!` or `Stay home`.
+    topics:
+      syntax: ["and", "not", "chained comparison 15 <= t <= 30", "storing a condition in a variable"]
+      concepts: ["turn \"yes\"/\"no\" text into a boolean with ==", "and needs every part to be true"]
+    starter: |
+      temp = int(input())
+      raining = input() == "yes"
+      weekend = input() == "yes"
+      if weekend:
+          print("Picnic!")
+      else:
+          print("Stay home")
+    solution: |
+      temp = int(input())
+      raining = input() == "yes"
+      weekend = input() == "yes"
+      if weekend and not raining and 15 <= temp <= 30:
+          print("Picnic!")
+      else:
+          print("Stay home")
+    hints:
+      - "raining and weekend are already booleans (True/False)."
+      - "Combine all three requirements with and; use not raining for the rain rule."
+    tests:
+      - input: "22\nno\nyes"
+        output: "Picnic!"
+      - input: "22\nyes\nyes"
+        output: "Stay home"
+      - input: "25\nno\nno"
+        output: "Stay home"
+        hidden: true
+      - input: "15\nno\nyes"
+        output: "Picnic!"
+        hidden: true
+      - input: "30\nno\nyes"
+        output: "Picnic!"
+        hidden: true
+      - input: "31\nno\nyes"
+        output: "Stay home"
+        hidden: true
+      - input: "14\nno\nyes"
+        output: "Stay home"
+        hidden: true
+
+  - id: leap-year
+    topic: logical-ops
+    title: Leap Year
+    difficulty: easy
+    mode: stdout
+    statement: |
+      In the Gregorian calendar a year is a **leap year** if:
+
+      * it is divisible by 4, **except** years divisible by 100,
+      * **but** years divisible by 400 are leap years again.
+
+      **Input format:** one integer year (1 ≤ year ≤ 10^6).
+
+      **Output format:** `Leap` or `Common`.
+    topics:
+      syntax: ["and / or / not", "parentheses in conditions"]
+      math: ["divisibility with %", "the 4 / 100 / 400 leap-year rule"]
+    starter: |
+      year = int(input())
+    solution: |
+      year = int(input())
+      if (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:
+          print("Leap")
+      else:
+          print("Common")
+    hints:
+      - "Write the rule as one condition: divisible by 400, OR (divisible by 4 AND not divisible by 100)."
+      - "1900 is not a leap year but 2000 is. Test both."
+    tests:
+      - input: "2024"
+        output: "Leap"
+      - input: "1900"
+        output: "Common"
+        explain: "Divisible by 100 but not by 400."
+      - input: "2000"
+        output: "Leap"
+        hidden: true
+      - input: "2023"
+        output: "Common"
+        hidden: true
+      - input: "2400"
+        output: "Leap"
+        hidden: true
+      - input: "4"
+        output: "Leap"
+        hidden: true
+
+  - id: plural-label
+    topic: nested-ternary
+    title: One Apple, Two Apples
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      A shop shows how many apples are left. Use **conditional expressions**
+      (`x if condition else y`) to get the words right.
+
+      **Input format:** one integer `n` (0 ≤ n ≤ 10^6), the number of apples.
+
+      **Output format:** two lines:
+      ```
+      <n> apple        (when n is 1)
+      <n> apples       (otherwise, including 0)
+      Status: in stock (when n > 0)
+      Status: sold out (when n is 0)
+      ```
+      That is: the first line is the count with the right word, the second line is the
+      status.
+    topics:
+      syntax: ["a if condition else b"]
+      concepts: ["choosing between two values in one line", "0 takes the plural: \"0 apples\""]
+    starter: |
+      n = int(input())
+      word = "apples"
+      print(n, word)
+    solution: |
+      n = int(input())
+      word = "apple" if n == 1 else "apples"
+      status = "in stock" if n > 0 else "sold out"
+      print(n, word)
+      print(f"Status: {status}")
+    hints:
+      - "word = \"apple\" if n == 1 else \"apples\""
+      - "Build the status the same way, with the condition n > 0."
+    tests:
+      - input: "1"
+        output: "1 apple\nStatus: in stock"
+      - input: "5"
+        output: "5 apples\nStatus: in stock"
+      - input: "0"
+        output: "0 apples\nStatus: sold out"
+        hidden: true
+      - input: "1000000"
+        output: "1000000 apples\nStatus: in stock"
+        hidden: true
+
+  - id: point-quadrant
+    topic: nested-ternary
+    title: Which Quadrant?
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Given a point (x, y) on a plane, say where it lies:
+
+      * `Origin` if both are 0,
+      * `X-axis` if only y is 0, `Y-axis` if only x is 0,
+      * otherwise `Q1`, `Q2`, `Q3` or `Q4` (Q1: x>0, y>0; Q2: x<0, y>0; Q3: x<0, y<0; Q4: x>0, y<0).
+
+      **Input format:** two lines with integers `x` and `y`.
+
+      **Output format:** one of the labels above.
+    topics:
+      syntax: ["nested if or combined conditions with and"]
+      math: ["coordinate plane quadrants", "sign of a number"]
+      concepts: ["handle the special cases (zeros) before the general ones"]
+    starter: |
+      x = int(input())
+      y = int(input())
+    solution: |
+      x = int(input())
+      y = int(input())
+      if x == 0 and y == 0:
+          print("Origin")
+      elif y == 0:
+          print("X-axis")
+      elif x == 0:
+          print("Y-axis")
+      elif x > 0 and y > 0:
+          print("Q1")
+      elif x < 0 and y > 0:
+          print("Q2")
+      elif x < 0:
+          print("Q3")
+      else:
+          print("Q4")
+    hints:
+      - "Check the origin first, then the axes. After that neither coordinate is 0."
+      - "Once you know x and y are non-zero, the signs alone decide the quadrant."
+    tests:
+      - input: "3\n-2"
+        output: "Q4"
+      - input: "0\n0"
+        output: "Origin"
+        hidden: true
+      - input: "5\n0"
+        output: "X-axis"
+        hidden: true
+      - input: "0\n-9"
+        output: "Y-axis"
+        hidden: true
+      - input: "-1\n1"
+        output: "Q2"
+        hidden: true
+      - input: "-4\n-4"
+        output: "Q3"
+        hidden: true
+
+  - id: triangle-type
+    topic: nested-ternary
+    title: Triangle Classifier
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Three side lengths are given. Decide what kind of triangle they make.
+
+      Three positive lengths form a triangle only if **each side is smaller than the
+      sum of the other two** (the triangle inequality). If they do not, print `Not a triangle`.
+
+      Otherwise print:
+      * `Equilateral` if all three sides are equal,
+      * `Isosceles` if exactly two are equal,
+      * `Scalene` if all are different.
+
+      **Input format:** three lines, each an integer side length (-10^6 ≤ side ≤ 10^6).
+      A side that is 0 or negative also means `Not a triangle`.
+
+      **Output format:** one of the four labels.
+    topics:
+      syntax: ["and / or", "== and != comparisons"]
+      math: ["triangle inequality: a + b > c, a + c > b, b + c > a", "lengths must be positive"]
+      concepts: ["validate the input before classifying it"]
+    starter: |
+      a = int(input())
+      b = int(input())
+      c = int(input())
+    solution: |
+      a = int(input())
+      b = int(input())
+      c = int(input())
+      if a <= 0 or b <= 0 or c <= 0 or a + b <= c or a + c <= b or b + c <= a:
+          print("Not a triangle")
+      elif a == b == c:
+          print("Equilateral")
+      elif a == b or b == c or a == c:
+          print("Isosceles")
+      else:
+          print("Scalene")
+    hints:
+      - "First decide if it is a triangle at all; all three inequality checks must hold."
+      - "a == b == c is a chained comparison that checks all three at once."
+    tests:
+      - input: "3\n4\n5"
+        output: "Scalene"
+      - input: "1\n2\n3"
+        output: "Not a triangle"
+        explain: "1 + 2 equals 3, so the sides would lie flat."
+      - input: "7\n7\n7"
+        output: "Equilateral"
+        hidden: true
+      - input: "5\n5\n8"
+        output: "Isosceles"
+        hidden: true
+      - input: "0\n4\n4"
+        output: "Not a triangle"
+        hidden: true
+      - input: "10\n3\n3"
+        output: "Not a triangle"
+        hidden: true

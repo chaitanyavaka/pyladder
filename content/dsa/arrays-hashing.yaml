@@ -1,0 +1,392 @@
+id: arrays-hashing
+title: Arrays & Hashing
+summary: |
+  The most common interview pattern of all: trade a little memory for a lot of
+  speed by remembering what you have seen in a set or a dictionary. Turns many
+  O(n^2) double loops into a single O(n) pass.
+topics:
+  syntax: ["set() and the in operator", "dict.get(key, default)", "collections.Counter", "collections.defaultdict(list)", "enumerate(nums)", "tuple(sorted(word)) as a dict key"]
+  math: ["average O(1) hash lookups vs O(n) list searches", "O(n log n) sorting vs O(n) hashing"]
+  concepts: ["hash set for 'have I seen this?'", "hash map for 'where / how many times did I see this?'", "complement lookups (target - x)", "bucket sort by frequency", "prefix and suffix products"]
+
+questions:
+  - id: contains-duplicate
+    title: Contains Duplicate
+    difficulty: easy
+    mode: function
+    function: contains_duplicate
+    statement: |
+      Return `True` if any value appears **at least twice** in `nums`, and
+      `False` if every value is distinct.
+
+      **Constraints:** `0 <= len(nums) <= 10**5`, values fit in a normal int.
+
+      **Goal:** O(n) time using a set (a double loop is O(n^2)).
+    topics:
+      syntax: ["set()", "x in seen", "seen.add(x)"]
+      concepts: ["hash set membership"]
+    starter: |
+      def contains_duplicate(nums):
+          pass
+    solution: |
+      def contains_duplicate(nums):
+          seen = set()
+          for x in nums:
+              if x in seen:
+                  return True
+              seen.add(x)
+          return False
+    hints:
+      - "Keep a set of the numbers you have already passed."
+      - "Shortcut version: compare `len(set(nums))` with `len(nums)`."
+    tests:
+      - args: [[1, 2, 3, 1]]
+        expected: true
+      - args: [[1, 2, 3, 4]]
+        expected: false
+      - args: [[]]
+        expected: false
+        hidden: true
+      - args: [[5]]
+        expected: false
+        hidden: true
+      - args: [[-1, -1]]
+        expected: true
+        hidden: true
+      - args: [[3, 1, 4, 1, 5, 9, 2, 6]]
+        expected: true
+        hidden: true
+    practice:
+      - name: "LeetCode 217 · Contains Duplicate"
+        url: "https://leetcode.com/problems/contains-duplicate/"
+
+  - id: valid-anagram
+    title: Valid Anagram
+    difficulty: easy
+    mode: function
+    function: is_anagram
+    statement: |
+      Two words are **anagrams** if one can be rearranged into the other, using
+      every letter exactly once.
+
+      Return `True` if strings `s` and `t` are anagrams of each other.
+
+      **Constraints:** `0 <= len(s), len(t) <= 5 * 10**4`, lowercase English letters only.
+
+      **Goal:** O(n) time by counting letters (sorting both is O(n log n) and also fine to try first).
+    topics:
+      syntax: ["dict.get(ch, 0) + 1", "collections.Counter(s)", "comparing two dicts with =="]
+      concepts: ["frequency counting"]
+    starter: |
+      def is_anagram(s, t):
+          pass
+    solution: |
+      def is_anagram(s, t):
+          if len(s) != len(t):
+              return False
+          counts = {}
+          for ch in s:
+              counts[ch] = counts.get(ch, 0) + 1
+          for ch in t:
+              if counts.get(ch, 0) == 0:
+                  return False
+              counts[ch] -= 1
+          return True
+    hints:
+      - "Different lengths can never be anagrams."
+      - "Count each letter of `s` in a dict, then subtract the letters of `t`."
+    tests:
+      - args: ["listen", "silent"]
+        expected: true
+      - args: ["rat", "car"]
+        expected: false
+      - args: ["", ""]
+        expected: true
+        hidden: true
+      - args: ["a", "aa"]
+        expected: false
+        hidden: true
+      - args: ["aabbcc", "abcabc"]
+        expected: true
+        hidden: true
+      - args: ["aab", "abb"]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 242 · Valid Anagram"
+        url: "https://leetcode.com/problems/valid-anagram/"
+
+  - id: two-sum
+    title: Two Sum
+    difficulty: easy
+    mode: function
+    function: two_sum
+    compare: unordered
+    statement: |
+      Find the two **different positions** `i` and `j` in `nums` whose values add
+      up to `target`, and return them as a list `[i, j]` (any order).
+
+      Every input has **exactly one** valid answer, and you may not use the same
+      position twice.
+
+      **Constraints:** `2 <= len(nums) <= 10**4`, values and target may be negative.
+
+      **Goal:** one pass, O(n), with a dictionary that maps value -> index.
+    topics:
+      syntax: ["enumerate(nums)", "dict: value -> index"]
+      concepts: ["complement lookup: need = target - x"]
+    starter: |
+      def two_sum(nums, target):
+          pass
+    solution: |
+      def two_sum(nums, target):
+          index_of = {}
+          for i, x in enumerate(nums):
+              need = target - x
+              if need in index_of:
+                  return [index_of[need], i]
+              index_of[x] = i
+          return []
+    hints:
+      - "For each number `x`, the partner you need is `target - x`."
+      - "Store each value's index in a dict *after* checking, so a number is never paired with itself."
+    tests:
+      - args: [[2, 7, 11, 15], 9]
+        expected: [0, 1]
+        explain: "nums[0] + nums[1] = 2 + 7 = 9"
+      - args: [[3, 2, 4], 6]
+        expected: [1, 2]
+      - args: [[3, 3], 6]
+        expected: [0, 1]
+        hidden: true
+      - args: [[-3, 4, 3, 90], 0]
+        expected: [0, 2]
+        hidden: true
+      - args: [[1, 5, 9, 14, 20], 34]
+        expected: [3, 4]
+        hidden: true
+    practice:
+      - name: "LeetCode 1 · Two Sum"
+        url: "https://leetcode.com/problems/two-sum/"
+
+  - id: group-anagrams
+    title: Group Anagrams
+    difficulty: medium
+    mode: function
+    function: group_anagrams
+    compare: unordered_nested
+    statement: |
+      Given a list of lowercase words, put words that are anagrams of each other
+      into the same group. Return the list of groups. The order of the groups,
+      and of the words inside each group, does not matter.
+
+      **Constraints:** `0 <= len(words) <= 10**4`, each word has `0..100` letters.
+
+      **Goal:** O(n * k log k) where k is the word length (sorting each word to make
+      a key), or O(n * k) with a 26-letter count as the key.
+    topics:
+      syntax: ["collections.defaultdict(list)", "''.join(sorted(word)) or tuple(counts) as a key", "list(d.values())"]
+      concepts: ["a canonical key: every anagram maps to the same key"]
+    starter: |
+      def group_anagrams(words):
+          pass
+    solution: |
+      from collections import defaultdict
+
+      def group_anagrams(words):
+          groups = defaultdict(list)
+          for w in words:
+              groups["".join(sorted(w))].append(w)
+          return list(groups.values())
+    hints:
+      - "All anagrams look the same after sorting their letters: 'eat', 'tea' and 'ate' all become 'aet'."
+      - "Use that sorted form as a dict key and append each word to its list."
+    tests:
+      - args: [["eat", "tea", "tan", "ate", "nat", "bat"]]
+        expected: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
+      - args: [[""]]
+        expected: [[""]]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [["a"]]
+        expected: [["a"]]
+        hidden: true
+      - args: [["abc", "bca", "cab", "xyz", "zyx", "q"]]
+        expected: [["abc", "bca", "cab"], ["xyz", "zyx"], ["q"]]
+        hidden: true
+      - args: [["ab", "ba", "ab"]]
+        expected: [["ab", "ba", "ab"]]
+        hidden: true
+    practice:
+      - name: "LeetCode 49 · Group Anagrams"
+        url: "https://leetcode.com/problems/group-anagrams/"
+
+  - id: top-k-frequent
+    title: Top K Frequent Elements
+    difficulty: medium
+    mode: function
+    function: top_k_frequent
+    compare: unordered
+    statement: |
+      Return the `k` values that appear **most often** in `nums`, in any order.
+      The tests guarantee the answer is unique (no ties at the cut-off).
+
+      **Constraints:** `1 <= len(nums) <= 10**5`, `1 <= k <=` number of distinct values.
+
+      **Goal:** better than sorting everything. O(n) is possible with **bucket
+      sort**: make a list of buckets where `buckets[f]` holds the values seen
+      exactly `f` times, then walk from the highest frequency down.
+    topics:
+      syntax: ["collections.Counter(nums)", "[[] for _ in range(n + 1)]", "Counter.most_common(k) (to check your idea)"]
+      concepts: ["bucket sort by frequency", "frequency can never exceed len(nums)"]
+    starter: |
+      def top_k_frequent(nums, k):
+          pass
+    solution: |
+      from collections import Counter
+
+      def top_k_frequent(nums, k):
+          counts = Counter(nums)
+          buckets = [[] for _ in range(len(nums) + 1)]
+          for value, freq in counts.items():
+              buckets[freq].append(value)
+          result = []
+          for freq in range(len(buckets) - 1, 0, -1):
+              for value in buckets[freq]:
+                  result.append(value)
+                  if len(result) == k:
+                      return result
+          return result
+    hints:
+      - "First count how often every value appears."
+      - "A value can appear at most `len(nums)` times, so a list of `len(nums) + 1` buckets indexed by frequency works."
+      - "Walk the buckets from the end, collecting values until you have `k`."
+    tests:
+      - args: [[1, 1, 1, 2, 2, 3], 2]
+        expected: [1, 2]
+      - args: [[7], 1]
+        expected: [7]
+      - args: [[4, 4, 5, 5, 5, 6, 6, 6, 6], 3]
+        expected: [4, 5, 6]
+        hidden: true
+      - args: [[-1, -1, 2, 3, 3, 3], 1]
+        expected: [3]
+        hidden: true
+      - args: [[9, 8, 9, 8, 9, 7, 1, 1, 1, 1], 2]
+        expected: [1, 9]
+        hidden: true
+    practice:
+      - name: "LeetCode 347 · Top K Frequent Elements"
+        url: "https://leetcode.com/problems/top-k-frequent-elements/"
+
+  - id: product-except-self
+    title: Product of Everything Else
+    difficulty: medium
+    mode: function
+    function: product_except_self
+    statement: |
+      Return a list `answer` where `answer[i]` is the product of **every element
+      of `nums` except `nums[i]`**.
+
+      You may **not** use division (the input can contain zeros).
+
+      **Constraints:** `2 <= len(nums) <= 10**5`, `-30 <= nums[i] <= 30`.
+
+      **Goal:** O(n) time. Compute, for every position, the product of everything
+      to its left and the product of everything to its right.
+    topics:
+      syntax: ["[1] * n", "range(n - 1, -1, -1) for a backwards loop"]
+      math: ["product of left part * product of right part"]
+      concepts: ["prefix products and suffix products", "two passes instead of nested loops"]
+    starter: |
+      def product_except_self(nums):
+          pass
+    solution: |
+      def product_except_self(nums):
+          n = len(nums)
+          answer = [1] * n
+          left = 1
+          for i in range(n):
+              answer[i] = left
+              left *= nums[i]
+          right = 1
+          for i in range(n - 1, -1, -1):
+              answer[i] *= right
+              right *= nums[i]
+          return answer
+    hints:
+      - "answer[i] = (product of nums[0..i-1]) * (product of nums[i+1..n-1])."
+      - "Fill `answer` with the left products in a forward pass, then multiply in the right products in a backward pass."
+    tests:
+      - args: [[1, 2, 3, 4]]
+        expected: [24, 12, 8, 6]
+      - args: [[-1, 1, 0, -3, 3]]
+        expected: [0, 0, 9, 0, 0]
+      - args: [[5, 2]]
+        expected: [2, 5]
+        hidden: true
+      - args: [[0, 0, 3]]
+        expected: [0, 0, 0]
+        hidden: true
+      - args: [[2, 2, 2, 2, 2]]
+        expected: [16, 16, 16, 16, 16]
+        hidden: true
+    practice:
+      - name: "LeetCode 238 · Product of Array Except Self"
+        url: "https://leetcode.com/problems/product-of-array-except-self/"
+
+  - id: longest-consecutive-sequence
+    title: Longest Consecutive Run
+    difficulty: hard
+    mode: function
+    function: longest_consecutive
+    statement: |
+      Return the length of the longest run of **consecutive integers** (like
+      `4, 5, 6, 7`) that can be formed from the values in `nums`. The values can
+      be in any order in the list, and duplicates count once.
+
+      **Constraints:** `0 <= len(nums) <= 10**5`, values may be negative.
+
+      **Goal:** O(n). Sorting gives O(n log n); a set does better.
+    topics:
+      syntax: ["set(nums)", "while x + 1 in s"]
+      concepts: ["only start counting at the beginning of a run (x - 1 not in the set)", "amortized analysis: each number is visited a constant number of times"]
+    starter: |
+      def longest_consecutive(nums):
+          pass
+    solution: |
+      def longest_consecutive(nums):
+          values = set(nums)
+          best = 0
+          for x in values:
+              if x - 1 not in values:
+                  length = 1
+                  while x + length in values:
+                      length += 1
+                  best = max(best, length)
+          return best
+    hints:
+      - "Put everything in a set so you can ask 'is x + 1 here?' in O(1)."
+      - "A number `x` starts a run only if `x - 1` is NOT in the set. Count upward only from those starts."
+    tests:
+      - args: [[100, 4, 200, 1, 3, 2]]
+        expected: 4
+        explain: "1, 2, 3, 4"
+      - args: [[]]
+        expected: 0
+      - args: [[0, 3, 7, 2, 5, 8, 4, 6, 0, 1]]
+        expected: 9
+        hidden: true
+      - args: [[1, 2, 0, 1]]
+        expected: 3
+        hidden: true
+      - args: [[-3, -2, -1, 10, 11]]
+        expected: 3
+        hidden: true
+      - args: [[5]]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 128 · Longest Consecutive Sequence"
+        url: "https://leetcode.com/problems/longest-consecutive-sequence/"

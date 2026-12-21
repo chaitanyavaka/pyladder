@@ -1,0 +1,491 @@
+id: llm-apps
+title: Building LLM Applications
+summary: |
+  Most AI engineering in 2026 is the code *around* the model: prompts,
+  parsing messy outputs, tool calling, retrieval-augmented generation (RAG),
+  context-window budgets, caching and evaluation. Every question here is a
+  pure-Python building block you would find in a real LLM app - no network
+  needed.
+topics:
+  syntax: ["re.sub with a function", "json.loads / json.JSONDecoder().raw_decode", "isinstance", "collections.OrderedDict", "collections.Counter", "classes with __init__ and methods"]
+  math: ["cosine similarity", "precision, recall and F1"]
+  concepts: ["prompt templates", "structured output parsing", "tool / function calling", "RAG: chunk → embed → retrieve → generate", "context windows and token budgets", "caching", "evaluating model answers"]
+
+questions:
+  - id: app-prompt-template
+    title: Fill a Prompt Template
+    difficulty: easy
+    mode: function
+    function: fill_template
+    statement: |
+      LLM apps keep prompts as **templates** with placeholders that are filled
+      in at run time. Here a placeholder is a name inside double braces,
+      optionally with spaces: `{{name}}` or `{{ name }}`. A name starts with a
+      letter or `_`, followed by letters, digits or `_`.
+
+      Write `fill_template(template, values)` that replaces every placeholder
+      whose name is a key of `values` with `str(values[name])`. Placeholders
+      whose name is **not** in `values` are left exactly as written (so a
+      missing variable is easy to spot), and everything else is untouched.
+    topics:
+      syntax: ["re.sub(pattern, function, text)", "match.group(1) / match.group(0)", "raw strings r\"...\"", "\\s* and \\w in regular expressions"]
+      concepts: ["prompt templates", "separating instructions from data"]
+    starter: |
+      import re
+
+      def fill_template(template, values):
+          return template
+    solution: |
+      import re
+
+      PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_]\w*)\s*\}\}")
+
+      def fill_template(template, values):
+          def replace(match):
+              name = match.group(1)
+              if name in values:
+                  return str(values[name])
+              return match.group(0)
+          return PLACEHOLDER.sub(replace, template)
+    hints:
+      - "The pattern \\{\\{\\s*([A-Za-z_]\\w*)\\s*\\}\\} captures the name; braces must be escaped."
+      - "re.sub can take a function instead of a replacement string; it receives each match."
+      - "Return match.group(0) (the whole original text) when the name is unknown."
+    tests:
+      - args: ["You are a {{role}}. Answer in {{ language }}.", {"role": "tutor", "language": "French"}]
+        expected: "You are a tutor. Answer in French."
+      - args: ["Hello {{name}}, today is {{day}}.", {"name": "Ada"}]
+        expected: "Hello Ada, today is {{day}}."
+        explain: "day has no value, so its placeholder stays."
+      - args: ["Top {{k}} results for {{query}} (k={{k}})", {"k": 3, "query": "RAG"}]
+        expected: "Top 3 results for RAG (k=3)"
+        hidden: true
+      - args: ["No placeholders here {not one}", {"not": "x"}]
+        expected: "No placeholders here {not one}"
+        hidden: true
+      - args: ["{{a}}{{b}}{{  a  }}", {"a": 1, "b": true}]
+        expected: "1True1"
+        hidden: true
+      - args: ["{{ 2bad }} and {{_ok}}", {"2bad": "x", "_ok": "fine"}]
+        expected: "{{ 2bad }} and fine"
+        hidden: true
+        explain: "2bad is not a valid name (it starts with a digit), so it is not a placeholder."
+
+  - id: llm-extract-json
+    title: Extract JSON from a Chatty Reply
+    difficulty: medium
+    mode: function
+    function: extract_json
+    statement: |
+      You asked the model for JSON, and it replied with
+      "Sure! Here you go: ```json {...} ``` Hope this helps!". Robust apps
+      dig the object out instead of crashing.
+
+      Write `extract_json(text)` that returns the **first JSON object**
+      (a dict) found in `text`: scan the positions of `{` from left to right
+      and return the first one where a complete, valid JSON object starts.
+      Text after the object is ignored. If there is none, return `None`.
+
+      Note that braces can appear inside JSON strings, so "find the first `{`
+      and the last `}`" is not enough. `json.JSONDecoder().raw_decode(text, i)`
+      parses one JSON value starting at index `i` and tells you where it
+      ended, raising `json.JSONDecodeError` if it is not valid.
+    topics:
+      syntax: ["json.loads", "json.JSONDecoder().raw_decode(s, idx)", "try / except json.JSONDecodeError", "str.find(sub, start)"]
+      concepts: ["LLM output is untrusted text", "structured outputs", "defensive parsing"]
+    starter: |
+      import json
+
+      def extract_json(text):
+          return json.loads(text)
+    solution: |
+      import json
+
+      def extract_json(text):
+          decoder = json.JSONDecoder()
+          i = text.find("{")
+          while i != -1:
+              try:
+                  value, _ = decoder.raw_decode(text, i)
+                  if isinstance(value, dict):
+                      return value
+              except json.JSONDecodeError:
+                  pass
+              i = text.find("{", i + 1)
+          return None
+    hints:
+      - "Loop over each index where text has a '{' (text.find(\"{\", start) finds the next one)."
+      - "Try raw_decode at that index; on JSONDecodeError move on to the next '{'."
+    tests:
+      - args: ["Sure! Here you go:\n```json\n{\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]}\n```\nHope this helps!"]
+        expected: {"name": "Ada", "skills": ["math", "code"]}
+      - args: ["I could not find any data."]
+        expected: null
+      - args: ["{oops} The answer is {\"ok\": true, \"n\": 3}."]
+        expected: {"ok": true, "n": 3}
+        hidden: true
+        explain: "The first '{' does not start valid JSON, so keep scanning."
+      - args: ["{\"msg\": \"use } and { freely\", \"nested\": {\"a\": null}} trailing {\"b\": 2}"]
+        expected: {"msg": "use } and { freely", "nested": {"a": null}}
+        hidden: true
+      - args: ["{\"answer\": 42}"]
+        expected: {"answer": 42}
+        hidden: true
+      - args: ["almost {\"x\": 1, } but not quite"]
+        expected: null
+        hidden: true
+        explain: "A trailing comma is not valid JSON."
+
+  - id: llm-validate-tool-call
+    title: Validate a Tool Call
+    difficulty: medium
+    mode: function
+    function: validate_tool_call
+    statement: |
+      With **tool calling**, the model replies with something like
+      `{"name": "get_weather", "arguments": {"city": "Paris"}}` and *your*
+      code runs the tool. Models make mistakes, so validate the call against
+      the tool's schema first and send any errors back to the model.
+
+      `tools` maps a tool name to its parameters:
+      `{param: {"type": T, "required": bool}}`, where `T` is `"string"`,
+      `"integer"`, `"number"` or `"boolean"`. Type rules: string → `str`;
+      integer → `int` but **not** `bool`; number → `int` or `float` but not
+      `bool`; boolean → `bool`.
+
+      Write `validate_tool_call(call, tools)` returning a list of error
+      messages (empty if the call is valid):
+
+      1. If the tool name is unknown, return only `["unknown tool: NAME"]`.
+      2. Then, in the schema's parameter order, `"missing required argument: P"`
+         for each required parameter that is absent.
+      3. Then, in the call's argument order, `"unexpected argument: A"` for
+         arguments not in the schema, or `"wrong type for A: expected T"`.
+    topics:
+      syntax: ["isinstance(x, (int, float))", "type(x) is bool", "dict iteration order", "f-strings"]
+      concepts: ["tool / function calling", "JSON-schema-style validation", "in Python bool is a subclass of int", "returning errors instead of raising"]
+    starter: |
+      def validate_tool_call(call, tools):
+          errors = []
+          return errors
+    solution: |
+      def matches(value, expected_type):
+          if expected_type == "boolean":
+              return isinstance(value, bool)
+          if isinstance(value, bool):
+              return False
+          if expected_type == "string":
+              return isinstance(value, str)
+          if expected_type == "integer":
+              return isinstance(value, int)
+          if expected_type == "number":
+              return isinstance(value, (int, float))
+          return False
+
+      def validate_tool_call(call, tools):
+          name = call["name"]
+          if name not in tools:
+              return [f"unknown tool: {name}"]
+          schema = tools[name]
+          args = call.get("arguments", {})
+          errors = []
+          for param, spec in schema.items():
+              if spec.get("required") and param not in args:
+                  errors.append(f"missing required argument: {param}")
+          for arg, value in args.items():
+              if arg not in schema:
+                  errors.append(f"unexpected argument: {arg}")
+              elif not matches(value, schema[arg]["type"]):
+                  errors.append(f"wrong type for {arg}: expected {schema[arg]['type']}")
+          return errors
+    hints:
+      - "Write a helper matches(value, type_name) and test it on True, 3 and 3.5."
+      - "isinstance(True, int) is True in Python, so check for bool first."
+      - "Two passes: one over the schema (missing), one over the arguments (unexpected / wrong type)."
+    tests:
+      - args: [{"name": "get_weather", "arguments": {"city": "Paris", "days": 3}}, {"get_weather": {"city": {"type": "string", "required": true}, "days": {"type": "integer", "required": false}}}]
+        expected: []
+      - args: [{"name": "get_weather", "arguments": {"days": "3", "units": "C"}}, {"get_weather": {"city": {"type": "string", "required": true}, "days": {"type": "integer", "required": false}}}]
+        expected: ["missing required argument: city", "wrong type for days: expected integer", "unexpected argument: units"]
+      - args: [{"name": "send_email", "arguments": {}}, {"get_weather": {"city": {"type": "string", "required": true}}}]
+        expected: ["unknown tool: send_email"]
+        hidden: true
+      - args: [{"name": "set", "arguments": {"n": true, "x": 2, "flag": 1}}, {"set": {"n": {"type": "integer", "required": true}, "x": {"type": "number", "required": true}, "flag": {"type": "boolean", "required": false}}}]
+        expected: ["wrong type for n: expected integer", "wrong type for flag: expected boolean"]
+        hidden: true
+        explain: "True is not an integer here, 2 is a valid number, and 1 is not a boolean."
+      - args: [{"name": "search", "arguments": {"limit": 2.5, "q": "llm"}}, {"search": {"q": {"type": "string", "required": true}, "limit": {"type": "number", "required": true}, "safe": {"type": "boolean", "required": true}}}]
+        expected: ["missing required argument: safe"]
+        hidden: true
+
+  - id: llm-trim-history
+    title: Fit a Chat into the Context Window
+    difficulty: medium
+    mode: function
+    function: trim_history
+    statement: |
+      A model can only read a limited number of tokens (its **context
+      window**). Chat apps trim old messages to fit, while always keeping the
+      system prompt. In this question a message's token count is simply its
+      number of words: `len(content.split())`.
+
+      `messages` is a list of `{"role": ..., "content": ...}` dicts, oldest
+      first. Write `trim_history(messages, budget)`:
+
+      1. If the first message has role `"system"`, always keep it; its tokens
+         count against the budget (assume it fits on its own).
+      2. Then walk the other messages from **newest to oldest**, keeping each
+         one while the running total stays `<= budget`. Stop at the first
+         message that does not fit - never skip a message to fit an older one,
+         because that would leave a gap in the conversation.
+      3. Return the kept messages in their **original** order.
+    topics:
+      syntax: ["reversed(...)", "list slicing", "len(s.split())", "list.reverse() or building then reversing"]
+      concepts: ["context windows", "token budgets", "keep the most recent turns", "why not to leave gaps in a conversation"]
+    starter: |
+      def trim_history(messages, budget):
+          return messages
+    solution: |
+      def trim_history(messages, budget):
+          def tokens(message):
+              return len(message["content"].split())
+
+          kept_head = []
+          rest = messages
+          if messages and messages[0]["role"] == "system":
+              kept_head = [messages[0]]
+              rest = messages[1:]
+          used = sum(tokens(m) for m in kept_head)
+
+          tail = []
+          for message in reversed(rest):
+              if used + tokens(message) > budget:
+                  break
+              used += tokens(message)
+              tail.append(message)
+          tail.reverse()
+          return kept_head + tail
+    hints:
+      - "Split off the system message first and charge its tokens to the budget."
+      - "Loop over reversed(rest); break as soon as a message would push you over the budget."
+      - "You collected the tail newest-first, so reverse it before joining."
+    tests:
+      - args: [[{"role": "system", "content": "be brief"}, {"role": "user", "content": "hi there"}, {"role": "assistant", "content": "hello how can I help"}, {"role": "user", "content": "explain RAG"}], 9]
+        expected: [{"role": "system", "content": "be brief"}, {"role": "assistant", "content": "hello how can I help"}, {"role": "user", "content": "explain RAG"}]
+        explain: "System (2) + newest (2) + assistant (5) = 9 tokens. The next older message would exceed 9."
+      - args: [[{"role": "user", "content": "one two"}, {"role": "assistant", "content": "three"}], 100]
+        expected: [{"role": "user", "content": "one two"}, {"role": "assistant", "content": "three"}]
+      - args: [[{"role": "user", "content": "a b c"}, {"role": "assistant", "content": "d"}, {"role": "user", "content": "e f g h"}], 3]
+        expected: []
+        hidden: true
+        explain: "The newest message already needs 4 tokens, so nothing else may be kept either."
+      - args: [[{"role": "system", "content": "rules"}, {"role": "user", "content": "x y z"}], 1]
+        expected: [{"role": "system", "content": "rules"}]
+        hidden: true
+      - args: [[{"role": "user", "content": "w w w w w w"}, {"role": "assistant", "content": "a"}, {"role": "user", "content": "b c"}], 4]
+        expected: [{"role": "assistant", "content": "a"}, {"role": "user", "content": "b c"}]
+        hidden: true
+      - args: [[], 10]
+        expected: []
+        hidden: true
+
+  - id: llm-eval-f1
+    title: Evaluate Answers with Exact Match and F1
+    difficulty: medium
+    mode: function
+    function: answer_scores
+    statement: |
+      To compare models you need automatic metrics. Two classics from
+      question answering (SQuAD), both applied after **normalizing** the text:
+
+      1. lowercase,
+      2. remove punctuation (every character in `string.punctuation`),
+      3. remove the articles `a`, `an`, `the` (as whole words),
+      4. split on whitespace into tokens.
+
+      * **Exact match (EM)**: `1.0` if the normalized token lists are equal,
+        else `0.0`.
+      * **Token F1**: count the tokens the two lists share (with
+        multiplicity: `Counter(pred) & Counter(ref)`), then
+        `precision = shared / len(pred)`, `recall = shared / len(ref)`,
+        `F1 = 2PR / (P + R)`. If both lists are empty, F1 is `1.0`; if only
+        one is empty or nothing is shared, F1 is `0.0`.
+
+      Write `answer_scores(prediction, reference)` returning `[em, f1]`.
+    topics:
+      syntax: ["str.lower()", "string.punctuation", "str.translate / ''.join(...)", "Counter(a) & Counter(b)"]
+      math: ["precision, recall, F1", "multiset intersection"]
+      concepts: ["evaluation metrics for generated text", "normalizing before comparing", "partial credit"]
+    starter: |
+      import string
+      from collections import Counter
+
+      def answer_scores(prediction, reference):
+          em = 1.0 if prediction == reference else 0.0
+          return [em, em]
+    solution: |
+      import string
+      from collections import Counter
+
+      def normalize(text):
+          text = text.lower()
+          text = "".join(ch for ch in text if ch not in string.punctuation)
+          return [tok for tok in text.split() if tok not in ("a", "an", "the")]
+
+      def answer_scores(prediction, reference):
+          pred, ref = normalize(prediction), normalize(reference)
+          em = 1.0 if pred == ref else 0.0
+          if not pred and not ref:
+              return [em, 1.0]
+          shared = sum((Counter(pred) & Counter(ref)).values())
+          if shared == 0:
+              return [em, 0.0]
+          precision = shared / len(pred)
+          recall = shared / len(ref)
+          return [em, 2 * precision * recall / (precision + recall)]
+    hints:
+      - "Write normalize(text) that returns the token list; reuse it for both strings."
+      - "Counter(pred) & Counter(ref) keeps the minimum count of each shared token."
+      - "Handle the empty cases before dividing."
+    tests:
+      - args: ["The Eiffel Tower!", "eiffel tower"]
+        expected: [1.0, 1.0]
+        explain: "After normalizing, both become ['eiffel', 'tower']."
+      - args: ["in Paris, France", "Paris"]
+        expected: [0.0, 0.5]
+        explain: "1 shared token: precision 1/3, recall 1/1, F1 = 2·(1/3)·1 / (4/3) = 0.5."
+      - args: ["", "the"]
+        expected: [1.0, 1.0]
+        hidden: true
+        explain: "Both normalize to an empty list."
+      - args: ["blue", "red"]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: ["new new york", "New York city"]
+        expected: [0.0, 0.666667]
+        hidden: true
+        explain: "Shared tokens: 'new' once and 'york' once. P = 2/3, R = 2/3."
+      - args: ["an apple a day", "Apple day."]
+        expected: [1.0, 1.0]
+        hidden: true
+
+  - id: llm-lru-cache
+    title: An LRU Cache for Model Responses
+    difficulty: hard
+    mode: assert
+    statement: |
+      LLM calls are slow and cost money, so apps cache responses for repeated
+      prompts. A cache cannot grow forever: an **LRU** (least recently used)
+      cache with capacity `n` evicts the entry that was used longest ago when
+      a new key arrives and it is full.
+
+      Write a class `LRUCache`:
+
+      * `LRUCache(capacity)` - `capacity >= 1`.
+      * `get(key)` - return the stored value and mark the key as most recently
+        used, or return `None` if absent. Count every call as a hit or a miss
+        in the attributes `hits` and `misses` (both start at 0).
+      * `put(key, value)` - insert or update the key and mark it most recently
+        used. If a **new** key makes the cache exceed its capacity, remove the
+        least recently used key.
+      * `len(cache)` - the number of stored keys (implement `__len__`).
+
+      Every operation should be O(1): `collections.OrderedDict` with
+      `move_to_end` and `popitem(last=False)` is ideal.
+    topics:
+      syntax: ["class with __init__", "__len__", "collections.OrderedDict", "od.move_to_end(key)", "od.popitem(last=False)"]
+      concepts: ["caching", "eviction policies", "recency order", "hit rate"]
+    starter: |
+      from collections import OrderedDict
+
+      class LRUCache:
+          def __init__(self, capacity):
+              self.capacity = capacity
+              self.hits = 0
+              self.misses = 0
+
+          def get(self, key):
+              pass
+
+          def put(self, key, value):
+              pass
+
+          def __len__(self):
+              return 0
+    solution: |
+      from collections import OrderedDict
+
+      class LRUCache:
+          def __init__(self, capacity):
+              self.capacity = capacity
+              self.hits = 0
+              self.misses = 0
+              self._data = OrderedDict()
+
+          def get(self, key):
+              if key not in self._data:
+                  self.misses += 1
+                  return None
+              self.hits += 1
+              self._data.move_to_end(key)
+              return self._data[key]
+
+          def put(self, key, value):
+              self._data[key] = value
+              self._data.move_to_end(key)
+              if len(self._data) > self.capacity:
+                  self._data.popitem(last=False)
+
+          def __len__(self):
+              return len(self._data)
+    hints:
+      - "An OrderedDict remembers order; treat its end as 'most recent' and its start as 'least recent'."
+      - "Both get (on a hit) and put must call move_to_end(key)."
+      - "After inserting, if len > capacity, popitem(last=False) removes the oldest entry."
+    tests:
+      - label: "stores and returns values, counting hits and misses"
+        code: |
+          c = LRUCache(2)
+          c.put("What is RAG?", "Retrieval-augmented generation")
+          assert c.get("What is RAG?") == "Retrieval-augmented generation"
+          assert c.get("unknown prompt") is None
+          assert (c.hits, c.misses) == (1, 1), (c.hits, c.misses)
+      - label: "evicts the least recently used key when full"
+        code: |
+          c = LRUCache(2)
+          c.put("a", 1)
+          c.put("b", 2)
+          c.put("c", 3)
+          assert c.get("a") is None
+          assert c.get("b") == 2 and c.get("c") == 3
+          assert len(c) == 2
+      - label: "get() refreshes recency"
+        hidden: true
+        code: |
+          c = LRUCache(2)
+          c.put("a", 1)
+          c.put("b", 2)
+          assert c.get("a") == 1
+          c.put("c", 3)
+          assert c.get("b") is None, "b was least recently used and should be gone"
+          assert c.get("a") == 1 and c.get("c") == 3
+      - label: "put() on an existing key updates it without evicting"
+        hidden: true
+        code: |
+          c = LRUCache(2)
+          c.put("a", 1)
+          c.put("b", 2)
+          c.put("a", 10)
+          assert len(c) == 2
+          assert c.get("a") == 10 and c.get("b") == 2
+          c.put("c", 3)
+          assert c.get("a") is None, "after the get calls, a was least recently used"
+      - label: "capacity 1 and falsy values"
+        hidden: true
+        code: |
+          c = LRUCache(1)
+          c.put("x", 0)
+          assert c.get("x") == 0 and c.hits == 1
+          c.put("y", "")
+          assert c.get("x") is None and c.get("y") == ""
+          assert len(c) == 1 and (c.hits, c.misses) == (2, 1)

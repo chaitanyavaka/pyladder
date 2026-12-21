@@ -1,0 +1,42 @@
+import { useEffect } from 'react'
+import Home from './components/Home'
+import Roadmap from './components/Roadmap'
+import TopBar from './components/TopBar'
+import Workspace from './components/Workspace'
+import { curriculum, locate } from './lib/curriculum'
+import { go, useRoute, useTheme } from './lib/hooks'
+import { useProgress } from './lib/progress'
+
+export default function App() {
+  const route = useRoute()
+  const [theme, setTheme] = useTheme()
+  const p = useProgress()
+
+  useEffect(() => {
+    if (route.name !== 'question') window.scrollTo(0, 0)
+    if (route.name === 'home') document.title = 'PyLadder · Learn Python step by step'
+  }, [route.name, route.name === 'track' ? route.id : ''])
+
+  const loc = route.name === 'question' ? locate(route.id) : undefined
+  const track = route.name === 'track' ? curriculum.tracks.find((t) => t.id === route.id) : undefined
+
+  let page
+  if (route.name === 'question' && loc) page = <Workspace key={loc.track.id} loc={loc} progress={p} theme={theme} />
+  else if (route.name === 'track' && track) page = <Roadmap key={track.id} track={track} progress={p} />
+  else if (route.name === 'home') page = <Home progress={p} tracks={curriculum.tracks} />
+  else
+    page = (
+      <div className="empty-state">
+        <h2>Page not found</h2>
+        <p>It may have been renamed.</p>
+        <button className="btn btn-primary" onClick={go.home}>Back to home</button>
+      </div>
+    )
+
+  return (
+    <div className="app">
+      <TopBar theme={theme} onTheme={setTheme} loc={loc} />
+      {page}
+    </div>
+  )
+}

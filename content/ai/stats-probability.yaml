@@ -1,0 +1,980 @@
+id: stats-probability
+title: Statistics & Probability
+summary: |
+  Models learn from data and output probabilities. Learn the statistics used
+  to describe and scale data, the softmax that turns scores into
+  probabilities, the entropy behind every classification loss, and Bayes'
+  rule for updating beliefs.
+topics:
+  syntax: ["np.mean / np.median", "np.var(x, ddof=...) / np.std", "np.exp / np.log", "x.max(), x.min()"]
+  math: ["mean, median, variance, standard deviation", "population (÷n) vs sample (÷(n-1)) variance", "exponentials and natural logarithms", "probability distributions sum to 1", "conditional probability P(A|B)", "Bayes' rule"]
+  concepts: ["feature scaling", "numerical stability (overflow in exp)", "entropy as 'surprise'"]
+
+lessons:
+  - id: st-center-spread
+    title: "Central tendency and spread"
+    learn: |
+      The **mean** `μ = Σxᵢ / n` is the balance point of the data; the **median** is
+      the middle value after sorting and ignores extreme values. **Variance**
+      `σ² = Σ(xᵢ - μ)² / n` is the average squared distance from the mean, and the
+      **standard deviation** `σ = √σ²` puts it back in the data's units. A
+      *sample* estimate divides by `n - 1` instead (`ddof=1`). Percentiles split
+      sorted data: the 25th (`Q1`) and 75th (`Q3`) give the **interquartile range**
+      `IQR = Q3 - Q1`, a spread measure that outliers cannot drag around. Pitfall:
+      `np.var` and `np.std` divide by `n` unless you pass `ddof=1`.
+    example: |
+      import numpy as np
+      x = np.array([2, 4, 4, 4, 5, 5, 7, 9, 100])
+      print(np.mean(x), np.median(x))
+      print(np.var(x), np.std(x, ddof=1))
+      print(np.percentile(x, [25, 75]))
+    syntax: ["np.mean / np.median", "np.var(x, ddof=0 or 1) / np.std", "np.percentile(x, [25, 75])", "np.average(x, weights=w)"]
+    math: ["mean μ = Σxᵢ/n", "variance σ² = Σ(xᵢ-μ)²/n", "sample variance ÷ (n-1)", "weighted mean Σwᵢxᵢ / Σwᵢ", "IQR = Q3 - Q1, outlier fences Q1 - 1.5·IQR and Q3 + 1.5·IQR"]
+    concepts: ["mean vs median under outliers", "population vs sample statistics"]
+  - id: st-scaling
+    title: "Scaling and standardizing features"
+    learn: |
+      Models like k-NN, gradient descent and neural networks behave badly when one
+      feature is measured in thousands and another in fractions. **Standardizing**
+      maps each value to `z = (x - μ) / σ` (mean 0, std 1). **Min-max scaling**
+      maps to `[0, 1]` with `(x - min) / (max - min)`. **Robust scaling** uses
+      `(x - median) / IQR`, so a single huge outlier does not squash everything
+      else. Pitfall: a constant feature has `σ = 0` or `max = min`; handle it
+      instead of dividing by zero.
+    example: |
+      import numpy as np
+      x = np.array([10.0, 20.0, 30.0, 1000.0])
+      print((x - x.mean()) / x.std())
+      print((x - x.min()) / (x.max() - x.min()))
+      q1, q3 = np.percentile(x, [25, 75])
+      print((x - np.median(x)) / (q3 - q1))
+    syntax: ["(x - x.mean()) / x.std()", "(x - x.min()) / (x.max() - x.min())", "np.zeros_like / np.full_like"]
+    math: ["z-score z = (x - μ)/σ", "min-max (x - min)/(max - min)", "robust scaling (x - median)/IQR"]
+    concepts: ["feature scaling", "outliers distort mean, std, min and max", "constant features"]
+  - id: st-probability
+    title: "Probability, conditioning and Bayes' rule"
+    learn: |
+      With equally likely outcomes, `P(event) = favourable outcomes / all outcomes`.
+      A **conditional probability** restricts attention to the cases where `B`
+      happened: `P(A | B) = P(A and B) / P(B)`, which with a table of counts is just
+      "count of A within column B / total of column B". **Bayes' rule** flips a
+      condition around: `P(H | E) = P(E | H) · P(H) / P(E)`, where
+      `P(E) = P(E | H) P(H) + P(E | not H) P(not H)`. Pitfall: `P(A | B)` and
+      `P(B | A)` are different numbers; mixing them up is the classic base-rate
+      fallacy.
+    example: |
+      from itertools import product
+      rolls = list(product(range(1, 7), repeat=2))
+      sevens = [r for r in rolls if sum(r) == 7]
+      print(len(sevens), "/", len(rolls), "=", len(sevens) / len(rolls))
+      prior, sens, fpr = 0.01, 0.9, 0.05
+      print(sens * prior / (sens * prior + fpr * (1 - prior)))
+    syntax: ["itertools.product(range(1, 7), repeat=2)", "sum of a column of a 2-D list", "guarding division by zero"]
+    math: ["P(A) = favourable / total", "P(A | B) = P(A ∩ B) / P(B)", "Bayes: P(H|E) = P(E|H)P(H) / P(E)", "law of total probability"]
+    concepts: ["sample space", "conditioning shrinks the sample space", "base-rate fallacy"]
+  - id: st-activations
+    title: "Sigmoid and softmax: scores to probabilities"
+    learn: |
+      Models produce raw scores (**logits**) that can be any real number. The
+      **sigmoid** `σ(z) = 1 / (1 + e^(-z))` squashes one score into `(0, 1)`, which
+      is a binary probability (`σ(0) = 0.5`). **Softmax**
+      `softmax(z)ᵢ = e^(zᵢ) / Σⱼ e^(zⱼ)` turns a vector of scores into probabilities
+      that sum to 1. Dividing logits by a **temperature** `T` before softmax makes
+      the distribution sharper (`T < 1`) or flatter (`T > 1`), which is how LLM
+      sampling temperature works. Pitfall: `e^1000` overflows; subtract the max
+      logit first (softmax does not change when you shift every logit equally).
+    example: |
+      import numpy as np
+      z = np.array([-2.0, 0.0, 2.0])
+      print(1 / (1 + np.exp(-z)))
+      logits = np.array([1000.0, 1001.0, 1002.0])
+      e = np.exp(logits - logits.max())
+      print(e / e.sum())
+    syntax: ["np.exp", "x - x.max()", "e / e.sum()", "logits / T"]
+    math: ["sigmoid σ(z) = 1/(1+e^(-z))", "softmax(z)ᵢ = e^(zᵢ)/Σe^(zⱼ)", "softmax(z + c) = softmax(z)", "temperature scaling z/T"]
+    concepts: ["logits vs probabilities", "numerical stability (overflow)", "sampling temperature"]
+  - id: st-entropy
+    title: "Entropy and cross-entropy"
+    learn: |
+      **Entropy** `H(p) = -Σ pᵢ log pᵢ` measures the average surprise of a
+      distribution: 0 when one outcome is certain, largest when all are equally
+      likely. With `log₂` it is measured in **bits**. **Cross-entropy**
+      `H(p, q) = -Σ pᵢ log qᵢ` is the surprise when reality follows `p` but you
+      predicted `q`; it is the loss used to train classifiers and LLMs. For one
+      binary label `y` and predicted probability `p` it becomes
+      **binary cross-entropy** `-(y log p + (1-y) log(1-p))`. Pitfall: `log 0` is
+      `-inf`, so skip terms with `pᵢ = 0` and clip predictions into
+      `[ε, 1 - ε]`.
+    example: |
+      import numpy as np
+      p = np.array([0.5, 0.25, 0.25])
+      print(-np.sum(p * np.log2(p)))
+      q = np.array([0.8, 0.1, 0.1])
+      print(-np.sum(p * np.log(q)))
+      y, prob = 1, 0.9
+      print(-(y * np.log(prob) + (1 - y) * np.log(1 - prob)))
+    syntax: ["np.log / np.log2", "np.clip(p, eps, 1 - eps)", "mask = p > 0"]
+    math: ["entropy H(p) = -Σ pᵢ log pᵢ", "cross-entropy H(p, q) = -Σ pᵢ log qᵢ", "binary cross-entropy", "log₂ for bits"]
+    concepts: ["entropy as average surprise", "cross-entropy as a training loss", "0 · log 0 is taken as 0"]
+
+questions:
+  - id: stats-summary
+    topic: st-center-spread
+    title: Summary Statistics
+    difficulty: easy
+    mode: function
+    function: summary_stats
+    packages: [numpy]
+    statement: |
+      Four numbers describe most datasets:
+
+      * **mean** `μ = Σxᵢ / n`
+      * **median** - the middle value after sorting (the average of the two
+        middle values when `n` is even)
+      * **population variance** `σ² = Σ(xᵢ - μ)² / n`
+      * **sample standard deviation** `s = √( Σ(xᵢ - μ)² / (n - 1) )`
+
+      Dividing by `n - 1` (Bessel's correction) is used when the data is a
+      sample of a larger population. In NumPy this is the `ddof` argument:
+      `np.var(x)` divides by `n`, `np.var(x, ddof=1)` by `n - 1`.
+
+      Write `summary_stats(values)` returning
+      `[mean, median, population_variance, sample_std]` as floats.
+      `values` has at least 2 numbers.
+    topics:
+      syntax: ["np.mean", "np.median", "np.var(x, ddof=0)", "np.std(x, ddof=1)"]
+      math: ["mean", "median", "variance formula", "standard deviation = √variance", "Bessel's correction (n-1)"]
+    starter: |
+      import numpy as np
+
+      def summary_stats(values):
+          x = np.array(values, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def summary_stats(values):
+          x = np.array(values, dtype=float)
+          return [
+              float(np.mean(x)),
+              float(np.median(x)),
+              float(np.var(x)),
+              float(np.std(x, ddof=1)),
+          ]
+    hints:
+      - "np.mean, np.median and np.var each take the whole array."
+      - "np.std(x, ddof=1) divides by n - 1 instead of n."
+    tests:
+      - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
+        expected: [5.0, 4.5, 4.0, 2.138090]
+        explain: "Mean 5; the squared deviations sum to 32, so σ² = 32/8 = 4 and s = √(32/7) ≈ 2.138."
+      - args: [[1, 3]]
+        expected: [2.0, 2.0, 1.0, 1.414214]
+      - args: [[10, 10, 10]]
+        expected: [10.0, 10.0, 0.0, 0.0]
+        hidden: true
+      - args: [[5, 1, 9, 3, 7]]
+        expected: [5.0, 5.0, 8.0, 3.162278]
+        hidden: true
+      - args: [[-2.5, 0, 1.5, 100]]
+        expected: [24.75, 0.75, 1889.5625, 50.193791]
+        hidden: true
+
+  - id: stats-weighted-mean
+    topic: st-center-spread
+    title: Weighted Mean and Variance
+    difficulty: easy
+    mode: function
+    function: weighted_stats
+    packages: [numpy]
+    statement: |
+      When some observations count more than others (a course grade, a sample
+      that represents many people), use the **weighted mean**
+
+      `μ_w = Σ wᵢ xᵢ / Σ wᵢ`
+
+      and the **weighted variance** `Σ wᵢ (xᵢ - μ_w)² / Σ wᵢ`.
+
+      Write `weighted_stats(values, weights)` returning `[mean, variance]` as
+      floats. Weights are non-negative and at least one is positive. `np.average`
+      with `weights=` can help.
+    topics:
+      syntax: ["np.average(x, weights=w)", "np.sum(w * x) / np.sum(w)"]
+      math: ["weighted mean Σwᵢxᵢ / Σwᵢ", "weighted variance"]
+    starter: |
+      import numpy as np
+
+      def weighted_stats(values, weights):
+          x = np.array(values, dtype=float)
+          w = np.array(weights, dtype=float)
+          return [float(x.mean()), float(x.var())]
+    solution: |
+      import numpy as np
+
+      def weighted_stats(values, weights):
+          x = np.array(values, dtype=float)
+          w = np.array(weights, dtype=float)
+          mean = np.average(x, weights=w)
+          var = np.average((x - mean) ** 2, weights=w)
+          return [float(mean), float(var)]
+    hints:
+      - "Multiply each value by its weight, add up, then divide by the total weight."
+      - "The weighted variance is the weighted mean of the squared deviations."
+    tests:
+      - args: [[80, 90], [3, 1]]
+        expected: [82.5, 18.75]
+        explain: "(3·80 + 1·90) / 4 = 82.5. Deviations -2.5 and 7.5 give (3·6.25 + 56.25) / 4 = 18.75."
+      - args: [[1, 2, 3], [1, 1, 1]]
+        expected: [2.0, 0.666666666667]
+        explain: "Equal weights give the ordinary mean and (population) variance."
+      - args: [[5, 100], [1, 0]]
+        expected: [5.0, 0.0]
+        hidden: true
+        explain: "A weight of 0 removes a value completely."
+      - args: [[2.5, -1, 4], [0.2, 0.5, 0.3]]
+        expected: [1.2, 5.11]
+        hidden: true
+      - args: [[7], [10]]
+        expected: [7.0, 0.0]
+        hidden: true
+
+  - id: stats-iqr-outliers
+    topic: st-center-spread
+    title: Find Outliers with the IQR Rule
+    difficulty: medium
+    mode: function
+    function: iqr_outliers
+    packages: [numpy]
+    statement: |
+      Box plots flag a value as an **outlier** when it lies outside the fences
+
+      `[Q1 - 1.5·IQR, Q3 + 1.5·IQR]`, where `IQR = Q3 - Q1`
+
+      and `Q1`, `Q3` are the 25th and 75th percentiles. Compute the percentiles
+      with `np.percentile(x, [25, 75])` (its default linear interpolation).
+
+      Write `iqr_outliers(values)` returning `[q1, q3, outliers]`, where
+      `outliers` lists the values strictly outside the fences in their original
+      order. `values` has at least one number.
+    topics:
+      syntax: ["np.percentile(x, [25, 75])", "(x < low) | (x > high)", "x[mask]"]
+      math: ["quartiles", "IQR = Q3 - Q1", "1.5·IQR fences"]
+      concepts: ["robust statistics", "outliers"]
+    starter: |
+      import numpy as np
+
+      def iqr_outliers(values):
+          x = np.array(values, dtype=float)
+          q1, q3 = np.percentile(x, [25, 75])
+          return [float(q1), float(q3), []]
+    solution: |
+      import numpy as np
+
+      def iqr_outliers(values):
+          x = np.array(values, dtype=float)
+          q1, q3 = np.percentile(x, [25, 75])
+          iqr = q3 - q1
+          low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
+          return [float(q1), float(q3), x[(x < low) | (x > high)]]
+    hints:
+      - "np.percentile returns both quartiles at once when you pass [25, 75]."
+      - "Build a mask with (x < low) | (x > high) and index with it."
+    tests:
+      - args: [[1, 2, 3, 4, 5, 6, 7, 8, 100]]
+        expected: [3.0, 7.0, [100.0]]
+        explain: "Q1 = 3, Q3 = 7, IQR = 4, so the fences are -3 and 13: only 100 is outside."
+      - args: [[10, 10, 10, 10]]
+        expected: [10.0, 10.0, []]
+      - args: [[-50, 1, 2, 2, 3, 3, 4, 60]]
+        expected: [1.75, 3.25, [-50.0, 60.0]]
+        hidden: true
+      - args: [[5]]
+        expected: [5.0, 5.0, []]
+        hidden: true
+      - args: [[1, 2, 3, 4]]
+        expected: [1.75, 3.25, []]
+        hidden: true
+
+  - id: z-score-standardize
+    topic: st-scaling
+    title: Z-Score Standardization
+    difficulty: easy
+    mode: function
+    function: standardize
+    packages: [numpy]
+    statement: |
+      Features measured in different units (age in years, income in dollars)
+      confuse many models. **Standardization** rescales a feature so it has
+      mean 0 and standard deviation 1:
+
+      `zᵢ = (xᵢ - μ) / σ`
+
+      where `μ` is the mean and `σ` the **population** standard deviation
+      (divide by `n`). A z-score says "how many standard deviations above or
+      below average" a value is.
+
+      Write `standardize(values)` returning the z-scores as a float array.
+      If `σ` is 0 (all values equal), return an array of zeros.
+    topics:
+      syntax: ["x.mean()", "x.std()", "np.zeros_like"]
+      math: ["z-score", "standard deviation"]
+      concepts: ["feature scaling", "dividing a whole array by a scalar"]
+    starter: |
+      import numpy as np
+
+      def standardize(values):
+          x = np.array(values, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def standardize(values):
+          x = np.array(values, dtype=float)
+          sigma = x.std()
+          if sigma == 0:
+              return np.zeros_like(x)
+          return (x - x.mean()) / sigma
+    hints:
+      - "x.std() uses the population formula (ddof=0) by default."
+      - "Handle sigma == 0 before dividing."
+    tests:
+      - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
+        expected: [-1.5, -0.5, -0.5, -0.5, 0.0, 0.0, 1.0, 2.0]
+        explain: "μ = 5 and σ = 2, so 9 becomes (9 - 5) / 2 = 2."
+      - args: [[3, 3, 3]]
+        expected: [0.0, 0.0, 0.0]
+      - args: [[1, 2]]
+        expected: [-1.0, 1.0]
+        hidden: true
+      - args: [[10, 20, 30, 40, 50]]
+        expected: [-1.414214, -0.707107, 0.0, 0.707107, 1.414214]
+        hidden: true
+      - args: [[-1.5, 0.5, 4.0]]
+        expected: [-1.099853, -0.219971, 1.319824]
+        hidden: true
+
+  - id: min-max-scaling
+    topic: st-scaling
+    title: Min-Max Scaling
+    difficulty: easy
+    mode: function
+    function: min_max_scale
+    packages: [numpy]
+    statement: |
+      **Min-max scaling** squeezes a feature into a fixed range. First map it
+      to `[0, 1]`:
+
+      `x' = (x - min) / (max - min)`
+
+      then stretch to `[new_min, new_max]`:
+      `x'' = new_min + x' · (new_max - new_min)`.
+
+      Pixel values are often scaled to `[0, 1]` or `[-1, 1]` this way.
+
+      Write `min_max_scale(values, new_min, new_max)` returning the scaled
+      float array. If all values are equal, return an array filled with
+      `new_min`.
+    topics:
+      syntax: ["x.min(), x.max()", "np.full_like(x, value)"]
+      math: ["linear rescaling", "mapping an interval onto another interval"]
+    starter: |
+      import numpy as np
+
+      def min_max_scale(values, new_min, new_max):
+          x = np.array(values, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def min_max_scale(values, new_min, new_max):
+          x = np.array(values, dtype=float)
+          lo, hi = x.min(), x.max()
+          if hi == lo:
+              return np.full_like(x, new_min)
+          unit = (x - lo) / (hi - lo)
+          return new_min + unit * (new_max - new_min)
+    hints:
+      - "Scale to [0, 1] first, then stretch and shift."
+      - "When max == min the formula divides by zero: handle it first with np.full_like."
+    tests:
+      - args: [[0, 5, 10], 0, 1]
+        expected: [0.0, 0.5, 1.0]
+      - args: [[0, 128, 255], -1, 1]
+        expected: [-1.0, 0.003922, 1.0]
+        explain: "0 maps to -1 and 255 maps to 1."
+      - args: [[7, 7], 0, 1]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: [[-10, 0, 30], 100, 200]
+        expected: [100.0, 125.0, 200.0]
+        hidden: true
+      - args: [[3, 1, 2], 0, 10]
+        expected: [10.0, 0.0, 5.0]
+        hidden: true
+
+  - id: stats-robust-scale
+    topic: st-scaling
+    title: Robust Scaling
+    difficulty: medium
+    mode: function
+    function: robust_scale
+    packages: [numpy]
+    statement: |
+      Standardizing uses the mean and the standard deviation, and one extreme value
+      shifts both. **Robust scaling** uses statistics that outliers barely move:
+
+      `x' = (x - median) / IQR`, with `IQR = Q3 - Q1` from `np.percentile`.
+
+      Write `robust_scale(values)` returning the scaled values as an array. If the
+      IQR is 0, return `x - median` instead (no division).
+    topics:
+      syntax: ["np.median", "np.percentile(x, [25, 75])"]
+      math: ["(x - median) / IQR"]
+      concepts: ["why mean and std are sensitive to outliers"]
+    starter: |
+      import numpy as np
+
+      def robust_scale(values):
+          x = np.array(values, dtype=float)
+          return (x - x.mean()) / x.std()
+    solution: |
+      import numpy as np
+
+      def robust_scale(values):
+          x = np.array(values, dtype=float)
+          q1, q3 = np.percentile(x, [25, 75])
+          iqr = q3 - q1
+          centered = x - np.median(x)
+          if iqr == 0:
+              return centered
+          return centered / iqr
+    hints:
+      - "Center with the median, not the mean."
+      - "Check iqr == 0 before dividing."
+    tests:
+      - args: [[1, 2, 3, 4, 5]]
+        expected: [-1.0, -0.5, 0.0, 0.5, 1.0]
+        explain: "Median 3, Q1 = 2, Q3 = 4, IQR = 2."
+      - args: [[10, 20, 30, 40, 10000]]
+        expected: [-1.0, -0.5, 0.0, 0.5, 498.5]
+        explain: "The outlier ends up far away, but the other values keep a sensible scale."
+      - args: [[4, 4, 4, 9]]
+        expected: [0.0, 0.0, 0.0, 4.0]
+        hidden: true
+      - args: [[0.5, -0.5]]
+        expected: [1.0, -1.0]
+        hidden: true
+      - args: [[3, 1, 2]]
+        expected: [1.0, -1.0, 0.0]
+        hidden: true
+
+  - id: prob-two-dice
+    topic: st-probability
+    title: Two Dice Probability
+    difficulty: easy
+    mode: function
+    function: dice_probability
+    statement: |
+      Rolling two fair six-sided dice has 36 equally likely outcomes `(a, b)`. The
+      probability of an event is the number of outcomes in it divided by 36.
+
+      Write `dice_probability(target)` returning `[ways, probability]`: how many of
+      the 36 outcomes have `a + b == target`, and that count divided by 36 as a
+      float. `target` can be any integer (impossible sums have 0 ways).
+    topics:
+      syntax: ["nested for loops or itertools.product", "a + b == target"]
+      math: ["P(event) = favourable / total", "sample space of two dice"]
+    starter: |
+      def dice_probability(target):
+          ways = 0
+          return [ways, ways / 36]
+    solution: |
+      def dice_probability(target):
+          ways = 0
+          for a in range(1, 7):
+              for b in range(1, 7):
+                  if a + b == target:
+                      ways += 1
+          return [ways, ways / 36]
+    hints:
+      - "Loop a over 1..6 and b over 1..6 (range(1, 7))."
+      - "Count the pairs whose sum equals target."
+    tests:
+      - args: [7]
+        expected: [6, 0.166666666667]
+        explain: "(1,6), (2,5), (3,4), (4,3), (5,2), (6,1): 6 of 36."
+      - args: [2]
+        expected: [1, 0.0277777777778]
+      - args: [12]
+        expected: [1, 0.0277777777778]
+        hidden: true
+      - args: [1]
+        expected: [0, 0.0]
+        hidden: true
+      - args: [9]
+        expected: [4, 0.111111111111]
+        hidden: true
+
+  - id: prob-conditional-table
+    topic: st-probability
+    title: Conditional Probability from a Table
+    difficulty: easy
+    mode: function
+    function: conditional
+    statement: |
+      A survey is summarised as a table of counts: `table[i][j]` is how many people
+      had answer `i` to question A and answer `j` to question B.
+
+      Write `conditional(table, a, b)` returning `[p_a, p_a_given_b]`:
+
+      * `p_a = P(A = a)` - the count of row `a` divided by the grand total,
+      * `p_a_given_b = P(A = a | B = b)` - `table[a][b]` divided by the total of
+        **column** `b`. If that column is all zeros, use `0.0`.
+
+      The grand total is positive.
+    topics:
+      syntax: ["sum(row) for row in table", "sum(row[b] for row in table)"]
+      math: ["P(A | B) = P(A ∩ B) / P(B)", "marginal probability"]
+      concepts: ["conditioning restricts to one column"]
+    starter: |
+      def conditional(table, a, b):
+          total = sum(sum(row) for row in table)
+          p_a = sum(table[a]) / total
+          return [p_a, table[a][b] / total]
+    solution: |
+      def conditional(table, a, b):
+          total = sum(sum(row) for row in table)
+          p_a = sum(table[a]) / total
+          col = sum(row[b] for row in table)
+          p_a_given_b = table[a][b] / col if col else 0.0
+          return [p_a, p_a_given_b]
+    hints:
+      - "P(A = a) uses the whole table; P(A = a | B = b) only uses column b."
+      - "The column total is sum(row[b] for row in table)."
+    tests:
+      - args: [[[30, 10], [20, 40]], 0, 0]
+        expected: [0.4, 0.6]
+        explain: "Row 0 holds 40 of 100 people. Column 0 holds 50 people, 30 of them in row 0."
+      - args: [[[30, 10], [20, 40]], 1, 1]
+        expected: [0.6, 0.8]
+      - args: [[[5, 0], [5, 0]], 0, 1]
+        expected: [0.5, 0.0]
+        hidden: true
+        explain: "Nobody answered b = 1, so the conditional probability is defined as 0."
+      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], 2, 0]
+        expected: [0.533333333333, 0.583333333333]
+        hidden: true
+      - args: [[[10]], 0, 0]
+        expected: [1.0, 1.0]
+        hidden: true
+
+  - id: bayes-rule-test
+    topic: st-probability
+    title: Bayes' Rule and Medical Tests
+    difficulty: medium
+    mode: function
+    function: posterior_after_tests
+    statement: |
+      A disease affects a fraction `prior` of people. A test for it has
+
+      * **sensitivity** `P(+ | sick)` - chance a sick person tests positive,
+      * **false positive rate** `P(+ | healthy)`.
+
+      **Bayes' rule** turns this around into the question you actually care
+      about:
+
+      `P(sick | +) = P(+ | sick) · P(sick) / P(+)`, where
+      `P(+) = P(+ | sick) · P(sick) + P(+ | healthy) · P(healthy)`.
+
+      If a person takes the test again (results independent given their
+      health), the posterior after one positive result becomes the prior for
+      the next.
+
+      Write `posterior_after_tests(prior, sensitivity, false_positive_rate, n)`
+      that returns `P(sick | n positive results in a row)` as a float. With
+      `n = 0` it is just the prior. Plain Python is enough here.
+    topics:
+      syntax: ["for loops", "float arithmetic"]
+      math: ["conditional probability P(A|B)", "Bayes' rule", "law of total probability", "P(healthy) = 1 - P(sick)"]
+      concepts: ["a positive test for a rare disease is often still unlikely to mean sick", "posterior becomes the next prior"]
+    starter: |
+      def posterior_after_tests(prior, sensitivity, false_positive_rate, n):
+          pass
+    solution: |
+      def posterior_after_tests(prior, sensitivity, false_positive_rate, n):
+          p = prior
+          for _ in range(n):
+              evidence = sensitivity * p + false_positive_rate * (1 - p)
+              p = sensitivity * p / evidence
+          return p
+    hints:
+      - "Write one Bayes update: compute P(+) first, then P(sick | +)."
+      - "Repeat the update n times, feeding the result back in as the new prior."
+    tests:
+      - args: [0.01, 0.9, 0.05, 1]
+        expected: 0.153846
+        explain: "P(+) = 0.9·0.01 + 0.05·0.99 = 0.0585, so P(sick|+) = 0.009 / 0.0585 ≈ 0.154. Only 15%!"
+      - args: [0.3, 0.8, 0.1, 0]
+        expected: 0.3
+        explain: "No tests taken: the belief does not change."
+      - args: [0.01, 0.9, 0.05, 2]
+        expected: 0.765957
+        hidden: true
+      - args: [0.5, 0.5, 0.5, 3]
+        expected: 0.5
+        hidden: true
+        explain: "A test that is positive equally often for everyone tells you nothing."
+      - args: [0.001, 0.99, 0.01, 1]
+        expected: 0.090164
+        hidden: true
+      - args: [0.2, 1.0, 0.0, 1]
+        expected: 1.0
+        hidden: true
+
+  - id: stats-sigmoid
+    topic: st-activations
+    title: The Sigmoid Function
+    difficulty: easy
+    mode: function
+    function: sigmoid_predict
+    packages: [numpy]
+    statement: |
+      Logistic regression and the output layer of a binary classifier use the
+      **sigmoid** to turn a score `z` into a probability:
+
+      `σ(z) = 1 / (1 + e^(-z))`
+
+      It is 0.5 at `z = 0`, close to 1 for large positive `z` and close to 0 for
+      large negative `z`.
+
+      Write `sigmoid_predict(scores)` returning `[probs, labels]`: the sigmoid of
+      every score, and the predicted label `1` where the probability is at least
+      `0.5`, else `0` (as ints). Use NumPy, no loops.
+    topics:
+      syntax: ["np.exp(-z)", "(p >= 0.5).astype(int)"]
+      math: ["σ(z) = 1/(1 + e^(-z))", "σ(0) = 0.5", "σ(-z) = 1 - σ(z)"]
+    starter: |
+      import numpy as np
+
+      def sigmoid_predict(scores):
+          z = np.array(scores, dtype=float)
+          probs = 1 / (1 + np.exp(z))
+          return [probs, (probs >= 0.5).astype(int)]
+    solution: |
+      import numpy as np
+
+      def sigmoid_predict(scores):
+          z = np.array(scores, dtype=float)
+          probs = 1 / (1 + np.exp(-z))
+          return [probs, (probs >= 0.5).astype(int)]
+    hints:
+      - "Mind the minus sign: e^(-z)."
+      - "A boolean array becomes 0/1 with .astype(int)."
+    tests:
+      - args: [[0, 2, -2]]
+        expected: [[0.5, 0.880797077978, 0.119202922022], [1, 1, 0]]
+        explain: "σ(0) = 0.5 counts as label 1 because the rule is 'at least 0.5'."
+      - args: [[10]]
+        expected: [[0.999954602131], [1]]
+      - args: [[-1, 1, 0.5, -0.5]]
+        expected: [[0.26894142137, 0.73105857863, 0.622459331202, 0.377540668798], [0, 1, 1, 0]]
+        hidden: true
+      - args: [[-30, 30]]
+        expected: [[9.35762296884e-14, 1.0], [0, 1]]
+        hidden: true
+      - args: [[3.2, -0.01]]
+        expected: [[0.960834277203, 0.497500020833], [1, 0]]
+        hidden: true
+
+  - id: stable-softmax
+    topic: st-activations
+    title: Numerically Stable Softmax
+    difficulty: medium
+    mode: function
+    function: softmax
+    packages: [numpy]
+    statement: |
+      A model's raw scores (**logits**) can be any real numbers. **Softmax**
+      turns them into probabilities that are positive and sum to 1:
+
+      `softmax(x)ᵢ = exp(xᵢ) / Σⱼ exp(xⱼ)`
+
+      The naive formula breaks for large logits: `np.exp(1000)` overflows to
+      `inf`, and `inf / inf` is `nan`. The fix: subtract the maximum logit
+      first. Because `exp(xᵢ - c) / Σ exp(xⱼ - c)` is the same for any constant
+      `c`, the answer does not change, but now the largest exponent is
+      `exp(0) = 1`.
+
+      Write `softmax(logits)` for a 1-D list of numbers and return a float
+      array. It must work for logits in the thousands.
+    topics:
+      syntax: ["np.exp", "x - x.max()", "arr / arr.sum()"]
+      math: ["exponential function", "exp(a - c) = exp(a) / exp(c)"]
+      concepts: ["why subtract the max in softmax", "floating point overflow"]
+    starter: |
+      import numpy as np
+
+      def softmax(logits):
+          x = np.array(logits, dtype=float)
+          e = np.exp(x)
+          return e / e.sum()
+    solution: |
+      import numpy as np
+
+      def softmax(logits):
+          x = np.array(logits, dtype=float)
+          e = np.exp(x - x.max())
+          return e / e.sum()
+    hints:
+      - "The starter works for small numbers. Try it with [1000, 1001]."
+      - "Subtract x.max() from every logit before calling np.exp."
+    tests:
+      - args: [[1, 2, 3]]
+        expected: [0.090031, 0.244728, 0.665241]
+      - args: [[1000, 1000]]
+        expected: [0.5, 0.5]
+        explain: "Equal logits give equal probabilities. The naive formula returns nan here."
+      - args: [[0]]
+        expected: [1.0]
+        hidden: true
+      - args: [[1000, 1001, 1002]]
+        expected: [0.090031, 0.244728, 0.665241]
+        hidden: true
+      - args: [[-1000, 0, -1000]]
+        expected: [0.0, 1.0, 0.0]
+        hidden: true
+      - args: [[2.0, -1.0, 0.5, 0.5]]
+        expected: [0.668428, 0.033279, 0.149146, 0.149146]
+        hidden: true
+
+  - id: stats-softmax-temperature
+    topic: st-activations
+    title: Softmax with Temperature
+    difficulty: medium
+    mode: function
+    function: softmax_t
+    packages: [numpy]
+    statement: |
+      LLMs pick the next token by sampling from `softmax(logits / T)`. The
+      **temperature** `T > 0` controls how adventurous they are: small `T` puts
+      nearly all probability on the top token, large `T` spreads it out evenly.
+
+      Write `softmax_t(logits, T)` returning the probabilities as an array. It must
+      be **numerically stable**: subtract the maximum of the scaled logits before
+      calling `np.exp` (logits may be in the thousands, `T` may be as small as 0.01).
+    topics:
+      syntax: ["z = np.array(logits) / T", "np.exp(z - z.max())", "e / e.sum()"]
+      math: ["softmax(z/T)", "T → 0 gives argmax, T → ∞ gives uniform"]
+      concepts: ["sampling temperature", "overflow in exp"]
+    starter: |
+      import numpy as np
+
+      def softmax_t(logits, T):
+          z = np.array(logits, dtype=float)
+          e = np.exp(z)
+          return e / e.sum()
+    solution: |
+      import numpy as np
+
+      def softmax_t(logits, T):
+          z = np.array(logits, dtype=float) / T
+          e = np.exp(z - z.max())
+          return e / e.sum()
+    hints:
+      - "Divide by T first, then subtract the max of the result."
+      - "Shifting every logit by the same amount does not change softmax."
+    tests:
+      - args: [[1, 2, 3], 1]
+        expected: [0.0900305731704, 0.244728471055, 0.665240955775]
+      - args: [[1, 2, 3], 100]
+        expected: [0.330005610971, 0.3333222225, 0.336672166529]
+        explain: "A high temperature makes the distribution almost uniform."
+      - args: [[1, 2, 3], 0.1]
+        expected: [2.06106004621e-09, 4.53978686089e-05, 0.99995460007]
+        hidden: true
+      - args: [[1000, 1000, 999], 1]
+        expected: [0.422318798252, 0.422318798252, 0.155362403497]
+        hidden: true
+      - args: [[5, 0], 0.01]
+        expected: [1.0, 7.12457640674e-218]
+        hidden: true
+        explain: "5 / 0.01 = 500: without subtracting the max, exp would overflow."
+      - args: [[0.0, 0.0, 0.0, 0.0], 2]
+        expected: [0.25, 0.25, 0.25, 0.25]
+        hidden: true
+
+  - id: stats-char-entropy
+    topic: st-entropy
+    title: Entropy of a String in Bits
+    difficulty: easy
+    mode: function
+    function: char_entropy
+    packages: [numpy]
+    statement: |
+      How unpredictable is a piece of text? Treat each character as a random draw:
+      its probability `pᵢ` is its count divided by the length of the text. The
+      entropy in **bits** is
+
+      `H = -Σ pᵢ log₂ pᵢ`
+
+      summed over the distinct characters. Write `char_entropy(text)` returning `H`
+      as a float. `text` is non-empty. (A text of one repeated character has
+      entropy 0; two equally common characters give exactly 1 bit.)
+    topics:
+      syntax: ["collections.Counter(text)", "np.log2"]
+      math: ["entropy H = -Σ p log₂ p", "bits"]
+      concepts: ["entropy as average surprise / information"]
+    starter: |
+      import numpy as np
+      from collections import Counter
+
+      def char_entropy(text):
+          counts = np.array(list(Counter(text).values()), dtype=float)
+          return 0.0
+    solution: |
+      import numpy as np
+      from collections import Counter
+
+      def char_entropy(text):
+          counts = np.array(list(Counter(text).values()), dtype=float)
+          p = counts / len(text)
+          return float(-np.sum(p * np.log2(p)))
+    hints:
+      - "Counter(text) counts each character; divide the counts by len(text)."
+      - "Every p here is positive, so log2 is safe."
+    tests:
+      - args: ["abab"]
+        expected: 1.0
+        explain: "Two characters, each with probability 1/2: exactly 1 bit."
+      - args: ["aaaa"]
+        expected: 0.0
+      - args: ["abcd"]
+        expected: 2.0
+        hidden: true
+      - args: ["aab"]
+        expected: 0.918295834054
+        hidden: true
+      - args: ["hello world"]
+        expected: 2.84535093662
+        hidden: true
+
+  - id: entropy-cross-entropy
+    topic: st-entropy
+    title: Entropy, Cross-Entropy and KL
+    difficulty: medium
+    mode: function
+    function: information
+    packages: [numpy]
+    statement: |
+      For probability distributions `p` (the truth) and `q` (a model's guess):
+
+      * **entropy** `H(p) = -Σ pᵢ log pᵢ` - the average surprise of `p` itself,
+      * **cross-entropy** `H(p, q) = -Σ pᵢ log qᵢ` - the average surprise when
+        you expect `q` but outcomes follow `p`. This is the loss used to train
+        classifiers and LLMs,
+      * **KL divergence** `KL(p‖q) = H(p, q) - H(p)` - the extra surprise
+        caused by using `q`. It is 0 exactly when `q = p`.
+
+      Use the natural log. Terms where `pᵢ = 0` contribute 0 (they never
+      happen), even though `log 0` is undefined. Whenever `pᵢ > 0`, `qᵢ > 0`.
+
+      Write `information(p, q)` returning `[H(p), H(p, q), KL(p‖q)]` as floats.
+    topics:
+      syntax: ["np.log", "boolean mask p > 0", "np.sum"]
+      math: ["logarithms", "entropy", "cross-entropy", "KL divergence", "0 · log 0 = 0 by convention"]
+      concepts: ["cross-entropy as a training loss", "masking undefined terms"]
+    starter: |
+      import numpy as np
+
+      def information(p, q):
+          p = np.array(p, dtype=float)
+          q = np.array(q, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def information(p, q):
+          p = np.array(p, dtype=float)
+          q = np.array(q, dtype=float)
+          mask = p > 0
+          entropy = -np.sum(p[mask] * np.log(p[mask]))
+          cross = -np.sum(p[mask] * np.log(q[mask]))
+          return [float(entropy), float(cross), float(cross - entropy)]
+    hints:
+      - "Build mask = p > 0 and only sum over p[mask] and q[mask]."
+      - "KL is just cross-entropy minus entropy."
+    tests:
+      - args: [[0.5, 0.5], [0.5, 0.5]]
+        expected: [0.693147, 0.693147, 0.0]
+        explain: "A fair coin has entropy ln 2 ≈ 0.693. q equals p, so KL is 0."
+      - args: [[1, 0, 0], [0.7, 0.2, 0.1]]
+        expected: [0.0, 0.356675, 0.356675]
+        explain: "p is certain, so H(p) = 0, and cross-entropy is just -ln 0.7."
+      - args: [[0.25, 0.25, 0.25, 0.25], [0.25, 0.25, 0.25, 0.25]]
+        expected: [1.386294, 1.386294, 0.0]
+        hidden: true
+      - args: [[0.1, 0.6, 0.3], [0.2, 0.5, 0.3]]
+        expected: [0.897946, 0.938024, 0.040078]
+        hidden: true
+      - args: [[0, 1], [0.999, 0.001]]
+        expected: [0.0, 6.907755, 6.907755]
+        hidden: true
+
+  - id: stats-binary-cross-entropy
+    topic: st-entropy
+    title: Binary Cross-Entropy Loss
+    difficulty: medium
+    mode: function
+    function: bce_loss
+    packages: [numpy]
+    statement: |
+      A binary classifier predicts `pᵢ = P(yᵢ = 1)`. Its training loss is the mean
+      **binary cross-entropy**
+
+      `BCE = -(1/n) Σ [ yᵢ log pᵢ + (1 - yᵢ) log(1 - pᵢ) ]`
+
+      (natural log). A confident wrong prediction (`p = 0` when `y = 1`) would give
+      `log 0 = -inf`, so first clip every probability into `[eps, 1 - eps]` with
+      `eps = 1e-7`.
+
+      Write `bce_loss(y_true, y_prob)` returning the loss as a float. Labels are
+      0 or 1 and both lists have the same length `>= 1`.
+    topics:
+      syntax: ["np.clip(p, eps, 1 - eps)", "np.log", "np.mean"]
+      math: ["binary cross-entropy", "log of probabilities"]
+      concepts: ["why confident mistakes are punished hard", "clipping for numerical safety"]
+    starter: |
+      import numpy as np
+
+      def bce_loss(y_true, y_prob):
+          y = np.array(y_true, dtype=float)
+          p = np.array(y_prob, dtype=float)
+          return float(np.mean((y - p) ** 2))
+    solution: |
+      import numpy as np
+
+      def bce_loss(y_true, y_prob):
+          eps = 1e-7
+          y = np.array(y_true, dtype=float)
+          p = np.clip(np.array(y_prob, dtype=float), eps, 1 - eps)
+          return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+    hints:
+      - "Only one of the two terms is active for each example: y log p if y = 1, log(1 - p) if y = 0."
+      - "Clip before taking logs, and do not forget the minus sign."
+    tests:
+      - args: [[1, 0], [0.9, 0.1]]
+        expected: 0.105360515658
+        explain: "Both predictions are 90% confident and right: the loss is -log(0.9) ≈ 0.105."
+      - args: [[1], [0.5]]
+        expected: 0.69314718056
+        explain: "A coin-flip guess costs log 2 ≈ 0.693."
+      - args: [[1, 1, 0], [0.2, 0.7, 0.4]]
+        expected: 0.825646160046
+        hidden: true
+      - args: [[1], [0.0]]
+        expected: 16.118095651
+        hidden: true
+        explain: "Clipping turns log 0 into log 1e-7 ≈ -16.1 instead of -inf."
+      - args: [[0, 0, 0], [0, 0, 0]]
+        expected: 1.00000004947e-07
+        hidden: true

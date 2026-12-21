@@ -1,0 +1,590 @@
+id: trees
+title: Binary Trees
+summary: |
+  Each node has up to two children. Almost every tree problem is a short
+  recursive function (depth-first search) or a queue-driven level-by-level walk
+  (breadth-first search). Binary search trees add an ordering you can exploit.
+topics:
+  syntax: ["class TreeNode with val, left, right", "recursion with base case 'if node is None'", "collections.deque for BFS: append / popleft", "returning tuples from helpers", "float('-inf') and float('inf') as open bounds"]
+  math: ["a tree with n nodes has n - 1 edges", "a balanced tree has height about log2(n)", "recursion depth = tree height"]
+  concepts: ["depth-first search (pre-order, in-order, post-order)", "breadth-first search / level-order traversal", "binary search tree property: left < node < right for every subtree", "passing information down (bounds) vs returning information up (heights, sums)"]
+
+questions:
+  - id: max-depth-binary-tree
+    title: Height of a Tree
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `max_depth(root)` that returns the number of nodes on the **longest
+      path from the root down to a leaf**. An empty tree (`None`) has depth 0.
+
+      Keep the `TreeNode` class from the starter: the tests build trees with it.
+      Trees in the test labels are written level by level, with `None` for a
+      missing child (the way LeetCode shows them).
+
+      **Constraints:** `0 <=` number of nodes `<= 10**4`
+
+      **Goal:** O(n), one short recursive function.
+    topics:
+      concepts: ["depth = 1 + max(depth of left, depth of right)", "base case: None has depth 0"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def max_depth(root):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def max_depth(root):
+          if root is None:
+              return 0
+          return 1 + max(max_depth(root.left), max_depth(root.right))
+    hints:
+      - "What is the depth of an empty tree?"
+      - "A node's depth is 1 plus the bigger depth of its two children."
+    setup: &tree_helpers |
+      from collections import deque as _deque
+
+      def build_tree(values):
+          """Level-order list (None = missing child) -> root TreeNode."""
+          if not values or values[0] is None:
+              return None
+          root = TreeNode(values[0])
+          queue = _deque([root])
+          i = 1
+          while queue and i < len(values):
+              node = queue.popleft()
+              if i < len(values) and values[i] is not None:
+                  node.left = TreeNode(values[i])
+                  queue.append(node.left)
+              i += 1
+              if i < len(values) and values[i] is not None:
+                  node.right = TreeNode(values[i])
+                  queue.append(node.right)
+              i += 1
+          return root
+
+      def tree_to_list(root):
+          """Root TreeNode -> level-order list, trailing None values removed."""
+          out = []
+          queue = _deque([root])
+          while queue:
+              node = queue.popleft()
+              if node is None:
+                  out.append(None)
+                  continue
+              out.append(node.val)
+              queue.append(node.left)
+              queue.append(node.right)
+              if len(out) > 100000:
+                  raise AssertionError("the tree seems to contain a loop")
+          while out and out[-1] is None:
+              out.pop()
+          return out
+
+      def find(root, val):
+          """Return the node holding val (or None)."""
+          if root is None or root.val == val:
+              return root
+          return find(root.left, val) or find(root.right, val)
+    tests:
+      - label: "[3, 9, 20, None, None, 15, 7] -> 3"
+        code: |
+          got = max_depth(build_tree([3, 9, 20, None, None, 15, 7]))
+          assert got == 3, f"got {got}"
+      - label: "[1, None, 2] -> 2"
+        code: |
+          got = max_depth(build_tree([1, None, 2]))
+          assert got == 2, f"got {got}"
+      - label: "empty tree -> 0"
+        hidden: true
+        code: |
+          assert max_depth(None) == 0
+      - label: "single node -> 1"
+        hidden: true
+        code: |
+          assert max_depth(build_tree([5])) == 1
+      - label: "left-leaning chain of 5 nodes -> 5"
+        hidden: true
+        code: |
+          got = max_depth(build_tree([1, 2, None, 3, None, 4, None, 5]))
+          assert got == 5, f"got {got}"
+    practice:
+      - name: "LeetCode 104 · Maximum Depth of Binary Tree"
+        url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+
+  - id: invert-binary-tree
+    title: Mirror a Tree
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `invert_tree(root)` that turns the tree into its **mirror image**
+      (every node's left and right children are swapped, all the way down) and
+      returns the root.
+
+      **Constraints:** `0 <=` number of nodes `<= 100`
+
+      **Goal:** O(n).
+    topics:
+      syntax: ["node.left, node.right = node.right, node.left"]
+      concepts: ["apply the same operation to every node recursively"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def invert_tree(root):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def invert_tree(root):
+          if root is not None:
+              root.left, root.right = invert_tree(root.right), invert_tree(root.left)
+          return root
+    hints:
+      - "Swap the two children of the root, then do the same for each subtree."
+      - "Return `root` at the end (and `None` for an empty tree)."
+    setup: *tree_helpers
+    tests:
+      - label: "[4, 2, 7, 1, 3, 6, 9] -> [4, 7, 2, 9, 6, 3, 1]"
+        code: |
+          got = tree_to_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))
+          assert got == [4, 7, 2, 9, 6, 3, 1], f"got {got}"
+      - label: "[2, 1, 3] -> [2, 3, 1]"
+        code: |
+          got = tree_to_list(invert_tree(build_tree([2, 1, 3])))
+          assert got == [2, 3, 1], f"got {got}"
+      - label: "empty tree -> None"
+        hidden: true
+        code: |
+          assert invert_tree(None) is None
+      - label: "[1, 2] -> [1, None, 2]"
+        hidden: true
+        code: |
+          got = tree_to_list(invert_tree(build_tree([1, 2])))
+          assert got == [1, None, 2], f"got {got}"
+      - label: "returns the same root node"
+        hidden: true
+        code: |
+          root = build_tree([1, 2, 3, 4])
+          assert invert_tree(root) is root
+          assert tree_to_list(root) == [1, 3, 2, None, None, None, 4]
+    practice:
+      - name: "LeetCode 226 · Invert Binary Tree"
+        url: "https://leetcode.com/problems/invert-binary-tree/"
+
+  - id: same-tree
+    title: Identical Trees
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `is_same_tree(p, q)` that returns `True` if the two trees have
+      exactly the **same shape and the same values** in the same places.
+
+      **Constraints:** each tree has `0..100` nodes
+
+      **Goal:** O(n), comparing the two trees in step.
+    topics:
+      concepts: ["recursing on two trees at once", "both None -> equal; exactly one None -> different"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def is_same_tree(p, q):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def is_same_tree(p, q):
+          if p is None or q is None:
+              return p is q
+          return (p.val == q.val
+                  and is_same_tree(p.left, q.left)
+                  and is_same_tree(p.right, q.right))
+    hints:
+      - "If both are `None` they match. If only one is `None` they do not."
+      - "Otherwise the values must match and both pairs of subtrees must match."
+    setup: *tree_helpers
+    tests:
+      - label: "[1, 2, 3] vs [1, 2, 3] -> True"
+        code: |
+          assert is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 3])) is True
+      - label: "[1, 2] vs [1, None, 2] -> False (different shape)"
+        code: |
+          assert is_same_tree(build_tree([1, 2]), build_tree([1, None, 2])) is False
+      - label: "[1, 2, 1] vs [1, 1, 2] -> False (different values)"
+        hidden: true
+        code: |
+          assert is_same_tree(build_tree([1, 2, 1]), build_tree([1, 1, 2])) is False
+      - label: "two empty trees -> True"
+        hidden: true
+        code: |
+          assert is_same_tree(None, None) is True
+      - label: "empty vs [0] -> False"
+        hidden: true
+        code: |
+          assert is_same_tree(None, build_tree([0])) is False
+      - label: "deeper identical trees -> True"
+        hidden: true
+        code: |
+          vals = [5, 3, 8, 1, 4, None, 9, None, 2]
+          assert is_same_tree(build_tree(vals), build_tree(vals)) is True
+    practice:
+      - name: "LeetCode 100 · Same Tree"
+        url: "https://leetcode.com/problems/same-tree/"
+
+  - id: level-order-traversal
+    title: Level by Level
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `level_order(root)` that returns the node values **level by
+      level**, left to right, as a list of lists (one inner list per level).
+      An empty tree gives `[]`.
+
+      **Constraints:** `0 <=` number of nodes `<= 2000`
+
+      **Goal:** O(n) breadth-first search with a `collections.deque`.
+    topics:
+      syntax: ["collections.deque([root])", "for _ in range(len(queue)) to process exactly one level"]
+      concepts: ["breadth-first search", "queue = FIFO"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def level_order(root):
+          pass
+    solution: |
+      from collections import deque
+
+
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def level_order(root):
+          if root is None:
+              return []
+          levels = []
+          queue = deque([root])
+          while queue:
+              level = []
+              for _ in range(len(queue)):
+                  node = queue.popleft()
+                  level.append(node.val)
+                  if node.left:
+                      queue.append(node.left)
+                  if node.right:
+                      queue.append(node.right)
+              levels.append(level)
+          return levels
+    hints:
+      - "Put the root in a deque. While it is not empty, the nodes in it right now are exactly one level."
+      - "Pop `len(queue)` nodes, record their values, and push their children for the next level."
+    setup: *tree_helpers
+    tests:
+      - label: "[3, 9, 20, None, None, 15, 7] -> [[3], [9, 20], [15, 7]]"
+        code: |
+          got = level_order(build_tree([3, 9, 20, None, None, 15, 7]))
+          assert got == [[3], [9, 20], [15, 7]], f"got {got}"
+      - label: "[1] -> [[1]]"
+        code: |
+          got = level_order(build_tree([1]))
+          assert got == [[1]], f"got {got}"
+      - label: "empty tree -> []"
+        hidden: true
+        code: |
+          got = level_order(None)
+          assert got == [], f"got {got}"
+      - label: "[1, 2, 3, 4, None, None, 5] -> [[1], [2, 3], [4, 5]]"
+        hidden: true
+        code: |
+          got = level_order(build_tree([1, 2, 3, 4, None, None, 5]))
+          assert got == [[1], [2, 3], [4, 5]], f"got {got}"
+      - label: "right-only chain [1, None, 2, None, 3] -> [[1], [2], [3]]"
+        hidden: true
+        code: |
+          got = level_order(build_tree([1, None, 2, None, 3]))
+          assert got == [[1], [2], [3]], f"got {got}"
+    practice:
+      - name: "LeetCode 102 · Binary Tree Level Order Traversal"
+        url: "https://leetcode.com/problems/binary-tree-level-order-traversal/"
+
+  - id: validate-bst
+    title: Is It a Binary Search Tree?
+    difficulty: medium
+    mode: assert
+    statement: |
+      A **binary search tree** (BST) requires that for **every** node, all values
+      in its left subtree are **strictly smaller** and all values in its right
+      subtree are **strictly larger**. Write `is_valid_bst(root)` that checks
+      this. An empty tree is a valid BST.
+
+      Careful: checking only each node against its direct children is not
+      enough. A value deep in the left subtree must still be smaller than the
+      root.
+
+      **Constraints:** `0 <=` number of nodes `<= 10**4`, values may be negative.
+
+      **Goal:** O(n). Pass down the allowed range `(low, high)` for each subtree.
+    topics:
+      syntax: ["default arguments: low=float('-inf'), high=float('inf')"]
+      concepts: ["passing bounds down the recursion", "alternative: an in-order traversal of a BST is strictly increasing"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def is_valid_bst(root):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def is_valid_bst(root, low=float("-inf"), high=float("inf")):
+          if root is None:
+              return True
+          if not (low < root.val < high):
+              return False
+          return (is_valid_bst(root.left, low, root.val)
+                  and is_valid_bst(root.right, root.val, high))
+    hints:
+      - "Every node must lie in an open interval `(low, high)`. The root's interval is `(-inf, inf)`."
+      - "Going left, the current value becomes the new `high`; going right, it becomes the new `low`."
+    setup: *tree_helpers
+    tests:
+      - label: "[2, 1, 3] -> True"
+        code: |
+          assert is_valid_bst(build_tree([2, 1, 3])) is True
+      - label: "[5, 1, 4, None, None, 3, 6] -> False (4 is right of 5)"
+        code: |
+          assert is_valid_bst(build_tree([5, 1, 4, None, None, 3, 6])) is False
+      - label: "[5, 4, 6, None, None, 3, 7] -> False (3 is in 5's right subtree)"
+        hidden: true
+        code: |
+          assert is_valid_bst(build_tree([5, 4, 6, None, None, 3, 7])) is False
+      - label: "empty tree -> True"
+        hidden: true
+        code: |
+          assert is_valid_bst(None) is True
+      - label: "[2, 2, 2] -> False (duplicates are not allowed)"
+        hidden: true
+        code: |
+          assert is_valid_bst(build_tree([2, 2, 2])) is False
+      - label: "[8, 4, 12, 2, 6, 10, 14, -1] -> True"
+        hidden: true
+        code: |
+          assert is_valid_bst(build_tree([8, 4, 12, 2, 6, 10, 14, -1])) is True
+    practice:
+      - name: "LeetCode 98 · Validate Binary Search Tree"
+        url: "https://leetcode.com/problems/validate-binary-search-tree/"
+
+  - id: lca-bst
+    title: Lowest Common Ancestor in a BST
+    difficulty: medium
+    mode: assert
+    statement: |
+      `root` is a valid binary search tree with distinct values, and `p` and `q`
+      are two nodes in it. Write `lowest_common_ancestor(root, p, q)` that
+      returns the **lowest node that has both `p` and `q` in its subtree** (a
+      node counts as being in its own subtree, so the answer may be `p` or `q`).
+
+      **Constraints:** `2 <=` number of nodes `<= 10**5`
+
+      **Goal:** O(h) where h is the height. Use the BST ordering: if both values
+      are smaller than the current node, the answer is on the left; if both are
+      larger, it is on the right; otherwise you are standing on it.
+    topics:
+      concepts: ["walking down a BST without recursion", "the split point of two search paths"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def lowest_common_ancestor(root, p, q):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def lowest_common_ancestor(root, p, q):
+          node = root
+          while node:
+              if p.val < node.val and q.val < node.val:
+                  node = node.left
+              elif p.val > node.val and q.val > node.val:
+                  node = node.right
+              else:
+                  return node
+          return None
+    hints:
+      - "Start at the root. Compare both `p.val` and `q.val` with the current value."
+      - "Both smaller: go left. Both larger: go right. Otherwise the paths split here, so this node is the answer."
+    setup: *tree_helpers
+    tests:
+      - label: "tree [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 8 -> 6"
+        code: |
+          root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])
+          got = lowest_common_ancestor(root, find(root, 2), find(root, 8))
+          assert got is find(root, 6), f"got {getattr(got, 'val', got)}"
+      - label: "same tree, p = 2, q = 4 -> 2 (a node is its own ancestor)"
+        code: |
+          root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])
+          got = lowest_common_ancestor(root, find(root, 2), find(root, 4))
+          assert got is find(root, 2), f"got {getattr(got, 'val', got)}"
+      - label: "same tree, p = 3, q = 5 -> 4"
+        hidden: true
+        code: |
+          root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])
+          got = lowest_common_ancestor(root, find(root, 3), find(root, 5))
+          assert got is find(root, 4), f"got {getattr(got, 'val', got)}"
+      - label: "same tree, p = 0, q = 5 -> 2"
+        hidden: true
+        code: |
+          root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])
+          got = lowest_common_ancestor(root, find(root, 0), find(root, 5))
+          assert got is find(root, 2), f"got {getattr(got, 'val', got)}"
+      - label: "tree [2, 1], p = 2, q = 1 -> 2"
+        hidden: true
+        code: |
+          root = build_tree([2, 1])
+          got = lowest_common_ancestor(root, find(root, 2), find(root, 1))
+          assert got is root, f"got {getattr(got, 'val', got)}"
+    practice:
+      - name: "LeetCode 235 · Lowest Common Ancestor of a Binary Search Tree"
+        url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
+
+  - id: max-path-sum
+    title: Maximum Path Sum
+    difficulty: hard
+    mode: assert
+    statement: |
+      A **path** is a sequence of nodes where each neighbouring pair is joined
+      by an edge; it does not have to pass through the root, it may turn at
+      most once (go up then down), and it contains at least one node. Its
+      **sum** is the total of its values.
+
+      Write `max_path_sum(root)` that returns the largest path sum in the
+      (non-empty) tree. Values may be negative.
+
+      **Constraints:** `1 <=` number of nodes `<= 3 * 10**4`, `-1000 <= val <= 1000`
+
+      **Goal:** O(n) with one post-order DFS. Each call returns the best
+      **downward** path starting at that node (to its parent), while also
+      updating a global best for the path that **bends** at that node.
+    topics:
+      syntax: ["nonlocal best", "max(0, gain) to drop a negative branch"]
+      concepts: ["post-order DFS: children first, then the node", "returning one value up while recording a different value globally", "ignoring branches that would make the sum smaller"]
+    starter: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def max_path_sum(root):
+          pass
+    solution: |
+      class TreeNode:
+          def __init__(self, val=0, left=None, right=None):
+              self.val = val
+              self.left = left
+              self.right = right
+
+
+      def max_path_sum(root):
+          best = float("-inf")
+
+          def gain(node):
+              nonlocal best
+              if node is None:
+                  return 0
+              left = max(0, gain(node.left))
+              right = max(0, gain(node.right))
+              best = max(best, node.val + left + right)  # path bending here
+              return node.val + max(left, right)          # path continuing up
+
+          gain(root)
+          return best
+    hints:
+      - "Write `gain(node)`: the best sum of a path that starts at `node` and goes down one side."
+      - "A negative child gain is useless: use `max(0, gain(child))`."
+      - "The best path that bends at `node` is `node.val + left_gain + right_gain`. Track the maximum of that over all nodes."
+    setup: *tree_helpers
+    tests:
+      - label: "[1, 2, 3] -> 6 (2 -> 1 -> 3)"
+        code: |
+          got = max_path_sum(build_tree([1, 2, 3]))
+          assert got == 6, f"got {got}"
+      - label: "[-10, 9, 20, None, None, 15, 7] -> 42 (15 -> 20 -> 7)"
+        code: |
+          got = max_path_sum(build_tree([-10, 9, 20, None, None, 15, 7]))
+          assert got == 42, f"got {got}"
+      - label: "single negative node [-3] -> -3"
+        hidden: true
+        code: |
+          got = max_path_sum(build_tree([-3]))
+          assert got == -3, f"got {got}"
+      - label: "all negative [-2, -1, -3] -> -1"
+        hidden: true
+        code: |
+          got = max_path_sum(build_tree([-2, -1, -3]))
+          assert got == -1, f"got {got}"
+      - label: "[5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1] -> 48"
+        hidden: true
+        code: |
+          got = max_path_sum(build_tree([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1]))
+          assert got == 48, f"got {got}"
+    practice:
+      - name: "LeetCode 124 · Binary Tree Maximum Path Sum"
+        url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/"

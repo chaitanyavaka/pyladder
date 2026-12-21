@@ -1,0 +1,419 @@
+id: neural-nets
+title: Neural Networks from Scratch
+summary: |
+  A neural network is layers of matrix multiplications with simple
+  non-linear functions in between, trained by backpropagation. Write the
+  pieces yourself - activations, dense layers, a full forward pass, the
+  softmax cross-entropy loss, gradients via the chain rule - and finish with
+  the gradient check every framework author uses to catch bugs.
+topics:
+  syntax: ["X @ W + b (batched)", "np.maximum", "np.exp / np.log", "keepdims=True", "np.arange(n) fancy indexing", "lambda functions"]
+  math: ["chain rule", "derivative of sigmoid σ'(z) = σ(z)(1 - σ(z))", "log-sum-exp", "finite differences"]
+  concepts: ["forward pass vs backward pass", "batches of examples as matrix rows", "activations add non-linearity", "logits → probabilities → loss", "gradient checking"]
+
+questions:
+  - id: nn-relu-gradient
+    title: ReLU and Its Derivative
+    difficulty: easy
+    mode: function
+    function: relu_and_grad
+    packages: [numpy]
+    statement: |
+      **ReLU** (rectified linear unit) is the most common activation function:
+
+      `relu(x) = max(0, x)`
+
+      Its derivative is `1` where `x > 0` and `0` where `x < 0`. At exactly
+      `x = 0` it is undefined; frameworks use `0`, and so will we.
+
+      Write `relu_and_grad(x)` that takes a list (or nested list) of numbers
+      and returns `[relu(x), relu'(x)]`, two float arrays of the same shape
+      as `x`.
+    topics:
+      syntax: ["np.maximum(0, x)", "(x > 0).astype(float)"]
+      math: ["piecewise functions", "derivative of a piecewise-linear function"]
+      concepts: ["why non-linear activations are needed", "dead ReLUs: gradient 0 for negative inputs"]
+    starter: |
+      import numpy as np
+
+      def relu_and_grad(x):
+          x = np.array(x, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def relu_and_grad(x):
+          x = np.array(x, dtype=float)
+          return [np.maximum(0, x), (x > 0).astype(float)]
+    hints:
+      - "np.maximum(0, x) compares element by element (np.max would return one number)."
+      - "A boolean mask converted with .astype(float) gives 1.0 and 0.0."
+    tests:
+      - args: [[-2, 0, 3.5]]
+        expected: [[0.0, 0.0, 3.5], [0.0, 0.0, 1.0]]
+        explain: "Negative inputs and 0 are clipped to 0 and have gradient 0."
+      - args: [[[1, -1], [-0.5, 2]]]
+        expected: [[[1.0, 0.0], [0.0, 2.0]], [[1.0, 0.0], [0.0, 1.0]]]
+      - args: [[-5, -4, -3]]
+        expected: [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]
+        hidden: true
+      - args: [[0.001, 100]]
+        expected: [[0.001, 100.0], [1.0, 1.0]]
+        hidden: true
+      - args: [[0]]
+        expected: [[0.0], [0.0]]
+        hidden: true
+
+  - id: nn-dense-layer
+    title: A Dense Layer
+    difficulty: easy
+    mode: function
+    function: dense_forward
+    packages: [numpy]
+    statement: |
+      A **dense** (fully connected) layer turns `d_in` inputs into `d_out`
+      outputs: `out = activation(X W + b)`. Processing a whole batch at once
+      is one matrix multiplication:
+
+      * `X`: `n × d_in` (one example per row)
+      * `W`: `d_in × d_out`
+      * `b`: length `d_out` (broadcast to every row)
+
+      Write `dense_forward(X, W, b, activation)` where `activation` is one of
+      `"linear"` (no change), `"relu"` (`max(0, z)`) or `"sigmoid"`
+      (`1 / (1 + e^(-z))`). Return the `n × d_out` float array.
+    topics:
+      syntax: ["X @ W + b", "if / elif on a string", "np.maximum", "np.exp"]
+      math: ["matrix multiplication shapes", "sigmoid function"]
+      concepts: ["a layer = linear map + activation", "bias broadcasting over a batch"]
+    starter: |
+      import numpy as np
+
+      def dense_forward(X, W, b, activation):
+          X = np.array(X, dtype=float)
+          W = np.array(W, dtype=float)
+          b = np.array(b, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def dense_forward(X, W, b, activation):
+          X = np.array(X, dtype=float)
+          W = np.array(W, dtype=float)
+          b = np.array(b, dtype=float)
+          z = X @ W + b
+          if activation == "relu":
+              return np.maximum(0, z)
+          if activation == "sigmoid":
+              return 1 / (1 + np.exp(-z))
+          return z
+    hints:
+      - "Compute z = X @ W + b first; b broadcasts across the rows."
+      - "Then apply the activation chosen by the string."
+    tests:
+      - args: [[[1, 2]], [[1, -1, 0], [2, 0, 1]], [0, 0, -3], "linear"]
+        expected: [[5.0, -1.0, -1.0]]
+        explain: "z = [1·1 + 2·2, 1·(-1) + 0, 0 + 2·1] + [0, 0, -3]."
+      - args: [[[1, 2]], [[1, -1, 0], [2, 0, 1]], [0, 0, -3], "relu"]
+        expected: [[5.0, 0.0, 0.0]]
+      - args: [[[0, 0], [1, 1]], [[1], [1]], [0], "sigmoid"]
+        expected: [[0.5], [0.880797]]
+        hidden: true
+      - args: [[[1, 0, -1], [2, 1, 0]], [[0.5, -1], [1, 1], [0, 2]], [0.1, 0.2], "relu"]
+        expected: [[0.6, 0.0], [2.1, 0.0]]
+        hidden: true
+      - args: [[[3]], [[2]], [-6], "sigmoid"]
+        expected: [[0.5]]
+        hidden: true
+
+  - id: nn-mlp-forward
+    title: Forward Pass of a 2-Layer Network
+    difficulty: medium
+    mode: function
+    function: mlp_forward
+    packages: [numpy]
+    statement: |
+      Stack two dense layers and you have a **multi-layer perceptron**, a
+      universal function approximator. For classification into `C` classes:
+
+      ```
+      H      = relu(X W1 + b1)          # hidden layer
+      logits = H W2 + b2                # one score per class
+      P      = softmax(logits)          # row by row
+      ```
+
+      Write `mlp_forward(X, W1, b1, W2, b2)` returning `P`, the `n × C` array
+      of class probabilities (each row sums to 1). Make the softmax
+      numerically stable by subtracting each row's maximum.
+    topics:
+      syntax: ["logits.max(axis=1, keepdims=True)", "e.sum(axis=1, keepdims=True)", "np.maximum"]
+      math: ["function composition", "row-wise softmax"]
+      concepts: ["hidden layers", "keepdims for row-wise broadcasting", "stable softmax"]
+    starter: |
+      import numpy as np
+
+      def mlp_forward(X, W1, b1, W2, b2):
+          X = np.array(X, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def mlp_forward(X, W1, b1, W2, b2):
+          X = np.array(X, dtype=float)
+          W1, b1 = np.array(W1, dtype=float), np.array(b1, dtype=float)
+          W2, b2 = np.array(W2, dtype=float), np.array(b2, dtype=float)
+          H = np.maximum(0, X @ W1 + b1)
+          logits = H @ W2 + b2
+          e = np.exp(logits - logits.max(axis=1, keepdims=True))
+          return e / e.sum(axis=1, keepdims=True)
+    hints:
+      - "Do it in three lines: hidden, logits, probabilities."
+      - "keepdims=True keeps the row maximum as an n×1 column so it broadcasts against n×C."
+    tests:
+      - args: [[[1, 1]], [[1, -1], [1, -1]], [0, 0], [[1, 0], [0, 1]], [0, 0]]
+        expected: [[0.880797, 0.119203]]
+        explain: "Hidden = relu([2, -2]) = [2, 0]; logits = [2, 0]; softmax gives about 0.88 vs 0.12."
+      - args: [[[0, 0], [5, 5]], [[1, 0], [0, 1]], [0, 0], [[1, 1, 1], [1, 1, 1]], [0, 0, 0]]
+        expected: [[0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333]]
+        explain: "Every class gets the same logit, so the probabilities are uniform."
+      - args: [[[1, 2, 3]], [[0.1, 0.2], [0.3, -0.1], [-0.2, 0.4]], [0.0, 0.1], [[1, -1, 0.5], [0.5, 2, -1]], [0.1, 0, -0.1]]
+        expected: [[0.158283, 0.824178, 0.017538]]
+        hidden: true
+      - args: [[[100, 0]], [[10, 0], [0, 10]], [0, 0], [[1, 0], [0, 1]], [0, 0]]
+        expected: [[1.0, 0.0]]
+        hidden: true
+        explain: "Logits of 1000 and 0: an unstable softmax returns nan here."
+      - args: [[[-1, -1], [2, 0], [0, 3]], [[1, 0, 1], [0, 1, 1]], [0, 0, -1], [[1, 0], [0, 1], [1, 1]], [0, 0.5]]
+        expected: [[0.377541, 0.622459], [0.817574, 0.182426], [0.029312, 0.970688]]
+        hidden: true
+
+  - id: nn-softmax-cross-entropy
+    title: Softmax Cross-Entropy Loss and Gradient
+    difficulty: medium
+    mode: function
+    function: softmax_cross_entropy
+    packages: [numpy]
+    statement: |
+      Classifiers (and LLMs predicting the next token) are trained with
+      **cross-entropy**: the average of `-log p(correct class)`. For logits
+      `z` of shape `n × C` and integer `labels`:
+
+      `loss = (1/n) Σᵢ -log softmax(zᵢ)[labelᵢ]`
+
+      Compute `log softmax` stably with the **log-sum-exp** trick:
+      `log softmax(z)ⱼ = zⱼ - m - log Σₖ exp(zₖ - m)` with `m = max(z)`.
+
+      A beautiful result of the chain rule: the gradient of this loss with
+      respect to the logits is simply
+
+      `∂loss/∂z = (softmax(z) - onehot(labels)) / n`
+
+      where `onehot` puts a 1 in each row at the label's column.
+
+      Write `softmax_cross_entropy(logits, labels)` returning
+      `[loss, grad]` (a float and an `n × C` array).
+    topics:
+      syntax: ["np.arange(n), labels fancy indexing: P[np.arange(n), labels]", "np.zeros((n, C)); onehot[np.arange(n), labels] = 1", "keepdims=True"]
+      math: ["natural log", "log-sum-exp", "chain rule", "one-hot encoding"]
+      concepts: ["cross-entropy loss", "why we never compute log(softmax) naively", "the gradient is 'prediction minus target'"]
+    starter: |
+      import numpy as np
+
+      def softmax_cross_entropy(logits, labels):
+          z = np.array(logits, dtype=float)
+          y = np.array(labels)
+          n = len(y)
+          pass
+    solution: |
+      import numpy as np
+
+      def softmax_cross_entropy(logits, labels):
+          z = np.array(logits, dtype=float)
+          y = np.array(labels)
+          n = len(y)
+          shifted = z - z.max(axis=1, keepdims=True)
+          log_probs = shifted - np.log(np.exp(shifted).sum(axis=1, keepdims=True))
+          loss = -log_probs[np.arange(n), y].mean()
+          onehot = np.zeros_like(z)
+          onehot[np.arange(n), y] = 1.0
+          grad = (np.exp(log_probs) - onehot) / n
+          return [float(loss), grad]
+    hints:
+      - "log_probs[np.arange(n), labels] picks the correct-class entry from every row."
+      - "Build the one-hot matrix with np.zeros_like(z) and the same fancy indexing."
+      - "The probabilities are np.exp(log_probs); don't forget to divide the gradient by n."
+    tests:
+      - args: [[[0, 0]], [1]]
+        expected: [0.693147, [[0.5, -0.5]]]
+        explain: "Two equal logits give p = 0.5 for the right class: loss = -ln 0.5 = ln 2."
+      - args: [[[2, 1, 0], [0, 0, 3]], [0, 2]]
+        expected: [0.251264, [[-0.16738, 0.122364, 0.045015], [0.022639, 0.022639, -0.045279]]]
+      - args: [[[1000, 0]], [0]]
+        expected: [0.0, [[0.0, 0.0]]]
+        hidden: true
+        explain: "A confident, correct prediction: loss 0. Naive exp(1000) would overflow."
+      - args: [[[0, 1000]], [0]]
+        expected: [1000.0, [[-1.0, 1.0]]]
+        hidden: true
+        explain: "A confident, wrong prediction: huge loss, but still finite with log-sum-exp."
+      - args: [[[0.5, -1.0, 2.0, 0.0], [1.0, 1.0, 1.0, 1.0], [-2.0, 0.0, 0.5, 3.0]], [2, 3, 0]]
+        expected: [2.286151, [[0.052815, 0.011785, -0.096633, 0.032034], [0.083333, 0.083333, 0.083333, -0.25], [-0.331361, 0.014575, 0.024031, 0.292755]]]
+        hidden: true
+
+  - id: nn-neuron-backprop
+    title: Backpropagation Through One Neuron
+    difficulty: medium
+    mode: function
+    function: neuron_backprop
+    packages: [numpy]
+    statement: |
+      A single sigmoid neuron doing binary classification on one example
+      `x` with label `y ∈ {0, 1}`:
+
+      ```
+      z = w · x + b
+      a = σ(z) = 1 / (1 + e^(-z))
+      L = -( y·log(a) + (1 - y)·log(1 - a) )      # binary cross-entropy
+      ```
+
+      **Backpropagation** applies the chain rule backwards:
+      `∂L/∂w = ∂L/∂a · ∂a/∂z · ∂z/∂w`. Working it out, `∂L/∂a · ∂a/∂z`
+      simplifies to just `a - y`, so
+
+      `∂L/∂w = (a - y) · x` and `∂L/∂b = a - y`.
+
+      Write `neuron_backprop(x, y, w, b)` returning `[L, dw, db]`
+      (`dw` an array like `w`, `L` and `db` floats). Inputs keep `a` strictly
+      between 0 and 1.
+    topics:
+      syntax: ["np.dot", "np.log", "np.exp"]
+      math: ["chain rule", "σ'(z) = σ(z)(1 - σ(z))", "binary cross-entropy", "d/da log(a) = 1/a"]
+      concepts: ["forward pass then backward pass", "local gradients multiply along the chain"]
+    starter: |
+      import numpy as np
+
+      def neuron_backprop(x, y, w, b):
+          x = np.array(x, dtype=float)
+          w = np.array(w, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def neuron_backprop(x, y, w, b):
+          x = np.array(x, dtype=float)
+          w = np.array(w, dtype=float)
+          z = np.dot(w, x) + b
+          a = 1 / (1 + np.exp(-z))
+          loss = -(y * np.log(a) + (1 - y) * np.log(1 - a))
+          dz = a - y
+          return [float(loss), dz * x, float(dz)]
+    hints:
+      - "Forward first: z, then a, then L."
+      - "The shared factor is dz = a - y. Multiply it by x for dw; it is db itself."
+    tests:
+      - args: [[1, 2], 1, [0, 0], 0]
+        expected: [0.693147, [-0.5, -1.0], -0.5]
+        explain: "z = 0, a = 0.5, L = -ln 0.5. dz = 0.5 - 1 = -0.5, so dw = -0.5·x."
+      - args: [[1, -1, 2], 0, [0.5, 0.5, 0.25], 0.1]
+        expected: [1.037488, [0.645656, -0.645656, 1.291313], 0.645656]
+      - args: [[3], 1, [2], -1]
+        expected: [0.006715, [-0.020079], -0.006693]
+        hidden: true
+      - args: [[0.5, 0.5], 0, [-1, 1], 0]
+        expected: [0.693147, [0.25, 0.25], 0.5]
+        hidden: true
+      - args: [[2, 0, -1, 1], 1, [0.3, -0.2, 0.1, 0.4], -0.5]
+        expected: [0.513015, [-0.802625, 0.0, 0.401312, -0.401312], -0.401312]
+        hidden: true
+
+  - id: nn-gradient-check
+    title: Gradient Checking with Finite Differences
+    difficulty: hard
+    mode: assert
+    packages: [numpy]
+    statement: |
+      Hand-written backprop is easy to get wrong. The standard test is to
+      compare it with a **numerical gradient**. For each single entry `xᵢ`,
+      nudge it up and down by a tiny `eps` and use the **central difference**:
+
+      `∂f/∂xᵢ ≈ ( f(x + eps·eᵢ) - f(x - eps·eᵢ) ) / (2·eps)`
+
+      where `eᵢ` changes only entry `i`. It is far more accurate than the
+      one-sided `(f(x + eps) - f(x)) / eps`.
+
+      Write `numerical_gradient(f, x, eps=1e-5)` where `f` takes an array and
+      returns a number, and `x` is a float NumPy array of **any shape**
+      (1-D vector or 2-D weight matrix). Return an array of the same shape as
+      `x`. **Do not leave `x` modified**: restore every entry you nudge.
+    topics:
+      syntax: ["np.zeros_like", "x.size and x.flat[i] (or np.ndindex(x.shape))", "functions as arguments", "lambda"]
+      math: ["definition of the derivative", "central difference", "partial derivatives"]
+      concepts: ["gradient checking", "mutating vs copying arrays", "why central differences are more accurate"]
+    starter: |
+      import numpy as np
+
+      def numerical_gradient(f, x, eps=1e-5):
+          grad = np.zeros_like(x, dtype=float)
+          return grad
+    solution: |
+      import numpy as np
+
+      def numerical_gradient(f, x, eps=1e-5):
+          grad = np.zeros_like(x, dtype=float)
+          for idx in np.ndindex(x.shape):
+              original = x[idx]
+              x[idx] = original + eps
+              f_plus = f(x)
+              x[idx] = original - eps
+              f_minus = f(x)
+              x[idx] = original
+              grad[idx] = (f_plus - f_minus) / (2 * eps)
+          return grad
+    hints:
+      - "Loop over every position with for idx in np.ndindex(x.shape): it works for any number of dimensions."
+      - "Save the original value, evaluate f at original + eps and original - eps, then put the original back."
+      - "Alternatively work on a copy: xp = x.copy(); xp[idx] += eps."
+    setup: |
+      import numpy as np
+    tests:
+      - label: "gradient of sum(x²) is 2x"
+        code: |
+          x = np.array([1.0, -2.0, 3.0])
+          g = numerical_gradient(lambda v: np.sum(v ** 2), x)
+          assert np.allclose(g, [2.0, -4.0, 6.0], atol=1e-5), g
+      - label: "x is unchanged after the call"
+        code: |
+          x = np.array([0.5, 1.5])
+          before = x.copy()
+          numerical_gradient(lambda v: v[0] * v[1], x)
+          assert np.array_equal(x, before), x
+      - label: "uses the central difference (f = x³ at 1 with eps = 0.1 gives 3.01)"
+        code: |
+          g = numerical_gradient(lambda v: v[0] ** 3, np.array([1.0]), eps=0.1)
+          assert abs(g[0] - 3.01) < 1e-9, g
+      - label: "works on a 2-D weight matrix"
+        hidden: true
+        code: |
+          v = np.array([1.0, -2.0, 0.5])
+          W = np.array([[0.1, 0.2, 0.3], [0.4, 0.5, 0.6]])
+          g = numerical_gradient(lambda M: np.sum((M @ v) ** 2), W)
+          analytic = 2 * np.outer(W @ v, v)
+          assert g.shape == W.shape, g.shape
+          assert np.allclose(g, analytic, atol=1e-5), g
+      - label: "matches backprop for a sigmoid neuron"
+        hidden: true
+        code: |
+          x = np.array([1.0, -1.0, 2.0])
+          y = 1.0
+          def loss(w):
+              a = 1 / (1 + np.exp(-(w @ x)))
+              return -(y * np.log(a) + (1 - y) * np.log(1 - a))
+          w = np.array([0.2, 0.4, -0.1])
+          a = 1 / (1 + np.exp(-(w @ x)))
+          assert np.allclose(numerical_gradient(loss, w), (a - y) * x, atol=1e-6)
+      - label: "mixed partials: f = x0·x1 + sin(x2)"
+        hidden: true
+        code: |
+          x = np.array([2.0, 3.0, 0.0])
+          g = numerical_gradient(lambda v: v[0] * v[1] + np.sin(v[2]), x)
+          assert np.allclose(g, [3.0, 2.0, 1.0], atol=1e-6), g

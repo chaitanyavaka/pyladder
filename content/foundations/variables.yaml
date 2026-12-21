@@ -1,0 +1,915 @@
+id: variables
+title: Variables, Input & Arithmetic
+summary: |
+  Store values in variables, read what the user types with input(), convert
+  text to numbers, and do arithmetic. These are the building blocks of every
+  program you will ever write.
+topics:
+  syntax: ["variable assignment (name = value)", "input() always returns a string", "int(), float(), str() conversions", "f-strings: f\"{x}\"", "format specs like {x:.2f} and {n:02d}", "multiple assignment (a, b = b, a)"]
+  math: ["+ - * / operators", "integer division //", "modulo % (remainder)", "power **", "operator precedence (PEMDAS)", "unit conversion formulas"]
+  concepts: ["a variable is a name pointing at a value", "text \"5\" is not the number 5", "/ always gives a float; // gives a whole number"]
+
+lessons:
+  - id: vars-input
+    title: "Variables, input() and f-strings"
+    learn: |
+      A **variable** is a name that points at a value: `name = "Ada"` stores the text
+      `"Ada"` under the name `name`. Assigning again (`name = "Grace"`) simply points the
+      name at a new value. `input()` waits for the user to type a line and gives it back
+      as a **string**, so `city = input()` stores whatever was typed. To mix variables into
+      text, put an `f` before the quotes and the names inside braces: `f"Hi, {name}!"`.
+      Python can even assign two names at once: `a, b = b, a` swaps them in one step.
+      Pitfall: variable names are case-sensitive, so `Name` and `name` are different.
+    example: |
+      name = "Ada"
+      language = "Python"
+      print(f"{name} writes {language}")
+      a, b = "left", "right"
+      a, b = b, a
+      print(a, b)
+    syntax: ["name = value", "input() returns the typed line", "f\"text {variable}\"", "a, b = b, a"]
+    concepts: ["a variable is a label for a value", "reassignment replaces the old value", "names are case-sensitive"]
+  - id: type-conversion
+    title: "Turning text into numbers: int(), float(), str()"
+    learn: |
+      `input()` **always** returns text, even when the user types digits. The string `"7"`
+      is not the number `7`: `"2" + "3"` glues text into `"23"`, while `2 + 3` is `5`.
+      Convert with `int("42")` for whole numbers and `float("3.5")` for decimals, usually
+      straight away: `age = int(input())`. Going the other way, `str(42)` turns a number
+      into text so you can join it with `+`. Pitfall: `"Age: " + 30` is a `TypeError`;
+      use `"Age: " + str(30)` or an f-string.
+    example: |
+      a = "2"
+      b = "3"
+      print(a + b)            # text: 23
+      print(int(a) + int(b))  # numbers: 5
+      print(float("2.5") * 2)
+      print("Score: " + str(99))
+    syntax: ["int(text)", "float(text)", "str(number)", "int(input())"]
+    concepts: ["text \"5\" is not the number 5", "+ joins strings but adds numbers", "type errors when mixing str and int"]
+  - id: arithmetic
+    title: "Arithmetic operators: + - * / // % **"
+    learn: |
+      Python has seven arithmetic operators: `+`, `-`, `*`, `/` (true division, always a
+      float), `//` (floor division: how many whole times), `%` (modulo: the remainder) and
+      `**` (power). `17 // 5` is `3` and `17 % 5` is `2`, because 17 = 3 × 5 + 2. The
+      usual order of operations applies: `**` first, then `* / // %`, then `+ -`; use
+      parentheses to be explicit. Pitfall: `//` rounds **down**, so `-7 // 2` is `-4`, not `-3`.
+    example: |
+      print(17 / 5, 17 // 5, 17 % 5)
+      print(2 ** 10)
+      print(2 + 3 * 4, (2 + 3) * 4)
+      n = 4729
+      print(n % 10, n // 10)   # last digit, the rest
+    syntax: ["+ - * /", "// floor division", "% remainder", "** power", "( ) to group"]
+    math: ["a = (a // b) × b + a % b", "operator precedence (PEMDAS)", "n % 10 is the last digit"]
+    concepts: ["/ always gives a float", "// and % on negative numbers round toward minus infinity"]
+  - id: booleans-compare
+    title: "Booleans, None and comparisons"
+    learn: |
+      A comparison asks a yes/no question and answers with a **boolean**: `True` or
+      `False`. The comparison operators are `==` (equal), `!=` (not equal), `<`, `<=`, `>`
+      and `>=`, and they can be chained: `1 <= x <= 10`. Strings compare letter by letter
+      ("alphabetically", by character code), so `"10" < "9"` is `True` as text even though
+      10 > 9 as numbers. `None` is Python's "no value yet" marker. Pitfall: `=` assigns,
+      `==` compares.
+    example: |
+      x = 7
+      print(x > 5, x == 7, x != 7)
+      print(1 <= x <= 10)
+      print("apple" < "banana", "10" < "9", 10 < 9)
+      result = None
+      print(result)
+    syntax: ["== != < <= > >=", "chained comparisons a < b < c", "True / False", "None"]
+    math: ["divisible by k means n % k == 0"]
+    concepts: ["= assigns, == compares", "text compares character by character", "a comparison is a value you can print or store"]
+  - id: formatting
+    title: "Formatting numbers with f-strings"
+    learn: |
+      Inside an f-string you can add a **format spec** after a colon. `{x:.2f}` shows a
+      float with exactly 2 decimals (rounded), `{n:02d}` pads a whole number with zeros to
+      width 2, `{s:<10}` left-aligns in 10 characters and `{v:>8}` right-aligns. A comma
+      adds thousands separators: `{1234567:,}` gives `1,234,567`. You can do arithmetic
+      right inside the braces, e.g. `{price * qty:.2f}`. Pitfall: `round(2.5)` is `2`
+      (banker's rounding), so prefer format specs when printing money.
+    example: |
+      pi = 3.14159
+      print(f"{pi:.2f}")
+      print(f"{7:02d}:{5:02d}")
+      print(f"[{'left':<8}] [{'right':>8}]")
+      print(f"{1234567.891:,.2f}")
+    syntax: ["{x:.2f}", "{n:02d}", "{s:<10} and {s:>10}", "{x:,.2f} thousands separator"]
+    math: ["rounding to a number of decimal places", "percentages: divide by 100"]
+    concepts: ["formatting changes how a value is shown, not the value itself"]
+
+questions:
+  - id: greet-by-name
+    topic: vars-input
+    title: Greet the User
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a person's name and greet them.
+
+      **Input format:** one line containing a name.
+
+      **Output format:** print `Hello, <name>!` where `<name>` is exactly what was typed.
+    topics:
+      syntax: ["input()", "variables", "f-strings or + concatenation"]
+    starter: |
+      name = input()
+      # print the greeting
+    solution: |
+      name = input()
+      print(f"Hello, {name}!")
+    hints:
+      - "input() gives you the line the user typed, as a string."
+      - "f\"Hello, {name}!\" puts the value of name inside the text."
+    tests:
+      - input: "Ada"
+        output: "Hello, Ada!"
+      - input: "Guido van Rossum"
+        output: "Hello, Guido van Rossum!"
+        hidden: true
+      - input: "x"
+        output: "Hello, x!"
+        hidden: true
+      - input: "Grace Hopper"
+        output: "Hello, Grace Hopper!"
+        hidden: true
+
+  - id: introduce-yourself
+    topic: vars-input
+    title: Introduce Yourself
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read a person's name and their city, store each in a variable, and print a short
+      profile.
+
+      **Input format:** two lines: the name, then the city.
+
+      **Output format:** three lines:
+      ```
+      Name: <name>
+      City: <city>
+      <name> lives in <city>.
+      ```
+    topics:
+      syntax: ["two input() calls", "f-strings with several variables"]
+      concepts: ["one variable per piece of data", "reusing a variable as often as you like"]
+    starter: |
+      name = input()
+      city = input()
+      # print the three lines
+    solution: |
+      name = input()
+      city = input()
+      print(f"Name: {name}")
+      print(f"City: {city}")
+      print(f"{name} lives in {city}.")
+    hints:
+      - "Each input() call reads the next line, so the first one gets the name."
+      - "f\"{name} lives in {city}.\" can use two variables at once."
+    tests:
+      - input: "Ada\nLondon"
+        output: "Name: Ada\nCity: London\nAda lives in London."
+      - input: "Linus\nHelsinki"
+        output: "Name: Linus\nCity: Helsinki\nLinus lives in Helsinki."
+        hidden: true
+      - input: "Grace Hopper\nNew York City"
+        output: "Name: Grace Hopper\nCity: New York City\nGrace Hopper lives in New York City."
+        hidden: true
+      - input: "x\ny"
+        output: "Name: x\nCity: y\nx lives in y."
+        hidden: true
+
+  - id: swap-two-values
+    topic: vars-input
+    title: Swap Two Values
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Read two values into variables `a` and `b`, print them, then **swap** them so `a`
+      holds what `b` had and the other way round, and print them again.
+
+      **Input format:** two lines: the value for `a`, then the value for `b`.
+
+      **Output format:** two lines:
+      ```
+      Before: a=<a> b=<b>
+      After: a=<a> b=<b>
+      ```
+    topics:
+      syntax: ["tuple swap: a, b = b, a"]
+      concepts: ["a = b alone loses the old value of a", "a temporary variable is the classic alternative"]
+    starter: |
+      a = input()
+      b = input()
+      print(f"Before: a={a} b={b}")
+      # swap a and b here
+      print(f"After: a={a} b={b}")
+    solution: |
+      a = input()
+      b = input()
+      print(f"Before: a={a} b={b}")
+      a, b = b, a
+      print(f"After: a={a} b={b}")
+    hints:
+      - "Writing a = b first throws away the old a. You need both old values at the same time."
+      - "Python can do it in one line: a, b = b, a."
+    tests:
+      - input: "cat\ndog"
+        output: "Before: a=cat b=dog\nAfter: a=dog b=cat"
+      - input: "1\n2"
+        output: "Before: a=1 b=2\nAfter: a=2 b=1"
+        hidden: true
+      - input: "same\nsame"
+        output: "Before: a=same b=same\nAfter: a=same b=same"
+        hidden: true
+      - input: "hello world\n42"
+        output: "Before: a=hello world b=42\nAfter: a=42 b=hello world"
+        hidden: true
+
+  - id: text-vs-number
+    topic: type-conversion
+    title: Text or Number?
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      See for yourself why converting input matters. Read two lines that contain whole
+      numbers, and print:
+
+      1. the two lines joined together **as text**,
+      2. their sum **as numbers**.
+
+      **Input format:** two lines, each an integer between 0 and 10^6.
+
+      **Output format:** two lines, as described.
+    topics:
+      syntax: ["+ on strings", "int() conversion"]
+      concepts: ["\"12\" + \"3\" is \"123\", 12 + 3 is 15"]
+    starter: |
+      a = input()
+      b = input()
+      print(a + b)
+      print(a + b)
+    solution: |
+      a = input()
+      b = input()
+      print(a + b)
+      print(int(a) + int(b))
+    hints:
+      - "The first line is already right: + joins two strings."
+      - "For the sum, turn each string into a number with int() first."
+    tests:
+      - input: "12\n3"
+        output: "123\n15"
+      - input: "0\n0"
+        output: "00\n0"
+        hidden: true
+      - input: "999\n1"
+        output: "9991\n1000"
+        hidden: true
+      - input: "1000000\n250"
+        output: "1000000250\n1000250"
+        hidden: true
+
+  - id: sum-of-two
+    topic: type-conversion
+    title: Add Two Numbers
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read two whole numbers and print their sum.
+
+      **Input format:** two lines, each with one integer `a` and `b` (-10^9 ≤ a, b ≤ 10^9).
+
+      **Output format:** a single integer, `a + b`.
+    topics:
+      syntax: ["int() to convert text to a number"]
+      math: ["addition"]
+      concepts: ["\"2\" + \"3\" is \"23\", but 2 + 3 is 5"]
+    starter: |
+      a = input()
+      b = input()
+      print(a + b)
+    solution: |
+      a = int(input())
+      b = int(input())
+      print(a + b)
+    hints:
+      - "Adding two strings glues them together. You need numbers."
+      - "Wrap input() in int(...) to turn the text into an integer."
+    tests:
+      - input: "3\n4"
+        output: "7"
+      - input: "-5\n5"
+        output: "0"
+        hidden: true
+      - input: "0\n0"
+        output: "0"
+        hidden: true
+      - input: "1000000000\n1000000000"
+        output: "2000000000"
+        hidden: true
+      - input: "-12\n-30"
+        output: "-42"
+        hidden: true
+
+  - id: rectangle-area-perimeter
+    topic: arithmetic
+    title: Rectangle Area and Perimeter
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      A rectangle has a width and a height. Compute its **area** and its **perimeter**.
+
+      **Input format:** two lines: the width `w` and the height `h`, integers with 1 ≤ w, h ≤ 10^6.
+
+      **Output format:** two lines:
+      ```
+      Area: <area>
+      Perimeter: <perimeter>
+      ```
+    topics:
+      syntax: ["int(input())", "f-strings"]
+      math: ["area = w × h", "perimeter = 2 × (w + h)", "parentheses change the order of operations"]
+    starter: |
+      w = int(input())
+      h = int(input())
+    solution: |
+      w = int(input())
+      h = int(input())
+      print(f"Area: {w * h}")
+      print(f"Perimeter: {2 * (w + h)}")
+    hints:
+      - "Area multiplies the two sides."
+      - "Perimeter adds all four sides: 2 * (w + h). Without the parentheses, multiplication happens first."
+    tests:
+      - input: "4\n3"
+        output: "Area: 12\nPerimeter: 14"
+      - input: "1\n1"
+        output: "Area: 1\nPerimeter: 4"
+        hidden: true
+      - input: "10\n2"
+        output: "Area: 20\nPerimeter: 24"
+        hidden: true
+      - input: "1000000\n1000000"
+        output: "Area: 1000000000000\nPerimeter: 4000000"
+        hidden: true
+
+  - id: age-next-year
+    topic: type-conversion
+    title: Birthday Maths
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Read a name and an age, then print two sentences built with **`+` and `str()`**
+      (not f-strings) so you practise converting numbers back into text.
+
+      **Input format:** two lines: the name, then the age (an integer 0 ≤ age ≤ 150).
+
+      **Output format:** two lines:
+      ```
+      <name> is <age> and will be <age + 1> next year.
+      In 10 years <name> will be <age + 10>.
+      ```
+    topics:
+      syntax: ["int(input())", "str(number)", "string + string"]
+      concepts: ["\"text\" + 5 raises TypeError", "convert in, compute, convert out"]
+    starter: |
+      name = input()
+      age = input()
+      print(name + " is " + age + " and will be " + age + 1 + " next year.")
+    solution: |
+      name = input()
+      age = int(input())
+      print(name + " is " + str(age) + " and will be " + str(age + 1) + " next year.")
+      print("In 10 years " + name + " will be " + str(age + 10) + ".")
+    hints:
+      - "To add 1 you need a number: age = int(input())."
+      - "To glue a number into text with +, wrap it in str(...)."
+    tests:
+      - input: "Mia\n7"
+        output: "Mia is 7 and will be 8 next year.\nIn 10 years Mia will be 17."
+      - input: "Bob\n0"
+        output: "Bob is 0 and will be 1 next year.\nIn 10 years Bob will be 10."
+        hidden: true
+        explain: "A newborn is 0 years old."
+      - input: "Old Tom\n99"
+        output: "Old Tom is 99 and will be 100 next year.\nIn 10 years Old Tom will be 109."
+        hidden: true
+      - input: "Z\n150"
+        output: "Z is 150 and will be 151 next year.\nIn 10 years Z will be 160."
+        hidden: true
+
+  - id: operator-showcase
+    topic: arithmetic
+    title: All Seven Operators
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read two integers `a` and `b` and show the result of every arithmetic operator.
+
+      **Input format:** two lines: `a` (-100 ≤ a ≤ 100) and `b` (1 ≤ b ≤ 10).
+
+      **Output format:** seven lines, in this order, with the real numbers filled in:
+      ```
+      a + b = ...
+      a - b = ...
+      a * b = ...
+      a / b = ...
+      a // b = ...
+      a % b = ...
+      a ** b = ...
+      ```
+      For example the first line for a = 7, b = 2 is `7 + 2 = 9`. Print `/` results
+      exactly as Python prints them (e.g. `3.5`, `2.0`). When `a` is negative, `a ** b`
+      means the power of the value stored in `a`, so -7 to the power 2 is 49.
+    topics:
+      syntax: ["+ - * / // % **", "f\"{a} + {b} = {a + b}\""]
+      math: ["floor division and remainder", "powers"]
+      concepts: ["/ always gives a float", "// rounds down, even for negative numbers"]
+    starter: |
+      a = int(input())
+      b = int(input())
+      print(f"{a} + {b} = {a + b}")
+    solution: |
+      a = int(input())
+      b = int(input())
+      print(f"{a} + {b} = {a + b}")
+      print(f"{a} - {b} = {a - b}")
+      print(f"{a} * {b} = {a * b}")
+      print(f"{a} / {b} = {a / b}")
+      print(f"{a} // {b} = {a // b}")
+      print(f"{a} % {b} = {a % b}")
+      print(f"{a} ** {b} = {a ** b}")
+    hints:
+      - "Each line is the same pattern: f\"{a} OP {b} = {a OP b}\"."
+      - "Python's own operators produce exactly the expected numbers; no rounding needed."
+    tests:
+      - input: "7\n2"
+        output: "7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5\n7 // 2 = 3\n7 % 2 = 1\n7 ** 2 = 49"
+      - input: "-7\n3"
+        output: "-7 + 3 = -4\n-7 - 3 = -10\n-7 * 3 = -21\n-7 / 3 = -2.3333333333333335\n-7 // 3 = -3\n-7 % 3 = 2\n-7 ** 3 = -343"
+        hidden: true
+        explain: "-7 // 3 is -3 because // rounds down (not toward zero); then -7 % 3 is 2, since -3 × 3 + 2 = -7."
+      - input: "10\n5"
+        output: "10 + 5 = 15\n10 - 5 = 5\n10 * 5 = 50\n10 / 5 = 2.0\n10 // 5 = 2\n10 % 5 = 0\n10 ** 5 = 100000"
+        hidden: true
+      - input: "0\n3"
+        output: "0 + 3 = 3\n0 - 3 = -3\n0 * 3 = 0\n0 / 3 = 0.0\n0 // 3 = 0\n0 % 3 = 0\n0 ** 3 = 0"
+        hidden: true
+      - input: "100\n10"
+        output: "100 + 10 = 110\n100 - 10 = 90\n100 * 10 = 1000\n100 / 10 = 10.0\n100 // 10 = 10\n100 % 10 = 0\n100 ** 10 = 100000000000000000000"
+        hidden: true
+
+  - id: share-the-sweets
+    topic: arithmetic
+    title: Share the Sweets
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A teacher shares `n` sweets equally among `k` children; each child gets as many as
+      possible and the rest stay in the jar. The sweets were bought in bags of 5, and the
+      teacher wants to know how many bags were needed (the last bag may be partly used).
+
+      **Input format:** two lines: `n` (0 ≤ n ≤ 10^9) and `k` (1 ≤ k ≤ 10^6).
+
+      **Output format:** three lines:
+      ```
+      Each child: <sweets per child>
+      Left over: <sweets left in the jar>
+      Bags: <bags of 5 needed for n sweets>
+      ```
+    topics:
+      syntax: ["//", "%"]
+      math: ["whole shares with //", "remainder with %", "rounding up: (n + 4) // 5"]
+      concepts: ["integer arithmetic avoids float rounding problems"]
+    starter: |
+      n = int(input())
+      k = int(input())
+      print("Each child:", n / k)
+    solution: |
+      n = int(input())
+      k = int(input())
+      print("Each child:", n // k)
+      print("Left over:", n % k)
+      print("Bags:", (n + 4) // 5)
+    hints:
+      - "// gives the whole number of sweets per child, % gives what is left."
+      - "Bags is n / 5 rounded UP. Adding 4 before dividing with // rounds up."
+    tests:
+      - input: "23\n4"
+        output: "Each child: 5\nLeft over: 3\nBags: 5"
+        explain: "23 = 5 × 4 + 3, and 23 sweets need 5 bags of 5 (the last one has 3)."
+      - input: "20\n5"
+        output: "Each child: 4\nLeft over: 0\nBags: 4"
+        hidden: true
+      - input: "0\n3"
+        output: "Each child: 0\nLeft over: 0\nBags: 0"
+        hidden: true
+      - input: "3\n10"
+        output: "Each child: 0\nLeft over: 3\nBags: 1"
+        hidden: true
+      - input: "1000000000\n7"
+        output: "Each child: 142857142\nLeft over: 6\nBags: 200000000"
+        hidden: true
+
+  - id: compare-two-numbers
+    topic: booleans-compare
+    title: Compare Two Numbers
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Read two integers and print the result of four comparisons. Each result is the
+      boolean `True` or `False`, printed by Python itself.
+
+      **Input format:** two lines with integers `a` and `b`.
+
+      **Output format:** four lines:
+      ```
+      a == b: <True/False>
+      a != b: <True/False>
+      a < b: <True/False>
+      a >= b: <True/False>
+      ```
+      (The text `a == b:` is printed literally; only the result changes.)
+    topics:
+      syntax: ["== != < >=", "printing a boolean"]
+      concepts: ["a comparison produces True or False"]
+    starter: |
+      a = int(input())
+      b = int(input())
+      print("a == b:", a == b)
+    solution: |
+      a = int(input())
+      b = int(input())
+      print("a == b:", a == b)
+      print("a != b:", a != b)
+      print("a < b:", a < b)
+      print("a >= b:", a >= b)
+    hints:
+      - "One = assigns; two == compares."
+      - "print(\"a < b:\", a < b) prints the label and then True or False."
+    tests:
+      - input: "3\n8"
+        output: "a == b: False\na != b: True\na < b: True\na >= b: False"
+      - input: "5\n5"
+        output: "a == b: True\na != b: False\na < b: False\na >= b: True"
+        hidden: true
+      - input: "10\n-2"
+        output: "a == b: False\na != b: True\na < b: False\na >= b: True"
+        hidden: true
+      - input: "-4\n-3"
+        output: "a == b: False\na != b: True\na < b: True\na >= b: False"
+        hidden: true
+
+  - id: divisibility-flags
+    topic: booleans-compare
+    title: Divisibility Flags
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Read an integer `n` and answer four yes/no questions about it with booleans.
+
+      **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
+
+      **Output format:** four lines:
+      ```
+      Even: <True/False>
+      Multiple of 3: <True/False>
+      Multiple of 6: <True/False>
+      Between 1 and 100: <True/False>
+      ```
+      "Between 1 and 100" includes both 1 and 100.
+    topics:
+      syntax: ["n % k == 0", "chained comparison 1 <= n <= 100"]
+      math: ["divisibility test with %", "a multiple of 6 is a multiple of 2 and of 3"]
+    starter: |
+      n = int(input())
+      print("Even:", n % 2)
+    solution: |
+      n = int(input())
+      print("Even:", n % 2 == 0)
+      print("Multiple of 3:", n % 3 == 0)
+      print("Multiple of 6:", n % 6 == 0)
+      print("Between 1 and 100:", 1 <= n <= 100)
+    hints:
+      - "n % 2 is a number (0 or 1). Compare it with 0 to get a boolean."
+      - "Python allows 1 <= n <= 100 in one expression."
+    tests:
+      - input: "12"
+        output: "Even: True\nMultiple of 3: True\nMultiple of 6: True\nBetween 1 and 100: True"
+      - input: "9"
+        output: "Even: False\nMultiple of 3: True\nMultiple of 6: False\nBetween 1 and 100: True"
+        hidden: true
+      - input: "0"
+        output: "Even: True\nMultiple of 3: True\nMultiple of 6: True\nBetween 1 and 100: False"
+        hidden: true
+        explain: "0 is a multiple of every number, but it is not between 1 and 100."
+      - input: "100"
+        output: "Even: True\nMultiple of 3: False\nMultiple of 6: False\nBetween 1 and 100: True"
+        hidden: true
+      - input: "-18"
+        output: "Even: True\nMultiple of 3: True\nMultiple of 6: True\nBetween 1 and 100: False"
+        hidden: true
+      - input: "101"
+        output: "Even: False\nMultiple of 3: False\nMultiple of 6: False\nBetween 1 and 100: False"
+        hidden: true
+
+  - id: compare-as-text
+    topic: booleans-compare
+    title: Alphabetical or Numerical?
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Strings are compared character by character, so the text `"10"` comes **before**
+      `"9"` (because `"1"` comes before `"9"`). Numbers are compared by value. Show the
+      difference.
+
+      **Input format:** two lines, each a non-negative integer without leading zeros
+      (at most 10^9).
+
+      **Output format:** three lines:
+      ```
+      As text, first < second: <True/False>
+      As numbers, first < second: <True/False>
+      Same either way: <True/False>
+      ```
+    topics:
+      syntax: ["< on strings", "< on ints", "== between two booleans"]
+      concepts: ["text compares character by character", "comparisons can themselves be compared"]
+    starter: |
+      a = input()
+      b = input()
+      print("As text, first < second:", a < b)
+      print("As numbers, first < second:", a < b)
+    solution: |
+      a = input()
+      b = input()
+      as_text = a < b
+      as_numbers = int(a) < int(b)
+      print("As text, first < second:", as_text)
+      print("As numbers, first < second:", as_numbers)
+      print("Same either way:", as_text == as_numbers)
+    hints:
+      - "Store each comparison in a variable: as_text = a < b."
+      - "Two booleans can be compared with == too."
+    tests:
+      - input: "10\n9"
+        output: "As text, first < second: True\nAs numbers, first < second: False\nSame either way: False"
+      - input: "3\n7"
+        output: "As text, first < second: True\nAs numbers, first < second: True\nSame either way: True"
+        hidden: true
+      - input: "5\n5"
+        output: "As text, first < second: False\nAs numbers, first < second: False\nSame either way: True"
+        hidden: true
+      - input: "100\n25"
+        output: "As text, first < second: True\nAs numbers, first < second: False\nSame either way: False"
+        hidden: true
+      - input: "2\n1000"
+        output: "As text, first < second: False\nAs numbers, first < second: True\nSame either way: False"
+        hidden: true
+
+  - id: celsius-to-fahrenheit
+    topic: formatting
+    title: Celsius to Fahrenheit
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Convert a temperature from Celsius to Fahrenheit using
+
+      F = C × 9 / 5 + 32
+
+      **Input format:** one line with a temperature in Celsius. It may have a decimal point, e.g. `36.6` or `-40`.
+
+      **Output format:** the temperature in Fahrenheit, rounded to **2 decimal places** (always show both decimals, e.g. `32.00`).
+    topics:
+      syntax: ["float()", "f\"{value:.2f}\" for 2 decimal places"]
+      math: ["Celsius → Fahrenheit formula"]
+      concepts: ["integers vs floating-point numbers"]
+    starter: |
+      c = input()
+    solution: |
+      c = float(input())
+      f = c * 9 / 5 + 32
+      print(f"{f:.2f}")
+    hints:
+      - "The input may contain a decimal point, so use float() instead of int()."
+      - "f\"{x:.2f}\" prints x with exactly two digits after the point."
+    tests:
+      - input: "100"
+        output: "212.00"
+      - input: "0"
+        output: "32.00"
+        hidden: true
+      - input: "-40"
+        output: "-40.00"
+        hidden: true
+        explain: "-40 is the same in both scales."
+      - input: "36.6"
+        output: "97.88"
+        hidden: true
+      - input: "-273.15"
+        output: "-459.67"
+        hidden: true
+
+  - id: simple-interest
+    topic: formatting
+    title: Simple Interest
+    difficulty: easy
+    mode: stdout
+    statement: |
+      A bank pays **simple interest**: interest = P × R × T / 100, where P is the
+      principal (money deposited), R is the yearly rate in percent and T is the
+      number of years.
+
+      **Input format:** three lines: `P` (float), `R` (float), `T` (integer). All are ≥ 0.
+
+      **Output format:** two lines, each rounded to 2 decimal places:
+      ```
+      Interest: <interest>
+      Total: <P + interest>
+      ```
+    topics:
+      syntax: ["float() and int()", "f-string format :.2f"]
+      math: ["percent means divide by 100", "simple interest formula P·R·T/100"]
+    starter: |
+      p = float(input())
+      r = float(input())
+      t = int(input())
+    solution: |
+      p = float(input())
+      r = float(input())
+      t = int(input())
+      interest = p * r * t / 100
+      print(f"Interest: {interest:.2f}")
+      print(f"Total: {p + interest:.2f}")
+    hints:
+      - "Compute the interest first and keep it in a variable."
+      - "You can do arithmetic inside an f-string: f\"{p + interest:.2f}\"."
+    tests:
+      - input: "1000\n5\n2"
+        output: "Interest: 100.00\nTotal: 1100.00"
+      - input: "2500.50\n3.5\n4"
+        output: "Interest: 350.07\nTotal: 2850.57"
+        hidden: true
+      - input: "1000\n0\n10"
+        output: "Interest: 0.00\nTotal: 1000.00"
+        hidden: true
+      - input: "0\n7\n3"
+        output: "Interest: 0.00\nTotal: 0.00"
+        hidden: true
+      - input: "99999\n12.25\n30"
+        output: "Interest: 367496.33\nTotal: 467495.33"
+        hidden: true
+
+  - id: seconds-to-hms
+    topic: formatting
+    title: Seconds to Clock Time
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Turn a number of seconds into hours, minutes and seconds.
+
+      **Input format:** one integer `s` (0 ≤ s ≤ 10^7).
+
+      **Output format:** `H:MM:SS`, where hours are printed as-is, and minutes and
+      seconds always use **two digits** (pad with a leading zero).
+    topics:
+      syntax: ["f\"{n:02d}\" pads a number to two digits"]
+      math: ["integer division // to count whole units", "modulo % for what is left over", "1 hour = 3600 s, 1 minute = 60 s"]
+    starter: |
+      s = int(input())
+    solution: |
+      s = int(input())
+      hours = s // 3600
+      minutes = s % 3600 // 60
+      seconds = s % 60
+      print(f"{hours}:{minutes:02d}:{seconds:02d}")
+    hints:
+      - "s // 3600 is the number of whole hours."
+      - "s % 3600 is what is left after removing the hours; divide that by 60 for minutes."
+      - "f\"{m:02d}\" prints 5 as 05."
+    tests:
+      - input: "3725"
+        output: "1:02:05"
+        explain: "3725 = 1 hour (3600) + 2 minutes (120) + 5 seconds."
+      - input: "0"
+        output: "0:00:00"
+        hidden: true
+      - input: "59"
+        output: "0:00:59"
+        hidden: true
+      - input: "86399"
+        output: "23:59:59"
+        hidden: true
+      - input: "10000000"
+        output: "2777:46:40"
+        hidden: true
+
+  - id: swap-and-digits
+    topic: arithmetic
+    title: Swap and Split Digits
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Read two integers `a` and `b`, then:
+
+      1. Swap them (so `a` holds the old `b` and vice-versa) and print `a b` on one line.
+      2. Treat the **new** `a` as a three-digit number (100 ≤ a ≤ 999) and print
+         its hundreds, tens and units digits separated by spaces, **without using strings** for this step.
+
+      **Input format:** two lines with integers `a` and `b`. It is guaranteed that `b` is between 100 and 999.
+
+      **Output format:** two lines, as described.
+    topics:
+      syntax: ["tuple swap: a, b = b, a", "print() with several values"]
+      math: ["n // 100 gives the hundreds digit", "n % 10 gives the last digit", "(n // 10) % 10 gives the tens digit"]
+    starter: |
+      a = int(input())
+      b = int(input())
+    solution: |
+      a = int(input())
+      b = int(input())
+      a, b = b, a
+      print(a, b)
+      hundreds = a // 100
+      tens = a // 10 % 10
+      units = a % 10
+      print(hundreds, tens, units)
+    hints:
+      - "Python can swap in one line: a, b = b, a."
+      - "% 10 gives the last digit; // 10 removes the last digit."
+    tests:
+      - input: "7\n483"
+        output: "483 7\n4 8 3"
+      - input: "-2\n100"
+        output: "100 -2\n1 0 0"
+        hidden: true
+      - input: "0\n999"
+        output: "999 0\n9 9 9"
+        hidden: true
+      - input: "555\n507"
+        output: "507 555\n5 0 7"
+        hidden: true
+
+  - id: receipt-line
+    topic: formatting
+    title: Line Up a Receipt
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Print one neatly aligned line of a shop receipt, under a header.
+
+      * The item name is **left-aligned** in a column 12 characters wide.
+      * The quantity is **right-aligned** in a column 4 characters wide.
+      * The line total (quantity × unit price) is **right-aligned** in a column 12
+        characters wide, with **2 decimals** and a comma as **thousands separator**.
+      * Columns are separated by a single `|`.
+
+      The header uses the same widths: `Item` left-aligned in 12, `Qty` right-aligned in 4,
+      `Total` right-aligned in 12.
+
+      **Input format:** three lines: the item name (1–12 characters), the quantity (integer,
+      1 ≤ q ≤ 9999) and the unit price (a decimal number, 0 ≤ p ≤ 10^4).
+
+      **Output format:** two lines: the header, then the item line.
+    topics:
+      syntax: ["{s:<12} left-align", "{n:>4} right-align", "{x:>12,.2f}", "{'text':<12} formats a literal"]
+      concepts: ["fixed-width columns line up when every row uses the same widths"]
+    starter: |
+      name = input()
+      qty = int(input())
+      price = float(input())
+      print(f"{'Item':<12}|{'Qty':>4}|{'Total':>12}")
+      print(f"{name}|{qty}|{qty * price}")
+    solution: |
+      name = input()
+      qty = int(input())
+      price = float(input())
+      total = qty * price
+      print(f"{'Item':<12}|{'Qty':>4}|{'Total':>12}")
+      print(f"{name:<12}|{qty:>4}|{total:>12,.2f}")
+    hints:
+      - "The header line in the starter is already correct; copy its widths."
+      - "Put the spec after a colon: {name:<12}, {qty:>4}."
+      - "Width, comma and decimals combine in one spec: {total:>12,.2f}."
+    tests:
+      - input: "Apple\n3\n0.5"
+        output: "Item        | Qty|       Total\nApple       |   3|        1.50"
+      - input: "Laptop\n2\n1299.99"
+        output: "Item        | Qty|       Total\nLaptop      |   2|    2,599.98"
+        hidden: true
+        explain: "2 × 1299.99 = 2599.98, shown with a thousands comma."
+      - input: "Gold bar\n9999\n9999.99"
+        output: "Item        | Qty|       Total\nGold bar    |9999|99,989,900.01"
+        hidden: true
+      - input: "Pen\n1\n0"
+        output: "Item        | Qty|       Total\nPen         |   1|        0.00"
+        hidden: true
+      - input: "Notebook XL!\n12\n2.255"
+        output: "Item        | Qty|       Total\nNotebook XL!|  12|       27.06"
+        hidden: true

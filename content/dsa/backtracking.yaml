@@ -1,0 +1,320 @@
+id: backtracking
+title: Backtracking
+summary: |
+  Build an answer one choice at a time, recurse, then undo the choice and try
+  the next one. The universal tool for "list all subsets / permutations /
+  combinations / arrangements", with pruning to skip hopeless branches early.
+topics:
+  syntax: ["nested helper functions (def inside def)", "path.append(x) ... path.pop() to undo", "result.append(path[:]) or list(path) to save a copy", "nonlocal for counters"]
+  math: ["2**n subsets of n items", "n! permutations of n items", "combinations: choosing without caring about order"]
+  concepts: ["choose -> explore -> un-choose", "the recursion tree (state space tree)", "pruning branches that cannot lead to a valid answer", "a start index to avoid producing the same combination twice"]
+
+questions:
+  - id: subsets
+    title: All Subsets
+    difficulty: medium
+    mode: function
+    function: subsets
+    compare: unordered_nested
+    statement: |
+      `nums` contains **distinct** integers. Return **every subset** (the power
+      set), including the empty subset and `nums` itself. The order of the
+      subsets, and of the numbers inside each subset, does not matter, but no
+      subset may appear twice.
+
+      **Constraints:** `0 <= len(nums) <= 10`
+
+      **Goal:** O(n * 2^n): for each number, branch on "take it" or "skip it".
+    topics:
+      syntax: ["path[:] to copy the current path"]
+      math: ["2**n subsets"]
+      concepts: ["include / exclude decision tree"]
+    starter: |
+      def subsets(nums):
+          pass
+    solution: |
+      def subsets(nums):
+          result = []
+          path = []
+
+          def go(i):
+              if i == len(nums):
+                  result.append(path[:])
+                  return
+              path.append(nums[i])   # take nums[i]
+              go(i + 1)
+              path.pop()             # skip nums[i]
+              go(i + 1)
+
+          go(0)
+          return result
+    hints:
+      - "Write a helper `go(i)` that decides about `nums[i]`."
+      - "Branch twice: once with `nums[i]` appended to `path`, once without. Pop after the first branch to undo."
+      - "When `i == len(nums)`, save a copy of `path`."
+    tests:
+      - args: [[1, 2, 3]]
+        expected: [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]
+      - args: [[0]]
+        expected: [[], [0]]
+      - args: [[]]
+        expected: [[]]
+        hidden: true
+      - args: [[5, -1]]
+        expected: [[], [5], [-1], [5, -1]]
+        hidden: true
+      - args: [[1, 2, 3, 4]]
+        expected: [[], [1], [2], [3], [4], [1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4], [1, 2, 3], [1, 2, 4], [1, 3, 4], [2, 3, 4], [1, 2, 3, 4]]
+        hidden: true
+    practice:
+      - name: "LeetCode 78 · Subsets"
+        url: "https://leetcode.com/problems/subsets/"
+
+  - id: permutations
+    title: All Orderings
+    difficulty: medium
+    mode: function
+    function: permute
+    compare: unordered
+    statement: |
+      `nums` contains **distinct** integers. Return **every permutation**
+      (every possible ordering) of `nums`. The order in which you list the
+      permutations does not matter.
+
+      **Constraints:** `1 <= len(nums) <= 7`
+
+      **Goal:** O(n * n!). Do not use `itertools.permutations`; build each
+      ordering by picking an unused number for the next position.
+    topics:
+      syntax: ["a used set or a list of booleans"]
+      math: ["n! orderings"]
+      concepts: ["choose an unused element, recurse, un-choose"]
+    starter: |
+      def permute(nums):
+          pass
+    solution: |
+      def permute(nums):
+          result = []
+          path = []
+          used = [False] * len(nums)
+
+          def go():
+              if len(path) == len(nums):
+                  result.append(path[:])
+                  return
+              for i, x in enumerate(nums):
+                  if not used[i]:
+                      used[i] = True
+                      path.append(x)
+                      go()
+                      path.pop()
+                      used[i] = False
+
+          go()
+          return result
+    hints:
+      - "Keep the current partial ordering in `path` and mark which numbers are already used."
+      - "For each unused number: mark it, append it, recurse, then pop it and unmark it."
+    tests:
+      - args: [[1, 2, 3]]
+        expected: [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
+      - args: [[0, 1]]
+        expected: [[0, 1], [1, 0]]
+      - args: [[9]]
+        expected: [[9]]
+        hidden: true
+      - args: [[-1, 4, 2]]
+        expected: [[-1, 4, 2], [-1, 2, 4], [4, -1, 2], [4, 2, -1], [2, -1, 4], [2, 4, -1]]
+        hidden: true
+      - args: [[1, 2, 3, 4]]
+        expected: [[1, 2, 3, 4], [1, 2, 4, 3], [1, 3, 2, 4], [1, 3, 4, 2], [1, 4, 2, 3], [1, 4, 3, 2], [2, 1, 3, 4], [2, 1, 4, 3], [2, 3, 1, 4], [2, 3, 4, 1], [2, 4, 1, 3], [2, 4, 3, 1], [3, 1, 2, 4], [3, 1, 4, 2], [3, 2, 1, 4], [3, 2, 4, 1], [3, 4, 1, 2], [3, 4, 2, 1], [4, 1, 2, 3], [4, 1, 3, 2], [4, 2, 1, 3], [4, 2, 3, 1], [4, 3, 1, 2], [4, 3, 2, 1]]
+        hidden: true
+    practice:
+      - name: "LeetCode 46 · Permutations"
+        url: "https://leetcode.com/problems/permutations/"
+
+  - id: generate-parentheses
+    title: Generate Balanced Parentheses
+    difficulty: medium
+    mode: function
+    function: generate_parentheses
+    compare: unordered
+    statement: |
+      Return **every** string made of `n` pairs of parentheses that is balanced
+      (every `(` is closed later by a `)`). Any order.
+
+      **Constraints:** `1 <= n <= 8`
+
+      **Goal:** only ever build valid prefixes. You may add `(` while you have
+      used fewer than `n` of them, and `)` while there are more `(` than `)` so far.
+    topics:
+      syntax: ["passing strings down the recursion: go(s + '(', ...)"]
+      math: ["Catalan numbers count the answers: 1, 2, 5, 14, 42, ..."]
+      concepts: ["pruning: never build an invalid prefix"]
+    starter: |
+      def generate_parentheses(n):
+          pass
+    solution: |
+      def generate_parentheses(n):
+          result = []
+
+          def go(s, opened, closed):
+              if len(s) == 2 * n:
+                  result.append(s)
+                  return
+              if opened < n:
+                  go(s + "(", opened + 1, closed)
+              if closed < opened:
+                  go(s + ")", opened, closed + 1)
+
+          go("", 0, 0)
+          return result
+    hints:
+      - "Track how many `(` and `)` the current string has."
+      - "Add `(` if `opened < n`. Add `)` if `closed < opened`. Save the string when its length is `2 * n`."
+    tests:
+      - args: [3]
+        expected: ["((()))", "(()())", "(())()", "()(())", "()()()"]
+      - args: [1]
+        expected: ["()"]
+      - args: [2]
+        expected: ["(())", "()()"]
+        hidden: true
+      - args: [4]
+        expected: ["(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()", "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()"]
+        hidden: true
+    practice:
+      - name: "LeetCode 22 · Generate Parentheses"
+        url: "https://leetcode.com/problems/generate-parentheses/"
+
+  - id: combination-sum
+    title: Combinations Adding Up to a Target
+    difficulty: medium
+    mode: function
+    function: combination_sum
+    compare: unordered_nested
+    statement: |
+      `candidates` holds **distinct positive** integers. Return every unique
+      combination of candidates that adds up to `target`. **Each candidate may
+      be used any number of times.**
+
+      Two combinations are the same if they use the same numbers the same number
+      of times (`[2, 2, 3]` and `[3, 2, 2]` are one combination). Any order.
+
+      **Constraints:** `1 <= len(candidates) <= 30`, `2 <= candidates[i] <= 40`,
+      `1 <= target <= 40`
+
+      **Goal:** backtracking with a **start index** so that you only pick
+      candidates at or after the last one used. That stops duplicates. Stop
+      early when the remaining target goes below zero.
+    topics:
+      syntax: ["go(start, remaining)"]
+      concepts: ["start index to avoid duplicate combinations", "reuse allowed: recurse with the same index", "pruning when remaining < 0"]
+    starter: |
+      def combination_sum(candidates, target):
+          pass
+    solution: |
+      def combination_sum(candidates, target):
+          candidates = sorted(candidates)
+          result = []
+          path = []
+
+          def go(start, remaining):
+              if remaining == 0:
+                  result.append(path[:])
+                  return
+              for i in range(start, len(candidates)):
+                  c = candidates[i]
+                  if c > remaining:
+                      break
+                  path.append(c)
+                  go(i, remaining - c)  # i, not i + 1: c can be reused
+                  path.pop()
+
+          go(0, target)
+          return result
+    hints:
+      - "Recurse with `(start index, remaining target)`. Loop over candidates from `start` onward."
+      - "Recurse with the same index `i` (not `i + 1`) because a number can be reused."
+      - "Sort the candidates first, then `break` as soon as a candidate is bigger than what remains."
+    tests:
+      - args: [[2, 3, 6, 7], 7]
+        expected: [[2, 2, 3], [7]]
+      - args: [[2], 1]
+        expected: []
+      - args: [[2, 3, 5], 8]
+        expected: [[2, 2, 2, 2], [2, 3, 3], [3, 5]]
+        hidden: true
+      - args: [[7, 3, 2], 18]
+        expected: [[2, 2, 2, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 3, 3], [2, 2, 2, 3, 3, 3, 3], [2, 2, 2, 2, 3, 7], [2, 2, 7, 7], [2, 3, 3, 3, 7], [3, 3, 3, 3, 3, 3]]
+        hidden: true
+      - args: [[5], 5]
+        expected: [[5]]
+        hidden: true
+    practice:
+      - name: "LeetCode 39 · Combination Sum"
+        url: "https://leetcode.com/problems/combination-sum/"
+
+  - id: n-queens-count
+    title: Count N-Queens Placements
+    difficulty: hard
+    mode: function
+    function: total_n_queens
+    statement: |
+      Place `n` chess queens on an `n x n` board so that **no two attack each
+      other** (no two share a row, a column or a diagonal). Return **how many**
+      different placements exist.
+
+      **Constraints:** `1 <= n <= 9`
+
+      **Goal:** place one queen per row. Keep three sets: used columns, used
+      "down-right" diagonals (`row - col` is constant along them) and used
+      "down-left" diagonals (`row + col` is constant). Each check is then O(1).
+    topics:
+      syntax: ["three set()s", "nonlocal count (or return counts from recursion)"]
+      math: ["cells on the same diagonal share row - col or row + col"]
+      concepts: ["one decision per row", "O(1) conflict checks with sets", "undoing state after recursion"]
+    starter: |
+      def total_n_queens(n):
+          pass
+    solution: |
+      def total_n_queens(n):
+          cols, diag, anti = set(), set(), set()
+
+          def place(row):
+              if row == n:
+                  return 1
+              count = 0
+              for col in range(n):
+                  if col in cols or row - col in diag or row + col in anti:
+                      continue
+                  cols.add(col); diag.add(row - col); anti.add(row + col)
+                  count += place(row + 1)
+                  cols.remove(col); diag.remove(row - col); anti.remove(row + col)
+              return count
+
+          return place(0)
+    hints:
+      - "Exactly one queen goes in every row, so recurse row by row and try every column."
+      - "A square `(row, col)` is attacked if its column, its `row - col` or its `row + col` is already used."
+      - "Add to the three sets before recursing and remove after: that is the backtracking step."
+    tests:
+      - args: [4]
+        expected: 2
+      - args: [1]
+        expected: 1
+      - args: [2]
+        expected: 0
+        hidden: true
+      - args: [3]
+        expected: 0
+        hidden: true
+      - args: [6]
+        expected: 4
+        hidden: true
+      - args: [8]
+        expected: 92
+        hidden: true
+    practice:
+      - name: "LeetCode 52 · N-Queens II"
+        url: "https://leetcode.com/problems/n-queens-ii/"

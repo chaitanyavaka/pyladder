@@ -1,0 +1,229 @@
+id: output
+title: Printing & Output
+summary: |
+  Every program talks to the world through output. Learn print(), string
+  literals, escape characters, and how sep and end change what is printed.
+topics:
+  syntax: ["print()", "string literals ('...' and \"...\")", "escape characters (\\n, \\t, \\\", \\\\)", "print(..., sep=..., end=...)", "comments (#)"]
+  concepts: ["a program runs top to bottom, one line at a time", "output must match exactly, including spaces and capital letters"]
+
+lessons:
+  - id: print-basics
+    title: "print() and strings"
+    learn: |
+      `print()` shows text on the screen. Text in Python is a **string**: characters
+      inside quotes, either `"double"` or `'single'`. Each `print()` call ends with a
+      new line, so two calls give two lines. Lines starting with `#` are comments:
+      Python ignores them.
+    example: |
+      # This is a comment
+      print("Hello!")
+      print('Single quotes work too')
+    syntax: ["print()", "string literals ('...' and \"...\")", "comments (#)"]
+    concepts: ["a program runs top to bottom", "output must match exactly"]
+  - id: escape-sequences
+    title: "Escape characters"
+    learn: |
+      Some characters can't be typed directly inside a string, so Python uses a
+      backslash `\` to start an **escape sequence**: `\n` is a new line, `\t` is a tab,
+      `\"` is a double quote inside a double-quoted string, and `\\` is one backslash.
+    example: |
+      print("Line one\nLine two")
+      print("Name:\tAda")
+      print("She said \"hi\"")
+      print("C:\\temp")
+    syntax: ["\\n new line", "\\t tab", "\\\" quote", "\\\\ backslash"]
+  - id: print-options
+    title: "sep, end, and building strings"
+    learn: |
+      `print(a, b, c)` prints several values with a space between them. Change the
+      separator with `sep=` and what comes after with `end=`. You can also build
+      strings: `+` joins two strings and `*` repeats one.
+    example: |
+      print(1, 2, 3, sep=", ")
+      print("no newline", end=" -> ")
+      print("same line")
+      print("ab" + "cd", "-" * 10)
+    syntax: ["print(..., sep=..., end=...)", "string + string", "string * int"]
+
+questions:
+  - id: hello-world
+    topic: print-basics
+    title: Hello, World!
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Your very first program. Print exactly:
+
+      ```
+      Hello, World!
+      ```
+
+      Capital letters, the comma, the space and the exclamation mark all matter.
+    topics:
+      syntax: ["print()", "string literals"]
+    starter: |
+      # Write your code below
+    solution: |
+      print("Hello, World!")
+    hints:
+      - "Text goes inside quotes: \"like this\"."
+      - "print(\"some text\") shows some text on the screen."
+    tests:
+      - output: "Hello, World!"
+
+      - output: "Hello, World!"
+        hidden: true
+
+  - id: three-lines
+    topic: print-basics
+    title: Three Lines
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print these three lines, in this order:
+
+      ```
+      Python
+      is
+      fun
+      ```
+    topics:
+      syntax: ["several print() calls"]
+    starter: |
+      # Each print() starts a new line
+    solution: |
+      print("Python")
+      print("is")
+      print("fun")
+    hints:
+      - "Each call to print() puts its text on a new line."
+    tests:
+      - output: "Python\nis\nfun"
+      - output: "Python\nis\nfun"
+        hidden: true
+
+  - id: escape-characters
+    topic: escape-sequences
+    title: Escape Characters
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print the following **using a single `print()` call**:
+
+      ```
+      She said "Hi!"
+      Name:	Ada
+      C:\Users
+      ```
+
+      The gap on the second line is one **tab** character, not spaces.
+    topics:
+      syntax: ["\\n new line", "\\t tab", "\\\" quote inside a string", "\\\\ backslash"]
+    starter: |
+      print("")
+    solution: |
+      print("She said \"Hi!\"\nName:\tAda\nC:\\Users")
+    hints:
+      - "\\n inside a string starts a new line."
+      - "\\t is a tab, \\\" is a double quote, and \\\\ is one backslash."
+    tests:
+      - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
+      - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
+        hidden: true
+
+  - id: sep-and-end
+    topic: print-options
+    title: Separators and Endings
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      `print()` can print several values at once. By default it puts a space
+      between them (`sep=" "`) and a new line after them (`end="\n"`).
+
+      Using `print(2026, 12, 21, ...)` with a custom `sep`, and a second
+      `print("a", "b", "c", ...)` with a custom `sep` and `end`, produce:
+
+      ```
+      2026-12-21
+      a|b|c!!!
+      ```
+    topics:
+      syntax: ["print(*values, sep=..., end=...)", "keyword arguments"]
+    starter: |
+      print(2026, 12, 21)
+      print("a", "b", "c")
+    solution: |
+      print(2026, 12, 21, sep="-")
+      print("a", "b", "c", sep="|", end="!!!\n")
+    hints:
+      - "sep is what goes between the values."
+      - "end is what goes after the last value. Keep a \\n at the end of it."
+    tests:
+      - output: "2026-12-21\na|b|c!!!"
+      - output: "2026-12-21\na|b|c!!!"
+        hidden: true
+
+  - id: ascii-box
+    topic: print-options
+    title: Draw a Box
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Print this 5-line box exactly. There are 2 spaces on each side of `PY`.
+
+      ```
+      +------+
+      |      |
+      |  PY  |
+      |      |
+      +------+
+      ```
+    topics:
+      syntax: ["string repetition with *", "string concatenation with +"]
+    starter: |
+      # Tip: "-" * 6 gives "------"
+    solution: |
+      edge = "+" + "-" * 6 + "+"
+      blank = "|" + " " * 6 + "|"
+      print(edge)
+      print(blank)
+      print("|  PY  |")
+      print(blank)
+      print(edge)
+    hints:
+      - "\"-\" * 6 repeats a string 6 times."
+      - "\"+\" + \"------\" + \"+\" joins strings together."
+    tests:
+      - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
+      - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
+        hidden: true
+
+  - id: file-path
+    topic: escape-sequences
+    title: Paths and Quotes
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Print these two lines exactly, using escape characters where needed:
+
+      ```
+      Path: "D:\Projects\py"
+      It's	done
+      ```
+
+      The gap on the second line is one **tab**.
+    topics:
+      syntax: ["\\\\ backslash", "\\\" quote", "\\t tab", "' inside a double-quoted string"]
+    starter: |
+      print("Path: ")
+    solution: |
+      print("Path: \"D:\\Projects\\py\"")
+      print("It's\tdone")
+    hints:
+      - "Each backslash you want to see must be written as \\\\."
+      - "A single quote ' is fine inside a double-quoted string."
+    tests:
+      - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"
+      - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"
+        hidden: true

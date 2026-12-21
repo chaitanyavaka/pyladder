@@ -1,0 +1,359 @@
+id: binary-search
+title: Binary Search
+summary: |
+  Halve the search space on every step. Works on any sorted list and, more
+  surprisingly, on any yes/no question whose answer flips only once
+  ("binary search on the answer").
+topics:
+  syntax: ["while lo <= hi: / while lo < hi:", "mid = (lo + hi) // 2", "the bisect module: bisect_left, bisect_right (to check your work)"]
+  math: ["logarithms: why binary search is O(log n) (2**20 is about a million)", "ceiling division: (a + b - 1) // b", "monotonic functions"]
+  concepts: ["loop invariants: what is always true about lo and hi", "off-by-one errors and how to avoid infinite loops", "lower bound vs upper bound", "binary search on the answer space"]
+
+questions:
+  - id: binary-search
+    title: Classic Binary Search
+    difficulty: easy
+    mode: function
+    function: search
+    statement: |
+      `nums` is sorted in increasing order with **no duplicates**. Return the
+      index of `target`, or `-1` if it is not there.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`
+
+      **Goal:** O(log n). Do not use `list.index` or `in` (both are O(n)).
+    topics:
+      syntax: ["mid = (lo + hi) // 2"]
+      concepts: ["discard the half that cannot contain the target"]
+    starter: |
+      def search(nums, target):
+          pass
+    solution: |
+      def search(nums, target):
+          lo, hi = 0, len(nums) - 1
+          while lo <= hi:
+              mid = (lo + hi) // 2
+              if nums[mid] == target:
+                  return mid
+              if nums[mid] < target:
+                  lo = mid + 1
+              else:
+                  hi = mid - 1
+          return -1
+    hints:
+      - "Keep two indexes `lo` and `hi` that bound where the target could be."
+      - "Look at the middle. If it is too small, the target is to the right (`lo = mid + 1`); if too big, to the left (`hi = mid - 1`)."
+    tests:
+      - args: [[-1, 0, 3, 5, 9, 12], 9]
+        expected: 4
+      - args: [[-1, 0, 3, 5, 9, 12], 2]
+        expected: -1
+      - args: [[], 1]
+        expected: -1
+        hidden: true
+      - args: [[5], 5]
+        expected: 0
+        hidden: true
+      - args: [[1, 3, 5, 7, 9, 11, 13], 1]
+        expected: 0
+        hidden: true
+      - args: [[1, 3, 5, 7, 9, 11, 13], 13]
+        expected: 6
+        hidden: true
+    practice:
+      - name: "LeetCode 704 · Binary Search"
+        url: "https://leetcode.com/problems/binary-search/"
+
+  - id: search-insert-position
+    title: Where Would It Go?
+    difficulty: easy
+    mode: function
+    function: search_insert
+    statement: |
+      `nums` is sorted with no duplicates. Return the index of `target` if it is
+      present; otherwise return the index where it **would be inserted** to keep
+      the list sorted.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`
+
+      **Goal:** O(log n). This is the "lower bound": the first index whose value
+      is `>= target`.
+    topics:
+      concepts: ["lower bound", "when the loop ends, lo is the insertion point"]
+    starter: |
+      def search_insert(nums, target):
+          pass
+    solution: |
+      def search_insert(nums, target):
+          lo, hi = 0, len(nums)
+          while lo < hi:
+              mid = (lo + hi) // 2
+              if nums[mid] < target:
+                  lo = mid + 1
+              else:
+                  hi = mid
+          return lo
+    hints:
+      - "Search over `lo = 0`, `hi = len(nums)` (one past the end is a valid answer)."
+      - "If `nums[mid] < target` the answer is to the right of `mid`; otherwise `mid` itself might be the answer, so set `hi = mid`."
+    tests:
+      - args: [[1, 3, 5, 6], 5]
+        expected: 2
+      - args: [[1, 3, 5, 6], 2]
+        expected: 1
+      - args: [[1, 3, 5, 6], 7]
+        expected: 4
+        hidden: true
+      - args: [[1, 3, 5, 6], 0]
+        expected: 0
+        hidden: true
+      - args: [[], 3]
+        expected: 0
+        hidden: true
+    practice:
+      - name: "LeetCode 35 · Search Insert Position"
+        url: "https://leetcode.com/problems/search-insert-position/"
+
+  - id: integer-sqrt
+    title: Integer Square Root
+    difficulty: easy
+    mode: function
+    function: int_sqrt
+    statement: |
+      Return the square root of `x` **rounded down** to an integer, without
+      using `** 0.5`, `math.sqrt` or `math.isqrt`.
+
+      **Constraints:** `0 <= x <= 2**31 - 1`
+
+      **Goal:** O(log x) by binary searching for the largest `m` with `m * m <= x`.
+    topics:
+      math: ["the function m -> m * m is increasing, so binary search works"]
+      concepts: ["binary search on the answer (not on a list)", "finding the last value that satisfies a condition"]
+    starter: |
+      def int_sqrt(x):
+          pass
+    solution: |
+      def int_sqrt(x):
+          lo, hi = 0, x
+          while lo < hi:
+              mid = (lo + hi + 1) // 2
+              if mid * mid <= x:
+                  lo = mid
+              else:
+                  hi = mid - 1
+          return lo
+    hints:
+      - "The answer is somewhere between 0 and x."
+      - "If `mid * mid <= x`, mid could be the answer, so keep it (`lo = mid`); otherwise `hi = mid - 1`."
+      - "When you write `lo = mid`, round mid up: `(lo + hi + 1) // 2`, or the loop may never end."
+    tests:
+      - args: [8]
+        expected: 2
+        explain: "sqrt(8) is about 2.83, rounded down to 2"
+      - args: [16]
+        expected: 4
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [1]
+        expected: 1
+        hidden: true
+      - args: [2147483647]
+        expected: 46340
+        hidden: true
+      - args: [99]
+        expected: 9
+        hidden: true
+    practice:
+      - name: "LeetCode 69 · Sqrt(x)"
+        url: "https://leetcode.com/problems/sqrtx/"
+
+  - id: first-last-position
+    title: First and Last Position
+    difficulty: medium
+    mode: function
+    function: search_range
+    statement: |
+      `nums` is sorted and **may contain duplicates**. Return `[first, last]`:
+      the first and last index of `target`. If `target` is missing, return
+      `[-1, -1]`.
+
+      **Constraints:** `0 <= len(nums) <= 10**5`
+
+      **Goal:** O(log n) even if the whole list is the target (scanning
+      outwards from one match would be O(n)). Run two binary searches.
+    topics:
+      syntax: ["writing a helper function used twice"]
+      concepts: ["lower bound (first index >= target)", "upper bound (first index > target)"]
+    starter: |
+      def search_range(nums, target):
+          pass
+    solution: |
+      def search_range(nums, target):
+          def first_at_least(value):
+              lo, hi = 0, len(nums)
+              while lo < hi:
+                  mid = (lo + hi) // 2
+                  if nums[mid] < value:
+                      lo = mid + 1
+                  else:
+                      hi = mid
+              return lo
+
+          start = first_at_least(target)
+          if start == len(nums) or nums[start] != target:
+              return [-1, -1]
+          return [start, first_at_least(target + 1) - 1]
+    hints:
+      - "The first position is the lower bound of `target`."
+      - "For integers, the last position is (lower bound of `target + 1`) - 1."
+    tests:
+      - args: [[5, 7, 7, 8, 8, 10], 8]
+        expected: [3, 4]
+      - args: [[5, 7, 7, 8, 8, 10], 6]
+        expected: [-1, -1]
+      - args: [[], 0]
+        expected: [-1, -1]
+        hidden: true
+      - args: [[2, 2, 2, 2, 2], 2]
+        expected: [0, 4]
+        hidden: true
+      - args: [[1], 1]
+        expected: [0, 0]
+        hidden: true
+      - args: [[1, 2, 3], 4]
+        expected: [-1, -1]
+        hidden: true
+    practice:
+      - name: "LeetCode 34 · Find First and Last Position of Element in Sorted Array"
+        url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+
+  - id: search-rotated-array
+    title: Search a Rotated Sorted List
+    difficulty: medium
+    mode: function
+    function: search_rotated
+    statement: |
+      A sorted list of **distinct** integers was rotated at an unknown point, for
+      example `[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`.
+      Return the index of `target`, or `-1` if it is not present.
+
+      **Constraints:** `0 <= len(nums) <= 5000`
+
+      **Goal:** O(log n). Whatever `mid` you pick, **at least one half**
+      (`lo..mid` or `mid..hi`) is still normally sorted. Check whether the target
+      lies inside that sorted half.
+    topics:
+      concepts: ["identifying the sorted half", "range checks: nums[lo] <= target < nums[mid]"]
+    starter: |
+      def search_rotated(nums, target):
+          pass
+    solution: |
+      def search_rotated(nums, target):
+          lo, hi = 0, len(nums) - 1
+          while lo <= hi:
+              mid = (lo + hi) // 2
+              if nums[mid] == target:
+                  return mid
+              if nums[lo] <= nums[mid]:  # left half is sorted
+                  if nums[lo] <= target < nums[mid]:
+                      hi = mid - 1
+                  else:
+                      lo = mid + 1
+              else:  # right half is sorted
+                  if nums[mid] < target <= nums[hi]:
+                      lo = mid + 1
+                  else:
+                      hi = mid - 1
+          return -1
+    hints:
+      - "If `nums[lo] <= nums[mid]`, the left half is sorted; otherwise the right half is."
+      - "If the target falls inside the sorted half's range, search there; otherwise search the other half."
+    tests:
+      - args: [[4, 5, 6, 7, 0, 1, 2], 0]
+        expected: 4
+      - args: [[4, 5, 6, 7, 0, 1, 2], 3]
+        expected: -1
+      - args: [[1], 0]
+        expected: -1
+        hidden: true
+      - args: [[], 5]
+        expected: -1
+        hidden: true
+      - args: [[3, 1], 1]
+        expected: 1
+        hidden: true
+      - args: [[6, 7, 8, 1, 2, 3, 4, 5], 8]
+        expected: 2
+        hidden: true
+      - args: [[1, 2, 3, 4, 5], 4]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 33 · Search in Rotated Sorted Array"
+        url: "https://leetcode.com/problems/search-in-rotated-sorted-array/"
+
+  - id: min-eating-speed
+    title: Slowest Speed That Still Finishes
+    difficulty: hard
+    mode: function
+    function: min_eating_speed
+    statement: |
+      There are piles of bananas, `piles[i]` in pile `i`. A monkey picks an
+      eating speed `k` (bananas per hour). Each hour it chooses one pile and eats
+      `k` bananas from it; if the pile has fewer than `k`, it eats that pile and
+      waits for the rest of the hour.
+
+      Return the **smallest integer speed `k`** that lets the monkey finish all
+      piles within `h` hours.
+
+      **Constraints:** `1 <= len(piles) <= 10**4`, `len(piles) <= h <= 10**9`,
+      `1 <= piles[i] <= 10**9`
+
+      **Goal:** O(n log(max pile)). The hours needed only go down as `k` goes up,
+      so binary search over `k` from 1 to `max(piles)`.
+    topics:
+      syntax: ["ceiling division: (p + k - 1) // k or -(-p // k)", "sum() with a generator expression"]
+      math: ["monotonic feasibility: if speed k works, every faster speed works too"]
+      concepts: ["binary search on the answer", "writing a feasible(k) check"]
+    starter: |
+      def min_eating_speed(piles, h):
+          pass
+    solution: |
+      def min_eating_speed(piles, h):
+          def hours_needed(k):
+              return sum((p + k - 1) // k for p in piles)
+
+          lo, hi = 1, max(piles)
+          while lo < hi:
+              mid = (lo + hi) // 2
+              if hours_needed(mid) <= h:
+                  hi = mid
+              else:
+                  lo = mid + 1
+          return lo
+    hints:
+      - "For a fixed speed `k`, a pile of `p` bananas takes `ceil(p / k)` hours."
+      - "Speed `max(piles)` always works (one hour per pile). Speed 1 is the slowest possible."
+      - "Binary search for the first speed where the total hours is `<= h`."
+    tests:
+      - args: [[3, 6, 7, 11], 8]
+        expected: 4
+      - args: [[30, 11, 23, 4, 20], 5]
+        expected: 30
+        explain: "only 5 hours for 5 piles: one pile per hour, so the speed must cover the largest pile"
+      - args: [[30, 11, 23, 4, 20], 6]
+        expected: 23
+        hidden: true
+      - args: [[1], 1]
+        expected: 1
+        hidden: true
+      - args: [[1000000000], 2]
+        expected: 500000000
+        hidden: true
+      - args: [[5, 5, 5], 100]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 875 · Koko Eating Bananas"
+        url: "https://leetcode.com/problems/koko-eating-bananas/"

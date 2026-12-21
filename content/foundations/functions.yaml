@@ -1,0 +1,925 @@
+id: functions
+title: Functions
+summary: |
+  From here on you write functions, LeetCode style: the site calls your
+  function with arguments and checks what it returns. Learn def and return,
+  default and keyword arguments, *args and **kwargs, returning several values,
+  lambdas with sorted(key=...), and map/filter.
+topics:
+  syntax: ["def name(params):", "return value", "default arguments def f(x, y=1)", "keyword arguments f(y=2)", "*args and **kwargs", "returning a tuple: return a, b", "lambda x: expression", "sorted(items, key=...)", "map() and filter()"]
+  math: ["Pythagorean theorem c = √(a² + b²)", "x ** 0.5 is the square root", "divmod(a, b) gives (a // b, a % b)"]
+  concepts: ["return vs print: the caller receives returned values", "a function without return gives back None", "never use a mutable default argument", "functions are values: they can be passed to sorted, map and filter", "stable sorting keeps the original order of ties"]
+
+lessons:
+  - id: def-return
+    title: "def and return"
+    learn: |
+      `def name(params):` defines a **function**: a named, reusable block of code. The values
+      you pass in become its **parameters**, and `return value` sends a result back to the
+      caller and ends the function immediately. A function that never reaches a `return`
+      gives back `None`. Pitfall: `print()` inside a function only shows text; the caller
+      (and the checker on this site) only sees what you **return**.
+    example: |
+      def area(width, height):
+          return width * height
+
+      def shout(text):
+          print(text.upper())   # prints, but returns None
+
+      print(area(3, 4))
+      result = shout("hi")
+      print(result)
+    syntax: ["def name(a, b):", "return expression", "calling: name(1, 2)"]
+    concepts: ["return vs print", "a function without return gives back None", "return ends the function right away"]
+
+  - id: params-defaults
+    title: "Default and keyword arguments"
+    learn: |
+      A parameter with a **default** (`def greet(name, greeting="Hello")`) can be left out by
+      the caller. Callers can also pass arguments **by name** (`greet("Ada", greeting="Hi")`),
+      which makes calls readable and lets them skip defaults in the middle. Parameters
+      without defaults must come first. Big pitfall: a default is created **once**, when the
+      function is defined, so `def f(items=[])` shares one list between all calls; use
+      `items=None` and create the list inside.
+    example: |
+      def power(base, exp=2):
+          return base ** exp
+
+      print(power(5))          # exp defaults to 2
+      print(power(2, 10))
+      print(power(exp=3, base=2))
+
+      def add_item(item, items=None):
+          if items is None:
+              items = []
+          items.append(item)
+          return items
+
+      print(add_item("a"), add_item("b"))
+    syntax: ["def f(a, b=10):", "f(b=3, a=1) keyword arguments", "items=None then if items is None:"]
+    concepts: ["defaults are evaluated once, at definition time", "never use a mutable default argument like [] or {}"]
+
+  - id: args-kwargs
+    title: "*args and **kwargs"
+    learn: |
+      A parameter written `*args` collects **any number** of extra positional arguments into a
+      tuple, and `**kwargs` collects extra keyword arguments into a dict. That is how
+      `print()` accepts any number of values. Parameters written **after** `*args` can only be
+      passed by keyword (`def total(*prices, discount=0)`). Pitfall: inside the function the
+      names have no stars: `args` is a tuple, `kwargs` is a dict.
+    example: |
+      def describe(*args, **kwargs):
+          print("positional:", args)
+          print("keyword:", kwargs)
+
+      describe(1, 2, color="red")
+
+      def total(*prices, discount=0):
+          return sum(prices) * (1 - discount / 100)
+
+      print(total(10, 20, 30, discount=10))
+    syntax: ["def f(*args):", "def f(**kwargs):", "keyword-only parameters after *args", "for key, value in kwargs.items():"]
+    concepts: ["*args is a tuple, **kwargs is a dict", "keyword arguments keep the order they were passed in"]
+
+  - id: multiple-returns
+    title: "Returning several values"
+    learn: |
+      `return a, b` returns a **tuple** `(a, b)`, and the caller can unpack it straight
+      away: `low, high = min_max(nums)`. This is how Python functions return several results
+      without classes. The built-in `divmod(a, b)` is an example: it returns
+      `(a // b, a % b)`. Pitfall: the number of names on the left must match the number of
+      values returned.
+    example: |
+      def min_max(nums):
+          return min(nums), max(nums)
+
+      low, high = min_max([4, 9, 1])
+      print(low, high)
+      print(min_max([7]))
+      minutes, seconds = divmod(135, 60)
+      print(minutes, seconds)
+    syntax: ["return a, b", "x, y = f()", "divmod(a, b)"]
+    math: ["a == (a // b) * b + a % b"]
+    concepts: ["a returned tuple can be unpacked into separate names"]
+
+  - id: lambda-sort
+    title: "lambda and sorted(key=...)"
+    learn: |
+      `lambda x: x * 2` is a tiny unnamed function written in one expression. Its most common
+      job is the `key=` of `sorted()`, `min()` and `max()`: the key function turns each item
+      into the value to compare. `sorted(words, key=len)` sorts by length;
+      `key=lambda w: w[-1]` sorts by last letter. A key can return a **tuple** to break ties:
+      `key=lambda p: (-p[1], p[0])` sorts by score descending, then name. Python's sort is
+      **stable**, so items with equal keys keep their original order.
+    example: |
+      words = ["kiwi", "fig", "banana", "apple"]
+      print(sorted(words, key=len))
+      print(sorted(words, key=lambda w: w[-1]))
+      scores = {"ana": 7, "bo": 9, "cy": 7}
+      print(sorted(scores, key=lambda name: (-scores[name], name)))
+    syntax: ["lambda args: expression", "sorted(items, key=...)", "key returning a tuple", "reverse=True"]
+    concepts: ["the key function is called once per item", "stable sort keeps ties in input order", "negate a number to sort it descending"]
+
+  - id: map-filter
+    title: "map() and filter()"
+    learn: |
+      `map(f, items)` applies `f` to every item and `filter(pred, items)` keeps the items for
+      which `pred` returns something truthy. Both take a function as their first argument:
+      a built-in like `int` or `str.upper`, a `lambda`, or one of your own functions. They
+      return **lazy iterators**, so wrap them in `list()` to get a list. A comprehension
+      often reads better, but you will meet map/filter everywhere in real code.
+    example: |
+      nums = list(map(int, "3 -1 4".split()))
+      print(nums)
+      print(list(filter(lambda x: x > 0, nums)))
+      print(list(map(str.upper, ["a", "b"])))
+      print(map(abs, nums))   # a lazy map object, not a list
+    syntax: ["map(function, iterable)", "filter(function, iterable)", "list(map(...))", "passing a function without calling it: map(int, ...)"]
+    concepts: ["map and filter return lazy iterators, not lists", "functions are values you can pass around"]
+
+questions:
+  # ---------------------------------------------------------- def-return
+  - id: fn-max-of-three
+    topic: def-return
+    title: Biggest of Three
+    difficulty: beginner
+    mode: function
+    function: max3
+    statement: |
+      Write `max3(a, b, c)` that **returns** the largest of three numbers.
+
+      Solve it with `if` statements and comparisons, **without** calling `max()`, to practise
+      returning from different branches.
+    topics:
+      syntax: ["def with three parameters", "return inside if / elif / else"]
+      concepts: ["return ends the function immediately"]
+    starter: |
+      def max3(a, b, c):
+          print(a)
+    solution: |
+      def max3(a, b, c):
+          if a >= b and a >= c:
+              return a
+          if b >= c:
+              return b
+          return c
+    hints:
+      - "If a is at least as big as both others, return a."
+      - "Otherwise the answer is the bigger of b and c."
+    tests:
+      - args: [1, 5, 3]
+        expected: 5
+      - args: [-1, -5, -3]
+        expected: -1
+      - args: [2, 2, 1]
+        expected: 2
+        hidden: true
+      - args: [0, 0, 0]
+        expected: 0
+        hidden: true
+      - args: [3, 9, 9]
+        expected: 9
+        hidden: true
+      - args: [1, 2, 10]
+        expected: 10
+        hidden: true
+
+  - id: hypotenuse
+    topic: def-return
+    title: Hypotenuse
+    difficulty: beginner
+    mode: function
+    function: hypotenuse
+    statement: |
+      Write `hypotenuse(a, b)` that **returns** the length of the longest side of a
+      right-angled triangle whose two shorter sides are `a` and `b`.
+
+      Use the Pythagorean theorem: c = √(a² + b²).
+
+      **Constraints:** 0 ≤ a, b ≤ 10^6 (floats allowed). Return a float; answers
+      within 10^-6 are accepted.
+
+      Remember: the checker reads what your function **returns**, not what it prints.
+    topics:
+      syntax: ["def and return", "** 0.5 for square roots"]
+      math: ["Pythagorean theorem"]
+      concepts: ["return sends a value back to the caller"]
+    starter: |
+      def hypotenuse(a, b):
+          # return the length of the third side
+          pass
+    solution: |
+      def hypotenuse(a, b):
+          return (a ** 2 + b ** 2) ** 0.5
+    hints:
+      - "Square both sides, add them, then take the square root."
+      - "x ** 0.5 is the square root of x."
+    tests:
+      - args: [3, 4]
+        expected: 5.0
+      - args: [5, 12]
+        expected: 13.0
+        hidden: true
+      - args: [0, 7]
+        expected: 7.0
+        hidden: true
+      - args: [1, 1]
+        expected: 1.4142135623730951
+        hidden: true
+      - args: [1.5, 2]
+        expected: 2.5
+        hidden: true
+
+  - id: fn-digit-sum
+    topic: def-return
+    title: Digit Sum Function
+    difficulty: easy
+    mode: function
+    function: digit_sum
+    statement: |
+      Write `digit_sum(n)` that returns the sum of the decimal digits of the integer `n`.
+      For a negative number, ignore the minus sign.
+
+      **Constraints:** |n| ≤ 10^18.
+    topics:
+      syntax: ["abs(n)", "str(n) to loop over digits, or n % 10 and n // 10"]
+      math: ["n % 10 is the last digit, n // 10 drops it"]
+    starter: |
+      def digit_sum(n):
+          return n
+    solution: |
+      def digit_sum(n):
+          return sum([int(d) for d in str(abs(n))])
+    hints:
+      - "abs(n) removes the minus sign."
+      - "str(n) lets you loop over the digits as characters; int() turns each back into a number."
+    tests:
+      - args: [1234]
+        expected: 10
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [-505]
+        expected: 10
+        hidden: true
+      - args: [9999999999]
+        expected: 90
+        hidden: true
+      - args: [7]
+        expected: 7
+        hidden: true
+
+  # ---------------------------------------------------------- params-defaults
+  - id: greet-default
+    topic: params-defaults
+    title: Greeting with a Default
+    difficulty: beginner
+    mode: function
+    function: greet
+    statement: |
+      Write `greet(name, greeting="Hello")` that returns the string `"<greeting>, <name>!"`.
+
+      When the caller does not pass a greeting, the default `"Hello"` is used.
+    topics:
+      syntax: ["default parameter values", "f-strings in a return statement"]
+      concepts: ["a parameter with a default is optional for the caller"]
+    starter: |
+      def greet(name):
+          pass
+    solution: |
+      def greet(name, greeting="Hello"):
+          return f"{greeting}, {name}!"
+    hints:
+      - "Give the second parameter a default in the def line: greeting=\"Hello\"."
+      - "Return the string, don't print it."
+    tests:
+      - args: ["Ada"]
+        expected: "Hello, Ada!"
+      - args: ["Linus", "Welcome"]
+        expected: "Welcome, Linus!"
+      - args: ["", "Hi"]
+        expected: "Hi, !"
+        hidden: true
+      - args: ["Grace"]
+        expected: "Hello, Grace!"
+        hidden: true
+
+  - id: fn-clamp
+    topic: params-defaults
+    title: Clamp to a Range
+    difficulty: easy
+    mode: function
+    function: clamp
+    statement: |
+      Write `clamp(x, low=0, high=100)` that returns `x` forced into the range `low..high`:
+      `low` if `x` is smaller than `low`, `high` if it is bigger than `high`, otherwise `x`.
+
+      **Constraints:** `low ≤ high`.
+    topics:
+      syntax: ["two default parameters", "if / elif / else returns"]
+      concepts: ["defaults let the caller pass only what differs"]
+    starter: |
+      def clamp(x, low, high):
+          return x
+    solution: |
+      def clamp(x, low=0, high=100):
+          if x < low:
+              return low
+          if x > high:
+              return high
+          return x
+    hints:
+      - "Give low and high defaults in the def line."
+      - "Check the two out-of-range cases first, then return x."
+    tests:
+      - args: [150]
+        expected: 100
+      - args: [5, 10, 20]
+        expected: 10
+      - args: [-3]
+        expected: 0
+        hidden: true
+      - args: [42]
+        expected: 42
+        hidden: true
+      - args: [7, 7, 7]
+        expected: 7
+        hidden: true
+      - args: [2.5, -1, 1]
+        expected: 1
+        hidden: true
+
+  - id: fn-format-price
+    topic: params-defaults
+    title: Price Formatter (Keyword Arguments)
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `format_price(amount, currency="$", decimals=2)` that returns the amount as text:
+      the currency symbol followed by the number rounded to `decimals` decimal places, e.g.
+      `format_price(3.5)` returns `"$3.50"`.
+
+      The tests call it with **keyword arguments**, such as `format_price(5, decimals=0)`,
+      so the parameter names must be exactly `amount`, `currency` and `decimals`.
+    topics:
+      syntax: ["f\"{amount:.{decimals}f}\" (a format spec built from a variable)", "keyword arguments"]
+      concepts: ["keyword arguments can skip over earlier defaults"]
+    starter: |
+      def format_price(amount, currency="$"):
+          return currency + str(amount)
+    solution: |
+      def format_price(amount, currency="$", decimals=2):
+          return f"{currency}{amount:.{decimals}f}"
+    hints:
+      - "f\"{x:.2f}\" shows 2 decimals; the 2 can come from a variable: f\"{x:.{decimals}f}\"."
+      - "Add decimals=2 as a third parameter with a default."
+    tests:
+      - label: "defaults give dollars with 2 decimals"
+        code: |
+          assert format_price(3.5) == "$3.50"
+          assert format_price(1234.567) == "$1234.57"
+      - label: "keyword arguments can skip currency"
+        code: |
+          assert format_price(5, decimals=0) == "$5"
+      - label: "currency by keyword"
+        code: |
+          assert format_price(3.5, currency="€") == "€3.50"
+        hidden: true
+      - label: "all three positionally and all three by keyword"
+        code: |
+          assert format_price(2, "£", 1) == "£2.0"
+          assert format_price(decimals=3, currency="¥", amount=1) == "¥1.000"
+        hidden: true
+
+  - id: fn-safe-default-list
+    topic: params-defaults
+    title: The Mutable Default Trap
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `add_tag(tag, tags=None)` that appends `tag` to the list `tags` and returns that
+      list. If no list is passed, start a **brand-new empty list** for this call.
+
+      The classic bug is writing `def add_tag(tag, tags=[])`: the default list is created only
+      once, so every call without a list would keep adding to the **same** list. Your
+      function must not have that bug.
+    topics:
+      syntax: ["tags=None", "if tags is None:"]
+      concepts: ["default values are created once, when def runs", "None as a 'nothing passed' marker"]
+    starter: |
+      def add_tag(tag, tags=[]):
+          tags.append(tag)
+          return tags
+    solution: |
+      def add_tag(tag, tags=None):
+          if tags is None:
+              tags = []
+          tags.append(tag)
+          return tags
+    hints:
+      - "Use None as the default, then create the list inside the function."
+      - "Compare with `is None`, not with ==."
+    tests:
+      - label: "appends to a list you pass in"
+        code: |
+          mine = ["a"]
+          assert add_tag("b", mine) == ["a", "b"]
+          assert mine == ["a", "b"]
+      - label: "two calls without a list do not share it"
+        code: |
+          first = add_tag("x")
+          second = add_tag("y")
+          assert first == ["x"], first
+          assert second == ["y"], second
+      - label: "an empty list passed in is used, not replaced"
+        code: |
+          empty = []
+          add_tag("z", empty)
+          assert empty == ["z"]
+        hidden: true
+
+  # ---------------------------------------------------------- args-kwargs
+  - id: average-args
+    topic: args-kwargs
+    title: Average of Any Number of Values
+    difficulty: easy
+    mode: function
+    function: average
+    statement: |
+      Write `average(*nums)` that accepts **any number** of numbers as separate arguments
+      (for example `average(1, 2, 3)`) and returns their mean as a float.
+
+      If it is called with no arguments at all, return `0.0` instead of crashing.
+    topics:
+      syntax: ["*args collects extra positional arguments into a tuple", "len() and sum() on a tuple"]
+      concepts: ["guarding against division by zero"]
+    starter: |
+      def average(nums):
+          pass
+    solution: |
+      def average(*nums):
+          if len(nums) == 0:
+              return 0.0
+          return sum(nums) / len(nums)
+    hints:
+      - "A star before the parameter name (*nums) packs all arguments into one tuple."
+      - "Check for the empty case before dividing."
+    tests:
+      - args: [1, 2, 3, 4]
+        expected: 2.5
+      - args: []
+        expected: 0.0
+        hidden: true
+      - args: [7]
+        expected: 7.0
+        hidden: true
+      - args: [-2, 2]
+        expected: 0.0
+        hidden: true
+      - args: [0.5, 0.25, 0.25]
+        expected: 0.3333333333333333
+        hidden: true
+
+  - id: fn-checkout-total
+    topic: args-kwargs
+    title: Checkout Total (Keyword-Only Options)
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `checkout(*prices, discount=0, tax=0)` that adds up any number of prices, then
+      takes `discount` percent off, then adds `tax` percent, and returns the result
+      **rounded to 2 decimals** with `round(x, 2)`.
+
+      Because `discount` and `tax` come after `*prices`, callers can only set them **by
+      keyword**: `checkout(10, 20, discount=50)`.
+    topics:
+      syntax: ["def f(*args, option=default):", "round(x, 2)"]
+      math: ["taking p% off multiplies by (1 − p/100)", "adding p% multiplies by (1 + p/100)"]
+      concepts: ["keyword-only parameters", "an empty *args tuple sums to 0"]
+    starter: |
+      def checkout(prices, discount=0, tax=0):
+          return sum(prices)
+    solution: |
+      def checkout(*prices, discount=0, tax=0):
+          total = sum(prices)
+          total = total * (1 - discount / 100)
+          total = total * (1 + tax / 100)
+          return round(total, 2)
+    hints:
+      - "Put *prices first in the parameter list, then discount=0, tax=0."
+      - "Apply the discount before the tax."
+    tests:
+      - label: "plain sum"
+        code: |
+          assert checkout(10, 20, 5.5) == 35.5
+      - label: "discount then tax"
+        code: |
+          assert checkout(100, discount=10, tax=20) == 108.0
+      - label: "no prices at all"
+        code: |
+          assert checkout() == 0
+        hidden: true
+      - label: "tax only, with rounding"
+        code: |
+          assert checkout(9.99, 0.01, tax=7) == 10.7
+        hidden: true
+
+  - id: make-tag
+    topic: args-kwargs
+    title: HTML Tag Builder
+    difficulty: medium
+    mode: assert
+    statement: |
+      Write `make_tag(tag, text, **attrs)` that builds an HTML element as a string.
+
+      * `make_tag("p", "Hi")` returns `<p>Hi</p>`.
+      * Every keyword argument becomes an attribute `name="value"`, in the order given,
+        each preceded by one space: `make_tag("a", "Docs", href="/docs")` returns
+        `<a href="/docs">Docs</a>`.
+    topics:
+      syntax: ["**kwargs collects keyword arguments into a dict", "for key, value in attrs.items():", "f-strings with quotes inside"]
+      concepts: ["keyword arguments keep the order they were passed in"]
+    starter: |
+      def make_tag(tag, text):
+          return f"<{tag}>{text}</{tag}>"
+    solution: |
+      def make_tag(tag, text, **attrs):
+          attr_text = ""
+          for name, value in attrs.items():
+              attr_text += f' {name}="{value}"'
+          return f"<{tag}{attr_text}>{text}</{tag}>"
+    hints:
+      - "Add **attrs to the parameter list; inside the function attrs is a normal dict."
+      - "Build the attribute string first, then put it right after the tag name."
+    tests:
+      - label: "a tag with no attributes"
+        code: |
+          assert make_tag("p", "Hi") == "<p>Hi</p>"
+      - label: "one attribute"
+        code: |
+          assert make_tag("a", "Docs", href="/docs") == '<a href="/docs">Docs</a>'
+      - label: "several attributes keep their order"
+        code: |
+          got = make_tag("img", "", src="cat.png", alt="A cat", width=200)
+          assert got == '<img src="cat.png" alt="A cat" width="200"></img>', got
+        hidden: true
+      - label: "empty text"
+        code: |
+          assert make_tag("div", "") == "<div></div>"
+        hidden: true
+
+  # ---------------------------------------------------------- multiple-returns
+  - id: fn-min-max
+    topic: multiple-returns
+    title: Smallest and Largest Together
+    difficulty: beginner
+    mode: function
+    function: min_max
+    statement: |
+      Write `min_max(nums)` that returns **two values**, the smallest and the largest number
+      in the list, as a tuple: `return smallest, largest`.
+
+      **Constraints:** `nums` has at least one number.
+    topics:
+      syntax: ["return a, b", "min() and max()"]
+      concepts: ["return a, b builds a tuple"]
+    starter: |
+      def min_max(nums):
+          return min(nums)
+    solution: |
+      def min_max(nums):
+          return min(nums), max(nums)
+    hints:
+      - "Separate the two values with a comma after return."
+    tests:
+      - args: [[4, 9, 1, 7]]
+        expected: [1, 9]
+        explain: "The returned tuple (1, 9) is shown as a list."
+      - args: [[5]]
+        expected: [5, 5]
+        hidden: true
+      - args: [[-3, -8, -1]]
+        expected: [-8, -1]
+        hidden: true
+      - args: [[2.5, 2.5, 0]]
+        expected: [0, 2.5]
+        hidden: true
+
+  - id: fn-split-time
+    topic: multiple-returns
+    title: Split Seconds into h, m, s
+    difficulty: easy
+    mode: function
+    function: split_time
+    statement: |
+      Write `split_time(seconds)` that returns a tuple `(hours, minutes, seconds)` for a
+      duration given in seconds, where minutes and seconds are each between 0 and 59.
+
+      Use `divmod()`, which returns a quotient and a remainder at once.
+
+      **Constraints:** 0 ≤ seconds ≤ 10^9.
+    topics:
+      syntax: ["q, r = divmod(a, b)", "return h, m, s"]
+      math: ["3600 seconds in an hour, 60 in a minute"]
+    starter: |
+      def split_time(seconds):
+          return seconds // 3600
+    solution: |
+      def split_time(seconds):
+          hours, rest = divmod(seconds, 3600)
+          minutes, secs = divmod(rest, 60)
+          return hours, minutes, secs
+    hints:
+      - "divmod(seconds, 3600) gives the hours and the leftover seconds."
+      - "Split the leftover again with divmod(rest, 60)."
+    tests:
+      - args: [3725]
+        expected: [1, 2, 5]
+      - args: [0]
+        expected: [0, 0, 0]
+        hidden: true
+      - args: [59]
+        expected: [0, 0, 59]
+        hidden: true
+      - args: [86400]
+        expected: [24, 0, 0]
+        hidden: true
+      - args: [3599]
+        expected: [0, 59, 59]
+        hidden: true
+
+  - id: fn-split-even-odd
+    topic: multiple-returns
+    title: Split into Evens and Odds
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write `split_parity(nums)` that returns **two lists**: the even numbers and the odd
+      numbers, each in their original order. The tests unpack your result:
+
+      ```python
+      evens, odds = split_parity([1, 2, 3, 4])
+      ```
+    topics:
+      syntax: ["return evens, odds", "list comprehensions with if"]
+      concepts: ["the caller unpacks the tuple you return"]
+    starter: |
+      def split_parity(nums):
+          return [x for x in nums if x % 2 == 0]
+    solution: |
+      def split_parity(nums):
+          evens = [x for x in nums if x % 2 == 0]
+          odds = [x for x in nums if x % 2 != 0]
+          return evens, odds
+    hints:
+      - "Build both lists, then return evens, odds."
+    tests:
+      - label: "a mixed list"
+        code: |
+          evens, odds = split_parity([1, 2, 3, 4])
+          assert evens == [2, 4] and odds == [1, 3]
+      - label: "an empty list gives two empty lists"
+        code: |
+          evens, odds = split_parity([])
+          assert evens == [] and odds == []
+        hidden: true
+      - label: "negatives and zero"
+        code: |
+          evens, odds = split_parity([-3, 0, -2, 7])
+          assert evens == [0, -2] and odds == [-3, 7]
+        hidden: true
+
+  # ---------------------------------------------------------- lambda-sort
+  - id: sort-by-length
+    topic: lambda-sort
+    title: Sort Words by Length
+    difficulty: easy
+    mode: function
+    function: sort_by_length
+    statement: |
+      Write `sort_by_length(words)` that returns a **new** list of the words ordered from
+      shortest to longest. Words with the same length must keep the order they had in
+      the input.
+
+      Do not change the original list.
+    topics:
+      syntax: ["sorted(items, key=len)", "key functions"]
+      concepts: ["sorted() returns a new list; list.sort() changes the list in place", "Python's sort is stable: equal keys keep their original order"]
+    starter: |
+      def sort_by_length(words):
+          return sorted(words)
+    solution: |
+      def sort_by_length(words):
+          return sorted(words, key=len)
+    hints:
+      - "sorted() accepts key=..., a function that says what to sort by."
+      - "len is already a function you can pass as the key."
+    tests:
+      - args: [["banana", "fig", "apple", "kiwi"]]
+        expected: ["fig", "kiwi", "apple", "banana"]
+      - args: [["bb", "aa", "c"]]
+        expected: ["c", "bb", "aa"]
+        explain: "\"bb\" came before \"aa\", so it stays first among the length-2 words."
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [["same", "size", "word"]]
+        expected: ["same", "size", "word"]
+        hidden: true
+
+  - id: fn-sort-by-last-letter
+    topic: lambda-sort
+    title: Sort by the Last Letter
+    difficulty: easy
+    mode: function
+    function: sort_by_last
+    statement: |
+      Write `sort_by_last(words)` that returns the words sorted by their **last** character,
+      ignoring case (so `"A"` and `"a"` count as the same letter). Words with the same last
+      letter keep their input order.
+
+      Use `sorted()` with a `lambda` as the key. **Constraints:** every word is non-empty.
+    topics:
+      syntax: ["key=lambda w: w[-1].lower()"]
+      concepts: ["a lambda is a one-expression function", "stable sorting keeps ties in order"]
+    starter: |
+      def sort_by_last(words):
+          return sorted(words, key=lambda w: w[0])
+    solution: |
+      def sort_by_last(words):
+          return sorted(words, key=lambda w: w[-1].lower())
+    hints:
+      - "w[-1] is the last character of w."
+      - "Lowercase it inside the key so case doesn't matter."
+    tests:
+      - args: [["cab", "bad", "ace"]]
+        expected: ["cab", "bad", "ace"]
+      - args: [["zoo", "bee", "ant", "Car"]]
+        expected: ["bee", "zoo", "Car", "ant"]
+      - args: [["xA", "yb", "za"]]
+        expected: ["xA", "za", "yb"]
+        hidden: true
+        explain: "xA and za both end in a; xA came first."
+      - args: [[]]
+        expected: []
+        hidden: true
+
+  - id: leaderboard
+    topic: lambda-sort
+    title: Leaderboard
+    difficulty: medium
+    mode: function
+    function: leaderboard
+    statement: |
+      Write `leaderboard(scores, top=3)` where `scores` is a dict mapping player names to
+      points. Return a list of the names of the best `top` players, highest points first.
+      When two players have the same points, the name that comes first alphabetically wins.
+
+      If there are fewer players than `top`, return all of them.
+    topics:
+      syntax: ["sorted(d, key=lambda name: ...)", "returning a tuple from a key function", "slicing [:top]", "default arguments"]
+      concepts: ["a key that returns (-points, name) sorts by points descending, then name ascending"]
+    starter: |
+      def leaderboard(scores, top=3):
+          pass
+    solution: |
+      def leaderboard(scores, top=3):
+          ranked = sorted(scores, key=lambda name: (-scores[name], name))
+          return ranked[:top]
+    hints:
+      - "Iterating (or sorting) a dict gives you its keys, the names."
+      - "A key function can return a tuple; sorting compares the first item, then the second."
+      - "Negate the points so the biggest comes first while names still sort A→Z."
+    tests:
+      - args: [{"ana": 50, "bo": 80, "cy": 65, "di": 10}]
+        expected: ["bo", "cy", "ana"]
+      - args: [{"zed": 5, "amy": 5, "kim": 9}, 2]
+        expected: ["kim", "amy"]
+        explain: "amy and zed tie on 5; amy is first alphabetically."
+      - args: [{"solo": 1}]
+        expected: ["solo"]
+        hidden: true
+      - args: [{}, 5]
+        expected: []
+        hidden: true
+      - args: [{"a": 1, "b": 2, "c": 3, "d": 4}, 4]
+        expected: ["d", "c", "b", "a"]
+        hidden: true
+
+  # ---------------------------------------------------------- map-filter
+  - id: fn-parse-numbers
+    topic: map-filter
+    title: Parse with map()
+    difficulty: beginner
+    mode: function
+    function: parse_numbers
+    statement: |
+      Write `parse_numbers(text)` that takes a string of whitespace-separated integers and
+      returns them as a **list of ints**, using `map(int, ...)`.
+
+      An empty or all-space string gives an empty list.
+    topics:
+      syntax: ["list(map(int, text.split()))"]
+      concepts: ["pass the function itself (int), don't call it (int())"]
+    starter: |
+      def parse_numbers(text):
+          return text.split()
+    solution: |
+      def parse_numbers(text):
+          return list(map(int, text.split()))
+    hints:
+      - "map(int, pieces) calls int on every piece."
+      - "Wrap the map object in list()."
+    tests:
+      - args: ["3 1 4 1 5"]
+        expected: [3, 1, 4, 1, 5]
+      - args: [""]
+        expected: []
+        hidden: true
+      - args: ["  -7   8 "]
+        expected: [-7, 8]
+        hidden: true
+      - args: ["0"]
+        expected: [0]
+        hidden: true
+
+  - id: positive-squares
+    topic: map-filter
+    title: Map and Filter
+    difficulty: easy
+    mode: function
+    function: positive_squares
+    statement: |
+      Write `positive_squares(nums)` that returns a **list** with the square of every
+      number in `nums` that is strictly greater than 0, in the original order.
+
+      Solve it with `filter()` and `map()` plus `lambda` functions (a list comprehension
+      also works, but this exercise is about practising the functional tools).
+    topics:
+      syntax: ["lambda x: x * x", "filter(function, items)", "map(function, items)", "list() to turn a map/filter result into a list"]
+      concepts: ["map and filter return lazy iterators, not lists", "0 is not positive"]
+    starter: |
+      def positive_squares(nums):
+          return map(lambda x: x, nums)
+    solution: |
+      def positive_squares(nums):
+          positives = filter(lambda x: x > 0, nums)
+          return list(map(lambda x: x * x, positives))
+    hints:
+      - "filter(lambda x: x > 0, nums) keeps only the positive numbers."
+      - "map applies a function to every item; wrap the result in list()."
+    tests:
+      - args: [[3, -1, 0, 2]]
+        expected: [9, 4]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[-5, -6]]
+        expected: []
+        hidden: true
+      - args: [[1, 1, 10]]
+        expected: [1, 1, 100]
+        hidden: true
+
+  - id: fn-keep-palindromes
+    topic: map-filter
+    title: Filter the Palindromes
+    difficulty: medium
+    mode: function
+    function: palindromes
+    statement: |
+      Write `palindromes(words)` that returns the words (unchanged, in their original order)
+      that read the same forwards and backwards **ignoring case**, such as `"Level"`.
+
+      First write a small helper function `is_pal(word)`, then pass it to `filter()`.
+    topics:
+      syntax: ["filter(is_pal, words)", "word[::-1] reverses a string", "str.lower()"]
+      concepts: ["your own functions can be passed to filter just like lambdas"]
+    starter: |
+      def is_pal(word):
+          return word == word[::-1]
+
+      def palindromes(words):
+          return list(filter(is_pal, words))
+    solution: |
+      def is_pal(word):
+          w = word.lower()
+          return w == w[::-1]
+
+      def palindromes(words):
+          return list(filter(is_pal, words))
+    hints:
+      - "Lowercase the word once, then compare it with its reverse."
+      - "Pass is_pal to filter without parentheses."
+    tests:
+      - args: [["Level", "python", "noon", "Abc"]]
+        expected: ["Level", "noon"]
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [["a", "Aa", "ab"]]
+        expected: ["a", "Aa"]
+        hidden: true
+      - args: [["RaceCar", "Racecars"]]
+        expected: ["RaceCar"]
+        hidden: true

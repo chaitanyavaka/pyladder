@@ -1,0 +1,395 @@
+id: nlp-llm
+title: NLP & LLM Internals
+summary: |
+  How does a language model read text and pick the next word? Build the
+  pipeline piece by piece: tokenizing, bag-of-words and TF-IDF vectors, a
+  byte-pair-encoding merge, decoding strategies, positional encodings and
+  the scaled dot-product attention at the heart of every transformer.
+topics:
+  syntax: ["re.findall", "collections.Counter", "sorted(..., key=...)", "dict.get", "np.triu", "np.sin / np.cos", "np.argsort / np.sort"]
+  math: ["counting and frequencies", "logarithms (IDF)", "softmax", "matrix products QKᵀ", "sine and cosine waves"]
+  concepts: ["tokens and vocabularies", "sparse vs dense text representations", "subword tokenization (BPE)", "autoregressive generation", "temperature and top-k sampling", "self-attention and causal masking"]
+
+questions:
+  - id: nlp-tokenize
+    title: A Simple Word Tokenizer
+    difficulty: easy
+    mode: function
+    function: tokenize
+    statement: |
+      Before a model can process text, it is split into **tokens**. The
+      simplest tokenizer: lowercase everything and treat every character that
+      is not a letter `a-z` or a digit `0-9` as a separator.
+
+      Write `tokenize(text)` that returns the list of tokens in order. Empty
+      pieces are not tokens, so `"hi!!  there"` gives `["hi", "there"]`, and
+      an apostrophe splits a word: `"don't"` gives `["don", "t"]`.
+    topics:
+      syntax: ["str.lower()", "re.findall(r\"[a-z0-9]+\", text)", "or: a loop that builds words character by character"]
+      concepts: ["normalization (lowercasing)", "tokens", "a tokenizer's rules decide what the model can see"]
+    starter: |
+      import re
+
+      def tokenize(text):
+          pass
+    solution: |
+      import re
+
+      def tokenize(text):
+          return re.findall(r"[a-z0-9]+", text.lower())
+    hints:
+      - "Lowercase first with text.lower()."
+      - "re.findall(r\"[a-z0-9]+\", s) returns every run of letters and digits."
+    tests:
+      - args: ["Hello, World! Hello AI."]
+        expected: ["hello", "world", "hello", "ai"]
+      - args: ["GPT-4o costs $0.01/token"]
+        expected: ["gpt", "4o", "costs", "0", "01", "token"]
+        explain: "'-', '$', '.' and '/' are all separators."
+      - args: ["   "]
+        expected: []
+        hidden: true
+      - args: ["Don't STOP believing..."]
+        expected: ["don", "t", "stop", "believing"]
+        hidden: true
+      - args: ["café naïve"]
+        expected: ["caf", "na", "ve"]
+        hidden: true
+        explain: "Accented letters are outside a-z, so this simple tokenizer splits on them (real tokenizers handle Unicode better)."
+
+  - id: nlp-bag-of-words
+    title: Bag-of-Words Vectors
+    difficulty: easy
+    mode: function
+    function: bag_of_words
+    statement: |
+      A **bag-of-words** vector ignores word order and just counts words.
+      First build a **vocabulary**: every distinct token in the corpus, sorted
+      alphabetically. Then each document becomes a list of counts, one per
+      vocabulary word.
+
+      Tokenize with the rule from the previous question (lowercase, tokens are
+      runs of `a-z0-9`). Write `bag_of_words(docs)` returning
+      `[vocab, vectors]`, where `vectors[i][j]` is how many times `vocab[j]`
+      appears in `docs[i]`.
+    topics:
+      syntax: ["set union / sorted(set(...))", "collections.Counter", "list comprehensions", "{word: index} dict"]
+      concepts: ["vocabulary", "sparse count vectors", "word order is lost"]
+    starter: |
+      import re
+      from collections import Counter
+
+      def bag_of_words(docs):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          pass
+    solution: |
+      import re
+      from collections import Counter
+
+      def bag_of_words(docs):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          vocab = sorted({tok for tokens in token_lists for tok in tokens})
+          vectors = []
+          for tokens in token_lists:
+              counts = Counter(tokens)
+              vectors.append([counts[word] for word in vocab])
+          return [vocab, vectors]
+    hints:
+      - "Collect every token from every document into a set, then sort it."
+      - "Counter(tokens)[word] returns 0 for words that are not present."
+    tests:
+      - args: [["the cat sat", "the cat saw the dog"]]
+        expected: [["cat", "dog", "sat", "saw", "the"], [[1, 0, 1, 0, 1], [1, 1, 0, 1, 2]]]
+      - args: [["Dog bites man.", "Man bites dog!"]]
+        expected: [["bites", "dog", "man"], [[1, 1, 1], [1, 1, 1]]]
+        explain: "Different meanings, identical vectors: bag-of-words forgets order."
+      - args: [["a a a"]]
+        expected: [["a"], [[3]]]
+        hidden: true
+      - args: [["x y", "", "y z"]]
+        expected: [["x", "y", "z"], [[1, 1, 0], [0, 0, 0], [0, 1, 1]]]
+        hidden: true
+      - args: [["Go go GO", "stop"]]
+        expected: [["go", "stop"], [[3, 0], [0, 1]]]
+        hidden: true
+
+  - id: nlp-greedy-decoding
+    title: Greedy Decoding from a Bigram Model
+    difficulty: medium
+    mode: function
+    function: greedy_decode
+    statement: |
+      A language model generates text **autoregressively**: predict a
+      distribution over the next token, pick one, append it, repeat. The
+      simplest model is a **bigram** table: the next token depends only on the
+      current one. The simplest strategy is **greedy decoding**: always pick
+      the most probable next token.
+
+      `bigram` maps a token to a dict `{next_token: probability}`. Write
+      `greedy_decode(bigram, start, max_new_tokens)` that starts from
+      `[start]` and repeatedly appends the most probable next token. Stop
+      when:
+
+      * the next token would be `"<eos>"` (end of sequence - do **not**
+        append it), or
+      * the current token has no entry in `bigram` (or an empty one), or
+      * `max_new_tokens` tokens have been added.
+
+      If several next tokens share the highest probability, pick the
+      alphabetically smallest. Return the list of tokens, including `start`.
+    topics:
+      syntax: ["while loops", "max(d, key=...)", "sorting by (-prob, token)", "dict.get(key, {})"]
+      math: ["conditional probability P(next | current)"]
+      concepts: ["autoregressive generation", "greedy decoding", "end-of-sequence tokens", "deterministic tie-breaking"]
+    starter: |
+      def greedy_decode(bigram, start, max_new_tokens):
+          tokens = [start]
+          return tokens
+    solution: |
+      def greedy_decode(bigram, start, max_new_tokens):
+          tokens = [start]
+          for _ in range(max_new_tokens):
+              options = bigram.get(tokens[-1], {})
+              if not options:
+                  break
+              nxt = min(options, key=lambda t: (-options[t], t))
+              if nxt == "<eos>":
+                  break
+              tokens.append(nxt)
+          return tokens
+    hints:
+      - "Loop at most max_new_tokens times; look up the options for tokens[-1]."
+      - "min(options, key=lambda t: (-options[t], t)) picks the highest probability, then the smallest token."
+    tests:
+      - args: [{"the": {"cat": 0.6, "dog": 0.4}, "cat": {"sat": 0.7, "<eos>": 0.3}, "sat": {"<eos>": 0.9, "down": 0.1}}, "the", 10]
+        expected: ["the", "cat", "sat"]
+        explain: "the → cat (0.6) → sat (0.7) → <eos> (0.9), which ends the sequence."
+      - args: [{"a": {"b": 1.0}, "b": {"a": 1.0}}, "a", 4]
+        expected: ["a", "b", "a", "b", "a"]
+        explain: "The model loops forever, so max_new_tokens stops it after 4 new tokens."
+      - args: [{"x": {"y": 0.5, "w": 0.5}, "w": {"<eos>": 1.0}}, "x", 5]
+        expected: ["x", "w"]
+        hidden: true
+        explain: "y and w tie at 0.5; w comes first alphabetically."
+      - args: [{"hi": {"there": 1.0}}, "there", 3]
+        expected: ["there"]
+        hidden: true
+      - args: [{"a": {"b": 0.9}}, "a", 0]
+        expected: ["a"]
+        hidden: true
+      - args: [{"i": {"am": 0.5, "think": 0.3, "<eos>": 0.2}, "am": {"happy": 0.4, "<eos>": 0.6}}, "i", 10]
+        expected: ["i", "am"]
+        hidden: true
+
+  - id: nlp-tf-idf
+    title: TF-IDF Vectors
+    difficulty: medium
+    mode: function
+    function: tf_idf
+    packages: [numpy]
+    statement: |
+      Raw counts overrate words like "the" that appear everywhere. **TF-IDF**
+      weights a word highly when it is frequent in *this* document but rare
+      in the corpus:
+
+      * `tf(t, d) = count of t in d / number of tokens in d`
+      * `idf(t) = ln((1 + N) / (1 + df(t))) + 1`, where `N` is the number of
+        documents and `df(t)` how many documents contain `t` (this "smoothed"
+        idf is the one scikit-learn uses)
+      * `tfidf(t, d) = tf(t, d) · idf(t)`
+
+      Tokenize as before (lowercase, runs of `a-z0-9`), sort the vocabulary
+      alphabetically, and write `tf_idf(docs)` returning `[vocab, matrix]`,
+      where `matrix[i][j]` is the TF-IDF of `vocab[j]` in `docs[i]`. Every
+      document has at least one token.
+    topics:
+      syntax: ["Counter", "math.log or np.log", "nested list comprehensions", "np.array of shape (docs, vocab)"]
+      math: ["natural logarithm", "term frequency", "document frequency", "ln(1) = 0"]
+      concepts: ["TF-IDF weighting", "stop words get low weight", "keyword search / sparse retrieval (BM25 is a cousin)"]
+    starter: |
+      import re
+      import numpy as np
+      from collections import Counter
+
+      def tf_idf(docs):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          pass
+    solution: |
+      import re
+      import numpy as np
+      from collections import Counter
+
+      def tf_idf(docs):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          vocab = sorted({t for tokens in token_lists for t in tokens})
+          n_docs = len(docs)
+          counts = [Counter(tokens) for tokens in token_lists]
+          tf = np.array([[c[w] / len(tokens) for w in vocab]
+                         for c, tokens in zip(counts, token_lists)])
+          df = np.array([sum(1 for c in counts if w in c) for w in vocab])
+          idf = np.log((1 + n_docs) / (1 + df)) + 1
+          return [vocab, tf * idf]
+    hints:
+      - "Build the tf matrix (docs × vocab) and the df vector (one count per vocab word) separately."
+      - "idf is a vector; tf * idf broadcasts it across every row."
+    tests:
+      - args: [["the cat", "the dog"]]
+        expected: [["cat", "dog", "the"], [[0.702733, 0.0, 0.5], [0.0, 0.702733, 0.5]]]
+        explain: "'the' is in both documents, so its idf is ln(3/3) + 1 = 1. 'cat' and 'dog' get ln(3/2) + 1 ≈ 1.405."
+      - args: [["ai ai ai"]]
+        expected: [["ai"], [[1.0]]]
+      - args: [["a b c", "a b", "a"]]
+        expected: [["a", "b", "c"], [[0.333333, 0.429227, 0.564382], [0.5, 0.643841, 0.0], [1.0, 0.0, 0.0]]]
+        hidden: true
+      - args: [["Deep learning", "deep sea", "machine learning rocks", "rocks"]]
+        expected: [["deep", "learning", "machine", "rocks", "sea"], [[0.755413, 0.755413, 0.0, 0.0, 0.0], [0.755413, 0.0, 0.0, 0.0, 0.958145], [0.0, 0.503609, 0.638764, 0.503609, 0.0], [0.0, 0.0, 0.0, 1.510826, 0.0]]]
+        hidden: true
+      - args: [["x y x", "z"]]
+        expected: [["x", "y", "z"], [[0.936977, 0.468488, 0.0], [0.0, 0.0, 1.405465]]]
+        hidden: true
+
+  - id: nlp-bpe-merge
+    title: One Byte-Pair-Encoding Merge
+    difficulty: medium
+    mode: function
+    function: bpe_merge_step
+    statement: |
+      LLM tokenizers use **byte-pair encoding (BPE)**. Every word starts as a
+      list of single characters; training then repeats one step many times:
+      find the **most frequent adjacent pair** of symbols in the corpus and
+      merge it into one new symbol. Frequent words end up as single tokens,
+      rare words as several subword pieces.
+
+      `corpus` is a list of words, each a list of symbols. Write
+      `bpe_merge_step(corpus)` that does one step:
+
+      1. Count every adjacent pair `(a, b)` at every position of every word
+         (so `["a", "a", "a"]` contains `("a", "a")` twice).
+      2. Pick the pair with the highest count. Break ties by the smallest pair
+         (compare `a` first, then `b`, as strings).
+      3. In every word, scan left to right and replace each occurrence of
+         `a` followed by `b` with the single symbol `a + b`. A symbol that was
+         just merged cannot be reused, so `["a", "a", "a"]` becomes
+         `["aa", "a"]`.
+
+      Return `[[a, b], new_corpus]`. If no word has two or more symbols,
+      return `[None, corpus]` unchanged.
+    topics:
+      syntax: ["Counter of tuples", "zip(word, word[1:])", "while loop with a manual index", "min(..., key=...)"]
+      concepts: ["subword tokenization", "greedy merges", "vocabulary grows by one symbol per merge"]
+    starter: |
+      from collections import Counter
+
+      def bpe_merge_step(corpus):
+          pairs = Counter()
+          pass
+    solution: |
+      from collections import Counter
+
+      def bpe_merge_step(corpus):
+          pairs = Counter()
+          for word in corpus:
+              for pair in zip(word, word[1:]):
+                  pairs[pair] += 1
+          if not pairs:
+              return [None, corpus]
+          best = min(pairs, key=lambda p: (-pairs[p], p))
+          a, b = best
+          new_corpus = []
+          for word in corpus:
+              merged = []
+              i = 0
+              while i < len(word):
+                  if i + 1 < len(word) and word[i] == a and word[i + 1] == b:
+                      merged.append(a + b)
+                      i += 2
+                  else:
+                      merged.append(word[i])
+                      i += 1
+              new_corpus.append(merged)
+          return [[a, b], new_corpus]
+    hints:
+      - "zip(word, word[1:]) yields every adjacent pair of a word."
+      - "min(pairs, key=lambda p: (-pairs[p], p)) gives the most frequent pair with the tie-break."
+      - "Merge with a while loop: when you merge, jump the index forward by 2."
+    tests:
+      - args: [[["l", "o", "w"], ["l", "o", "w", "e", "r"], ["n", "e", "w"]]]
+        expected: [["l", "o"], [["lo", "w"], ["lo", "w", "e", "r"], ["n", "e", "w"]]]
+        explain: "('l','o') and ('o','w') both appear twice; ('l','o') is smaller, so it wins."
+      - args: [[["a"], ["b"]]]
+        expected: [null, [["a"], ["b"]]]
+      - args: [[["a", "a", "a"]]]
+        expected: [["a", "a"], [["aa", "a"]]]
+        hidden: true
+      - args: [[["h", "u", "g"], ["p", "u", "g"], ["p", "u", "n"], ["b", "u", "n"], ["h", "u", "g", "s"]]]
+        expected: [["u", "g"], [["h", "ug"], ["p", "ug"], ["p", "u", "n"], ["b", "u", "n"], ["h", "ug", "s"]]]
+        hidden: true
+      - args: [[["th", "e"], ["th", "e", "n"], ["t", "h", "e"]]]
+        expected: [["th", "e"], [["the"], ["the", "n"], ["t", "h", "e"]]]
+        hidden: true
+        explain: "Symbols can be multi-character after earlier merges; ('t','h') is a different pair."
+
+  - id: nlp-temperature-top-k
+    title: Temperature and Top-k Sampling
+    difficulty: medium
+    mode: function
+    function: next_token_probs
+    packages: [numpy]
+    statement: |
+      Before sampling the next token, LLM APIs reshape the distribution:
+
+      * **top-k** keeps only the `k` highest logits and gives every other
+        token probability 0 (it can never be sampled),
+      * **temperature** `T` divides the kept logits by `T` before the
+        softmax. `T < 1` sharpens the distribution (more deterministic),
+        `T > 1` flattens it (more random).
+
+      Write `next_token_probs(logits, temperature, k)` that returns the final
+      probability array (same length as `logits`, summing to 1). A logit is
+      kept if it is **greater than or equal to** the k-th largest logit, so
+      ties at the boundary keep extra tokens. Use a stable softmax.
+      `temperature > 0` and `1 <= k <= len(logits)`.
+    topics:
+      syntax: ["np.sort(x)[-k]", "np.where(mask, a, b)", "-np.inf", "stable softmax"]
+      math: ["softmax", "exp(-inf) = 0", "dividing by T scales the gaps between logits"]
+      concepts: ["temperature", "top-k filtering", "logits vs probabilities"]
+    starter: |
+      import numpy as np
+
+      def next_token_probs(logits, temperature, k):
+          z = np.array(logits, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def next_token_probs(logits, temperature, k):
+          z = np.array(logits, dtype=float)
+          kth = np.sort(z)[-k]
+          z = np.where(z >= kth, z / temperature, -np.inf)
+          e = np.exp(z - z.max())
+          return e / e.sum()
+    hints:
+      - "np.sort(z)[-k] is the k-th largest logit."
+      - "Set dropped logits to -np.inf; exp(-inf) is exactly 0 after the softmax."
+      - "Divide by the temperature before subtracting the max and exponentiating."
+    tests:
+      - args: [[2.0, 1.0, 0.0, -1.0], 1.0, 2]
+        expected: [0.731059, 0.268941, 0.0, 0.0]
+        explain: "Only logits 2 and 1 survive top-2; softmax of [2, 1] is about [0.731, 0.269]."
+      - args: [[1.0, 2.0, 3.0], 0.5, 3]
+        expected: [0.015876, 0.11731, 0.866813]
+        explain: "Temperature 0.5 doubles the logits, so the top token gets even more probability."
+      - args: [[5.0, 1.0, 3.0], 1.0, 1]
+        expected: [1.0, 0.0, 0.0]
+        hidden: true
+        explain: "k = 1 is greedy decoding: all probability on the best token."
+      - args: [[1.0, 1.0, 0.0], 100.0, 1]
+        expected: [0.5, 0.5, 0.0]
+        hidden: true
+        explain: "Two logits tie for first place, so both are kept."
+      - args: [[0.5, -0.5, 1.5, 0.0, 1.0], 2.0, 3]
+        expected: [0.254275, 0.0, 0.419229, 0.0, 0.326496]
+        hidden: true
+      - args: [[1000.0, 999.0, 0.0], 1.0, 3]
+        expected: [0.731059, 0.268941, 0.0]
+        hidden: true

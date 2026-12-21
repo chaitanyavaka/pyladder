@@ -1,0 +1,447 @@
+id: stack-queue
+title: Stacks & Queues
+summary: |
+  A stack is last-in-first-out (a Python list with append/pop); a queue is
+  first-in-first-out (collections.deque). Stacks match brackets, evaluate
+  expressions and power the "monotonic stack" pattern for next-greater problems.
+topics:
+  syntax: ["list.append(x) and list.pop() as a stack", "stack[-1] to peek", "collections.deque: append, popleft", "a dict mapping closing -> opening brackets", "int(a / b) to truncate towards zero"]
+  math: ["amortized O(1): every item is pushed once and popped once", "postfix (reverse Polish) notation"]
+  concepts: ["LIFO vs FIFO", "monotonic stack invariant (stack stays increasing or decreasing)", "storing extra info next to each stack item (e.g. the minimum so far)", "designing a class with methods"]
+
+questions:
+  - id: valid-parentheses
+    title: Balanced Brackets
+    difficulty: easy
+    mode: function
+    function: is_valid
+    statement: |
+      `s` contains only the characters `()[]{}`. Return `True` if the brackets
+      are **balanced**: every opening bracket is closed by the same type of
+      bracket, and brackets close in the correct (nested) order.
+
+      **Constraints:** `0 <= len(s) <= 10**4`
+
+      **Goal:** O(n) with a stack.
+    topics:
+      syntax: ["stack.append / stack.pop", "dict lookup: pairs[')'] == '('"]
+      concepts: ["the most recent unclosed bracket must be closed first (LIFO)"]
+    starter: |
+      def is_valid(s):
+          pass
+    solution: |
+      def is_valid(s):
+          pairs = {")": "(", "]": "[", "}": "{"}
+          stack = []
+          for ch in s:
+              if ch in pairs:
+                  if not stack or stack.pop() != pairs[ch]:
+                      return False
+              else:
+                  stack.append(ch)
+          return not stack
+    hints:
+      - "Push every opening bracket on a stack."
+      - "On a closing bracket, the top of the stack must be its matching opener. At the end, the stack must be empty."
+    tests:
+      - args: ["()[]{}"]
+        expected: true
+      - args: ["(]"]
+        expected: false
+      - args: ["([{}])"]
+        expected: true
+        hidden: true
+      - args: ["([)]"]
+        expected: false
+        hidden: true
+      - args: [""]
+        expected: true
+        hidden: true
+      - args: ["(("]
+        expected: false
+        hidden: true
+      - args: ["])"]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 20 · Valid Parentheses"
+        url: "https://leetcode.com/problems/valid-parentheses/"
+
+  - id: min-stack
+    title: Stack With Instant Minimum
+    difficulty: medium
+    mode: assert
+    statement: |
+      Design a class `MinStack` with these methods, **each running in O(1)**:
+
+      * `push(x)`: put `x` on top
+      * `pop()`: remove the top item (the stack is never empty when called)
+      * `top()`: return the top item
+      * `get_min()`: return the smallest item currently in the stack
+
+      Looping over the stack in `get_min` would be O(n). Store extra
+      information when you push instead.
+    topics:
+      syntax: ["class with __init__ and methods", "storing tuples (value, min_so_far)"]
+      concepts: ["each stack entry remembers the minimum of everything below it"]
+    starter: |
+      class MinStack:
+          def __init__(self):
+              pass
+
+          def push(self, x):
+              pass
+
+          def pop(self):
+              pass
+
+          def top(self):
+              pass
+
+          def get_min(self):
+              pass
+    solution: |
+      class MinStack:
+          def __init__(self):
+              self.items = []  # (value, minimum up to here)
+
+          def push(self, x):
+              current_min = min(x, self.items[-1][1]) if self.items else x
+              self.items.append((x, current_min))
+
+          def pop(self):
+              self.items.pop()
+
+          def top(self):
+              return self.items[-1][0]
+
+          def get_min(self):
+              return self.items[-1][1]
+    hints:
+      - "Push pairs `(value, minimum so far)` instead of plain values."
+      - "The minimum so far for a new item is `min(x, previous top's minimum)`."
+    tests:
+      - label: "push -2, 0, -3 -> min is -3; pop -> top is 0, min is -2"
+        code: |
+          s = MinStack()
+          s.push(-2); s.push(0); s.push(-3)
+          assert s.get_min() == -3
+          s.pop()
+          assert s.top() == 0
+          assert s.get_min() == -2
+      - label: "a single item is both the top and the min"
+        code: |
+          s = MinStack()
+          s.push(5)
+          assert s.top() == 5 and s.get_min() == 5
+      - label: "duplicate minimums survive one pop"
+        hidden: true
+        code: |
+          s = MinStack()
+          for x in [3, 1, 1, 2]:
+              s.push(x)
+          s.pop(); s.pop()
+          assert s.get_min() == 1, f"got {s.get_min()}"
+          s.pop()
+          assert s.get_min() == 3
+      - label: "increasing pushes keep the first item as min"
+        hidden: true
+        code: |
+          s = MinStack()
+          for x in range(10):
+              s.push(x)
+          assert s.get_min() == 0 and s.top() == 9
+      - label: "two stacks do not share data"
+        hidden: true
+        code: |
+          a = MinStack(); b = MinStack()
+          a.push(1); b.push(7)
+          assert a.get_min() == 1 and b.get_min() == 7
+    practice:
+      - name: "LeetCode 155 · Min Stack"
+        url: "https://leetcode.com/problems/min-stack/"
+
+  - id: queue-two-stacks
+    title: Queue Built From Two Stacks
+    difficulty: medium
+    mode: assert
+    statement: |
+      Build a first-in-first-out `MyQueue` class using **only two Python lists
+      used as stacks** (only `append`, `pop()` from the end, `[-1]` and `len`).
+      No `deque`, no `pop(0)`, no `insert(0, ...)`.
+
+      * `push(x)`: add `x` at the back
+      * `pop()`: remove and return the front item
+      * `peek()`: return the front item without removing it
+      * `empty()`: `True` if the queue has no items
+
+      **Goal:** every operation **amortized O(1)**.
+    topics:
+      syntax: ["two lists: self.inbox and self.outbox"]
+      math: ["amortized analysis: each item moves between stacks at most once"]
+      concepts: ["pouring one stack into another reverses the order"]
+    starter: |
+      class MyQueue:
+          def __init__(self):
+              pass
+
+          def push(self, x):
+              pass
+
+          def pop(self):
+              pass
+
+          def peek(self):
+              pass
+
+          def empty(self):
+              pass
+    solution: |
+      class MyQueue:
+          def __init__(self):
+              self.inbox = []
+              self.outbox = []
+
+          def push(self, x):
+              self.inbox.append(x)
+
+          def _move(self):
+              if not self.outbox:
+                  while self.inbox:
+                      self.outbox.append(self.inbox.pop())
+
+          def pop(self):
+              self._move()
+              return self.outbox.pop()
+
+          def peek(self):
+              self._move()
+              return self.outbox[-1]
+
+          def empty(self):
+              return not self.inbox and not self.outbox
+    hints:
+      - "Push onto an `inbox` stack. Take from an `outbox` stack."
+      - "Only when `outbox` is empty, pour everything from `inbox` into it. That reverses the order, so the oldest item ends up on top."
+    tests:
+      - label: "push 1, 2 -> peek 1, pop 1, empty is False"
+        code: |
+          q = MyQueue()
+          q.push(1); q.push(2)
+          assert q.peek() == 1
+          assert q.pop() == 1
+          assert q.empty() is False
+      - label: "a new queue is empty"
+        code: |
+          q = MyQueue()
+          assert q.empty() is True
+      - label: "items come out in the order they went in"
+        hidden: true
+        code: |
+          q = MyQueue()
+          for x in [5, 6, 7]:
+              q.push(x)
+          assert [q.pop(), q.pop(), q.pop()] == [5, 6, 7]
+          assert q.empty() is True
+      - label: "mixing pushes and pops keeps FIFO order"
+        hidden: true
+        code: |
+          q = MyQueue()
+          q.push(1); q.push(2)
+          assert q.pop() == 1
+          q.push(3)
+          assert q.pop() == 2
+          assert q.peek() == 3
+          q.push(4)
+          assert q.pop() == 3 and q.pop() == 4
+      - label: "uses no deque"
+        hidden: true
+        code: |
+          q = MyQueue()
+          q.push(1)
+          import collections
+          assert not any(isinstance(v, collections.deque) for v in vars(q).values()), "use two lists, not a deque"
+    practice:
+      - name: "LeetCode 232 · Implement Queue using Stacks"
+        url: "https://leetcode.com/problems/implement-queue-using-stacks/"
+
+  - id: eval-rpn
+    title: Evaluate Postfix Expressions
+    difficulty: medium
+    mode: function
+    function: eval_rpn
+    statement: |
+      In **postfix** (reverse Polish) notation the operator comes after its two
+      operands: `3 4 +` means `3 + 4`, and `2 1 + 3 *` means `(2 + 1) * 3`.
+
+      `tokens` is a list of strings, each an integer or one of `+ - * /`.
+      Return the value of the expression. Division **truncates toward zero**
+      (so `-7 / 2` is `-3`, not `-4` as `//` would give).
+
+      **Constraints:** `1 <= len(tokens) <= 10**4`; the expression is always valid
+      and never divides by zero.
+
+      **Goal:** O(n) with a stack.
+    topics:
+      syntax: ["int(token)", "int(a / b) truncates toward zero", "the order of popping: the second pop is the left operand"]
+      math: ["postfix notation", "truncation vs floor division for negatives"]
+      concepts: ["stack-based expression evaluation"]
+    starter: |
+      def eval_rpn(tokens):
+          pass
+    solution: |
+      def eval_rpn(tokens):
+          stack = []
+          for tok in tokens:
+              if tok in ("+", "-", "*", "/"):
+                  b = stack.pop()
+                  a = stack.pop()
+                  if tok == "+":
+                      stack.append(a + b)
+                  elif tok == "-":
+                      stack.append(a - b)
+                  elif tok == "*":
+                      stack.append(a * b)
+                  else:
+                      stack.append(int(a / b))
+              else:
+                  stack.append(int(tok))
+          return stack[-1]
+    hints:
+      - "Numbers go on the stack. An operator pops two numbers, combines them and pushes the result."
+      - "Careful with order: the first pop is the right operand `b`, the second is the left operand `a`."
+      - "`int(a / b)` truncates toward zero."
+    tests:
+      - args: [["2", "1", "+", "3", "*"]]
+        expected: 9
+        explain: "(2 + 1) * 3"
+      - args: [["4", "13", "5", "/", "+"]]
+        expected: 6
+        explain: "4 + (13 / 5) = 4 + 2"
+      - args: [["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]]
+        expected: 22
+        hidden: true
+      - args: [["42"]]
+        expected: 42
+        hidden: true
+      - args: [["-7", "2", "/"]]
+        expected: -3
+        hidden: true
+      - args: [["3", "5", "-"]]
+        expected: -2
+        hidden: true
+    practice:
+      - name: "LeetCode 150 · Evaluate Reverse Polish Notation"
+        url: "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
+
+  - id: daily-temperatures
+    title: Days Until Warmer
+    difficulty: medium
+    mode: function
+    function: daily_temperatures
+    statement: |
+      `temps[i]` is the temperature on day `i`. Return a list `wait` where
+      `wait[i]` is how many days you have to wait after day `i` for a
+      **strictly warmer** day. If there is none, `wait[i]` is `0`.
+
+      **Constraints:** `1 <= len(temps) <= 10**5`, `30 <= temps[i] <= 100`
+
+      **Goal:** O(n) with a **monotonic stack** of indexes whose warmer day has
+      not been found yet.
+    topics:
+      syntax: ["stack of indexes", "while stack and temps[stack[-1]] < t:"]
+      concepts: ["monotonic decreasing stack", "resolving many waiting items when a bigger value arrives"]
+    starter: |
+      def daily_temperatures(temps):
+          pass
+    solution: |
+      def daily_temperatures(temps):
+          wait = [0] * len(temps)
+          stack = []  # indexes, temperatures decreasing from bottom to top
+          for i, t in enumerate(temps):
+              while stack and temps[stack[-1]] < t:
+                  j = stack.pop()
+                  wait[j] = i - j
+              stack.append(i)
+          return wait
+    hints:
+      - "Keep a stack of days that are still waiting for a warmer day."
+      - "When today is warmer than the day on top of the stack, that day's wait is `today - that_day`. Pop and repeat."
+    tests:
+      - args: [[73, 74, 75, 71, 69, 72, 76, 73]]
+        expected: [1, 1, 4, 2, 1, 1, 0, 0]
+      - args: [[30, 60, 90]]
+        expected: [1, 1, 0]
+      - args: [[90, 80, 70]]
+        expected: [0, 0, 0]
+        hidden: true
+      - args: [[50]]
+        expected: [0]
+        hidden: true
+      - args: [[55, 55, 56]]
+        expected: [2, 1, 0]
+        hidden: true
+    practice:
+      - name: "LeetCode 739 · Daily Temperatures"
+        url: "https://leetcode.com/problems/daily-temperatures/"
+
+  - id: largest-rectangle-histogram
+    title: Largest Rectangle in a Bar Chart
+    difficulty: hard
+    mode: function
+    function: largest_rectangle
+    statement: |
+      `heights` describes a bar chart where every bar is 1 unit wide. Return the
+      area of the **largest rectangle** that fits entirely inside the bars
+      (it may span several adjacent bars; its height is limited by the
+      shortest bar it covers).
+
+      **Constraints:** `0 <= len(heights) <= 10**5`, `0 <= heights[i] <= 10**4`
+
+      **Goal:** O(n) with a monotonic increasing stack. When a shorter bar
+      arrives, each taller bar on the stack can no longer extend right, so its
+      best rectangle is final.
+    topics:
+      syntax: ["appending a sentinel 0 to flush the stack", "stack of (start_index, height) pairs"]
+      math: ["area = height * width"]
+      concepts: ["monotonic increasing stack", "how far left a bar can extend = where its popped predecessors started"]
+    starter: |
+      def largest_rectangle(heights):
+          pass
+    solution: |
+      def largest_rectangle(heights):
+          best = 0
+          stack = []  # (start index, height), heights increasing
+          for i, h in enumerate(heights + [0]):
+              start = i
+              while stack and stack[-1][1] >= h:
+                  idx, height = stack.pop()
+                  best = max(best, height * (i - idx))
+                  start = idx
+              stack.append((start, h))
+          return best
+    hints:
+      - "Keep a stack of bars with increasing heights, each with the index where its rectangle could start."
+      - "When the new bar is shorter, pop taller bars: each one's rectangle ends here, with width `i - start`."
+      - "The new bar can extend back to the start of the last bar you popped. Add a final 0-height bar to empty the stack."
+    tests:
+      - args: [[2, 1, 5, 6, 2, 3]]
+        expected: 10
+        explain: "bars 5 and 6 give a 5 x 2 rectangle"
+      - args: [[2, 4]]
+        expected: 4
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[3, 3, 3, 3]]
+        expected: 12
+        hidden: true
+      - args: [[1, 2, 3, 4, 5]]
+        expected: 9
+        hidden: true
+      - args: [[6, 2, 5, 4, 5, 1, 6]]
+        expected: 12
+        hidden: true
+    practice:
+      - name: "LeetCode 84 · Largest Rectangle in Histogram"
+        url: "https://leetcode.com/problems/largest-rectangle-in-histogram/"

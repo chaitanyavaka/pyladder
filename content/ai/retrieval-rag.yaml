@@ -1,0 +1,1252 @@
+id: retrieval-rag
+title: Retrieval & RAG
+summary: |
+  Retrieval-augmented generation (RAG) gives a language model the right
+  facts at the right time: split documents into chunks, find the relevant
+  ones with keyword search (BM25) and vector search, fuse and re-rank the
+  results, measure retrieval quality, and finally build a grounded prompt
+  whose answer cites its sources.
+topics:
+  syntax: ["re.split / re.findall", "dict.setdefault", "set intersection &", "np.linalg.norm(axis=1, keepdims=True)", "sorted(..., key=lambda x: (-score, id))", "math.log / math.log2"]
+  math: ["cosine similarity", "inverse document frequency", "BM25 saturation", "reciprocal rank", "discounted cumulative gain"]
+  concepts: ["chunk → index → retrieve → re-rank → generate", "sparse vs dense retrieval", "hybrid search", "retrieval evaluation", "grounding and citations"]
+
+lessons:
+  - id: chunking
+    title: "Chunking documents"
+    learn: |
+      Models and embedding models have limited input sizes, so documents are cut
+      into **chunks** before indexing. The simplest split is a fixed number of
+      characters or words; **overlap** repeats a few words between neighbours so an
+      idea cut at a boundary still appears whole somewhere; **sentence-aware**
+      chunking packs whole sentences up to a size budget so no sentence is cut in half.
+      Pitfall: chunks that are too small lose context, chunks that are too large
+      dilute the match and waste the prompt's token budget.
+    example: |
+      text = "RAG retrieves facts. Then the model answers. It cites sources."
+      words = text.split()
+      size, overlap = 4, 1
+      step = size - overlap
+      for start in range(0, len(words), step):
+          print(words[start:start + size])
+          if start + size >= len(words):
+              break
+    syntax: ["slicing text[i:i + size]", "range(0, n, step)", "re.split(r\"(?<=[.!?])\\s+\", text)", "\" \".join(words)"]
+    math: ["stride = size - overlap", "number of chunks ≈ ceil(n / step)"]
+    concepts: ["chunk size vs context", "overlap", "sentence boundaries"]
+  - id: keyword-search
+    title: "Keyword search: inverted index and BM25"
+    learn: |
+      Keyword (sparse) search finds documents that share words with the query. An
+      **inverted index** maps each token to the list of documents containing it, so a
+      query only touches the documents it needs. **BM25** ranks them: for each query
+      term, `idf(t) = ln((N - df + 0.5) / (df + 0.5) + 1)` rewards rare words, and the
+      term frequency is *saturated* with `tf·(k1 + 1) / (tf + k1·(1 - b + b·dl/avgdl))`,
+      so the 10th repetition counts far less than the first and long documents are
+      penalised (`dl` is the document length, `avgdl` the average). Pitfall: BM25 sees
+      only exact tokens, so "car" does not match "automobile"; that is what vector
+      search is for.
+    example: |
+      import math
+      N, df = 4, 1
+      idf = math.log((N - df + 0.5) / (df + 0.5) + 1)
+      k1, b, tf, dl, avgdl = 1.5, 0.75, 2, 5, 5
+      print(round(idf, 4))
+      print(round(idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl)), 4))
+    syntax: ["dict.setdefault(token, [])", "set intersection: a & b", "Counter(tokens)[t]", "math.log"]
+    math: ["inverse document frequency", "term-frequency saturation", "length normalisation dl / avgdl"]
+    concepts: ["inverted index", "boolean AND queries", "BM25 ranking", "sparse retrieval"]
+  - id: vector-search
+    title: "Vector search with embeddings"
+    learn: |
+      Dense retrieval embeds every chunk and the query as vectors and ranks chunks by
+      **cosine similarity** `cos(a, b) = a·b / (‖a‖‖b‖)`, which measures direction, not
+      length. If you normalise every vector to length 1 first, cosine similarity is a
+      plain dot product, so a whole matrix of similarities is one product `A_n B_nᵀ`.
+      Vector databases do exactly this (with clever approximate indexes for millions of
+      vectors). Pitfall: an all-zero vector has no direction; guard the division so it
+      scores 0 instead of `nan`.
+    example: |
+      import math
+      a, b = [3, 4], [6, 8]
+      dot = sum(x * y for x, y in zip(a, b))
+      norm = lambda v: math.sqrt(sum(x * x for x in v))
+      print(dot / (norm(a) * norm(b)))
+    syntax: ["A @ B.T", "np.linalg.norm(A, axis=1, keepdims=True)", "np.divide(..., where=norms > 0)", "np.argsort(-scores, kind=\"stable\")"]
+    math: ["dot product", "vector norm", "cosine similarity", "unit vectors"]
+    concepts: ["embeddings", "dense retrieval", "top-k search", "similarity thresholds"]
+  - id: hybrid-rerank
+    title: "Hybrid search, fusion and re-ranking"
+    learn: |
+      Keyword and vector search fail in different ways, so production systems run
+      both and **fuse** the rankings. **Reciprocal Rank Fusion** ignores the raw scores
+      (which live on different scales) and uses only positions:
+      `RRF(d) = Σ 1 / (k + rank(d))` over every list that contains `d`, ranks starting at
+      1 and usually `k = 60`. A **re-ranker** then rescores the few best candidates with
+      a slower, more precise model, and **MMR** (maximal marginal relevance) picks
+      results that are relevant *and* not near-duplicates of each other. Pitfall:
+      adding a BM25 score of 12.3 to a cosine of 0.8 is meaningless; fuse ranks, not
+      raw scores.
+    example: |
+      bm25 = ["d1", "d2", "d3"]
+      dense = ["d3", "d1", "d4"]
+      scores = {}
+      for ranking in (bm25, dense):
+          for rank, doc in enumerate(ranking, start=1):
+              scores[doc] = scores.get(doc, 0) + 1 / (60 + rank)
+      print(sorted(scores, key=lambda d: (-scores[d], d)))
+    syntax: ["enumerate(ranking, start=1)", "dict.get(key, 0)", "sorted(..., key=lambda d: (-score[d], d))", "max(...) over a selected set"]
+    math: ["reciprocal rank 1 / (k + rank)", "MMR = λ·sim(q, d) - (1 - λ)·max sim(d, selected)"]
+    concepts: ["hybrid search", "rank fusion", "two-stage retrieval", "diversity"]
+  - id: retrieval-metrics
+    title: "Measuring retrieval quality"
+    learn: |
+      You cannot improve retrieval you do not measure. With a labelled set of queries
+      and their relevant documents: **precision@k** is the share of the top k that is
+      relevant, **recall@k** the share of all relevant documents that made it into the
+      top k, **MRR** averages `1 / rank` of the first relevant hit, and **nDCG@k** handles
+      graded relevance: `DCG = Σ relᵢ / log2(i + 1)` for positions `i = 1..k`, divided by
+      the DCG of the ideal ordering so a perfect ranking scores 1. Pitfall: precision@k
+      divides by `k`, not by how many results were returned.
+    example: |
+      import math
+      retrieved = ["a", "b", "c"]
+      grades = {"a": 3, "c": 2}
+      dcg = sum(grades.get(d, 0) / math.log2(i + 1) for i, d in enumerate(retrieved, 1))
+      ideal = sum(g / math.log2(i + 1) for i, g in enumerate(sorted(grades.values(), reverse=True), 1))
+      print(round(dcg / ideal, 4))
+    syntax: ["set(retrieved[:k]) & set(relevant)", "enumerate(..., start=1)", "math.log2", "sorted(grades, reverse=True)"]
+    math: ["precision and recall", "reciprocal rank", "logarithmic discount", "normalising by the ideal"]
+    concepts: ["offline evaluation", "graded relevance", "rank-aware metrics"]
+  - id: grounded-prompt
+    title: "Grounded prompts and citations"
+    learn: |
+      The final RAG step puts the retrieved chunks into the prompt as **numbered
+      sources** and tells the model to answer only from them, citing `[1]`, `[2]`.
+      Numbering lets you check the answer afterwards: every `[n]` must point at a real
+      source, and sentences without any citation may be unsupported (hallucinated).
+      Only add chunks while they fit the context budget. Pitfall: a citation like `[7]`
+      when you sent 3 sources is a sure sign the model invented it.
+    example: |
+      import re
+      chunks = ["Paris is the capital of France.", "The Seine flows through Paris."]
+      for i, text in enumerate(chunks, start=1):
+          print(f"[{i}] {text}")
+      answer = "Paris is the capital [1]. It has a river [2][5]."
+      print(re.findall(r"\[(\d+)\]", answer))
+    syntax: ["f-strings", "\"\\n\".join(lines)", "re.findall(r\"\\[(\\d+)\\]\", text)", "dict for first-seen numbering"]
+    concepts: ["grounding", "source numbering", "context budgets", "citation checking"]
+
+questions:
+  - id: rag-char-chunks
+    topic: chunking
+    title: Fixed-Size Character Chunks
+    difficulty: beginner
+    mode: function
+    function: char_chunks
+    statement: |
+      The simplest chunker cuts a text every `size` characters, no matter
+      where words end.
+
+      Write `char_chunks(text, size)` that returns the list of consecutive
+      slices of `text`, each `size` characters long except possibly the last
+      one. Empty text gives `[]`. `size >= 1`.
+    topics:
+      syntax: ["range(0, len(text), size)", "text[i:i + size]", "list comprehensions"]
+      concepts: ["fixed-size chunking", "the last chunk may be shorter"]
+    starter: |
+      def char_chunks(text, size):
+          return [text]
+    solution: |
+      def char_chunks(text, size):
+          return [text[i:i + size] for i in range(0, len(text), size)]
+    hints:
+      - "The chunk start positions are 0, size, 2·size, ...: range(0, len(text), size)."
+      - "Slicing past the end of a string is safe: it just stops at the end."
+    tests:
+      - args: ["abcdefgh", 3]
+        expected: ["abc", "def", "gh"]
+        explain: "Two full chunks of 3 and a shorter last chunk."
+      - args: ["", 5]
+        expected: []
+      - args: ["hello", 5]
+        expected: ["hello"]
+        hidden: true
+      - args: ["chunk me", 1]
+        expected: ["c", "h", "u", "n", "k", " ", "m", "e"]
+        hidden: true
+      - args: ["retrieval", 20]
+        expected: ["retrieval"]
+        hidden: true
+
+  - id: rag-chunk-overlap
+    topic: chunking
+    title: Chunk Text with Overlap
+    difficulty: easy
+    mode: function
+    function: chunk_words
+    statement: |
+      **RAG** (retrieval-augmented generation) splits documents into chunks,
+      embeds each chunk and later retrieves the relevant ones into the prompt.
+      Chunks usually **overlap** so a sentence cut at a boundary still appears
+      whole in one of them.
+
+      Write `chunk_words(text, chunk_size, overlap)`. Split `text` into words
+      with `text.split()`. The first chunk holds words `0 .. chunk_size-1`;
+      each next chunk starts `chunk_size - overlap` words later. Stop after
+      the first chunk that reaches the last word. Return the chunks as
+      strings (words joined by single spaces). Empty text gives `[]`.
+
+      Constraints: `chunk_size >= 1`, `0 <= overlap < chunk_size`.
+    topics:
+      syntax: ["str.split()", "list slicing words[start:start + size]", "\" \".join(...)", "while loops"]
+      concepts: ["chunking for RAG", "stride = chunk_size - overlap", "off-by-one errors at the end"]
+    starter: |
+      def chunk_words(text, chunk_size, overlap):
+          words = text.split()
+          chunks = []
+          return chunks
+    solution: |
+      def chunk_words(text, chunk_size, overlap):
+          words = text.split()
+          chunks = []
+          if not words:
+              return chunks
+          step = chunk_size - overlap
+          start = 0
+          while True:
+              chunks.append(" ".join(words[start:start + chunk_size]))
+              if start + chunk_size >= len(words):
+                  break
+              start += step
+          return chunks
+    hints:
+      - "The start positions are 0, step, 2·step, ... with step = chunk_size - overlap."
+      - "After adding a chunk, stop if start + chunk_size >= len(words); otherwise you would add a chunk that only repeats the tail."
+    tests:
+      - args: ["a b c d e f g", 3, 1]
+        expected: ["a b c", "c d e", "e f g"]
+        explain: "Each chunk starts 2 words after the previous one, so neighbours share one word."
+      - args: ["one two three", 5, 2]
+        expected: ["one two three"]
+      - args: ["", 4, 1]
+        expected: []
+        hidden: true
+      - args: ["w1 w2 w3 w4 w5 w6", 2, 0]
+        expected: ["w1 w2", "w3 w4", "w5 w6"]
+        hidden: true
+      - args: ["a  b\nc d e", 4, 3]
+        expected: ["a b c d", "b c d e"]
+        hidden: true
+      - args: ["1 2 3 4 5 6 7 8", 3, 1]
+        expected: ["1 2 3", "3 4 5", "5 6 7", "7 8"]
+        hidden: true
+        explain: "The last chunk may be shorter."
+
+
+  - id: rag-sentence-chunks
+    topic: chunking
+    title: Sentence-Aware Chunking
+    difficulty: medium
+    mode: function
+    function: sentence_chunks
+    statement: |
+      Cutting in the middle of a sentence hurts retrieval. A
+      **sentence-aware** chunker packs whole sentences into chunks.
+
+      1. Split `text` into sentences: a sentence ends with `.`, `!` or `?`
+         followed by whitespace (or the end of the text). Collapse the
+         whitespace inside each sentence to single spaces and drop empty
+         pieces.
+      2. Walk the sentences in order and add each one to the current chunk
+         while the chunk's total word count (`len(s.split())`) stays
+         `<= max_words`. When the next sentence would not fit, close the
+         current chunk and start a new one with that sentence.
+      3. A sentence longer than `max_words` on its own still becomes a chunk
+         (by itself): never cut a sentence.
+
+      Return the chunks as strings, sentences joined by single spaces.
+    topics:
+      syntax: ["re.split(r\"(?<=[.!?])\\s+\", text.strip())", "\" \".join(s.split())", "an accumulator list plus a running count"]
+      concepts: ["greedy packing", "never splitting a sentence", "flushing the last chunk after the loop"]
+    starter: |
+      import re
+
+      def sentence_chunks(text, max_words):
+          sentences = re.split(r"(?<=[.!?])\s+", text.strip())
+          chunks = []
+          return chunks
+    solution: |
+      import re
+
+      def sentence_chunks(text, max_words):
+          pieces = re.split(r"(?<=[.!?])\s+", text.strip())
+          sentences = [" ".join(p.split()) for p in pieces if p.strip()]
+          chunks = []
+          current, count = [], 0
+          for sentence in sentences:
+              n = len(sentence.split())
+              if current and count + n > max_words:
+                  chunks.append(" ".join(current))
+                  current, count = [], 0
+              current.append(sentence)
+              count += n
+          if current:
+              chunks.append(" ".join(current))
+          return chunks
+    hints:
+      - "The lookbehind (?<=[.!?]) splits on the whitespace after the punctuation and keeps the punctuation."
+      - "Before adding a sentence, check whether it fits; if the current chunk is non-empty and it does not, flush the chunk first."
+      - "Don't forget the chunk that is still open when the loop ends."
+    tests:
+      - args: ["RAG finds facts. The model reads them. Then it answers the question!", 7]
+        expected: ["RAG finds facts. The model reads them.", "Then it answers the question!"]
+        explain: "The first two sentences have 3 + 4 = 7 words; the third would push the chunk past 7."
+      - args: ["One. Two. Three.", 10]
+        expected: ["One. Two. Three."]
+      - args: ["", 5]
+        expected: []
+        hidden: true
+      - args: ["This first sentence is definitely far too long for the budget. Short one.", 4]
+        expected: ["This first sentence is definitely far too long for the budget.", "Short one."]
+        hidden: true
+        explain: "An over-long sentence becomes its own chunk instead of being cut."
+      - args: ["Is it   working?\nYes it is.  Great!  Ship   it.", 3]
+        expected: ["Is it working?", "Yes it is.", "Great! Ship it."]
+        hidden: true
+      - args: ["No final punctuation here", 2]
+        expected: ["No final punctuation here"]
+        hidden: true
+
+  - id: rag-inverted-index
+    topic: keyword-search
+    title: Build an Inverted Index
+    difficulty: easy
+    mode: function
+    function: build_index
+    statement: |
+      Search engines don't scan every document for every query. They build
+      an **inverted index** once: for each token, the list of documents that
+      contain it.
+
+      Tokenize each document as before (lowercase, tokens are runs of
+      `a-z0-9`). Write `build_index(docs)` that returns a dict mapping every
+      token to the **sorted** list of document indices containing it. Each
+      index appears at most once per token, however often the token occurs
+      in that document.
+    topics:
+      syntax: ["re.findall(r\"[a-z0-9]+\", d.lower())", "enumerate(docs)", "dict.setdefault(token, []).append(i)", "set(tokens) to deduplicate"]
+      concepts: ["inverted index", "posting lists", "index once, query many times"]
+    starter: |
+      import re
+
+      def build_index(docs):
+          index = {}
+          return index
+    solution: |
+      import re
+
+      def build_index(docs):
+          index = {}
+          for i, doc in enumerate(docs):
+              for token in set(re.findall(r"[a-z0-9]+", doc.lower())):
+                  index.setdefault(token, []).append(i)
+          return index
+    hints:
+      - "Loop with enumerate so you know each document's index."
+      - "Use set(tokens) so a repeated word adds the document only once."
+      - "Documents are visited in order, so each list is already sorted."
+    tests:
+      - args: [["The cat sat", "the dog sat down"]]
+        expected: {"cat": [0], "the": [0, 1], "sat": [0, 1], "down": [1], "dog": [1]}
+      - args: [["Echo echo ECHO"]]
+        expected: {"echo": [0]}
+        explain: "Repeated tokens still list document 0 only once."
+      - args: [[]]
+        expected: {}
+        hidden: true
+      - args: [["a b", "", "b c", "c a!"]]
+        expected: {"b": [0, 2], "a": [0, 3], "c": [2, 3]}
+        hidden: true
+      - args: [["GPT-4 vs GPT-5", "gpt 5 rocks"]]
+        expected: {"vs": [0], "4": [0], "gpt": [0, 1], "5": [0, 1], "rocks": [1]}
+        hidden: true
+
+  - id: rag-boolean-and
+    topic: keyword-search
+    title: AND Queries over the Index
+    difficulty: easy
+    mode: function
+    function: search_all
+    statement: |
+      With an inverted index, a query that needs **every** word is a set
+      intersection of the words' posting lists.
+
+      Write `search_all(docs, query)` returning the sorted list of indices of
+      documents that contain **all** tokens of `query` (tokenized like the
+      documents: lowercase runs of `a-z0-9`). A query with no tokens matches
+      nothing, and so does a query containing a word that appears in no
+      document.
+    topics:
+      syntax: ["set intersection: a & b or set.intersection(*sets)", "index.get(token, [])", "sorted(set)"]
+      concepts: ["boolean retrieval", "posting-list intersection", "empty-query edge case"]
+    starter: |
+      import re
+
+      def search_all(docs, query):
+          return list(range(len(docs)))
+    solution: |
+      import re
+
+      def tokens(text):
+          return re.findall(r"[a-z0-9]+", text.lower())
+
+      def search_all(docs, query):
+          index = {}
+          for i, doc in enumerate(docs):
+              for token in set(tokens(doc)):
+                  index.setdefault(token, set()).add(i)
+          query_tokens = tokens(query)
+          if not query_tokens:
+              return []
+          result = set(index.get(query_tokens[0], set()))
+          for token in query_tokens[1:]:
+              result &= index.get(token, set())
+          return sorted(result)
+    hints:
+      - "Build the index with sets of document ids instead of lists."
+      - "Start from the first query token's set and intersect (&=) with each next one."
+      - "index.get(token, set()) makes an unknown word give an empty result."
+    tests:
+      - args: [["python for data", "data science in python", "cooking pasta"], "Python data"]
+        expected: [0, 1]
+      - args: [["red apple", "green apple", "red car"], "red apple"]
+        expected: [0]
+      - args: [["red apple", "green apple"], "blue"]
+        expected: []
+        hidden: true
+      - args: [["red apple", "green apple"], "?!"]
+        expected: []
+        hidden: true
+        explain: "No tokens in the query: nothing matches."
+      - args: [["a b c", "c b a", "a c", "b"], "c, a, a"]
+        expected: [0, 1, 2]
+        hidden: true
+
+  - id: rag-bm25
+    topic: keyword-search
+    title: BM25 Scores
+    difficulty: hard
+    mode: function
+    function: bm25_scores
+    statement: |
+      **BM25** is the default ranking function of search engines like
+      Elasticsearch and the "sparse" half of most hybrid RAG systems.
+
+      Tokenize documents and query as before (lowercase runs of `a-z0-9`).
+      With `N` documents, `df(t)` = number of documents containing `t`,
+      `tf(t, d)` = count of `t` in `d`, `dl` = number of tokens in `d` and
+      `avgdl` = the average `dl` over all documents:
+
+      ```
+      idf(t)      = ln( (N - df(t) + 0.5) / (df(t) + 0.5) + 1 )
+      score(d, q) = Σ over DISTINCT query tokens t of
+                    idf(t) · tf(t,d) · (k1 + 1) / ( tf(t,d) + k1 · (1 - b + b · dl / avgdl) )
+      ```
+
+      Write `bm25_scores(docs, query, k1=1.5, b=0.75)` returning a list with
+      one score per document (in document order). There is at least one
+      document and `avgdl > 0`. A query word that appears in no document
+      contributes 0.
+    topics:
+      syntax: ["Counter(tokens)", "math.log", "dict.fromkeys(tokens) for distinct tokens in order", "default arguments k1=1.5, b=0.75"]
+      math: ["inverse document frequency", "saturation tf / (tf + k)", "length normalisation dl / avgdl"]
+      concepts: ["BM25", "why repeated words have diminishing returns", "long documents are penalised"]
+    starter: |
+      import re
+      import math
+      from collections import Counter
+
+      def bm25_scores(docs, query, k1=1.5, b=0.75):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          return [0.0 for _ in docs]
+    solution: |
+      import re
+      import math
+      from collections import Counter
+
+      def bm25_scores(docs, query, k1=1.5, b=0.75):
+          token_lists = [re.findall(r"[a-z0-9]+", d.lower()) for d in docs]
+          query_tokens = set(re.findall(r"[a-z0-9]+", query.lower()))
+          n = len(docs)
+          avgdl = sum(len(t) for t in token_lists) / n
+          counts = [Counter(t) for t in token_lists]
+          scores = []
+          for tokens, tf in zip(token_lists, counts):
+              dl = len(tokens)
+              score = 0.0
+              for term in query_tokens:
+                  if tf[term] == 0:
+                      continue
+                  df = sum(1 for c in counts if term in c)
+                  idf = math.log((n - df + 0.5) / (df + 0.5) + 1)
+                  score += idf * tf[term] * (k1 + 1) / (tf[term] + k1 * (1 - b + b * dl / avgdl))
+              scores.append(score)
+          return scores
+    hints:
+      - "Precompute a Counter per document, each document's length and avgdl."
+      - "df(t) is how many of those Counters contain t."
+      - "Use set(query tokens): a word repeated in the query is counted once."
+    tests:
+      - args: [["the cat sat on the mat", "the dog sat", "cats and dogs"], "cat"]
+        expected: [0.800677, 0.0, 0.0]
+        explain: "Only document 0 contains the token 'cat' ('cats' is a different token)."
+      - args: [["apple apple apple", "apple banana", "banana split"], "apple banana"]
+        expected: [0.731117, 1.004588, 0.502294]
+      - args: [["a b", "c d"], "zzz"]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: [["rag rag", "rag retrieval augmented generation pipeline overview"], "rag"]
+        expected: [0.310335, 0.148834]
+        hidden: true
+        explain: "The short document with two mentions beats the long one with one mention."
+      - args: [["x y z", "x x y", "z"], "x x z", 1.2, 0.0]
+        expected: [0.940007, 0.646255, 0.470004]
+        hidden: true
+        explain: "b = 0 turns off length normalisation."
+      - args: [["llm agents use tools", "tools tools tools"], "TOOLS", 2.0, 1.0]
+        expected: [0.166468, 0.348068]
+        hidden: true
+
+  - id: rag-cosine-matrix
+    topic: vector-search
+    title: Cosine Similarity Matrix
+    difficulty: easy
+    mode: function
+    function: cosine_matrix
+    packages: [numpy]
+    statement: |
+      Vector search compares many query embeddings with many document
+      embeddings at once. Normalise every row to length 1 and the whole
+      table of cosine similarities is a single matrix product.
+
+      Write `cosine_matrix(A, B)` where `A` is `n × d` and `B` is `m × d`.
+      Return the `n × m` array whose entry `[i][j]` is the cosine similarity
+      of row `i` of `A` and row `j` of `B`. A row that is all zeros has
+      similarity `0` with everything.
+    topics:
+      syntax: ["np.linalg.norm(A, axis=1, keepdims=True)", "np.divide(A, norms, out=np.zeros_like(A), where=norms > 0)", "A @ B.T"]
+      math: ["unit vectors", "cosine similarity = dot product of unit vectors"]
+      concepts: ["batched similarity", "guarding against division by zero"]
+    starter: |
+      import numpy as np
+
+      def cosine_matrix(A, B):
+          A = np.array(A, dtype=float)
+          B = np.array(B, dtype=float)
+          return A @ B.T
+    solution: |
+      import numpy as np
+
+      def unit_rows(M):
+          norms = np.linalg.norm(M, axis=1, keepdims=True)
+          return np.divide(M, norms, out=np.zeros_like(M), where=norms > 0)
+
+      def cosine_matrix(A, B):
+          A = np.array(A, dtype=float)
+          B = np.array(B, dtype=float)
+          return unit_rows(A) @ unit_rows(B).T
+    hints:
+      - "keepdims=True keeps the norms as an n×1 column so they divide each row."
+      - "np.divide(..., where=norms > 0) leaves zero rows as zeros instead of producing nan."
+      - "After normalising both matrices, return An @ Bn.T."
+    tests:
+      - args: [[[1, 0], [0, 2]], [[3, 0], [1, 1], [0, -1]]]
+        expected: [[1.0, 0.707107, 0.0], [0.0, 0.707107, -1.0]]
+        explain: "Lengths don't matter: [1, 0] and [3, 0] point the same way (similarity 1)."
+      - args: [[[1, 2, 3]], [[1, 2, 3], [-1, -2, -3]]]
+        expected: [[1.0, -1.0]]
+      - args: [[[0, 0], [1, 1]], [[1, 0], [0, 0]]]
+        expected: [[0.0, 0.0], [0.707107, 0.0]]
+        hidden: true
+        explain: "Zero rows give 0, not nan."
+      - args: [[[0.2, -0.4, 0.9, 0.1], [1, 1, 1, 1]], [[0.1, 0.3, 0.2, -0.5], [2, -1, 0.5, 0], [0.2, -0.4, 0.9, 0.1]]]
+        expected: [[0.047565, 0.54017, 1.0], [0.080064, 0.327327, 0.396059]]
+        hidden: true
+      - args: [[[5]], [[2], [-3]]]
+        expected: [[1.0, -1.0]]
+        hidden: true
+
+  - id: rag-retrieve-top-k
+    topic: vector-search
+    title: Retrieve the Top-k Chunks
+    difficulty: medium
+    mode: function
+    function: retrieve_top_k
+    packages: [numpy]
+    statement: |
+      The "R" in RAG: embed the user's question, compare it with every chunk
+      embedding and keep the most similar chunks. Similarity is the **cosine
+      similarity** `(q · c) / (‖q‖ ‖c‖)` (a chunk with an all-zero embedding
+      has similarity 0).
+
+      Write `retrieve_top_k(query, chunk_vectors, k)` that returns the
+      **indices** of the `k` most similar chunks, most similar first. Equal
+      similarities are ordered by smaller index. If `k` is larger than the
+      number of chunks, return all of them. The query is never all zeros.
+      Try to score every chunk with one matrix-vector product.
+    topics:
+      syntax: ["C @ q", "np.linalg.norm(C, axis=1)", "np.argsort(-scores, kind=\"stable\")", "np.where to avoid dividing by zero"]
+      math: ["cosine similarity", "norm of each row"]
+      concepts: ["dense retrieval", "vector search", "stable sorting for deterministic ties"]
+    starter: |
+      import numpy as np
+
+      def retrieve_top_k(query, chunk_vectors, k):
+          q = np.array(query, dtype=float)
+          C = np.array(chunk_vectors, dtype=float)
+          pass
+    solution: |
+      import numpy as np
+
+      def retrieve_top_k(query, chunk_vectors, k):
+          q = np.array(query, dtype=float)
+          C = np.array(chunk_vectors, dtype=float)
+          norms = np.linalg.norm(C, axis=1) * np.linalg.norm(q)
+          dots = C @ q
+          scores = np.divide(dots, norms, out=np.zeros_like(dots), where=norms > 0)
+          order = np.argsort(-scores, kind="stable")
+          return order[:k].tolist()
+    hints:
+      - "C @ q gives every dot product at once; np.linalg.norm(C, axis=1) gives every chunk's length."
+      - "np.argsort sorts ascending, so sort -scores. kind=\"stable\" keeps smaller indices first on ties."
+      - "Slicing [:k] past the end is fine: it just returns everything."
+    tests:
+      - args: [[1, 0], [[0, 1], [1, 1], [2, 0], [-1, 0]], 2]
+        expected: [2, 1]
+        explain: "Similarities are 0, 0.707, 1 and -1."
+      - args: [[1, 2, 3], [[2, 4, 6]], 5]
+        expected: [0]
+      - args: [[1, 0], [[3, 0], [1, 0], [0, 0], [5, 0]], 3]
+        expected: [0, 1, 3]
+        hidden: true
+        explain: "Three chunks point in exactly the query's direction (similarity 1); ties keep index order."
+      - args: [[0.2, -0.5, 0.9], [[0.1, 0.1, 0.1], [0.3, -0.4, 1.0], [-0.2, 0.5, -0.9], [0, 0, 0], [0.5, -0.1, 0.2]], 4]
+        expected: [1, 4, 0, 3]
+        hidden: true
+      - args: [[0, 1], [[0, 0], [0, -1]], 2]
+        expected: [0, 1]
+        hidden: true
+        explain: "The zero chunk scores 0, which still beats -1."
+
+
+  - id: rag-threshold-search
+    topic: vector-search
+    title: Top-k with a Similarity Threshold
+    difficulty: medium
+    mode: function
+    function: search_with_threshold
+    packages: [numpy]
+    statement: |
+      Top-k always returns `k` chunks, even when none of them is relevant,
+      and irrelevant context makes models hallucinate. Real retrievers also
+      apply a **minimum similarity**.
+
+      Write `search_with_threshold(query, vectors, k, min_score)` that
+      computes the cosine similarity between `query` and every row of
+      `vectors` (an all-zero row scores 0; the query is never all zeros) and
+      returns up to `k` pairs `[index, score]`, best first, keeping only
+      scores `>= min_score`. Equal scores are ordered by smaller index.
+    topics:
+      syntax: ["V @ q", "np.argsort(-scores, kind=\"stable\")", "float(np_scalar)", "list of [int, float] pairs"]
+      math: ["cosine similarity", "thresholding"]
+      concepts: ["returning fewer results is better than returning noise", "score thresholds depend on the embedding model"]
+    starter: |
+      import numpy as np
+
+      def search_with_threshold(query, vectors, k, min_score):
+          q = np.array(query, dtype=float)
+          V = np.array(vectors, dtype=float)
+          return []
+    solution: |
+      import numpy as np
+
+      def search_with_threshold(query, vectors, k, min_score):
+          q = np.array(query, dtype=float)
+          V = np.array(vectors, dtype=float)
+          norms = np.linalg.norm(V, axis=1) * np.linalg.norm(q)
+          dots = V @ q
+          scores = np.divide(dots, norms, out=np.zeros_like(dots), where=norms > 0)
+          result = []
+          for i in np.argsort(-scores, kind="stable")[:k]:
+              if scores[i] < min_score:
+                  break
+              result.append([int(i), float(scores[i])])
+          return result
+    hints:
+      - "Reuse the cosine scoring from the previous question."
+      - "Walk the indices in best-first order and stop at the first score below min_score: everything after it is lower."
+      - "Convert with int(i) and float(score) to get plain Python numbers."
+    tests:
+      - args: [[1, 0], [[1, 1], [0, 1], [2, 0], [1, -1]], 3, 0.5]
+        expected: [[2, 1.0], [0, 0.707107], [3, 0.707107]]
+        explain: "Scores are 0.707, 0, 1 and 0.707; only three pass 0.5 and ties keep index order."
+      - args: [[0, 1], [[1, 0], [-1, 0]], 2, 0.1]
+        expected: []
+        explain: "Nothing is relevant enough, so nothing is returned."
+      - args: [[1, 2, 2], [[2, 4, 4], [1, 0, 0], [0, 0, 0], [1, 2, 1]], 10, 0.0]
+        expected: [[0, 1.0], [3, 0.952579], [1, 0.333333], [2, 0.0]]
+        hidden: true
+        explain: "The zero row scores exactly 0, which passes a threshold of 0."
+      - args: [[0.3, 0.1, -0.2], [[0.3, 0.1, -0.2], [0.25, 0.2, -0.1], [-0.3, 0.0, 0.2], [0.1, 0.1, 0.1]], 1, 0.9]
+        expected: [[0, 1.0]]
+        hidden: true
+      - args: [[1, 1], [[1, 0.9], [0.9, 1], [1, 0]], 5, 0.8]
+        expected: [[0, 0.998618], [1, 0.998618]]
+        hidden: true
+
+  - id: rag-rrf
+    topic: hybrid-rerank
+    title: Reciprocal Rank Fusion
+    difficulty: easy
+    mode: function
+    function: rrf
+    statement: |
+      **Hybrid search** runs keyword search and vector search, then fuses
+      their rankings. Reciprocal Rank Fusion only uses positions:
+
+      `RRF(d) = Σ over every ranking that contains d of 1 / (k + rank)`
+
+      where `rank` starts at **1** for the first result of each ranking.
+
+      Write `rrf(rankings, k=60)` where `rankings` is a list of ranked lists
+      of document ids (strings, no duplicates inside one list). Return all
+      documents that appear anywhere, ordered by fused score (highest
+      first); equal scores are ordered by id alphabetically.
+    topics:
+      syntax: ["enumerate(ranking, start=1)", "dict.get(doc, 0.0)", "sorted(scores, key=lambda d: (-scores[d], d))", "default argument k=60"]
+      math: ["reciprocal rank", "summing contributions"]
+      concepts: ["rank fusion", "why raw scores from different retrievers can't be added", "deterministic tie-breaking"]
+    starter: |
+      def rrf(rankings, k=60):
+          scores = {}
+          return list(scores)
+    solution: |
+      def rrf(rankings, k=60):
+          scores = {}
+          for ranking in rankings:
+              for rank, doc in enumerate(ranking, start=1):
+                  scores[doc] = scores.get(doc, 0.0) + 1 / (k + rank)
+          return sorted(scores, key=lambda d: (-scores[d], d))
+    hints:
+      - "enumerate(ranking, start=1) gives (rank, doc) pairs with ranks starting at 1."
+      - "Accumulate into a dict, then sort its keys by (-score, id)."
+    tests:
+      - args: [[["d1", "d2", "d3"], ["d3", "d1", "d4"]]]
+        expected: ["d1", "d3", "d2", "d4"]
+        explain: "d1 gets 1/61 + 1/62, d3 gets 1/63 + 1/61: d1 is slightly ahead."
+      - args: [[["a", "b"], ["b", "a"]], 1]
+        expected: ["a", "b"]
+        explain: "Both get 1/2 + 1/3: a tie, broken alphabetically."
+      - args: [[]]
+        expected: []
+        hidden: true
+      - args: [[["x"], [], ["y", "x"]], 0]
+        expected: ["x", "y"]
+        hidden: true
+      - args: [[["p", "q", "r", "s"], ["s", "r"], ["s"]], 2]
+        expected: ["s", "r", "p", "q"]
+        hidden: true
+        explain: "s: 1/6 + 1/3 + 1/3; r: 1/5 + 1/4 = 0.45 beats p: 1/3; q: 1/4."
+
+  - id: rag-rerank
+    topic: hybrid-rerank
+    title: Re-rank Candidates by Query Coverage
+    difficulty: medium
+    mode: function
+    function: rerank
+    statement: |
+      Two-stage retrieval: a fast retriever returns candidates with a
+      first-stage `score`, then a more careful **re-ranker** reorders them.
+      Our re-ranker measures **coverage**: the fraction of the query's
+      distinct tokens that appear in the candidate's text (tokens are
+      lowercase runs of `a-z0-9`; a query with no tokens gives coverage 0).
+
+      `candidates` is a list of dicts `{"id": str, "text": str, "score": float}`.
+      Write `rerank(query, candidates, top_n)` that sorts by coverage
+      (highest first), then by the first-stage `score` (highest first), then
+      by `id` (alphabetical), and returns the ids of the first `top_n`.
+    topics:
+      syntax: ["set(tokens(query))", "len(a & b) / len(a)", "sorted(..., key=lambda c: (-coverage, -score, id))", "slicing [:top_n]"]
+      math: ["fractions / ratios", "lexicographic sort keys"]
+      concepts: ["two-stage retrieval", "re-ranking", "multi-key sorting"]
+    starter: |
+      import re
+
+      def rerank(query, candidates, top_n):
+          return [c["id"] for c in candidates][:top_n]
+    solution: |
+      import re
+
+      def tokens(text):
+          return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+      def rerank(query, candidates, top_n):
+          q = tokens(query)
+
+          def coverage(candidate):
+              if not q:
+                  return 0.0
+              return len(q & tokens(candidate["text"])) / len(q)
+
+          ranked = sorted(candidates, key=lambda c: (-coverage(c), -c["score"], c["id"]))
+          return [c["id"] for c in ranked[:top_n]]
+    hints:
+      - "Tokenize the query once into a set; tokenize each candidate's text into a set too."
+      - "Coverage = len(query_set & text_set) / len(query_set)."
+      - "A tuple key (-coverage, -score, id) sorts by all three rules at once."
+    tests:
+      - args: ["refund policy days", [{"id": "c1", "text": "Our refund policy lasts 30 days.", "score": 0.61}, {"id": "c2", "text": "Shipping takes 5 days.", "score": 0.82}, {"id": "c3", "text": "Refunds are free.", "score": 0.9}], 2]
+        expected: ["c1", "c2"]
+        explain: "c1 covers all 3 query words; c2 covers 'days' (1/3); c3 covers nothing ('refunds' is not 'refund')."
+      - args: ["python", [{"id": "b", "text": "python", "score": 0.5}, {"id": "a", "text": "Python!", "score": 0.5}], 5]
+        expected: ["a", "b"]
+      - args: ["", [{"id": "x", "text": "abc", "score": 0.1}, {"id": "y", "text": "def", "score": 0.9}], 2]
+        expected: ["y", "x"]
+        hidden: true
+        explain: "No query tokens: everyone has coverage 0, so the first-stage score decides."
+      - args: ["vector database index", [{"id": "d1", "text": "A vector index.", "score": 0.3}, {"id": "d2", "text": "Database index for vector search", "score": 0.2}, {"id": "d3", "text": "vector", "score": 0.99}, {"id": "d4", "text": "index database", "score": 0.4}], 3]
+        expected: ["d2", "d4", "d1"]
+        hidden: true
+      - args: ["a b", [], 3]
+        expected: []
+        hidden: true
+
+  - id: rag-mmr
+    topic: hybrid-rerank
+    title: Maximal Marginal Relevance
+    difficulty: hard
+    mode: function
+    function: mmr
+    packages: [numpy]
+    statement: |
+      The top results of a search are often near-duplicates, which wastes
+      the context window. **MMR** picks results one at a time, balancing
+      relevance against similarity to what is already selected:
+
+      `MMR(d) = λ · sim(q, d) - (1 - λ) · max over selected s of sim(d, s)`
+
+      (with nothing selected yet, the max term is 0). `sim` is cosine
+      similarity (all vectors are non-zero).
+
+      Write `mmr(query, docs, k, lam)` that repeatedly selects the
+      not-yet-selected document with the highest MMR score until `k` are
+      selected (or none are left) and returns their indices **in selection
+      order**. On an exact tie pick the smaller index.
+    topics:
+      syntax: ["normalised rows: D / np.linalg.norm(D, axis=1, keepdims=True)", "Dn @ qn and Dn @ Dn.T", "max(... for s in selected)", "while loop over remaining candidates"]
+      math: ["cosine similarity", "weighted trade-off λ·a - (1 - λ)·b"]
+      concepts: ["diversity vs relevance", "greedy selection", "λ = 1 is plain top-k"]
+    starter: |
+      import numpy as np
+
+      def mmr(query, docs, k, lam):
+          q = np.array(query, dtype=float)
+          D = np.array(docs, dtype=float)
+          selected = []
+          return selected
+    solution: |
+      import numpy as np
+
+      def mmr(query, docs, k, lam):
+          q = np.array(query, dtype=float)
+          D = np.array(docs, dtype=float)
+          qn = q / np.linalg.norm(q)
+          Dn = D / np.linalg.norm(D, axis=1, keepdims=True)
+          relevance = Dn @ qn
+          sim = Dn @ Dn.T
+          selected = []
+          remaining = list(range(len(D)))
+          while remaining and len(selected) < k:
+              best, best_score = None, None
+              for i in remaining:
+                  redundancy = max((sim[i, s] for s in selected), default=0.0)
+                  score = lam * relevance[i] - (1 - lam) * redundancy
+                  if best is None or score > best_score:
+                      best, best_score = i, score
+              selected.append(best)
+              remaining.remove(best)
+          return selected
+    hints:
+      - "Precompute relevance (each doc vs the query) and the doc-vs-doc similarity matrix once."
+      - "max(..., default=0.0) handles the first pick when nothing is selected."
+      - "Scan the remaining indices in increasing order and only replace the best on a strictly larger score: ties keep the smaller index."
+    tests:
+      - args: [[1, 0], [[1, 0.1], [1, 0.12], [0.6, 0.8]], 2, 0.3]
+        expected: [0, 2]
+        explain: "Doc 1 is almost a copy of doc 0, so after picking doc 0 the diverse doc 2 wins."
+      - args: [[1, 0], [[1, 0.1], [1, 0.12], [0.6, 0.8]], 2, 1.0]
+        expected: [0, 1]
+        explain: "λ = 1 ignores redundancy: plain top-k by relevance."
+      - args: [[0, 1], [[0, 1], [0, 2], [1, 1]], 3, 0.7]
+        expected: [0, 1, 2]
+        hidden: true
+        explain: "Docs 0 and 1 point the same way: an exact tie on the first pick goes to index 0."
+      - args: [[1, 1, 0], [[1, 1, 0.1], [1, 0.9, 0], [0, 1, 1], [1, 0, 0], [0.9, 1, 0.05]], 4, 0.6]
+        expected: [1, 4, 0, 3]
+        hidden: true
+      - args: [[1, 0], [[2, 1]], 3, 0.5]
+        expected: [0]
+        hidden: true
+
+  - id: rag-precision-recall-k
+    topic: retrieval-metrics
+    title: Precision@k and Recall@k
+    difficulty: easy
+    mode: function
+    function: precision_recall_at_k
+    statement: |
+      For one query you know which documents are relevant. Look at the
+      first `k` retrieved ids and count the **hits** (retrieved ids that are
+      relevant):
+
+      * `precision@k = hits / k` (always divide by `k`, even if fewer than
+        `k` results were returned),
+      * `recall@k = hits / len(relevant)` (`0.0` if there are no relevant
+        documents).
+
+      Write `precision_recall_at_k(retrieved, relevant, k)` returning
+      `[precision, recall]` as floats. `retrieved` has no duplicates and
+      `k >= 1`.
+    topics:
+      syntax: ["retrieved[:k]", "set(...) & set(...)", "len()"]
+      math: ["precision = hits / k", "recall = hits / relevant"]
+      concepts: ["precision vs recall trade-off", "evaluating a retriever with labelled queries"]
+    starter: |
+      def precision_recall_at_k(retrieved, relevant, k):
+          return [0.0, 0.0]
+    solution: |
+      def precision_recall_at_k(retrieved, relevant, k):
+          hits = len(set(retrieved[:k]) & set(relevant))
+          precision = hits / k
+          recall = hits / len(relevant) if relevant else 0.0
+          return [precision, recall]
+    hints:
+      - "Only the first k results count: retrieved[:k]."
+      - "The number of hits is the size of the intersection with the relevant set."
+    tests:
+      - args: [["d3", "d1", "d7", "d2"], ["d1", "d2", "d9"], 3]
+        expected: [0.333333, 0.333333]
+        explain: "Top 3 contains d1 only: precision 1/3, recall 1/3 (d2 comes too late, d9 never)."
+      - args: [["a", "b"], ["a", "b"], 5]
+        expected: [0.4, 1.0]
+        explain: "Precision divides by k = 5 even though only 2 results came back."
+      - args: [["x", "y"], [], 2]
+        expected: [0.0, 0.0]
+        hidden: true
+      - args: [["a", "b", "c", "d"], ["d", "c", "b", "a"], 4]
+        expected: [1.0, 1.0]
+        hidden: true
+      - args: [[], ["a"], 1]
+        expected: [0.0, 0.0]
+        hidden: true
+
+  - id: rag-mrr
+    topic: retrieval-metrics
+    title: Mean Reciprocal Rank
+    difficulty: easy
+    mode: function
+    function: mean_reciprocal_rank
+    statement: |
+      Often only the **first** relevant result matters (the model may only
+      read the top chunk). The reciprocal rank of a query is `1 / rank` of
+      its first relevant result (ranks start at 1), or `0` if no relevant
+      result was retrieved. **MRR** is the average over all queries.
+
+      `results[i]` is the ranked list of ids retrieved for query `i` and
+      `relevant[i]` is the list of ids that are relevant for it. Write
+      `mean_reciprocal_rank(results, relevant)`. With no queries, return
+      `0.0`.
+    topics:
+      syntax: ["zip(results, relevant)", "enumerate(ranking, start=1)", "break after the first hit"]
+      math: ["reciprocal 1 / rank", "arithmetic mean"]
+      concepts: ["MRR", "rank-aware metrics"]
+    starter: |
+      def mean_reciprocal_rank(results, relevant):
+          return 0.0
+    solution: |
+      def mean_reciprocal_rank(results, relevant):
+          if not results:
+              return 0.0
+          total = 0.0
+          for ranking, rel in zip(results, relevant):
+              rel = set(rel)
+              for rank, doc in enumerate(ranking, start=1):
+                  if doc in rel:
+                      total += 1 / rank
+                      break
+          return total / len(results)
+    hints:
+      - "For each query, find the first position whose id is relevant."
+      - "enumerate(..., start=1) gives ranks starting at 1; stop at the first hit."
+    tests:
+      - args: [[["a", "b", "c"], ["x", "y", "z"]], [["b"], ["z", "y"]]]
+        expected: 0.5
+        explain: "Query 1: first hit at rank 2 (1/2). Query 2: first hit is y at rank 2 (1/2). Mean 0.5."
+      - args: [[["a"], ["b", "c"], ["d"]], [["a"], ["q"], ["d"]]]
+        expected: 0.666667
+      - args: [[], []]
+        expected: 0.0
+        hidden: true
+      - args: [[["p", "q", "r", "s"]], [["s"]]]
+        expected: 0.25
+        hidden: true
+      - args: [[["a", "b"], []], [["b", "a"], ["a"]]]
+        expected: 0.5
+        hidden: true
+
+  - id: rag-ndcg
+    topic: retrieval-metrics
+    title: nDCG@k with Graded Relevance
+    difficulty: medium
+    mode: function
+    function: ndcg_at_k
+    statement: |
+      Relevance is often graded (3 = perfect, 1 = somewhat useful, 0 = not
+      relevant), and a perfect result at rank 1 is worth more than at rank 5.
+      **DCG@k** discounts each result by its position `i` (starting at 1):
+
+      `DCG@k = Σ for i = 1..k of rel_i / log2(i + 1)`
+
+      **nDCG@k** divides by the **ideal** DCG@k: the DCG of the best possible
+      ordering (all graded documents sorted by grade, highest first, top k).
+
+      `grades` maps a document id to its grade; ids not in `grades` have grade
+      0. Write `ndcg_at_k(retrieved, grades, k)` returning a float. If the
+      ideal DCG is 0, return `0.0`.
+    topics:
+      syntax: ["enumerate(retrieved[:k], start=1)", "grades.get(doc, 0)", "sorted(grades.values(), reverse=True)[:k]", "math.log2"]
+      math: ["logarithmic discount 1 / log2(i + 1)", "normalising by the ideal value"]
+      concepts: ["graded relevance", "position matters", "nDCG is between 0 and 1"]
+    starter: |
+      import math
+
+      def ndcg_at_k(retrieved, grades, k):
+          return 1.0
+    solution: |
+      import math
+
+      def dcg(gains):
+          return sum(g / math.log2(i + 1) for i, g in enumerate(gains, start=1))
+
+      def ndcg_at_k(retrieved, grades, k):
+          actual = dcg(grades.get(doc, 0) for doc in retrieved[:k])
+          ideal = dcg(sorted(grades.values(), reverse=True)[:k])
+          if ideal == 0:
+              return 0.0
+          return actual / ideal
+    hints:
+      - "Write a helper dcg(list_of_gains) and use it twice."
+      - "Actual gains: grades.get(doc, 0) for the first k retrieved ids. Ideal gains: all grades sorted descending, first k."
+      - "Check for an ideal DCG of 0 before dividing."
+    tests:
+      - args: [["a", "b", "c"], {"a": 3, "c": 2}, 3]
+        expected: 0.938557
+        explain: "DCG = 3/1 + 0 + 2/2 = 4. Ideal order a, c gives 3 + 2/log2(3) ≈ 4.262."
+      - args: [["c", "a"], {"a": 3, "c": 2}, 2]
+        expected: 0.913402
+      - args: [["x", "y"], {"a": 3}, 2]
+        expected: 0.0
+        hidden: true
+      - args: [["a", "b"], {}, 2]
+        expected: 0.0
+        hidden: true
+      - args: [["d4", "d1", "d2", "d9", "d3"], {"d1": 3, "d2": 2, "d3": 3, "d4": 1}, 4]
+        expected: 0.61561
+        hidden: true
+      - args: [["a", "b", "c"], {"a": 2, "b": 1}, 1]
+        expected: 1.0
+        hidden: true
+
+  - id: rag-citation-numbers
+    topic: grounded-prompt
+    title: Number the Sources
+    difficulty: easy
+    mode: function
+    function: citation_numbers
+    statement: |
+      Several retrieved chunks often come from the same document. When you
+      show sources to the user, each **document** should get one citation
+      number, assigned in order of first appearance.
+
+      `chunks` is a list of dicts with a `"source"` key (a document name).
+      Write `citation_numbers(chunks)` returning a list with the citation
+      number (starting at 1) for each chunk, in the same order.
+    topics:
+      syntax: ["dict as a 'first seen' registry", "len(d) + 1 for the next number", "list.append"]
+      concepts: ["citations per document, not per chunk", "first-appearance numbering"]
+    starter: |
+      def citation_numbers(chunks):
+          return list(range(1, len(chunks) + 1))
+    solution: |
+      def citation_numbers(chunks):
+          numbers = {}
+          result = []
+          for chunk in chunks:
+              source = chunk["source"]
+              if source not in numbers:
+                  numbers[source] = len(numbers) + 1
+              result.append(numbers[source])
+          return result
+    hints:
+      - "Keep a dict from source name to its number."
+      - "A new source gets number len(dict) + 1."
+    tests:
+      - args: [[{"source": "faq.md"}, {"source": "policy.pdf"}, {"source": "faq.md"}, {"source": "blog.html"}]]
+        expected: [1, 2, 1, 3]
+      - args: [[]]
+        expected: []
+      - args: [[{"source": "a"}, {"source": "a"}, {"source": "a"}]]
+        expected: [1, 1, 1]
+        hidden: true
+      - args: [[{"source": "z"}, {"source": "y"}, {"source": "x"}, {"source": "y"}, {"source": "z"}]]
+        expected: [1, 2, 3, 2, 1]
+        hidden: true
+
+  - id: rag-grounded-prompt
+    topic: grounded-prompt
+    title: Build a Grounded Prompt
+    difficulty: medium
+    mode: function
+    function: grounded_prompt
+    statement: |
+      Put the retrieved chunks into the prompt as numbered sources, within a
+      budget. `chunks` is a list of `{"source": str, "text": str}`, best
+      first. Walk them in order and include a chunk if the total number of
+      words (`len(text.split())`) of the included chunk texts stays
+      `<= budget`; if a chunk does not fit, **skip it** and try the next
+      (a smaller one may still fit). Number the included chunks 1, 2, 3...
+
+      Write `grounded_prompt(question, chunks, budget)` returning exactly
+      this text (lines separated by `\n`, no trailing newline):
+
+      ```
+      Answer using only the sources below and cite them like [1].
+      If the sources do not contain the answer, say "I don't know".
+
+      Sources:
+      [1] (SOURCE) TEXT
+      [2] (SOURCE) TEXT
+
+      Question: QUESTION
+      ```
+
+      with one `[n] (source) text` line per included chunk. If no chunk is
+      included, the sources section is the single line `(no sources)`.
+    topics:
+      syntax: ["list of lines + \"\\n\".join(lines)", "f\"[{n}] ({source}) {text}\"", "running word total"]
+      concepts: ["grounding instructions", "context budgets", "letting the model say I don't know"]
+    starter: |
+      def grounded_prompt(question, chunks, budget):
+          return "Question: " + question
+    solution: |
+      def grounded_prompt(question, chunks, budget):
+          lines = [
+              "Answer using only the sources below and cite them like [1].",
+              "If the sources do not contain the answer, say \"I don't know\".",
+              "",
+              "Sources:",
+          ]
+          used = 0
+          number = 0
+          for chunk in chunks:
+              words = len(chunk["text"].split())
+              if used + words > budget:
+                  continue
+              used += words
+              number += 1
+              lines.append(f"[{number}] ({chunk['source']}) {chunk['text']}")
+          if number == 0:
+              lines.append("(no sources)")
+          lines.append("")
+          lines.append(f"Question: {question}")
+          return "\n".join(lines)
+    hints:
+      - "Build a list of lines, then return \"\\n\".join(lines)."
+      - "Use continue (not break) when a chunk does not fit."
+      - "The blank lines are empty strings in the list."
+    tests:
+      - args: ["How long do refunds take?", [{"source": "policy.pdf", "text": "Refunds take 5 business days."}, {"source": "faq.md", "text": "Contact support for refunds."}], 20]
+        expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n[1] (policy.pdf) Refunds take 5 business days.\n[2] (faq.md) Contact support for refunds.\n\nQuestion: How long do refunds take?"
+      - args: ["What is MMR?", [{"source": "big.txt", "text": "one two three four five six"}], 3]
+        expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n(no sources)\n\nQuestion: What is MMR?"
+        explain: "The only chunk has 6 words, more than the budget: no sources at all."
+      - args: ["Q?", [{"source": "a", "text": "w w w w"}, {"source": "b", "text": "x x x x x x"}, {"source": "c", "text": "y y"}], 7]
+        expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n[1] (a) w w w w\n[2] (c) y y\n\nQuestion: Q?"
+        hidden: true
+        explain: "b does not fit after a (10 > 7), but c still does (6 <= 7)."
+      - args: ["Anything?", [], 100]
+        expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n(no sources)\n\nQuestion: Anything?"
+        hidden: true
+
+  - id: rag-check-citations
+    topic: grounded-prompt
+    title: Check the Citations in an Answer
+    difficulty: medium
+    mode: function
+    function: check_citations
+    statement: |
+      After generation, verify the answer's citations. Citations look like
+      `[n]` with `n` a whole number; a valid one satisfies
+      `1 <= n <= num_sources`.
+
+      Split the answer into sentences like the sentence chunker did (a
+      sentence ends with `.`, `!` or `?` followed by whitespace or the end;
+      collapse inner whitespace; drop empty pieces).
+
+      Write `check_citations(answer, num_sources)` returning a dict:
+
+      * `"cited"`: the sorted list of distinct **valid** citation numbers used,
+      * `"invalid"`: the sorted list of distinct invalid citation numbers,
+      * `"uncited"`: the sentences (in order) that contain no citation at all
+        (an invalid citation still counts as a citation here).
+    topics:
+      syntax: ["re.findall(r\"\\[(\\d+)\\]\", text)", "int(...)", "sorted(set(...))", "re.split(r\"(?<=[.!?])\\s+\", ...)"]
+      concepts: ["hallucinated citations", "unsupported sentences", "post-generation checks"]
+    starter: |
+      import re
+
+      def check_citations(answer, num_sources):
+          return {"cited": [], "invalid": [], "uncited": []}
+    solution: |
+      import re
+
+      def check_citations(answer, num_sources):
+          numbers = {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+          cited = sorted(n for n in numbers if 1 <= n <= num_sources)
+          invalid = sorted(n for n in numbers if not 1 <= n <= num_sources)
+          pieces = re.split(r"(?<=[.!?])\s+", answer.strip())
+          sentences = [" ".join(p.split()) for p in pieces if p.strip()]
+          uncited = [s for s in sentences if not re.search(r"\[\d+\]", s)]
+          return {"cited": cited, "invalid": invalid, "uncited": uncited}
+    hints:
+      - "re.findall(r\"\\[(\\d+)\\]\", answer) returns the numbers as strings; convert with int."
+      - "Use a set to deduplicate, then split it into valid and invalid."
+      - "A sentence is uncited if re.search(r\"\\[\\d+\\]\", sentence) finds nothing."
+    tests:
+      - args: ["Refunds take 5 days [1]. They are free [2][4]. Contact us anytime!", 3]
+        expected: {"cited": [1, 2], "invalid": [4], "uncited": ["Contact us anytime!"]}
+      - args: ["All good [1].", 1]
+        expected: {"cited": [1], "invalid": [], "uncited": []}
+      - args: ["No sources here. None at all.", 2]
+        expected: {"cited": [], "invalid": [], "uncited": ["No sources here.", "None at all."]}
+        hidden: true
+      - args: ["Zero is not valid [0]. Ten is not [10] either [1]. [2] here.", 2]
+        expected: {"cited": [1, 2], "invalid": [0, 10], "uncited": []}
+        hidden: true
+      - args: ["", 3]
+        expected: {"cited": [], "invalid": [], "uncited": []}
+        hidden: true
+      - args: ["Fact one [2].  Fact   two? Fact three [2] [x].", 2]
+        expected: {"cited": [2], "invalid": [], "uncited": ["Fact two?"]}
+        hidden: true

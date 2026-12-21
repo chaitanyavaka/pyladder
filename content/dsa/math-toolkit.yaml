@@ -1,0 +1,1020 @@
+id: math-toolkit
+title: Math Toolkit
+summary: |
+  The small pieces of math that keep showing up in algorithm problems:
+  Big-O thinking, Euclid's gcd, digit tricks, number bases, prefix sums,
+  the sieve of Eratosthenes and fast modular exponentiation.
+topics:
+  syntax: ["// integer division and % remainder", "divmod(a, b)", "while loops that shrink a number", "list multiplication: [True] * n", "string building with ''.join()"]
+  math: ["Big-O notation: O(1), O(log n), O(n), O(n log n), O(n^2)", "why halving a number gives O(log n) steps", "greatest common divisor and lowest common multiple", "prime numbers and divisibility", "positional number systems (base 2, 8, 10, 16)", "modular arithmetic: (a * b) % m == ((a % m) * (b % m)) % m", "binary representation of an exponent"]
+  concepts: ["counting the operations a loop performs", "precomputing (prefix sums) to answer many queries fast", "trading memory for speed"]
+
+lessons:
+  - id: big-o
+    title: "Big-O & counting operations"
+    learn: |
+      **Big-O** describes how the work grows as the input `n` grows, ignoring constant
+      factors: one loop over `n` items is O(n), a loop inside a loop is O(n^2), and
+      halving `n` every step is O(log n). To find it, count how many times the innermost
+      line runs. Often a formula replaces a loop entirely: `1 + 2 + ... + n = n * (n + 1) // 2`
+      is O(1). Pitfall: hidden loops count too: `x in some_list`, `sum()`, slicing and
+      `sorted()` are not free.
+    example: |
+      n = 6
+      steps = 0
+      for i in range(n):
+          for j in range(i + 1, n):
+              steps += 1
+      print("nested loop ran", steps, "times")
+      print("formula says", n * (n - 1) // 2)
+    syntax: ["nested for loops", "// integer division"]
+    math: ["Big-O: O(1), O(log n), O(n), O(n log n), O(n^2)", "arithmetic series 1 + 2 + ... + n = n(n + 1)/2", "log2(n) = number of halvings to reach 1"]
+    concepts: ["count how often the innermost line runs", "drop constants and smaller terms", "hidden costs of built-ins like in, sum and slicing"]
+  - id: digits-bases
+    title: "Digits & number bases"
+    learn: |
+      `n % 10` is the last digit of `n` and `n // 10` removes it, so a `while n:` loop
+      can visit every digit without converting to a string. The same idea works in any
+      base `b`: `n % b` and `n // b`. `divmod(n, b)` gives both at once. Digits come out
+      **right to left**, so you often need to reverse them. Pitfall: handle `0` and
+      negative numbers separately, because `while n:` never runs for `0`.
+    example: |
+      n = 4096
+      digits = []
+      while n:
+          n, d = divmod(n, 10)
+          digits.append(d)
+      print(digits)          # right to left
+      print(digits[::-1])    # left to right
+    syntax: ["n % 10 and n // 10", "divmod(n, b)", "while n:"]
+    math: ["positional number systems", "base b digits by repeated division"]
+    concepts: ["digits come out least significant first", "special-case 0 and negatives"]
+  - id: primes-gcd
+    title: "Primes, divisors & GCD"
+    learn: |
+      A **prime** has exactly two divisors, 1 and itself. Divisors come in pairs
+      `d` and `n // d`, so you only need to test `d` while `d * d <= n`: that turns an
+      O(n) check into O(sqrt n). **Euclid's algorithm** finds the greatest common divisor
+      with `a, b = b, a % b` until `b` is 0, and `lcm(a, b) = a // gcd(a, b) * b`. To count
+      many primes at once, the **sieve of Eratosthenes** crosses out multiples.
+      Pitfall: 0 and 1 are **not** prime.
+    example: |
+      def smallest_divisor(n):
+          d = 2
+          while d * d <= n:
+              if n % d == 0:
+                  return d
+              d += 1
+          return n
+
+      print(smallest_divisor(91), smallest_divisor(97))
+      a, b = 84, 36
+      while b:
+          a, b = b, a % b
+      print("gcd(84, 36) =", a)
+    syntax: ["while d * d <= n:", "a, b = b, a % b", "[True] * n"]
+    math: ["divisor pairs d and n / d", "Euclid's algorithm", "gcd(a, b) * lcm(a, b) = a * b", "fundamental theorem of arithmetic (unique prime factorisation)"]
+    concepts: ["stop at the square root", "sieve: precompute primes for a whole range"]
+  - id: modular-power
+    title: "Modular arithmetic & fast power"
+    learn: |
+      Modular arithmetic is "clock arithmetic": `x % m` is always in `0..m-1` in Python,
+      **even for negative x** (`-1 % 7 == 6`), which makes wrapping around easy. You can
+      take `% m` after every `+`, `-` and `*` without changing the final answer, which
+      keeps numbers small. **Fast power** computes `a ** e % m` in O(log e) by squaring:
+      read `e` in binary, square the base each step and multiply it in when the bit is 1.
+      Python's built-in `pow(a, e, m)` does exactly this.
+    example: |
+      print(-1 % 7, 10 % 7)
+      print((123456789 * 987654321) % 1000 == ((123456789 % 1000) * (987654321 % 1000)) % 1000)
+      print(pow(2, 100, 1000000007))
+    syntax: ["x % m", "pow(a, e, m)", "e & 1 and e >>= 1"]
+    math: ["(a * b) % m == ((a % m) * (b % m)) % m", "Python % is never negative for positive m", "Fermat's little theorem: a^(p-1) % p == 1 for prime p"]
+    concepts: ["wrap-around indexing", "exponentiation by squaring is O(log e)"]
+  - id: prefix-sums
+    title: "Prefix sums"
+    learn: |
+      A **prefix sum** list stores running totals: `prefix[i]` is the sum of the first `i`
+      items, so `prefix[0] = 0`. After one O(n) pass, the sum of any slice `l..r` is
+      `prefix[r + 1] - prefix[l]` in O(1). Combine it with a dict that counts how often
+      each running total appeared and you can count subarrays with a given sum in one pass.
+      Pitfall: off-by-one errors; make the prefix list **one longer** than the input.
+    example: |
+      nums = [3, 1, 4, 1, 5]
+      prefix = [0]
+      for x in nums:
+          prefix.append(prefix[-1] + x)
+      print(prefix)
+      print("sum of nums[1..3] =", prefix[4] - prefix[1])
+    syntax: ["prefix.append(prefix[-1] + x)", "dict.get(key, 0)"]
+    math: ["sum(l..r) = prefix[r + 1] - prefix[l]"]
+    concepts: ["precompute once, answer many queries in O(1)", "running total + hash map of seen totals"]
+
+questions:
+  - id: count-pair-steps
+    topic: big-o
+    title: How Many Steps?
+    difficulty: beginner
+    mode: function
+    function: pair_steps
+    statement: |
+      Look at this code:
+
+      ```python
+      count = 0
+      for i in range(n):
+          for j in range(i + 1, n):
+              count += 1
+      ```
+
+      Write `pair_steps(n)` that returns the final value of `count` **without
+      running the loops**. `n` can be as large as a billion, so the nested loop
+      (O(n^2)) would never finish; find a formula that is O(1).
+
+      **Constraints:** `0 <= n <= 10**9`
+    topics:
+      math: ["counting pairs i < j", "n(n - 1) / 2"]
+      concepts: ["replace a loop with a formula"]
+    starter: |
+      def pair_steps(n):
+          # the nested loop would be O(n^2): far too slow for n = 10**9
+          # return a formula in n instead
+          pass
+    solution: |
+      def pair_steps(n):
+          return n * (n - 1) // 2
+    hints:
+      - "When i = 0 the inner loop runs n - 1 times, when i = 1 it runs n - 2 times, ... down to 0."
+      - "(n - 1) + (n - 2) + ... + 1 + 0 = n * (n - 1) / 2. Use // to keep an integer."
+    tests:
+      - args: [4]
+        expected: 6
+        explain: "3 + 2 + 1 + 0 = 6"
+      - args: [1]
+        expected: 0
+      - args: [0]
+        expected: 0
+        hidden: true
+      - args: [10]
+        expected: 45
+        hidden: true
+      - args: [1000000000]
+        expected: 499999999500000000
+        hidden: true
+
+  - id: halving-steps
+    topic: big-o
+    title: Halve Until One
+    difficulty: easy
+    mode: function
+    function: halving_steps
+    statement: |
+      Starting from a positive integer `n`, repeat `n = n // 2` while `n > 1`.
+      Write `halving_steps(n)` that returns how many times the step runs.
+
+      This number is `floor(log2(n))`, and it is why binary search and
+      "halve the problem" algorithms are O(log n): even for `n = 10**18` it is
+      only about 60.
+
+      **Constraints:** `1 <= n <= 10**18`. Use integer arithmetic only (no `math.log`,
+      floats are not precise enough for huge `n`).
+    topics:
+      syntax: ["while n > 1:", "n //= 2"]
+      math: ["logarithm base 2"]
+      concepts: ["O(log n) loops"]
+    starter: |
+      def halving_steps(n):
+          steps = 0
+          # repeat n //= 2 while n > 1 and count
+          return steps
+    solution: |
+      def halving_steps(n):
+          steps = 0
+          while n > 1:
+              n //= 2
+              steps += 1
+          return steps
+    hints:
+      - "Keep a counter, and increase it every time you halve `n`."
+    tests:
+      - args: [8]
+        expected: 3
+        explain: "8 -> 4 -> 2 -> 1"
+      - args: [9]
+        expected: 3
+      - args: [1]
+        expected: 0
+        hidden: true
+      - args: [2]
+        expected: 1
+        hidden: true
+      - args: [1000000]
+        expected: 19
+        hidden: true
+      - args: [1000000000000000000]
+        expected: 59
+        hidden: true
+
+  - id: gauss-range-sum
+    topic: big-o
+    title: Sum of a Range in O(1)
+    difficulty: easy
+    mode: function
+    function: range_total
+    statement: |
+      Write `range_total(a, b)` that returns the sum of every integer from `a` to
+      `b` **inclusive**.
+
+      The range can contain a trillion numbers, so adding them one by one is far
+      too slow. Use the arithmetic series formula: the sum equals
+      *(first + last) x (how many numbers) / 2*.
+
+      **Constraints:** `-10**12 <= a <= b <= 10**12`
+
+      **Goal:** O(1).
+    topics:
+      math: ["arithmetic series: (first + last) * count / 2", "count of integers in a..b is b - a + 1"]
+    starter: |
+      def range_total(a, b):
+          # sum(range(a, b + 1)) is correct but O(n): too slow here
+          pass
+    solution: |
+      def range_total(a, b):
+          return (a + b) * (b - a + 1) // 2
+    hints:
+      - "How many numbers are in `a..b` inclusive? It is `b - a + 1`."
+      - "`(a + b) * (b - a + 1)` is always even, so `// 2` is exact."
+    tests:
+      - args: [1, 100]
+        expected: 5050
+      - args: [-5, 5]
+        expected: 0
+        explain: "The negatives cancel the positives."
+      - args: [3, 3]
+        expected: 3
+        hidden: true
+      - args: [-10, -1]
+        expected: -55
+        hidden: true
+      - args: [1, 549755813887]
+        expected: 151115727451553768931328
+        hidden: true
+
+  - id: palindrome-number-math
+    topic: digits-bases
+    title: Palindrome Number Without Strings
+    difficulty: easy
+    mode: function
+    function: is_number_palindrome
+    statement: |
+      Write `is_number_palindrome(n)` that returns `True` if the integer `n` reads
+      the same forwards and backwards, else `False`.
+
+      Do it **with arithmetic only**: build the reversed number digit by digit
+      using `% 10` and `// 10` and compare. Negative numbers are never
+      palindromes (the `-` is only on the left).
+
+      **Constraints:** `-2**31 <= n <= 2**31 - 1`
+    topics:
+      syntax: ["rev = rev * 10 + digit"]
+      math: ["reversing a number's digits"]
+    starter: |
+      def is_number_palindrome(n):
+          rev = 0
+          # peel digits off a copy of n and push them onto rev
+          return rev == n
+    solution: |
+      def is_number_palindrome(n):
+          if n < 0:
+              return False
+          rev, rest = 0, n
+          while rest:
+              rest, digit = divmod(rest, 10)
+              rev = rev * 10 + digit
+          return rev == n
+    hints:
+      - "Work on a copy of `n` so you can compare with the original at the end."
+      - "Each step: `digit = x % 10`, `x //= 10`, `rev = rev * 10 + digit`."
+    tests:
+      - args: [121]
+        expected: true
+      - args: [-121]
+        expected: false
+        explain: "Backwards it reads 121-."
+      - args: [10]
+        expected: false
+        hidden: true
+      - args: [0]
+        expected: true
+        hidden: true
+      - args: [1234321]
+        expected: true
+        hidden: true
+      - args: [1000021]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 9 · Palindrome Number"
+        url: "https://leetcode.com/problems/palindrome-number/"
+
+  - id: happy-number
+    topic: digits-bases
+    title: Happy Number
+    difficulty: easy
+    mode: function
+    function: is_happy
+    statement: |
+      Start with a positive integer and repeatedly replace it with the **sum of
+      the squares of its digits** (for example `19 -> 1 + 81 = 82`).
+
+      A number is *happy* if this process eventually reaches `1`. Otherwise it
+      falls into a loop that never contains `1`.
+
+      Write `is_happy(n)` that returns `True` if `n` is happy, else `False`.
+
+      **Constraints:** `1 <= n <= 2**31 - 1`
+
+      **Goal:** detect the loop instead of running forever. A `set` of numbers
+      you have already seen is enough.
+    topics:
+      syntax: ["n % 10 and n // 10 to peel digits", "set() membership with in"]
+      math: ["digit manipulation"]
+      concepts: ["cycle detection with a seen-set"]
+    starter: |
+      def is_happy(n):
+          pass
+    solution: |
+      def is_happy(n):
+          seen = set()
+          while n != 1 and n not in seen:
+              seen.add(n)
+              total = 0
+              while n:
+                  n, digit = divmod(n, 10)
+                  total += digit * digit
+              n = total
+          return n == 1
+    hints:
+      - "Write a small helper that returns the sum of squared digits using `% 10` and `// 10`."
+      - "Keep a set of numbers you have seen. If a number repeats, you are in a loop."
+    tests:
+      - args: [19]
+        expected: true
+        explain: "19 -> 82 -> 68 -> 100 -> 1"
+      - args: [2]
+        expected: false
+      - args: [1]
+        expected: true
+        hidden: true
+      - args: [7]
+        expected: true
+        hidden: true
+      - args: [4]
+        expected: false
+        hidden: true
+      - args: [2147483647]
+        expected: false
+        hidden: true
+    practice:
+      - name: "LeetCode 202 · Happy Number"
+        url: "https://leetcode.com/problems/happy-number/"
+
+  - id: base-conversion
+    topic: digits-bases
+    title: Convert to Any Base
+    difficulty: easy
+    mode: function
+    function: to_base
+    statement: |
+      Write `to_base(n, b)` that returns the integer `n` written in base `b`
+      as a string.
+
+      * Digits above 9 use capital letters: `A` = 10, `B` = 11, ..., `F` = 15.
+      * Zero is `"0"`.
+      * A negative number gets a leading `"-"`.
+
+      Do not use `bin`, `oct`, `hex` or `format`; build the digits yourself.
+
+      **Constraints:** `-10**9 <= n <= 10**9`, `2 <= b <= 16`
+
+      **Goal:** O(log_b n) digit steps.
+    topics:
+      syntax: ["divmod(n, b)", "indexing a string of digits: '0123456789ABCDEF'[d]", "''.join(reversed(list))"]
+      math: ["positional number systems", "repeated division gives digits from least significant to most significant"]
+    starter: |
+      def to_base(n, b):
+          pass
+    solution: |
+      DIGITS = "0123456789ABCDEF"
+
+      def to_base(n, b):
+          if n == 0:
+              return "0"
+          sign = "-" if n < 0 else ""
+          n = abs(n)
+          out = []
+          while n:
+              n, d = divmod(n, b)
+              out.append(DIGITS[d])
+          return sign + "".join(reversed(out))
+    hints:
+      - "`n % b` is the last digit in base `b`; `n // b` drops that digit."
+      - "You collect digits from right to left, so reverse them at the end."
+      - "Handle the sign first, then work with `abs(n)`."
+    tests:
+      - args: [10, 2]
+        expected: "1010"
+      - args: [255, 16]
+        expected: "FF"
+      - args: [0, 7]
+        expected: "0"
+        hidden: true
+      - args: [-7, 7]
+        expected: "-10"
+        hidden: true
+      - args: [100, 7]
+        expected: "202"
+        hidden: true
+      - args: [1000000000, 16]
+        expected: "3B9ACA00"
+        hidden: true
+    practice:
+      - name: "LeetCode 504 · Base 7"
+        url: "https://leetcode.com/problems/base-7/"
+
+  - id: is-prime-trial
+    topic: primes-gcd
+    title: Is It Prime?
+    difficulty: easy
+    mode: function
+    function: is_prime
+    statement: |
+      Write `is_prime(n)` that returns `True` if `n` is a prime number, else
+      `False`.
+
+      Test divisors `d = 2, 3, 4, ...` but **stop as soon as `d * d > n`**: if `n`
+      had a divisor larger than its square root, it would also have a matching
+      one smaller than it. That makes the check O(sqrt n), fast enough for
+      `n` up to a trillion.
+
+      **Constraints:** `0 <= n <= 10**12`
+    topics:
+      syntax: ["while d * d <= n:"]
+      math: ["divisors come in pairs d and n / d", "0 and 1 are not prime"]
+    starter: |
+      def is_prime(n):
+          d = 2
+          # test divisors d while d * d <= n
+          return True
+    solution: |
+      def is_prime(n):
+          if n < 2:
+              return False
+          d = 2
+          while d * d <= n:
+              if n % d == 0:
+                  return False
+              d += 1
+          return True
+    hints:
+      - "Return `False` straight away for `n < 2`."
+      - "Loop `while d * d <= n` instead of up to `n`."
+    tests:
+      - args: [97]
+        expected: true
+      - args: [91]
+        expected: false
+        explain: "91 = 7 x 13"
+      - args: [1]
+        expected: false
+        hidden: true
+      - args: [2]
+        expected: true
+        hidden: true
+      - args: [1000000007]
+        expected: true
+        hidden: true
+      - args: [999999999989]
+        expected: true
+        hidden: true
+      - args: [999985999949]
+        expected: false
+        hidden: true
+
+  - id: gcd-and-lcm
+    topic: primes-gcd
+    title: GCD and LCM
+    difficulty: easy
+    mode: function
+    function: gcd_lcm
+    statement: |
+      Write `gcd_lcm(a, b)` that returns a list `[g, l]` where `g` is the
+      **greatest common divisor** of `a` and `b`, and `l` is their **lowest
+      common multiple**.
+
+      Implement it yourself with **Euclid's algorithm** (do not use `math.gcd`):
+      the gcd of `a` and `b` equals the gcd of `b` and `a % b`, and the gcd of
+      `x` and `0` is `x`.
+
+      **Constraints:** `1 <= a, b <= 10**12`
+
+      **Goal:** O(log(min(a, b))) steps.
+    topics:
+      syntax: ["while b:", "tuple swap: a, b = b, a % b"]
+      math: ["Euclid's algorithm", "gcd(a, b) * lcm(a, b) == a * b"]
+    starter: |
+      def gcd_lcm(a, b):
+          # return [gcd, lcm]
+          pass
+    solution: |
+      def gcd_lcm(a, b):
+          x, y = a, b
+          while y:
+              x, y = y, x % y
+          g = x
+          return [g, a // g * b]
+    hints:
+      - "Repeat `a, b = b, a % b` until `b` becomes 0. What is left in `a` is the gcd."
+      - "Once you know the gcd, the lcm is `a * b // gcd`."
+    tests:
+      - args: [12, 18]
+        expected: [6, 36]
+        explain: "6 is the largest number dividing both; 36 is the smallest number both divide."
+      - args: [7, 5]
+        expected: [1, 35]
+      - args: [10, 10]
+        expected: [10, 10]
+        hidden: true
+      - args: [1, 99]
+        expected: [1, 99]
+        hidden: true
+      - args: [1000000000000, 250000000000]
+        expected: [250000000000, 1000000000000]
+        hidden: true
+      - args: [21, 6]
+        expected: [3, 42]
+        hidden: true
+    practice:
+      - name: "LeetCode 1979 · Find Greatest Common Divisor of Array"
+        url: "https://leetcode.com/problems/find-greatest-common-divisor-of-array/"
+
+  - id: prime-factorize
+    topic: primes-gcd
+    title: Prime Factorisation
+    difficulty: medium
+    mode: function
+    function: prime_factors
+    statement: |
+      Every integer above 1 is a product of primes in exactly one way. Write
+      `prime_factors(n)` that returns the prime factors of `n` in **ascending
+      order, with repeats** (so multiplying them gives back `n`). For `n = 1`
+      return an empty list.
+
+      Divide out each factor `d` as many times as it fits before moving on. You
+      only need `d * d <= n`; whatever is left above 1 at the end is itself prime.
+
+      **Constraints:** `1 <= n <= 10**12`
+
+      **Goal:** O(sqrt n).
+    topics:
+      syntax: ["while n % d == 0: n //= d"]
+      math: ["fundamental theorem of arithmetic", "the leftover after trial division is prime"]
+    starter: |
+      def prime_factors(n):
+          factors = []
+          return factors
+    solution: |
+      def prime_factors(n):
+          factors = []
+          d = 2
+          while d * d <= n:
+              while n % d == 0:
+                  factors.append(d)
+                  n //= d
+              d += 1
+          if n > 1:
+              factors.append(n)
+          return factors
+    hints:
+      - "For each `d` starting at 2: while `n % d == 0`, record `d` and divide `n` by it."
+      - "Because you remove small factors first, `d` can only divide `n` when `d` is prime."
+      - "After the loop, if `n > 1` it is one last prime factor."
+    tests:
+      - args: [12]
+        expected: [2, 2, 3]
+      - args: [97]
+        expected: [97]
+      - args: [1]
+        expected: []
+        hidden: true
+      - args: [360]
+        expected: [2, 2, 2, 3, 3, 5]
+        hidden: true
+      - args: [600851475143]
+        expected: [71, 839, 1471, 6857]
+        hidden: true
+      - args: [1048576]
+        expected: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+        hidden: true
+
+  - id: sieve-count-primes
+    topic: primes-gcd
+    title: Count Primes with a Sieve
+    difficulty: medium
+    mode: function
+    function: count_primes
+    statement: |
+      Return how many prime numbers are **strictly less than** `n`.
+
+      Checking every number for divisors is too slow. Use the **sieve of
+      Eratosthenes**: start with every number marked "maybe prime", then for each
+      prime `p` (starting at 2) cross out its multiples `p*p, p*p + p, ...`. You
+      only need `p` up to the square root of `n`.
+
+      **Constraints:** `0 <= n <= 10**6`
+
+      **Goal:** O(n log log n) time, O(n) memory.
+    topics:
+      syntax: ["[True] * n", "range(start, stop, step)", "slice assignment: arr[a:b:p] = [False] * k (optional)"]
+      math: ["prime numbers", "why you can stop at sqrt(n)", "why crossing out can start at p * p"]
+      concepts: ["boolean marker arrays"]
+    starter: |
+      def count_primes(n):
+          pass
+    solution: |
+      def count_primes(n):
+          if n < 3:
+              return 0
+          is_prime = [True] * n
+          is_prime[0] = is_prime[1] = False
+          p = 2
+          while p * p < n:
+              if is_prime[p]:
+                  for multiple in range(p * p, n, p):
+                      is_prime[multiple] = False
+              p += 1
+          return sum(is_prime)
+    hints:
+      - "Make a list `is_prime` of length `n`, all `True`, then set index 0 and 1 to `False`."
+      - "For every `p` with `p * p < n` that is still marked prime, mark `p*p, p*p+p, ...` as not prime."
+      - "`sum()` of a list of booleans counts the `True` values."
+    tests:
+      - args: [10]
+        expected: 4
+        explain: "2, 3, 5 and 7"
+      - args: [0]
+        expected: 0
+      - args: [2]
+        expected: 0
+        hidden: true
+      - args: [3]
+        expected: 1
+        hidden: true
+      - args: [100]
+        expected: 25
+        hidden: true
+      - args: [100000]
+        expected: 9592
+        hidden: true
+    practice:
+      - name: "LeetCode 204 · Count Primes"
+        url: "https://leetcode.com/problems/count-primes/"
+
+  - id: weekday-after-days
+    topic: modular-power
+    title: What Day Will It Be?
+    difficulty: easy
+    mode: function
+    function: weekday_after
+    statement: |
+      The days of the week are `"Mon"`, `"Tue"`, `"Wed"`, `"Thu"`, `"Fri"`,
+      `"Sat"`, `"Sun"`, in that order, repeating forever.
+
+      Write `weekday_after(start, k)` that returns the day `k` days after
+      `start`. `k` may be **negative** (days before) and huge.
+
+      **Constraints:** `start` is one of the seven names, `-10**18 <= k <= 10**18`
+
+      **Goal:** O(1): use `%`, not a loop.
+    topics:
+      syntax: ["list.index(value)", "(i + k) % 7"]
+      math: ["Python's % result has the sign of the divisor, so -1 % 7 == 6"]
+      concepts: ["wrap-around indexing"]
+    starter: |
+      DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+      def weekday_after(start, k):
+          pass
+    solution: |
+      DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+      def weekday_after(start, k):
+          return DAYS[(DAYS.index(start) + k) % 7]
+    hints:
+      - "Turn the day into a number 0..6 with `DAYS.index(start)`."
+      - "Add `k` and take `% 7`. In Python that is already in 0..6, even for negative values."
+    tests:
+      - args: ["Mon", 1]
+        expected: "Tue"
+      - args: ["Sun", 1]
+        expected: "Mon"
+        explain: "After Sunday the week starts again."
+      - args: ["Wed", -3]
+        expected: "Sun"
+      - args: ["Fri", 0]
+        expected: "Fri"
+        hidden: true
+      - args: ["Tue", 1000000]
+        expected: "Wed"
+        hidden: true
+      - args: ["Mon", -15]
+        expected: "Sun"
+        hidden: true
+
+  - id: fast-power-mod
+    topic: modular-power
+    title: Fast Modular Power
+    difficulty: medium
+    mode: function
+    function: power_mod
+    statement: |
+      Return `base ** exp % mod` **without** computing the huge number
+      `base ** exp` first and without the built-in three-argument `pow`.
+
+      Use **exponentiation by squaring**: look at `exp` in binary. Each step,
+      if the lowest bit of `exp` is 1, multiply the answer by `base`; then square
+      `base` and halve `exp`. Take `% mod` after every multiplication so the
+      numbers stay small.
+
+      **Constraints:** `0 <= base <= 10**9`, `0 <= exp <= 10**18`, `1 <= mod <= 10**9 + 7`.
+      Note that anything `% 1` is `0`.
+
+      **Goal:** O(log exp) multiplications.
+    topics:
+      syntax: ["exp & 1 or exp % 2 to test the lowest bit", "exp >>= 1 or exp //= 2"]
+      math: ["binary representation of the exponent", "modular arithmetic", "a^(2k) = (a^k)^2"]
+      concepts: ["halving the problem each step gives O(log n)"]
+    starter: |
+      def power_mod(base, exp, mod):
+          pass
+    solution: |
+      def power_mod(base, exp, mod):
+          result = 1 % mod
+          base %= mod
+          while exp > 0:
+              if exp & 1:
+                  result = result * base % mod
+              base = base * base % mod
+              exp >>= 1
+          return result
+    hints:
+      - "Start with `result = 1 % mod` (that handles `mod == 1`)."
+      - "While `exp > 0`: if `exp` is odd, `result = result * base % mod`. Then `base = base * base % mod` and `exp //= 2`."
+    tests:
+      - args: [2, 10, 1000]
+        expected: 24
+        explain: "2**10 = 1024, and 1024 % 1000 = 24"
+      - args: [3, 0, 7]
+        expected: 1
+      - args: [5, 3, 1]
+        expected: 0
+        hidden: true
+      - args: [0, 5, 13]
+        expected: 0
+        hidden: true
+      - args: [2, 1000000000000000000, 1000000007]
+        expected: 719476260
+        hidden: true
+      - args: [123456789, 987654321, 1000000007]
+        expected: 652541198
+        hidden: true
+    practice:
+      - name: "LeetCode 50 · Pow(x, n)"
+        url: "https://leetcode.com/problems/powx-n/"
+
+  - id: modular-inverse
+    topic: modular-power
+    title: Dividing Under a Prime Modulus
+    difficulty: medium
+    mode: function
+    function: mod_inverse
+    statement: |
+      Under a modulus you cannot divide directly, but you can multiply by an
+      **inverse**: the number `x` in `1..p-1` with `(a * x) % p == 1`.
+
+      When `p` is prime, **Fermat's little theorem** says `a ** (p - 1) % p == 1`,
+      so `x = a ** (p - 2) % p`. Write `mod_inverse(a, p)` that returns `x`. You may
+      use the built-in `pow(base, exp, mod)` (it uses fast power).
+
+      **Constraints:** `p` is a prime with `2 <= p <= 10**9 + 7`; `1 <= a <= 10**18`
+      and `a` is not a multiple of `p`.
+
+      **Goal:** O(log p).
+    topics:
+      syntax: ["pow(base, exp, mod)"]
+      math: ["Fermat's little theorem", "modular inverse: a * x = 1 (mod p)"]
+    starter: |
+      def mod_inverse(a, p):
+          # try every x: far too slow when p is about a billion
+          for x in range(1, min(p, 1000)):
+              if a * x % p == 1:
+                  return x
+    solution: |
+      def mod_inverse(a, p):
+          return pow(a % p, p - 2, p)
+    hints:
+      - "Multiply both sides of `a^(p-1) = 1 (mod p)` by... nothing! Just split it as `a * a^(p-2)`."
+      - "`pow(a, p - 2, p)` computes it in O(log p)."
+    tests:
+      - args: [3, 7]
+        expected: 5
+        explain: "3 x 5 = 15 and 15 % 7 = 1"
+      - args: [2, 1000000007]
+        expected: 500000004
+      - args: [10, 13]
+        expected: 4
+        hidden: true
+      - args: [1, 5]
+        expected: 1
+        hidden: true
+      - args: [6, 7]
+        expected: 6
+        hidden: true
+      - args: [1000000008, 1000000007]
+        expected: 1
+        hidden: true
+
+  - id: range-sum-queries
+    topic: prefix-sums
+    title: Many Range Sums
+    difficulty: medium
+    mode: function
+    function: range_sums
+    statement: |
+      You get a list of integers `nums` and a list of `queries`. Each query is a
+      pair `[left, right]` (0-based, **inclusive**). Return a list with the sum of
+      `nums[left..right]` for every query, in order.
+
+      Summing each range with a loop costs O(n) per query. Instead, build a
+      **prefix-sum** list once: `prefix[i]` = sum of the first `i` numbers. Then
+      any range sum is one subtraction.
+
+      **Constraints:** `0 <= len(nums) <= 10**5`, `0 <= len(queries) <= 10**5`,
+      `0 <= left <= right < len(nums)`
+
+      **Goal:** O(n + q) overall.
+    topics:
+      syntax: ["building a list with append in a loop", "itertools.accumulate (optional)"]
+      math: ["prefix sums: sum(l..r) = prefix[r + 1] - prefix[l]"]
+      concepts: ["precompute once, answer many queries in O(1)"]
+    starter: |
+      def range_sums(nums, queries):
+          pass
+    solution: |
+      def range_sums(nums, queries):
+          prefix = [0]
+          for x in nums:
+              prefix.append(prefix[-1] + x)
+          return [prefix[r + 1] - prefix[l] for l, r in queries]
+    hints:
+      - "Make `prefix` one longer than `nums`, starting with 0."
+      - "The sum from `l` to `r` inclusive is `prefix[r + 1] - prefix[l]`."
+    tests:
+      - args: [[1, 2, 3, 4, 5], [[0, 2], [1, 3], [4, 4]]]
+        expected: [6, 9, 5]
+      - args: [[-2, 0, 3, -5, 2, -1], [[0, 5], [2, 5], [0, 0]]]
+        expected: [-3, -1, -2]
+      - args: [[7], [[0, 0]]]
+        expected: [7]
+        hidden: true
+      - args: [[3, 3, 3], []]
+        expected: []
+        hidden: true
+      - args: [[10, -10, 10, -10], [[0, 3], [0, 2], [1, 2], [3, 3]]]
+        expected: [0, 10, 0, -10]
+        hidden: true
+    practice:
+      - name: "LeetCode 303 · Range Sum Query - Immutable"
+        url: "https://leetcode.com/problems/range-sum-query-immutable/"
+
+  - id: pivot-index
+    topic: prefix-sums
+    title: Balance Point
+    difficulty: easy
+    mode: function
+    function: pivot_index
+    statement: |
+      Write `pivot_index(nums)` that returns the **leftmost** index `i` where the
+      sum of everything to the left of `i` equals the sum of everything to the
+      right of `i` (the item at `i` itself is in neither side). An empty side
+      sums to 0. Return `-1` if there is no such index.
+
+      **Constraints:** `0 <= len(nums) <= 10**4`, `-1000 <= nums[i] <= 1000`
+
+      **Goal:** O(n): compute the total once, then keep a running left sum.
+    topics:
+      math: ["right sum = total - left sum - nums[i]"]
+      concepts: ["running (prefix) sum"]
+    starter: |
+      def pivot_index(nums):
+          for i in range(len(nums)):
+              if sum(nums[:i]) == sum(nums[i:]):
+                  return i
+          return -1
+    solution: |
+      def pivot_index(nums):
+          total = sum(nums)
+          left = 0
+          for i, x in enumerate(nums):
+              if left == total - left - x:
+                  return i
+              left += x
+          return -1
+    hints:
+      - "The right side is `total - left - nums[i]`."
+      - "Update `left += nums[i]` after checking index `i`."
+    tests:
+      - args: [[1, 7, 3, 6, 5, 6]]
+        expected: 3
+        explain: "1 + 7 + 3 = 11 = 5 + 6"
+      - args: [[1, 2, 3]]
+        expected: -1
+      - args: [[2, 1, -1]]
+        expected: 0
+        hidden: true
+      - args: [[]]
+        expected: -1
+        hidden: true
+      - args: [[0]]
+        expected: 0
+        hidden: true
+      - args: [[-1, -1, 0, 1, 1, 0]]
+        expected: 5
+        hidden: true
+    practice:
+      - name: "LeetCode 724 · Find Pivot Index"
+        url: "https://leetcode.com/problems/find-pivot-index/"
+
+  - id: subarray-sum-equals-k
+    topic: prefix-sums
+    title: Count Subarrays With Sum K
+    difficulty: medium
+    mode: function
+    function: count_subarrays_sum
+    statement: |
+      Write `count_subarrays_sum(nums, k)` that returns how many **contiguous**
+      subarrays (non-empty slices `nums[l..r]`) add up to exactly `k`.
+
+      Numbers can be negative, so a sliding window does not work. Instead walk
+      once, keeping the running prefix sum `s` and a dict that counts how many
+      earlier prefixes had each value. A subarray ending here sums to `k`
+      exactly when an earlier prefix equals `s - k`.
+
+      **Constraints:** `0 <= len(nums) <= 2 * 10**4`, `-1000 <= nums[i] <= 1000`,
+      `-10**7 <= k <= 10**7`
+
+      **Goal:** O(n).
+    topics:
+      syntax: ["counts.get(key, 0)", "counts = {0: 1}"]
+      math: ["sum(l..r) = prefix[r + 1] - prefix[l]"]
+      concepts: ["prefix sum + hash map", "count before you insert"]
+    starter: |
+      def count_subarrays_sum(nums, k):
+          counts = {0: 1}   # prefix sum 0 has been seen once (the empty prefix)
+          s = 0
+          total = 0
+          return total
+    solution: |
+      def count_subarrays_sum(nums, k):
+          counts = {0: 1}
+          s = 0
+          total = 0
+          for x in nums:
+              s += x
+              total += counts.get(s - k, 0)
+              counts[s] = counts.get(s, 0) + 1
+          return total
+    hints:
+      - "For every position, add `counts.get(s - k, 0)` to the answer."
+      - "Only then record the current prefix: `counts[s] = counts.get(s, 0) + 1`."
+    tests:
+      - args: [[1, 1, 1], 2]
+        expected: 2
+      - args: [[1, 2, 3], 3]
+        expected: 2
+        explain: "[1, 2] and [3]"
+      - args: [[], 0]
+        expected: 0
+        hidden: true
+      - args: [[0, 0, 0], 0]
+        expected: 6
+        hidden: true
+      - args: [[1, -1, 1, -1], 0]
+        expected: 4
+        hidden: true
+      - args: [[3, 4, 7, 2, -3, 1, 4, 2], 7]
+        expected: 4
+        hidden: true
+    practice:
+      - name: "LeetCode 560 · Subarray Sum Equals K"
+        url: "https://leetcode.com/problems/subarray-sum-equals-k/"

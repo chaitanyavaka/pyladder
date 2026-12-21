@@ -1,0 +1,1053 @@
+id: dp-2d
+title: 2-D Dynamic Programming
+summary: |
+  When the state needs two numbers (a cell in a grid, a prefix of two strings,
+  an item and a capacity, or a range i..j), the DP table becomes a grid. Learn
+  how to pick the two indices, fill the table in the right order, and shrink it
+  to one row when you can.
+topics:
+  syntax: ["2-D tables: [[0] * (m + 1) for _ in range(n + 1)] (never [[0] * m] * n)", "nested loops over i and j", "range(capacity, w - 1, -1) for backwards loops", "@functools.cache on a function of (i, j)"]
+  math: ["counting paths in a grid: C(rows + cols - 2, rows - 1)", "states x work per state = running time", "sum(nums) = P - N for +/- sign problems"]
+  concepts: ["choosing the two state indices", "filling order: every cell must come after the cells it reads", "an extra row/column for empty prefixes", "interval DP: solve short ranges before long ones", "rolling a 2-D table into one row"]
+
+lessons:
+  - id: dp2-grid
+    title: "Paths through a grid"
+    learn: |
+      In a grid where you may only move **right or down**, the answer for cell
+      `(r, c)` depends only on the cell above `(r - 1, c)` and the cell to the left
+      `(r, c - 1)`. Fill the table row by row, left to right, and every value you
+      need is already there. Count paths with `+`, find the cheapest path with
+      `min(...) + cost`.
+      **Pitfall:** `[[0] * cols] * rows` makes every row the **same list**; use a
+      comprehension `[[0] * cols for _ in range(rows)]`.
+    example: |
+      rows, cols = 3, 4
+      paths = [[1] * cols for _ in range(rows)]
+      for r in range(1, rows):
+          for c in range(1, cols):
+              paths[r][c] = paths[r - 1][c] + paths[r][c - 1]
+      for row in paths:
+          print(row)
+    syntax: ["[[0] * cols for _ in range(rows)]", "grid[r][c]", "len(grid), len(grid[0])"]
+    math: ["paths in an r x c grid = C(r + c - 2, r - 1)"]
+    concepts: ["cell = from above + from the left", "first row and first column as base cases", "blocked cells contribute 0"]
+  - id: dp2-lcs
+    title: "Two strings: LCS and edit distance"
+    learn: |
+      With two strings, let `dp[i][j]` describe the **first `i` characters of `a`**
+      and the **first `j` characters of `b`**. Compare the last characters
+      `a[i - 1]` and `b[j - 1]`: if they match, extend the diagonal `dp[i - 1][j - 1]`;
+      if not, take the best of dropping a character from one string (`dp[i - 1][j]`)
+      or the other (`dp[i][j - 1]`). Row 0 and column 0 are the empty prefixes.
+      **Pitfall:** the table is `(len(a) + 1) x (len(b) + 1)`; mixing up `i` and
+      `i - 1` is the classic bug.
+    example: |
+      a, b = "kitten", "sitting"
+      dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+      for i in range(1, len(a) + 1):
+          for j in range(1, len(b) + 1):
+              if a[i - 1] == b[j - 1]:
+                  dp[i][j] = dp[i - 1][j - 1] + 1
+              else:
+                  dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+      print("LCS length:", dp[-1][-1])
+    syntax: ["[[0] * (m + 1) for _ in range(n + 1)]", "a[i - 1] == b[j - 1]"]
+    math: ["deletions to make two strings equal = len(a) + len(b) - 2 * LCS"]
+    concepts: ["prefix-pair state dp[i][j]", "diagonal on match, up/left otherwise", "empty-prefix base row and column"]
+  - id: dp2-knapsack
+    title: "0/1 knapsack and subset sums"
+    learn: |
+      Each item can be used **at most once**. The state is *(items considered so
+      far, capacity or target sum)*. For every item you either skip it (`dp[i - 1][c]`)
+      or take it (`dp[i - 1][c - w] + value`). Because row `i` only reads row
+      `i - 1`, you can keep a **single row** and loop capacities **downward**, so an
+      item is never counted twice. Subset sum and equal partition are the same
+      thing with booleans instead of values.
+      **Pitfall:** looping capacities upward silently turns 0/1 into "unlimited
+      copies".
+    example: |
+      nums, target = [3, 34, 4, 12, 5, 2], 9
+      can = [True] + [False] * target      # can[s]: some subset sums to s
+      for x in nums:
+          for s in range(target, x - 1, -1):
+              can[s] = can[s] or can[s - x]
+      print("sum", target, "reachable:", can[target])
+    syntax: ["range(target, x - 1, -1)", "zip(weights, values)", "can[s] = can[s] or can[s - x]"]
+    math: ["sum(nums) must be even to split into two equal halves", "P - N = target and P + N = total gives P = (total + target) / 2"]
+    concepts: ["take-or-skip per item, each item once", "1-D rolling row updated right to left", "boolean DP vs counting DP vs max-value DP"]
+  - id: dp2-interval
+    title: "Interval DP over ranges"
+    learn: |
+      Some problems are about a range `i..j` (a chain of matrices, a piece of a
+      stick, a row of balloons). Let `dp[i][j]` be the best answer for that range
+      and try every **split point** `k` inside it:
+      `dp[i][j] = min over k of dp[i][k] + dp[k][j] + cost(i, k, j)`. Short ranges
+      must be solved before long ones, so loop over the **range length** first (or
+      use memoized recursion).
+      **Pitfall:** in burst-balloons style problems, think of `k` as the **last**
+      item handled in the range, not the first; that is what makes the two sides
+      independent.
+    example: |
+      from functools import cache
+
+      dims = [10, 30, 5, 60]           # matrices 10x30, 30x5, 5x60
+
+      @cache
+      def cost(i, j):                  # multiply matrices i..j
+          if i == j:
+              return 0
+          return min(cost(i, k) + cost(k + 1, j) + dims[i] * dims[k + 1] * dims[j + 1]
+                     for k in range(i, j))
+
+      print("cheapest order costs", cost(0, len(dims) - 2))
+    syntax: ["for length in range(2, n + 1): for i in range(n - length + 1)", "@functools.cache def solve(i, j)", "min(... for k in range(i, j))"]
+    math: ["multiplying a p x q by a q x r matrix costs p * q * r", "O(n^3) for n^2 ranges x n split points"]
+    concepts: ["state = a contiguous range", "try every split point", "solve short ranges first", "padding the ends with sentinels"]
+  - id: dp2-strings
+    title: "Palindromes and string ranges"
+    learn: |
+      A substring `s[i..j]` is a palindrome when `s[i] == s[j]` **and** the inside
+      `s[i+1..j-1]` is a palindrome. That is a range state that reads the range
+      one shorter on each side. An even simpler trick for substrings is **expand
+      around the center**: every palindrome has a center (a character or a gap
+      between two), so grow outwards from each of the `2n - 1` centers. For
+      palindromic **subsequences** (characters may be skipped) use
+      `dp[i][j] = dp[i+1][j-1] + 2` on a match, else `max(dp[i+1][j], dp[i][j-1])`.
+      **Pitfall:** do not forget the even-length centers like `"abba"`.
+    example: |
+      s = "abacaba"
+      count = 0
+      for center in range(2 * len(s) - 1):
+          lo, hi = center // 2, (center + 1) // 2
+          while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
+              count += 1
+              lo, hi = lo - 1, hi + 1
+      print("palindromic substrings:", count)
+    syntax: ["while lo >= 0 and hi < len(s) and s[lo] == s[hi]", "s[lo:hi + 1]", "for i in range(n - 1, -1, -1)"]
+    math: ["a string of length n has 2n - 1 centers", "n(n + 1) / 2 substrings in total"]
+    concepts: ["expand around center", "range DP on dp[i][j] for a substring", "subsequence vs substring"]
+
+questions:
+  - id: d2-unique-paths
+    topic: dp2-grid
+    title: Robot Paths in a Grid
+    difficulty: easy
+    mode: function
+    function: unique_paths
+    statement: |
+      A robot starts in the top-left cell of a grid with `rows` rows and `cols`
+      columns and wants to reach the bottom-right cell. It may only move **one cell
+      right** or **one cell down** at a time. Return the number of different paths.
+
+      **Constraints:** `1 <= rows, cols <= 100` (the answer fits easily in a Python int)
+
+      **Goal:** O(rows * cols) with a DP table (or a single row). Do not use
+      `math.comb`: practise the table.
+    topics:
+      syntax: ["[[1] * cols for _ in range(rows)]"]
+      concepts: ["paths to a cell = paths to the cell above + paths to the cell on the left"]
+    starter: |
+      def unique_paths(rows, cols):
+          pass
+    solution: |
+      def unique_paths(rows, cols):
+          row = [1] * cols
+          for _ in range(1, rows):
+              for c in range(1, cols):
+                  row[c] += row[c - 1]
+          return row[-1]
+    hints:
+      - "Every cell in the first row and the first column can be reached in exactly one way."
+      - "Any other cell is entered from above or from the left: `paths[r][c] = paths[r - 1][c] + paths[r][c - 1]`."
+      - "You only ever need the previous row, so one list is enough."
+    tests:
+      - args: [3, 7]
+        expected: 28
+      - args: [3, 2]
+        expected: 3
+        explain: "right-down-down, down-right-down, down-down-right"
+      - args: [1, 1]
+        expected: 1
+        hidden: true
+      - args: [1, 5]
+        expected: 1
+        hidden: true
+      - args: [10, 10]
+        expected: 48620
+        hidden: true
+      - args: [5, 8]
+        expected: 330
+        hidden: true
+    practice:
+      - name: "LeetCode 62 · Unique Paths"
+        url: "https://leetcode.com/problems/unique-paths/"
+
+  - id: d2-unique-paths-obstacles
+    topic: dp2-grid
+    title: Robot Paths Around Rocks
+    difficulty: medium
+    mode: function
+    function: paths_with_rocks
+    statement: |
+      Same robot, same moves (right or down), but now `grid[r][c] == 1` means the
+      cell holds a rock and can not be entered (`0` is free). Return the number of
+      paths from the top-left to the bottom-right cell. If either of those cells
+      holds a rock, the answer is `0`.
+
+      **Constraints:** `1 <= rows, cols <= 100`
+
+      **Goal:** O(rows * cols).
+    topics:
+      syntax: ["len(grid), len(grid[0])", "if grid[r][c] == 1: ..."]
+      concepts: ["a rock cell has 0 paths", "first row/column are no longer all 1s once a rock blocks them"]
+    starter: |
+      def paths_with_rocks(grid):
+          pass
+    solution: |
+      def paths_with_rocks(grid):
+          cols = len(grid[0])
+          row = [0] * cols
+          row[0] = 1
+          for r in range(len(grid)):
+              for c in range(cols):
+                  if grid[r][c] == 1:
+                      row[c] = 0
+                  elif c > 0:
+                      row[c] += row[c - 1]
+          return row[-1]
+    hints:
+      - "Start with 1 way to stand on the start cell, then fill the grid row by row."
+      - "A rock cell gets 0. A free cell gets (from above) + (from the left)."
+      - "With one list `row`, `row[c]` still holds the value from above before you update it."
+    tests:
+      - args: [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]]
+        expected: 2
+      - args: [[[0, 1], [0, 0]]]
+        expected: 1
+      - args: [[[1]]]
+        expected: 0
+        hidden: true
+      - args: [[[0]]]
+        expected: 1
+        hidden: true
+      - args: [[[0, 0], [0, 1]]]
+        expected: 0
+        explain: "the goal itself is a rock"
+        hidden: true
+      - args: [[[0, 0, 0, 0], [0, 1, 0, 0], [0, 0, 0, 1], [1, 0, 0, 0]]]
+        expected: 3
+        hidden: true
+      - args: [[[0, 0, 0, 0, 0]]]
+        expected: 1
+        hidden: true
+    practice:
+      - name: "LeetCode 63 · Unique Paths II"
+        url: "https://leetcode.com/problems/unique-paths-ii/"
+
+  - id: d2-min-path-sum
+    topic: dp2-grid
+    title: Cheapest Path Through a Grid
+    difficulty: medium
+    mode: function
+    function: min_path_sum
+    statement: |
+      Each cell of `grid` holds a non-negative cost. Walk from the top-left to the
+      bottom-right cell moving only **right or down**. Return the **smallest total
+      cost** of the cells on your path (both ends included).
+
+      **Constraints:** `1 <= rows, cols <= 200`, `0 <= grid[r][c] <= 200`
+
+      **Goal:** O(rows * cols). Do not change the caller's grid.
+    topics:
+      syntax: ["float('inf') for cells outside the grid"]
+      concepts: ["cheapest to a cell = its cost + min(cheapest above, cheapest left)"]
+    starter: |
+      def min_path_sum(grid):
+          pass
+    solution: |
+      def min_path_sum(grid):
+          cols = len(grid[0])
+          INF = float("inf")
+          row = [INF] * cols
+          row[0] = 0
+          for r in range(len(grid)):
+              for c in range(cols):
+                  left = row[c - 1] if c > 0 else INF
+                  row[c] = grid[r][c] + min(row[c], left)
+          return row[-1]
+    hints:
+      - "`best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1])`."
+      - "Cells in the first row can only come from the left, cells in the first column only from above. Using `float('inf')` for missing neighbours handles both."
+    tests:
+      - args: [[[1, 3, 1], [1, 5, 1], [4, 2, 1]]]
+        expected: 7
+        explain: "1 -> 3 -> 1 -> 1 -> 1"
+      - args: [[[1, 2, 3], [4, 5, 6]]]
+        expected: 12
+      - args: [[[5]]]
+        expected: 5
+        hidden: true
+      - args: [[[1], [2], [3]]]
+        expected: 6
+        hidden: true
+      - args: [[[0, 9, 9], [0, 0, 9], [9, 0, 0]]]
+        expected: 0
+        hidden: true
+    practice:
+      - name: "LeetCode 64 · Minimum Path Sum"
+        url: "https://leetcode.com/problems/minimum-path-sum/"
+
+  - id: longest-common-subsequence
+    topic: dp2-lcs
+    title: Longest Common Subsequence
+    difficulty: medium
+    mode: function
+    function: lcs
+    statement: |
+      Return the length of the longest sequence of characters that appears, in
+      order (not necessarily contiguous), in **both** strings `a` and `b`.
+
+      **Constraints:** `0 <= len(a), len(b) <= 1000`, lowercase letters.
+
+      **Goal:** O(len(a) * len(b)) with a 2-D table where `dp[i][j]` is the
+      answer for the first `i` characters of `a` and the first `j` of `b`.
+    topics:
+      syntax: ["[[0] * (m + 1) for _ in range(n + 1)]", "nested for loops over i and j"]
+      concepts: ["2-D DP on two strings", "match: 1 + diagonal; no match: max(up, left)", "an extra row/column of zeros for empty prefixes"]
+    starter: |
+      def lcs(a, b):
+          pass
+    solution: |
+      def lcs(a, b):
+          n, m = len(a), len(b)
+          dp = [[0] * (m + 1) for _ in range(n + 1)]
+          for i in range(1, n + 1):
+              for j in range(1, m + 1):
+                  if a[i - 1] == b[j - 1]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+          return dp[n][m]
+    hints:
+      - "Compare the last characters of the two prefixes, `a[i - 1]` and `b[j - 1]`."
+      - "Equal: `dp[i][j] = dp[i - 1][j - 1] + 1`. Different: drop one character from either string, `max(dp[i - 1][j], dp[i][j - 1])`."
+    tests:
+      - args: ["abcde", "ace"]
+        expected: 3
+        explain: "\"ace\""
+      - args: ["abc", "def"]
+        expected: 0
+      - args: ["", "abc"]
+        expected: 0
+        hidden: true
+      - args: ["abc", "abc"]
+        expected: 3
+        hidden: true
+      - args: ["bsbininm", "jmjkbkjkv"]
+        expected: 1
+        hidden: true
+      - args: ["oxcpqrsvwf", "shmtulqrypy"]
+        expected: 2
+        hidden: true
+    practice:
+      - name: "LeetCode 1143 · Longest Common Subsequence"
+        url: "https://leetcode.com/problems/longest-common-subsequence/"
+
+  - id: d2-min-delete-to-equal
+    topic: dp2-lcs
+    title: Delete Until the Strings Match
+    difficulty: medium
+    mode: function
+    function: min_deletions
+    statement: |
+      In one step you may delete one character from **either** string. Return the
+      **fewest steps** needed to make `a` and `b` equal.
+
+      **Constraints:** `0 <= len(a), len(b) <= 500`, lowercase letters
+
+      **Goal:** O(len(a) * len(b)). The characters you keep form a common
+      subsequence, so keep as many as possible.
+    topics:
+      math: ["answer = len(a) + len(b) - 2 * LCS(a, b)"]
+      concepts: ["reusing the LCS table", "what you keep vs what you delete"]
+    starter: |
+      def min_deletions(a, b):
+          pass
+    solution: |
+      def min_deletions(a, b):
+          n, m = len(a), len(b)
+          dp = [[0] * (m + 1) for _ in range(n + 1)]
+          for i in range(1, n + 1):
+              for j in range(1, m + 1):
+                  if a[i - 1] == b[j - 1]:
+                      dp[i][j] = dp[i - 1][j - 1] + 1
+                  else:
+                      dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+          return n + m - 2 * dp[n][m]
+    hints:
+      - "After the deletions both strings equal the same common subsequence."
+      - "To delete as little as possible, keep the *longest* common subsequence."
+      - "Every other character in `a` and in `b` must go: `len(a) + len(b) - 2 * lcs`."
+    tests:
+      - args: ["sea", "eat"]
+        expected: 2
+        explain: "delete s from the first and t from the second: both become \"ea\""
+      - args: ["abc", "abc"]
+        expected: 0
+      - args: ["", "xyz"]
+        expected: 3
+        hidden: true
+      - args: ["abcd", "xyz"]
+        expected: 7
+        hidden: true
+      - args: ["garden", "danger"]
+        expected: 8
+        hidden: true
+      - args: ["kitchen", "chicken"]
+        expected: 6
+        hidden: true
+    practice:
+      - name: "LeetCode 583 · Delete Operation for Two Strings"
+        url: "https://leetcode.com/problems/delete-operation-for-two-strings/"
+
+  - id: edit-distance
+    topic: dp2-lcs
+    title: Edit Distance
+    difficulty: hard
+    mode: function
+    function: edit_distance
+    statement: |
+      Return the **minimum number of single-character edits** needed to turn
+      string `a` into string `b`. An edit is one of: **insert** a character,
+      **delete** a character, or **replace** a character.
+
+      **Constraints:** `0 <= len(a), len(b) <= 500`
+
+      **Goal:** O(len(a) * len(b)). `dp[i][j]` = edits to turn the first `i`
+      characters of `a` into the first `j` characters of `b`.
+    topics:
+      math: ["Levenshtein distance"]
+      concepts: ["base cases: turning a prefix into the empty string takes i deletions", "three moves map to three neighbouring cells: left (insert), up (delete), diagonal (replace or match)"]
+    starter: |
+      def edit_distance(a, b):
+          pass
+    solution: |
+      def edit_distance(a, b):
+          n, m = len(a), len(b)
+          prev = list(range(m + 1))  # row for i = 0
+          for i in range(1, n + 1):
+              curr = [i] + [0] * m
+              for j in range(1, m + 1):
+                  if a[i - 1] == b[j - 1]:
+                      curr[j] = prev[j - 1]
+                  else:
+                      curr[j] = 1 + min(prev[j],      # delete a[i-1]
+                                        curr[j - 1],  # insert b[j-1]
+                                        prev[j - 1])  # replace
+              prev = curr
+          return prev[m]
+    hints:
+      - "`dp[i][0] = i` and `dp[0][j] = j`: you need that many deletions or insertions."
+      - "If `a[i - 1] == b[j - 1]`, no edit is needed: `dp[i][j] = dp[i - 1][j - 1]`."
+      - "Otherwise `dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])`."
+    tests:
+      - args: ["horse", "ros"]
+        expected: 3
+        explain: "horse -> rorse (replace h) -> rose (delete r) -> ros (delete e)"
+      - args: ["intention", "execution"]
+        expected: 5
+      - args: ["", ""]
+        expected: 0
+        hidden: true
+      - args: ["", "abc"]
+        expected: 3
+        hidden: true
+      - args: ["same", "same"]
+        expected: 0
+        hidden: true
+      - args: ["kitten", "sitting"]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 72 · Edit Distance"
+        url: "https://leetcode.com/problems/edit-distance/"
+
+  - id: d2-subset-sum
+    topic: dp2-knapsack
+    title: Does Some Subset Hit the Target?
+    difficulty: medium
+    mode: function
+    function: has_subset_sum
+    statement: |
+      Return `True` if some subset of the positive integers in `nums` (each used
+      **at most once**) adds up exactly to `target`.
+
+      **Constraints:** `0 <= len(nums) <= 200`, `1 <= nums[i] <= 1000`, `1 <= target <= 10**4`
+
+      **Goal:** O(len(nums) * target). Trying every subset is O(2^n).
+    topics:
+      syntax: ["can = [True] + [False] * target", "range(target, x - 1, -1)"]
+      concepts: ["boolean knapsack", "downward loop so each number is used once"]
+    starter: |
+      def has_subset_sum(nums, target):
+          pass
+    solution: |
+      def has_subset_sum(nums, target):
+          can = [True] + [False] * target
+          for x in nums:
+              for s in range(target, x - 1, -1):
+                  if can[s - x]:
+                      can[s] = True
+          return can[target]
+    hints:
+      - "`can[s]` = some subset of the numbers seen so far sums to `s`. The empty subset gives `can[0] = True`."
+      - "For each number `x`, any reachable sum `s - x` makes `s` reachable."
+      - "Loop `s` downward so a number is not used twice in the same round."
+    tests:
+      - args: [[3, 34, 4, 12, 5, 2], 9]
+        expected: true
+        explain: "4 + 5"
+      - args: [[3, 34, 4, 12, 5, 2], 30]
+        expected: false
+      - args: [[1, 2, 3], 7]
+        expected: false
+        hidden: true
+      - args: [[7], 7]
+        expected: true
+        hidden: true
+      - args: [[], 5]
+        expected: false
+        hidden: true
+      - args: [[4, 8, 16], 13]
+        expected: false
+        hidden: true
+      - args: [[5, 10, 12, 13, 15, 18], 30]
+        expected: true
+        hidden: true
+
+  - id: knapsack-01
+    topic: dp2-knapsack
+    title: 0/1 Knapsack
+    difficulty: medium
+    mode: function
+    function: knapsack
+    statement: |
+      Item `i` weighs `weights[i]` and is worth `values[i]`. Your bag holds at
+      most `capacity` total weight. Each item can be taken **at most once**.
+      Return the **largest total value** that fits.
+
+      **Constraints:** `0 <= len(weights) == len(values) <= 100`,
+      `1 <= weights[i] <= 1000`, `0 <= values[i] <= 1000`, `0 <= capacity <= 1000`
+
+      **Goal:** O(n * capacity). `dp[c]` = best value using capacity `c` with the
+      items considered so far. Loop capacities **downward** so each item is used
+      at most once.
+    topics:
+      syntax: ["range(capacity, w - 1, -1) for a backwards loop", "zip(weights, values)"]
+      concepts: ["take-or-skip decision per item", "1-D table updated right to left (0/1) vs left to right (unlimited)"]
+    starter: |
+      def knapsack(weights, values, capacity):
+          pass
+    solution: |
+      def knapsack(weights, values, capacity):
+          dp = [0] * (capacity + 1)
+          for w, v in zip(weights, values):
+              for c in range(capacity, w - 1, -1):
+                  dp[c] = max(dp[c], dp[c - w] + v)
+          return dp[capacity]
+    hints:
+      - "Think item by item: for each item you either skip it or take it (if it fits)."
+      - "With a 1-D table: `dp[c] = max(dp[c], dp[c - w] + v)`."
+      - "Go from high capacity to low, otherwise the same item could be added twice."
+    tests:
+      - args: [[1, 3, 4, 5], [1, 4, 5, 7], 7]
+        expected: 9
+        explain: "items of weight 3 and 4: value 4 + 5"
+      - args: [[5], [10], 4]
+        expected: 0
+        explain: "the only item does not fit"
+      - args: [[], [], 10]
+        expected: 0
+        hidden: true
+      - args: [[1, 1, 1], [10, 20, 30], 2]
+        expected: 50
+        hidden: true
+      - args: [[10, 20, 30], [60, 100, 120], 50]
+        expected: 220
+        hidden: true
+      - args: [[2], [3], 10]
+        expected: 3
+        explain: "each item at most once"
+        hidden: true
+
+  - id: d2-partition-equal
+    topic: dp2-knapsack
+    title: Split into Two Equal Halves
+    difficulty: medium
+    mode: function
+    function: can_partition
+    statement: |
+      Return `True` if the positive integers in `nums` can be divided into **two
+      groups with the same sum** (every number goes into exactly one group).
+
+      **Constraints:** `1 <= len(nums) <= 200`, `1 <= nums[i] <= 100`
+
+      **Goal:** O(len(nums) * sum(nums)). Reduce it to subset sum.
+    topics:
+      math: ["an odd total can never be split evenly", "one group sums to total / 2, the rest is the other group"]
+      concepts: ["reducing to subset sum"]
+    starter: |
+      def can_partition(nums):
+          pass
+    solution: |
+      def can_partition(nums):
+          total = sum(nums)
+          if total % 2:
+              return False
+          half = total // 2
+          can = [True] + [False] * half
+          for x in nums:
+              for s in range(half, x - 1, -1):
+                  if can[s - x]:
+                      can[s] = True
+          return can[half]
+    hints:
+      - "If the total is odd, the answer is `False`."
+      - "Otherwise you only need one group that sums to `total // 2`: that is subset sum."
+    tests:
+      - args: [[1, 5, 11, 5]]
+        expected: true
+        explain: "[1, 5, 5] and [11]"
+      - args: [[1, 2, 3, 5]]
+        expected: false
+      - args: [[2]]
+        expected: false
+        hidden: true
+      - args: [[1, 1]]
+        expected: true
+        hidden: true
+      - args: [[3, 3, 3, 4, 5]]
+        expected: true
+        hidden: true
+      - args: [[2, 2, 3, 5]]
+        expected: false
+        explain: "the total 12 is even, but no group reaches 6"
+        hidden: true
+    practice:
+      - name: "LeetCode 416 · Partition Equal Subset Sum"
+        url: "https://leetcode.com/problems/partition-equal-subset-sum/"
+
+  - id: d2-target-sum
+    topic: dp2-knapsack
+    title: Plus or Minus to Hit a Target
+    difficulty: hard
+    mode: function
+    function: sign_ways
+    statement: |
+      Put a `+` or a `-` sign in front of **every** number in `nums` and add them
+      up. Return in how many different ways the result equals `target`. Two ways
+      differ if some position gets a different sign (so a `0` doubles the count).
+
+      **Constraints:** `1 <= len(nums) <= 20`, `0 <= nums[i] <= 1000`, `sum(nums) <= 1000`, `-1000 <= target <= 1000`
+
+      **Goal:** O(len(nums) * sum(nums)). Trying all `2**n` sign patterns is too slow
+      for the intended approach.
+    topics:
+      math: ["P - N = target and P + N = total, so P = (total + target) / 2", "no answer if total + target is odd or negative"]
+      concepts: ["counting knapsack: number of subsets with a given sum", "or a dict of {running sum: ways}"]
+    starter: |
+      def sign_ways(nums, target):
+          pass
+    solution: |
+      def sign_ways(nums, target):
+          total = sum(nums)
+          if abs(target) > total or (total + target) % 2:
+              return 0
+          goal = (total + target) // 2
+          ways = [1] + [0] * goal
+          for x in nums:
+              for s in range(goal, x - 1, -1):
+                  ways[s] += ways[s - x]
+          return ways[goal]
+    hints:
+      - "Let `P` be the sum of the numbers with `+` and `N` the sum with `-`. Then `P - N = target` and `P + N = total`."
+      - "So you need the number of subsets whose sum is `(total + target) / 2` (if that is a whole, non-negative number)."
+      - "Count subsets with `ways[s] += ways[s - x]`, looping `s` downward. Starting from `ways[0] = 1` handles zeros correctly."
+    tests:
+      - args: [[1, 1, 1, 1, 1], 3]
+        expected: 5
+        explain: "choose which one of the five 1s gets the minus sign"
+      - args: [[2, 3, 5], 0]
+        expected: 2
+        explain: "+2 +3 -5 and -2 -3 +5"
+      - args: [[1], 1]
+        expected: 1
+        hidden: true
+      - args: [[1], 2]
+        expected: 0
+        hidden: true
+      - args: [[0, 0, 1], 1]
+        expected: 4
+        hidden: true
+      - args: [[1, 2, 3, 4, 5], 3]
+        expected: 3
+        hidden: true
+    practice:
+      - name: "LeetCode 494 · Target Sum"
+        url: "https://leetcode.com/problems/target-sum/"
+
+  - id: d2-matrix-chain
+    topic: dp2-interval
+    title: Cheapest Order to Multiply Matrices
+    difficulty: medium
+    mode: function
+    function: matrix_chain_cost
+    statement: |
+      Matrix `i` has `dims[i]` rows and `dims[i + 1]` columns, so `dims` of length
+      `k + 1` describes a chain of `k` matrices. Multiplying a `p x q` matrix by a
+      `q x r` matrix costs `p * q * r` scalar multiplications. Matrix
+      multiplication is associative, so you may choose where to put the brackets.
+      Return the **smallest total cost** to multiply the whole chain. A chain of one
+      matrix costs `0`.
+
+      **Constraints:** `2 <= len(dims) <= 100`, `1 <= dims[i] <= 100`
+
+      **Goal:** O(k^3) interval DP.
+    topics:
+      syntax: ["@functools.cache", "min(... for k in range(i, j))"]
+      math: ["multiplying p x q by q x r costs p * q * r"]
+      concepts: ["state: cheapest way to multiply matrices i..j", "try every last split point"]
+    starter: |
+      def matrix_chain_cost(dims):
+          pass
+    solution: |
+      def matrix_chain_cost(dims):
+          k = len(dims) - 1
+          cost = [[0] * k for _ in range(k)]
+          for length in range(2, k + 1):
+              for i in range(k - length + 1):
+                  j = i + length - 1
+                  cost[i][j] = min(
+                      cost[i][m] + cost[m + 1][j] + dims[i] * dims[m + 1] * dims[j + 1]
+                      for m in range(i, j)
+                  )
+          return cost[0][k - 1]
+    hints:
+      - "Let `cost(i, j)` be the cheapest way to multiply matrices `i` through `j`. A single matrix costs 0."
+      - "The final multiplication joins `(i..m)` and `(m+1..j)` for some split `m`; that last step costs `dims[i] * dims[m + 1] * dims[j + 1]`."
+      - "Solve short chains before long ones (loop over length), or use `@cache` recursion."
+    tests:
+      - args: [[10, 30, 5, 60]]
+        expected: 4500
+        explain: "(A x B) x C = 10*30*5 + 10*5*60"
+      - args: [[1, 2, 3, 4]]
+        expected: 18
+      - args: [[10, 20]]
+        expected: 0
+        hidden: true
+      - args: [[40, 20, 30, 10, 30]]
+        expected: 26000
+        hidden: true
+      - args: [[10, 20, 30, 40, 30]]
+        expected: 30000
+        hidden: true
+      - args: [[5, 10, 3, 12, 5, 50, 6]]
+        expected: 2010
+        hidden: true
+
+  - id: d2-min-cost-cuts
+    topic: dp2-interval
+    title: Cheapest Way to Cut a Stick
+    difficulty: hard
+    mode: function
+    function: min_cut_cost
+    statement: |
+      A wooden stick has length `n`, with positions marked `0..n`. You must cut it
+      at every position listed in `cuts` (distinct, strictly between `0` and `n`),
+      in any order you like. Each cut costs the **current length of the piece**
+      being cut. Return the **smallest total cost**.
+
+      **Constraints:** `2 <= n <= 10**6`, `0 <= len(cuts) <= 100`
+
+      **Goal:** O(m^3) where `m = len(cuts)`. Add the two ends `0` and `n` to the
+      sorted cuts; a piece is then a range between two of these marks.
+    topics:
+      syntax: ["marks = [0] + sorted(cuts) + [n]", "@functools.cache def best(i, j)"]
+      concepts: ["state: the piece between marks i and j", "the first cut inside a piece costs its full length", "sentinel ends"]
+    starter: |
+      def min_cut_cost(n, cuts):
+          pass
+    solution: |
+      from functools import cache
+
+
+      def min_cut_cost(n, cuts):
+          marks = [0] + sorted(cuts) + [n]
+
+          @cache
+          def best(i, j):  # cheapest way to make every cut strictly between marks i and j
+              if j - i < 2:
+                  return 0
+              return marks[j] - marks[i] + min(best(i, k) + best(k, j) for k in range(i + 1, j))
+
+          return best(0, len(marks) - 1)
+    hints:
+      - "Sort the cuts and add `0` and `n` as the two ends: `marks`."
+      - "For the piece between `marks[i]` and `marks[j]`, whichever cut `k` you make first costs `marks[j] - marks[i]` and splits it into `(i, k)` and `(k, j)`."
+      - "`best(i, j) = (marks[j] - marks[i]) + min(best(i, k) + best(k, j))`, and 0 when there is no mark strictly between them."
+    tests:
+      - args: [7, [1, 3, 4, 5]]
+        expected: 16
+      - args: [5, [2]]
+        expected: 5
+      - args: [10, []]
+        expected: 0
+        hidden: true
+      - args: [9, [5, 6, 1, 4, 2]]
+        expected: 22
+        hidden: true
+      - args: [10, [2, 4, 7]]
+        expected: 20
+        hidden: true
+      - args: [20, [3, 8, 10, 15, 17]]
+        expected: 52
+        hidden: true
+    practice:
+      - name: "LeetCode 1547 · Minimum Cost to Cut a Stick"
+        url: "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"
+
+  - id: d2-burst-balloons
+    topic: dp2-interval
+    title: Pop Balloons for Coins
+    difficulty: hard
+    mode: function
+    function: max_coins
+    statement: |
+      Balloons stand in a row with the numbers in `nums`. Popping balloon `i` earns
+      `left * nums[i] * right` coins, where `left` and `right` are the numbers on
+      its **current** neighbours (a missing neighbour counts as `1`). After a pop,
+      its two neighbours become adjacent. Pop every balloon and return the **most
+      coins** you can earn.
+
+      **Constraints:** `0 <= len(nums) <= 200`, `0 <= nums[i] <= 100`
+
+      **Goal:** O(n^3). Pad the row with a `1` on each side and think about which
+      balloon in a range is popped **last**.
+    topics:
+      syntax: ["vals = [1] + nums + [1]", "for length in range(2, n + 2)"]
+      concepts: ["choose the LAST balloon popped in a range so the two sides are independent", "the range's outer walls stay in place until the end"]
+    starter: |
+      def max_coins(nums):
+          pass
+    solution: |
+      def max_coins(nums):
+          vals = [1] + nums + [1]
+          n = len(vals)
+          best = [[0] * n for _ in range(n)]
+          for length in range(2, n):            # distance between the two walls
+              for left in range(n - length):
+                  right = left + length
+                  best[left][right] = max(
+                      best[left][k] + vals[left] * vals[k] * vals[right] + best[k][right]
+                      for k in range(left + 1, right)
+                  )
+          return best[0][n - 1]
+    hints:
+      - "Add a `1` at both ends. Let `best[l][r]` be the most coins from popping every balloon strictly between walls `l` and `r`."
+      - "If `k` is the **last** balloon popped between `l` and `r`, its neighbours at that moment are exactly `vals[l]` and `vals[r]`."
+      - "`best[l][r] = max over k of best[l][k] + vals[l] * vals[k] * vals[r] + best[k][r]`; fill short gaps before long ones."
+    tests:
+      - args: [[3, 1, 5, 8]]
+        expected: 167
+      - args: [[1, 5]]
+        expected: 10
+      - args: [[7]]
+        expected: 7
+        hidden: true
+      - args: [[]]
+        expected: 0
+        hidden: true
+      - args: [[2, 4, 3]]
+        expected: 33
+        hidden: true
+      - args: [[9, 1, 2, 6, 3]]
+        expected: 324
+        hidden: true
+    practice:
+      - name: "LeetCode 312 · Burst Balloons"
+        url: "https://leetcode.com/problems/burst-balloons/"
+
+  - id: d2-count-palindromic-substrings
+    topic: dp2-strings
+    title: Count Palindromic Substrings
+    difficulty: medium
+    mode: function
+    function: count_palindromes
+    statement: |
+      Return how many **substrings** of `s` are palindromes (read the same both
+      ways). Substrings at different positions count separately even when their
+      text is equal, and every single character counts.
+
+      **Constraints:** `1 <= len(s) <= 1000`
+
+      **Goal:** O(n^2) time, O(1) extra memory with expand-around-center (or an
+      O(n^2) table `is_pal[i][j]`). Checking every substring with slicing is O(n^3).
+    topics:
+      syntax: ["for center in range(2 * n - 1)", "lo, hi = center // 2, (center + 1) // 2"]
+      concepts: ["every palindrome has a center", "odd and even centers"]
+    starter: |
+      def count_palindromes(s):
+          pass
+    solution: |
+      def count_palindromes(s):
+          n = len(s)
+          count = 0
+          for center in range(2 * n - 1):
+              lo, hi = center // 2, (center + 1) // 2
+              while lo >= 0 and hi < n and s[lo] == s[hi]:
+                  count += 1
+                  lo -= 1
+                  hi += 1
+          return count
+    hints:
+      - "Pick a center (a character, or the gap between two characters) and grow outward while both ends match. Every step outward is one more palindrome."
+      - "There are `2n - 1` centers: `lo = center // 2`, `hi = (center + 1) // 2` covers both kinds."
+    tests:
+      - args: ["abc"]
+        expected: 3
+      - args: ["aaa"]
+        expected: 6
+        explain: "a, a, a, aa, aa, aaa"
+      - args: ["a"]
+        expected: 1
+        hidden: true
+      - args: ["abba"]
+        expected: 6
+        hidden: true
+      - args: ["racecar"]
+        expected: 10
+        hidden: true
+      - args: ["abacaba"]
+        expected: 12
+        hidden: true
+    practice:
+      - name: "LeetCode 647 · Palindromic Substrings"
+        url: "https://leetcode.com/problems/palindromic-substrings/"
+
+  - id: d2-longest-palindromic-substring
+    topic: dp2-strings
+    title: Longest Palindromic Substring
+    difficulty: medium
+    mode: function
+    function: longest_palindrome
+    statement: |
+      Return the **longest substring** of `s` that is a palindrome. If several
+      have the same maximum length, return the one that **starts first** (leftmost).
+
+      **Constraints:** `1 <= len(s) <= 1000`
+
+      **Goal:** O(n^2) with expand-around-center.
+    topics:
+      syntax: ["s[lo + 1:hi] after the expansion loop stops", "update only when strictly longer"]
+      concepts: ["expand around each of the 2n - 1 centers", "keeping the leftmost answer on ties"]
+    starter: |
+      def longest_palindrome(s):
+          pass
+    solution: |
+      def longest_palindrome(s):
+          best = ""
+          for center in range(2 * len(s) - 1):
+              lo, hi = center // 2, (center + 1) // 2
+              while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
+                  lo -= 1
+                  hi += 1
+              if hi - lo - 1 > len(best):
+                  best = s[lo + 1:hi]
+          return best
+    hints:
+      - "Expand from every center as long as the two ends match."
+      - "When the loop stops, the palindrome is `s[lo + 1:hi]`."
+      - "Centers are visited left to right; replacing `best` only when the new one is strictly longer keeps the leftmost answer on ties."
+    tests:
+      - args: ["babad"]
+        expected: "bab"
+        explain: "\"aba\" is just as long but starts later"
+      - args: ["cbbd"]
+        expected: "bb"
+      - args: ["a"]
+        expected: "a"
+        hidden: true
+      - args: ["abc"]
+        expected: "a"
+        hidden: true
+      - args: ["forgeeksskeegfor"]
+        expected: "geeksskeeg"
+        hidden: true
+      - args: ["abacdfgdcaba"]
+        expected: "aba"
+        hidden: true
+      - args: ["xyzzyxabba"]
+        expected: "xyzzyx"
+        hidden: true
+    practice:
+      - name: "LeetCode 5 · Longest Palindromic Substring"
+        url: "https://leetcode.com/problems/longest-palindromic-substring/"
+
+  - id: d2-longest-palindromic-subsequence
+    topic: dp2-strings
+    title: Longest Palindromic Subsequence
+    difficulty: hard
+    mode: function
+    function: longest_pal_subseq
+    statement: |
+      Return the length of the longest **subsequence** of `s` (characters kept in
+      order, others deleted) that is a palindrome.
+
+      **Constraints:** `1 <= len(s) <= 1000`
+
+      **Goal:** O(n^2) range DP: `dp[i][j]` is the answer for `s[i..j]`.
+    topics:
+      syntax: ["for i in range(n - 1, -1, -1): for j in range(i + 1, n)"]
+      concepts: ["matching ends add 2 to the inside range", "otherwise drop one end", "fill i from the bottom so dp[i + 1] is ready"]
+    starter: |
+      def longest_pal_subseq(s):
+          pass
+    solution: |
+      def longest_pal_subseq(s):
+          n = len(s)
+          dp = [[0] * n for _ in range(n)]
+          for i in range(n - 1, -1, -1):
+              dp[i][i] = 1
+              for j in range(i + 1, n):
+                  if s[i] == s[j]:
+                      dp[i][j] = dp[i + 1][j - 1] + 2
+                  else:
+                      dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+          return dp[0][n - 1]
+    hints:
+      - "`dp[i][j]` = longest palindromic subsequence inside `s[i..j]`; a single character gives 1."
+      - "If `s[i] == s[j]`, both ends can wrap the inside: `dp[i + 1][j - 1] + 2`. Otherwise drop one end: `max(dp[i + 1][j], dp[i][j - 1])`."
+      - "Because `dp[i]` reads `dp[i + 1]`, loop `i` from the end down to 0. (Equivalently: the LCS of `s` and `s[::-1]`.)"
+    tests:
+      - args: ["bbbab"]
+        expected: 4
+        explain: "\"bbbb\""
+      - args: ["cbbd"]
+        expected: 2
+      - args: ["a"]
+        expected: 1
+        hidden: true
+      - args: ["abcde"]
+        expected: 1
+        hidden: true
+      - args: ["character"]
+        expected: 5
+        explain: "\"carac\""
+        hidden: true
+      - args: ["agbdba"]
+        expected: 5
+        hidden: true
+    practice:
+      - name: "LeetCode 516 · Longest Palindromic Subsequence"
+        url: "https://leetcode.com/problems/longest-palindromic-subsequence/"

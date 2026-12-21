@@ -1,0 +1,1510 @@
+id: oop
+title: Object-Oriented Programming
+summary: |
+  Classes bundle data and the functions that work on it. Build your own
+  types with __init__ and methods, make them print and compare nicely with
+  dunder methods, reuse code with inheritance and super(), and protect data
+  with properties. Each test runs small checks against your class.
+topics:
+  syntax: ["class Name:", "def __init__(self, ...):", "self.attribute", "methods: def method(self, ...)", "__str__ and __repr__", "__eq__, __add__, __mul__, __len__", "class Child(Parent):", "super().__init__(...)", "@property and @x.setter", "class attributes vs instance attributes"]
+  math: ["Euclidean distance √((x₂−x₁)² + (y₂−y₁)²)", "vector addition and scaling", "area formulas (rectangle, circle with π ≈ 3.14159)", "°F = °C × 9/5 + 32"]
+  concepts: ["a class is a blueprint, an object is one instance", "encapsulation: keep an object's data valid", "inheritance and method overriding", "dunder (magic) methods let objects work with operators and print()", "LIFO stacks"]
+
+lessons:
+  - id: classes-objects
+    title: "Classes, __init__ and methods"
+    learn: |
+      A **class** is a blueprint; calling it (`Dog("Rex")`) builds an **object**, also called
+      an instance. Python runs `__init__` right after creating the object, and you store data
+      on it with `self.name = name`. A **method** is a function defined inside the class; its
+      first parameter `self` is the object the method was called on, so `rex.speak()` runs
+      `Dog.speak(rex)`. Common pitfall: forgetting `self.` — a plain `name = name` inside
+      `__init__` only creates a local variable that vanishes when `__init__` ends.
+    example: |
+      class Dog:
+          def __init__(self, name, age=1):
+              self.name = name
+              self.age = age
+
+          def speak(self):
+              return f"{self.name} says woof"
+
+      rex = Dog("Rex", 3)
+      print(rex.name, rex.age)
+      print(rex.speak())
+      print(Dog("Bo").age)
+    syntax: ["class Name:", "def __init__(self, ...):", "self.attribute = value", "def method(self, ...):", "obj.method(...)"]
+    concepts: ["a class is a blueprint, an object is one instance", "self is the object the method was called on", "each object keeps its own attribute values"]
+  - id: object-state
+    title: "Objects that manage their own state"
+    learn: |
+      Objects shine when they **own** some data and offer methods that change it safely.
+      Give each object its own list or dict in `__init__` (`self.items = []`), then write
+      methods that validate input and `raise` an exception *before* changing anything, so
+      the object never ends up half-updated. Defining `__len__` lets `len(obj)` work.
+      Pitfall: returning or printing instead of changing `self` — methods like `push` or
+      `deposit` must actually update the attribute.
+    example: |
+      class Counter:
+          def __init__(self):
+              self.counts = {}
+
+          def add(self, word):
+              if not word:
+                  raise ValueError("empty word")
+              self.counts[word] = self.counts.get(word, 0) + 1
+
+          def __len__(self):
+              return len(self.counts)
+
+      c = Counter()
+      c.add("hi"); c.add("hi"); c.add("yo")
+      print(c.counts, len(c))
+    syntax: ["self.items = [] in __init__", "raise ValueError(...) inside a method", "__len__(self)", "calling self.other_method(...)"]
+    concepts: ["an object protects its own invariants", "validate before changing state", "methods can call other methods"]
+  - id: dunder-basics
+    title: "__str__, __repr__ and operator methods"
+    learn: |
+      **Dunder** ("double underscore") methods plug your class into Python's built-in
+      behaviour. `__str__` is used by `print()` and `str()`; `__repr__` is the developer view
+      used in the shell and inside lists, ideally looking like the code that builds the object.
+      Operators call methods too: `a + b` runs `a.__add__(b)` and `a == b` runs `a.__eq__(b)`.
+      Pitfall: these methods must **return** a value (a string for `__str__`), not print it.
+    example: |
+      class Money:
+          def __init__(self, cents):
+              self.cents = cents
+
+          def __str__(self):
+              return f"${self.cents / 100:.2f}"
+
+          def __repr__(self):
+              return f"Money({self.cents})"
+
+          def __add__(self, other):
+              return Money(self.cents + other.cents)
+
+      total = Money(250) + Money(199)
+      print(total)
+      print([total])
+    syntax: ["__str__(self) -> str", "__repr__(self) -> str", "__add__(self, other)", "__eq__(self, other)"]
+    concepts: ["print() uses __str__, lists and the shell use __repr__", "operator overloading", "return new objects instead of mutating"]
+  - id: inheritance
+    title: "Inheritance, overriding and super()"
+    learn: |
+      `class Cat(Animal):` makes `Cat` a **subclass**: it gets every method of `Animal` for
+      free and can **override** any of them by defining a method with the same name. Use
+      `super().__init__(...)` (or `super().method(...)`) to run the parent's version and then
+      add to it, instead of copying code. Code written against the parent (like a loop calling
+      `animal.speak()`) automatically uses each subclass's version: that's **polymorphism**.
+      Pitfall: if a subclass defines `__init__` and forgets `super().__init__`, the parent's
+      attributes are never set.
+    example: |
+      class Animal:
+          def __init__(self, name):
+              self.name = name
+
+          def speak(self):
+              return "..."
+
+          def intro(self):
+              return f"{self.name}: {self.speak()}"
+
+      class Cat(Animal):
+          def speak(self):
+              return "meow"
+
+      class Kitten(Cat):
+          def speak(self):
+              return super().speak() + " (tiny)"
+
+      for a in [Animal("Rock"), Cat("Tom"), Kitten("Bit")]:
+          print(a.intro())
+      print(isinstance(Kitten("x"), Animal))
+    syntax: ["class Child(Parent):", "super().__init__(...)", "super().method(...)", "isinstance(obj, Class)"]
+    concepts: ["inheritance is an is-a relationship", "overriding a method", "polymorphism: one call, many behaviours"]
+  - id: class-attributes
+    title: "Class attributes vs instance attributes"
+    learn: |
+      A variable written directly in the class body is a **class attribute**: one value shared
+      by every instance (good for constants and counters). Attributes set on `self` are
+      **instance attributes**, one per object. Reading `self.x` looks on the object first and
+      then on the class. Pitfalls: `self.count += 1` creates a *new* instance attribute instead
+      of updating the shared one (write `ClassName.count += 1`), and a mutable class attribute
+      like `tags = []` is shared by all objects — create lists in `__init__` instead.
+    example: |
+      class Player:
+          max_health = 100      # shared by all players
+          created = 0
+
+          def __init__(self, name):
+              Player.created += 1
+              self.name = name  # one per player
+              self.health = Player.max_health
+
+      a = Player("Ann"); b = Player("Ben")
+      print(Player.created, a.health)
+      Player.max_health = 120
+      print(Player("Cy").health, a.health)
+    syntax: ["attributes in the class body", "ClassName.attribute", "@classmethod with cls"]
+    concepts: ["class attributes are shared", "instance attributes belong to one object", "never use a mutable class attribute for per-object data"]
+  - id: properties
+    title: "Encapsulation and @property"
+    learn: |
+      **Encapsulation** means an object keeps its data valid. By convention a leading
+      underscore (`self._price`) marks an attribute as internal. A `@property` lets you
+      expose it as if it were a plain attribute while running code: a getter can compute a
+      value on the fly (`full_name`), and a matching `@name.setter` can validate every
+      assignment. Pitfall: inside the setter, store to the underscore name (`self._price`);
+      assigning `self.price` there would call the setter again forever.
+    example: |
+      class Box:
+          def __init__(self, width):
+              self.width = width          # goes through the setter
+
+          @property
+          def width(self):
+              return self._width
+
+          @width.setter
+          def width(self, value):
+              if value <= 0:
+                  raise ValueError("width must be positive")
+              self._width = value
+
+          @property
+          def area(self):                 # read-only, computed
+              return self._width ** 2
+
+      b = Box(3)
+      b.width = 5
+      print(b.width, b.area)
+    syntax: ["@property", "@name.setter", "self._internal", "read-only computed properties"]
+    concepts: ["encapsulation: keep an object's data valid", "computed attributes avoid storing the same fact twice", "a setter runs on every assignment, including in __init__"]
+
+questions:
+  - id: oop-pet-class
+    topic: classes-objects
+    title: Your First Class
+    difficulty: beginner
+    mode: assert
+    statement: |
+      Create a class `Pet`.
+
+      * `Pet(name, species, age=0)` stores `name`, `species` and `age` as attributes.
+      * `describe()` returns a string like `"Rex the dog, age 3"`.
+      * `birthday()` adds 1 to `age` (it changes the pet and returns nothing).
+    topics:
+      syntax: ["class Pet:", "__init__ with a default argument", "self.name = name", "f-strings"]
+      concepts: ["a method reads the object's own attributes through self"]
+    starter: |
+      class Pet:
+          def __init__(self, name, species, age=0):
+              pass
+
+          def describe(self):
+              pass
+
+          def birthday(self):
+              pass
+    solution: |
+      class Pet:
+          def __init__(self, name, species, age=0):
+              self.name = name
+              self.species = species
+              self.age = age
+
+          def describe(self):
+              return f"{self.name} the {self.species}, age {self.age}"
+
+          def birthday(self):
+              self.age += 1
+    hints:
+      - "Save every argument on self inside __init__: self.name = name, and so on."
+      - "describe must return the f-string, not print it."
+    tests:
+      - label: "Pet('Rex', 'dog', 3) stores its attributes"
+        code: |
+          p = Pet("Rex", "dog", 3)
+          assert (p.name, p.species, p.age) == ("Rex", "dog", 3)
+      - label: "describe() gives 'Rex the dog, age 3'"
+        code: |
+          assert Pet("Rex", "dog", 3).describe() == "Rex the dog, age 3"
+      - label: "age defaults to 0"
+        code: |
+          assert Pet("Tiny", "hamster").age == 0
+          assert Pet("Tiny", "hamster").describe() == "Tiny the hamster, age 0"
+        hidden: true
+      - label: "birthday() increases age on that pet only"
+        code: |
+          a = Pet("A", "cat", 1)
+          b = Pet("B", "cat", 1)
+          result = a.birthday()
+          a.birthday()
+          assert result is None
+          assert a.age == 3 and b.age == 1
+        hidden: true
+
+  - id: point-class
+    topic: classes-objects
+    title: A Point Class
+    difficulty: beginner
+    mode: assert
+    statement: |
+      Create a class `Point` for a point on a 2-D plane.
+
+      * `Point(x, y)` stores the coordinates in attributes `x` and `y`.
+      * `p.distance_to(other)` returns the straight-line distance to another `Point`.
+      * `p.move(dx, dy)` shifts the point in place (it changes `x` and `y`, returns nothing).
+    topics:
+      syntax: ["class", "__init__", "self.x = x", "methods with parameters"]
+      math: ["distance formula √(dx² + dy²)"]
+      concepts: ["each object keeps its own attribute values", "methods can change the object they belong to"]
+    starter: |
+      class Point:
+          def __init__(self, x, y):
+              pass
+
+          def distance_to(self, other):
+              pass
+
+          def move(self, dx, dy):
+              pass
+    solution: |
+      class Point:
+          def __init__(self, x, y):
+              self.x = x
+              self.y = y
+
+          def distance_to(self, other):
+              dx = self.x - other.x
+              dy = self.y - other.y
+              return (dx ** 2 + dy ** 2) ** 0.5
+
+          def move(self, dx, dy):
+              self.x += dx
+              self.y += dy
+    hints:
+      - "Inside __init__, save each argument on self: self.x = x."
+      - "Inside a method, the other point's coordinates are other.x and other.y."
+    tests:
+      - label: "Point(3, 4) stores x and y"
+        code: |
+          p = Point(3, 4)
+          assert p.x == 3 and p.y == 4
+      - label: "distance from (0, 0) to (3, 4) is 5"
+        code: |
+          assert abs(Point(0, 0).distance_to(Point(3, 4)) - 5) < 1e-9
+      - label: "move shifts the point in place"
+        code: |
+          p = Point(1, 1)
+          p.move(2, -3)
+          assert (p.x, p.y) == (3, -2)
+        hidden: true
+      - label: "two points are independent objects"
+        code: |
+          a = Point(0, 0)
+          b = Point(5, 5)
+          a.move(1, 1)
+          assert (b.x, b.y) == (5, 5)
+          assert abs(a.distance_to(b) - 32 ** 0.5) < 1e-9
+        hidden: true
+
+  - id: oop-shopping-cart
+    topic: object-state
+    title: Shopping Cart
+    difficulty: easy
+    mode: assert
+    statement: |
+      Create a class `Cart` that keeps track of items and quantities.
+
+      * `Cart()` starts empty. Store items in a dict attribute `items` that maps an item name
+        to `[unit_price, quantity]`.
+      * `add(name, price, qty=1)` adds `qty` of the item. Adding an item that is already in
+        the cart increases its quantity (keep the original price).
+      * `remove(name)` deletes the item completely; raise `KeyError` if it is not in the cart.
+      * `total()` returns the sum of price × quantity over all items.
+      * `len(cart)` returns the total number of units (sum of quantities).
+    topics:
+      syntax: ["self.items = {} in __init__", "dict of lists", "__len__", "raise KeyError(name)"]
+      concepts: ["each Cart has its own dict", "updating existing entries vs creating new ones"]
+    starter: |
+      class Cart:
+          def __init__(self):
+              self.items = {}
+
+          def add(self, name, price, qty=1):
+              self.items[name] = [price, qty]
+
+          def total(self):
+              pass
+    solution: |
+      class Cart:
+          def __init__(self):
+              self.items = {}
+
+          def add(self, name, price, qty=1):
+              if name in self.items:
+                  self.items[name][1] += qty
+              else:
+                  self.items[name] = [price, qty]
+
+          def remove(self, name):
+              if name not in self.items:
+                  raise KeyError(name)
+              del self.items[name]
+
+          def total(self):
+              return sum(price * qty for price, qty in self.items.values())
+
+          def __len__(self):
+              return sum(qty for _, qty in self.items.values())
+    hints:
+      - "In add, check `if name in self.items` first and only bump the quantity in that case."
+      - "total and __len__ can both loop over self.items.values(), which yields [price, qty] pairs."
+    tests:
+      - label: "adding items and the total"
+        code: |
+          c = Cart()
+          c.add("apple", 0.5, 4)
+          c.add("bread", 2.25)
+          assert abs(c.total() - 4.25) < 1e-9
+          assert len(c) == 5
+      - label: "adding the same item again increases its quantity"
+        code: |
+          c = Cart()
+          c.add("pen", 1.5, 2)
+          c.add("pen", 1.5, 3)
+          assert c.items == {"pen": [1.5, 5]}, c.items
+      - label: "remove() deletes an item"
+        code: |
+          c = Cart()
+          c.add("a", 1); c.add("b", 2, 2)
+          c.remove("a")
+          assert c.items == {"b": [2, 2]} and len(c) == 2 and c.total() == 4
+        hidden: true
+      - label: "removing a missing item raises KeyError"
+        code: |
+          c = Cart()
+          try:
+              c.remove("ghost")
+          except KeyError:
+              pass
+          else:
+              assert False, "remove('ghost') should raise KeyError"
+        hidden: true
+      - label: "an empty cart, and carts don't share items"
+        code: |
+          a = Cart(); b = Cart()
+          a.add("x", 3)
+          assert b.total() == 0 and len(b) == 0 and b.items == {}
+        hidden: true
+
+  - id: stack-class
+    topic: object-state
+    title: Build a Stack
+    difficulty: easy
+    mode: assert
+    statement: |
+      A **stack** is last-in, first-out (LIFO), like a pile of plates. Create a class `Stack`
+      that wraps a list:
+
+      * `push(item)` puts an item on top.
+      * `pop()` removes and returns the top item. On an empty stack raise `IndexError`
+        with the message `pop from empty stack`.
+      * `peek()` returns the top item without removing it (raise `IndexError` if empty).
+      * `is_empty()` returns a bool, and `len(stack)` returns the number of items.
+    topics:
+      syntax: ["a list attribute self.items = []", "__len__", "raise IndexError(...)"]
+      concepts: ["LIFO order", "hiding implementation details behind methods"]
+    starter: |
+      class Stack:
+          def __init__(self):
+              self.items = []
+
+          def push(self, item):
+              pass
+
+          def pop(self):
+              pass
+    solution: |
+      class Stack:
+          def __init__(self):
+              self.items = []
+
+          def push(self, item):
+              self.items.append(item)
+
+          def pop(self):
+              if not self.items:
+                  raise IndexError("pop from empty stack")
+              return self.items.pop()
+
+          def peek(self):
+              if not self.items:
+                  raise IndexError("peek from empty stack")
+              return self.items[-1]
+
+          def is_empty(self):
+              return len(self.items) == 0
+
+          def __len__(self):
+              return len(self.items)
+    hints:
+      - "The end of the list is the top of the stack: append and pop both work there."
+      - "Defining __len__(self) makes len(stack) work."
+    tests:
+      - label: "push then pop returns items in reverse order"
+        code: |
+          s = Stack()
+          s.push(1); s.push(2); s.push(3)
+          assert s.pop() == 3
+          assert s.pop() == 2
+      - label: "peek does not remove the item"
+        code: |
+          s = Stack()
+          s.push("a")
+          assert s.peek() == "a"
+          assert len(s) == 1
+      - label: "is_empty and len track the size"
+        code: |
+          s = Stack()
+          assert s.is_empty() is True and len(s) == 0
+          s.push(None)
+          assert s.is_empty() is False and len(s) == 1
+        hidden: true
+      - label: "pop on an empty stack raises IndexError"
+        code: |
+          s = Stack()
+          try:
+              s.pop()
+          except IndexError as e:
+              assert str(e) == "pop from empty stack", str(e)
+          else:
+              assert False, "pop() on an empty stack should raise IndexError"
+        hidden: true
+      - label: "two stacks do not share items"
+        code: |
+          a = Stack(); b = Stack()
+          a.push(1)
+          assert len(b) == 0
+        hidden: true
+
+  - id: bank-account
+    topic: object-state
+    title: Bank Account
+    difficulty: medium
+    mode: assert
+    statement: |
+      Create a class `BankAccount`.
+
+      * `BankAccount(owner, balance=0)` stores `owner` and `balance`.
+      * `deposit(amount)` adds money; `withdraw(amount)` removes it. Both raise `ValueError`
+        if `amount` is not positive, and `withdraw` raises `ValueError` if the balance is too
+        small (the balance must never go negative). Both return the new balance.
+      * Every successful deposit or withdrawal is recorded in a list attribute `history`
+        as a tuple: `("deposit", 50)` or `("withdraw", 20)`. Failed operations are not recorded.
+      * `transfer(other, amount)` moves money from this account to another `BankAccount`
+        (it must fail **without changing either account** if this one cannot pay).
+    topics:
+      syntax: ["default arguments in __init__", "raise ValueError inside methods", "calling one method from another (self.withdraw(...))", "objects as arguments"]
+      concepts: ["an object protects its own invariants (balance ≥ 0)", "validate before changing state"]
+    starter: |
+      class BankAccount:
+          def __init__(self, owner, balance=0):
+              self.owner = owner
+              self.balance = balance
+              self.history = []
+
+          def deposit(self, amount):
+              self.balance += amount
+              return self.balance
+
+          def withdraw(self, amount):
+              self.balance -= amount
+              return self.balance
+    solution: |
+      class BankAccount:
+          def __init__(self, owner, balance=0):
+              self.owner = owner
+              self.balance = balance
+              self.history = []
+
+          def deposit(self, amount):
+              if amount <= 0:
+                  raise ValueError("deposit must be positive")
+              self.balance += amount
+              self.history.append(("deposit", amount))
+              return self.balance
+
+          def withdraw(self, amount):
+              if amount <= 0:
+                  raise ValueError("withdrawal must be positive")
+              if amount > self.balance:
+                  raise ValueError("insufficient funds")
+              self.balance -= amount
+              self.history.append(("withdraw", amount))
+              return self.balance
+
+          def transfer(self, other, amount):
+              self.withdraw(amount)
+              other.deposit(amount)
+    hints:
+      - "Check for bad amounts first and raise before touching self.balance."
+      - "transfer can simply call self.withdraw(amount) and then other.deposit(amount): if withdraw raises, deposit never runs."
+    tests:
+      - label: "deposit and withdraw update and return the balance"
+        code: |
+          acc = BankAccount("Ada", 100)
+          assert acc.deposit(50) == 150
+          assert acc.withdraw(30) == 120
+          assert acc.balance == 120
+      - label: "history records successful operations"
+        code: |
+          acc = BankAccount("Ada")
+          acc.deposit(10)
+          acc.withdraw(4)
+          assert acc.history == [("deposit", 10), ("withdraw", 4)], acc.history
+      - label: "overdrawing raises ValueError and changes nothing"
+        code: |
+          acc = BankAccount("Bo", 20)
+          try:
+              acc.withdraw(50)
+          except ValueError:
+              pass
+          else:
+              assert False, "withdraw(50) with balance 20 should raise ValueError"
+          assert acc.balance == 20 and acc.history == []
+        hidden: true
+      - label: "zero or negative amounts raise ValueError"
+        code: |
+          acc = BankAccount("Cy", 10)
+          for action in (acc.deposit, acc.withdraw):
+              for bad in (0, -5):
+                  try:
+                      action(bad)
+                  except ValueError:
+                      pass
+                  else:
+                      assert False, f"{action.__name__}({bad}) should raise ValueError"
+          assert acc.balance == 10
+        hidden: true
+      - label: "transfer moves money, and a failed transfer changes neither account"
+        code: |
+          a = BankAccount("A", 100)
+          b = BankAccount("B", 5)
+          a.transfer(b, 40)
+          assert (a.balance, b.balance) == (60, 45)
+          try:
+              b.transfer(a, 1000)
+          except ValueError:
+              pass
+          else:
+              assert False, "transfer beyond the balance should raise ValueError"
+          assert (a.balance, b.balance) == (60, 45)
+        hidden: true
+
+  - id: oop-book-repr
+    topic: dunder-basics
+    title: A Book That Prints Itself
+    difficulty: easy
+    mode: assert
+    statement: |
+      Create a class `Book`.
+
+      * `Book(title, author, pages)` stores the three values as attributes.
+      * `str(book)` returns `'<title>' by <author>`, e.g. `'Dune' by Frank Herbert`
+        (single quotes around the title).
+      * `repr(book)` returns code that would rebuild it, e.g.
+        `Book('Dune', 'Frank Herbert', 412)`. Tip: `{self.title!r}` inside an f-string adds
+        the quotes for you.
+      * `book1 == book2` is `True` when title, author and pages are all equal.
+    topics:
+      syntax: ["__str__", "__repr__", "!r in f-strings", "__eq__"]
+      concepts: ["str is for users, repr is for developers", "value equality vs identity"]
+    starter: |
+      class Book:
+          def __init__(self, title, author, pages):
+              self.title = title
+              self.author = author
+              self.pages = pages
+
+          def __str__(self):
+              print(self.title)
+    solution: |
+      class Book:
+          def __init__(self, title, author, pages):
+              self.title = title
+              self.author = author
+              self.pages = pages
+
+          def __str__(self):
+              return f"'{self.title}' by {self.author}"
+
+          def __repr__(self):
+              return f"Book({self.title!r}, {self.author!r}, {self.pages!r})"
+
+          def __eq__(self, other):
+              if not isinstance(other, Book):
+                  return NotImplemented
+              return (self.title, self.author, self.pages) == (other.title, other.author, other.pages)
+    hints:
+      - "__str__ must return the string; print() calls it for you."
+      - "f\"{self.title!r}\" puts repr(self.title) in the string, quotes included."
+      - "In __eq__, compare tuples of the three attributes."
+    tests:
+      - label: "str(book) gives 'Dune' by Frank Herbert"
+        code: |
+          b = Book("Dune", "Frank Herbert", 412)
+          assert str(b) == "'Dune' by Frank Herbert", str(b)
+      - label: "repr(book) looks like the constructor call"
+        code: |
+          b = Book("Dune", "Frank Herbert", 412)
+          assert repr(b) == "Book('Dune', 'Frank Herbert', 412)", repr(b)
+      - label: "repr is used inside lists"
+        code: |
+          assert repr([Book("A", "B", 1)]) == "[Book('A', 'B', 1)]"
+        hidden: true
+      - label: "books with the same data are equal"
+        code: |
+          assert Book("A", "B", 10) == Book("A", "B", 10)
+          assert Book("A", "B", 10) != Book("A", "B", 11)
+          assert Book("A", "B", 10) != "A"
+        hidden: true
+
+  - id: rectangle-class
+    topic: dunder-basics
+    title: Rectangle with a Nice Printout
+    difficulty: easy
+    mode: assert
+    statement: |
+      Create a class `Rectangle`.
+
+      * `Rectangle(width, height)` stores `width` and `height`.
+      * `area()` and `perimeter()` return the obvious values.
+      * `is_square()` returns `True` when width equals height.
+      * `str(r)` (and therefore `print(r)`) gives `Rectangle 3x4` for width 3 and height 4.
+      * `repr(r)` gives `Rectangle(3, 4)`, which looks like the code that creates it.
+    topics:
+      syntax: ["__str__ returns the human-friendly text", "__repr__ returns the developer-friendly text"]
+      concepts: ["print() and str() use __str__; the shell and lists use __repr__"]
+    starter: |
+      class Rectangle:
+          def __init__(self, width, height):
+              self.width = width
+              self.height = height
+    solution: |
+      class Rectangle:
+          def __init__(self, width, height):
+              self.width = width
+              self.height = height
+
+          def area(self):
+              return self.width * self.height
+
+          def perimeter(self):
+              return 2 * (self.width + self.height)
+
+          def is_square(self):
+              return self.width == self.height
+
+          def __str__(self):
+              return f"Rectangle {self.width}x{self.height}"
+
+          def __repr__(self):
+              return f"Rectangle({self.width}, {self.height})"
+    hints:
+      - "__str__ and __repr__ must return strings, not print them."
+      - "Use f-strings with self.width and self.height."
+    tests:
+      - label: "area and perimeter of a 3x4 rectangle"
+        code: |
+          r = Rectangle(3, 4)
+          assert r.area() == 12
+          assert r.perimeter() == 14
+      - label: "str() gives 'Rectangle 3x4'"
+        code: |
+          assert str(Rectangle(3, 4)) == "Rectangle 3x4"
+      - label: "repr() gives 'Rectangle(3, 4)'"
+        code: |
+          assert repr(Rectangle(3, 4)) == "Rectangle(3, 4)"
+          assert repr([Rectangle(1, 2)]) == "[Rectangle(1, 2)]"
+        hidden: true
+      - label: "is_square works"
+        code: |
+          assert Rectangle(5, 5).is_square() is True
+          assert Rectangle(5, 6).is_square() is False
+        hidden: true
+
+  - id: vector-dunder
+    topic: dunder-basics
+    title: Vectors with Operators
+    difficulty: medium
+    mode: assert
+    statement: |
+      Create a class `Vector` for 2-D vectors that works with Python's operators:
+
+      * `Vector(1, 2) + Vector(3, 4)` gives `Vector(4, 6)`.
+      * `Vector(1, 2) - Vector(3, 4)` gives `Vector(-2, -2)`.
+      * `Vector(1, 2) * 3` gives `Vector(3, 6)` (scaling by a number).
+      * `Vector(1, 2) == Vector(1, 2)` is `True` (compare by value, not identity).
+      * `repr(Vector(1, 2))` is `Vector(1, 2)`.
+      * `abs(v)` returns the length of the vector.
+
+      Operators must return **new** vectors and leave the originals unchanged.
+    topics:
+      syntax: ["__add__, __sub__, __mul__", "__eq__", "__repr__", "__abs__"]
+      math: ["vector addition and scalar multiplication", "vector length √(x² + y²)"]
+      concepts: ["operator overloading", "== compares identity unless you define __eq__", "returning new objects instead of mutating"]
+    starter: |
+      class Vector:
+          def __init__(self, x, y):
+              self.x = x
+              self.y = y
+    solution: |
+      class Vector:
+          def __init__(self, x, y):
+              self.x = x
+              self.y = y
+
+          def __add__(self, other):
+              return Vector(self.x + other.x, self.y + other.y)
+
+          def __sub__(self, other):
+              return Vector(self.x - other.x, self.y - other.y)
+
+          def __mul__(self, k):
+              return Vector(self.x * k, self.y * k)
+
+          def __eq__(self, other):
+              return isinstance(other, Vector) and self.x == other.x and self.y == other.y
+
+          def __abs__(self):
+              return (self.x ** 2 + self.y ** 2) ** 0.5
+
+          def __repr__(self):
+              return f"Vector({self.x}, {self.y})"
+    hints:
+      - "a + b calls a.__add__(b). Return a brand-new Vector."
+      - "Without __eq__, two different Vector objects are never equal, even with the same numbers."
+    tests:
+      - label: "addition and equality"
+        code: |
+          assert Vector(1, 2) + Vector(3, 4) == Vector(4, 6)
+      - label: "repr looks like Vector(1, 2)"
+        code: |
+          assert repr(Vector(1, 2)) == "Vector(1, 2)"
+      - label: "subtraction and scaling"
+        code: |
+          assert Vector(1, 2) - Vector(3, 4) == Vector(-2, -2)
+          assert Vector(1, -2) * 3 == Vector(3, -6)
+        hidden: true
+      - label: "abs() gives the length"
+        code: |
+          assert abs(Vector(3, 4)) == 5
+          assert abs(Vector(0, 0)) == 0
+        hidden: true
+      - label: "operators do not change the originals, and != works"
+        code: |
+          a = Vector(1, 1)
+          b = a + Vector(2, 2)
+          assert a == Vector(1, 1) and b == Vector(3, 3)
+          assert a != b
+          assert Vector(1, 1) != "not a vector"
+        hidden: true
+
+  - id: oop-animal-sounds
+    topic: inheritance
+    title: Animals and Overriding
+    difficulty: easy
+    mode: assert
+    statement: |
+      Write a base class and two subclasses.
+
+      * `Animal(name)` stores `name`. `sound()` returns `"..."`, and `speak()` returns
+        `"<name> says <sound>"` by calling `self.sound()`.
+      * `Dog(Animal)` overrides `sound()` to return `"Woof"`.
+      * `Cat(Animal)` overrides `sound()` to return `"Meow"`.
+      * Write a function `chorus(animals)` that returns a list of `speak()` results for a
+        list of animals.
+
+      Do not define `speak` in `Dog` or `Cat`: they must inherit it.
+    topics:
+      syntax: ["class Dog(Animal):", "overriding a method", "calling self.sound() from the parent"]
+      concepts: ["inheritance", "polymorphism: the same speak() gives different results"]
+    starter: |
+      class Animal:
+          def __init__(self, name):
+              self.name = name
+
+          def sound(self):
+              return "..."
+
+          def speak(self):
+              pass
+
+
+      class Dog(Animal):
+          pass
+
+
+      class Cat(Animal):
+          pass
+
+
+      def chorus(animals):
+          pass
+    solution: |
+      class Animal:
+          def __init__(self, name):
+              self.name = name
+
+          def sound(self):
+              return "..."
+
+          def speak(self):
+              return f"{self.name} says {self.sound()}"
+
+
+      class Dog(Animal):
+          def sound(self):
+              return "Woof"
+
+
+      class Cat(Animal):
+          def sound(self):
+              return "Meow"
+
+
+      def chorus(animals):
+          return [a.speak() for a in animals]
+    hints:
+      - "speak() lives in Animal and uses self.sound(); Python picks the subclass's sound automatically."
+      - "Dog and Cat only need a sound method each."
+    tests:
+      - label: "a dog says Woof"
+        code: |
+          assert Dog("Rex").speak() == "Rex says Woof"
+      - label: "chorus of mixed animals"
+        code: |
+          got = chorus([Dog("Rex"), Cat("Tom"), Animal("Fish")])
+          assert got == ["Rex says Woof", "Tom says Meow", "Fish says ..."], got
+      - label: "Dog and Cat inherit speak instead of redefining it"
+        code: |
+          assert "speak" not in Dog.__dict__ and "speak" not in Cat.__dict__
+          assert isinstance(Cat("x"), Animal)
+        hidden: true
+      - label: "an empty chorus"
+        code: |
+          assert chorus([]) == []
+        hidden: true
+
+  - id: shape-inheritance
+    topic: inheritance
+    title: Shapes and Inheritance
+    difficulty: medium
+    mode: assert
+    statement: |
+      Build a small family of classes.
+
+      * `Shape(name)` stores `name`. It has `area()` returning `0` and
+        `describe()` returning `"<name> with area <area rounded to 2 decimals>"`, e.g.
+        `"square with area 4.00"`. `describe()` must call `self.area()` so subclasses
+        reuse it.
+      * `Rectangle(width, height)` inherits from `Shape`, uses the name `"rectangle"`, and
+        overrides `area()`.
+      * `Square(side)` inherits from `Rectangle` and uses the name `"square"`. Use
+        `super().__init__(...)` instead of re-writing the rectangle logic.
+      * `Circle(radius)` inherits from `Shape`, name `"circle"`, area π·r² with
+        π = 3.14159.
+    topics:
+      syntax: ["class Child(Parent):", "super().__init__(...)", "overriding a method"]
+      math: ["rectangle area w·h", "circle area π·r²"]
+      concepts: ["inheritance: an is-a relationship (a Square is a Rectangle)", "polymorphism: the same describe() works for every shape", "setting an attribute after super().__init__ to change it"]
+    starter: |
+      class Shape:
+          def __init__(self, name):
+              self.name = name
+
+          def area(self):
+              return 0
+
+          def describe(self):
+              pass
+
+
+      class Rectangle(Shape):
+          pass
+
+
+      class Square(Rectangle):
+          pass
+
+
+      class Circle(Shape):
+          pass
+    solution: |
+      class Shape:
+          def __init__(self, name):
+              self.name = name
+
+          def area(self):
+              return 0
+
+          def describe(self):
+              return f"{self.name} with area {self.area():.2f}"
+
+
+      class Rectangle(Shape):
+          def __init__(self, width, height):
+              super().__init__("rectangle")
+              self.width = width
+              self.height = height
+
+          def area(self):
+              return self.width * self.height
+
+
+      class Square(Rectangle):
+          def __init__(self, side):
+              super().__init__(side, side)
+              self.name = "square"
+
+
+      class Circle(Shape):
+          def __init__(self, radius):
+              super().__init__("circle")
+              self.radius = radius
+
+          def area(self):
+              return 3.14159 * self.radius ** 2
+    hints:
+      - "In Rectangle.__init__, call super().__init__(\"rectangle\") and then store width and height."
+      - "Square only needs __init__: call super().__init__(side, side) and then change self.name."
+      - "describe() lives only in Shape; self.area() automatically uses the subclass version."
+    tests:
+      - label: "a rectangle describes itself"
+        code: |
+          assert Rectangle(2, 3).describe() == "rectangle with area 6.00"
+      - label: "a square is a Rectangle and a Shape"
+        code: |
+          s = Square(2)
+          assert isinstance(s, Rectangle) and isinstance(s, Shape)
+          assert s.describe() == "square with area 4.00"
+      - label: "circle area uses pi = 3.14159"
+        code: |
+          c = Circle(1)
+          assert abs(c.area() - 3.14159) < 1e-9
+          assert c.describe() == "circle with area 3.14"
+        hidden: true
+      - label: "Square really reuses Rectangle"
+        code: |
+          s = Square(5)
+          assert s.width == 5 and s.height == 5 and s.area() == 25
+          assert Square.__mro__[1] is Rectangle
+        hidden: true
+      - label: "describe() is defined only once, in Shape"
+        code: |
+          assert "describe" not in Rectangle.__dict__
+          assert "describe" not in Circle.__dict__
+          assert Shape("blob").describe() == "blob with area 0.00"
+        hidden: true
+
+  - id: oop-employee-pay
+    topic: inheritance
+    title: Employees and Managers
+    difficulty: medium
+    mode: assert
+    statement: |
+      Model staff pay with inheritance.
+
+      * `Employee(name, salary)` stores both. `annual_pay()` returns `salary`.
+        `str(e)` returns `"<name>: <annual pay>"`, e.g. `"Ana: 50000"`.
+      * `Manager(name, salary, bonus)` inherits from `Employee`. Its `__init__` must use
+        `super().__init__(name, salary)` and also store `bonus` and an empty list `reports`.
+        `annual_pay()` returns the parent's pay **plus** the bonus (use `super().annual_pay()`).
+        `add_report(employee)` appends an employee to `reports`.
+      * `team_pay(manager)` (a plain function) returns the manager's annual pay plus the
+        annual pay of every direct report.
+    topics:
+      syntax: ["super().__init__(...)", "super().annual_pay()", "__str__ inherited from the parent"]
+      concepts: ["extending, not replacing, a parent method", "a subclass object works wherever the parent is expected"]
+    starter: |
+      class Employee:
+          def __init__(self, name, salary):
+              self.name = name
+              self.salary = salary
+
+          def annual_pay(self):
+              return self.salary
+
+
+      class Manager(Employee):
+          def __init__(self, name, salary, bonus):
+              self.bonus = bonus
+              self.reports = []
+
+
+      def team_pay(manager):
+          pass
+    solution: |
+      class Employee:
+          def __init__(self, name, salary):
+              self.name = name
+              self.salary = salary
+
+          def annual_pay(self):
+              return self.salary
+
+          def __str__(self):
+              return f"{self.name}: {self.annual_pay()}"
+
+
+      class Manager(Employee):
+          def __init__(self, name, salary, bonus):
+              super().__init__(name, salary)
+              self.bonus = bonus
+              self.reports = []
+
+          def annual_pay(self):
+              return super().annual_pay() + self.bonus
+
+          def add_report(self, employee):
+              self.reports.append(employee)
+
+
+      def team_pay(manager):
+          return manager.annual_pay() + sum(e.annual_pay() for e in manager.reports)
+    hints:
+      - "Without super().__init__(name, salary), a Manager never gets name or salary."
+      - "Manager.annual_pay can return super().annual_pay() + self.bonus."
+      - "Define __str__ only in Employee and call self.annual_pay() inside it."
+    tests:
+      - label: "an employee's pay and printout"
+        code: |
+          e = Employee("Ana", 50000)
+          assert e.annual_pay() == 50000
+          assert str(e) == "Ana: 50000"
+      - label: "a manager's pay includes the bonus"
+        code: |
+          m = Manager("Bo", 70000, 5000)
+          assert m.name == "Bo" and m.salary == 70000
+          assert m.annual_pay() == 75000
+          assert str(m) == "Bo: 75000"
+      - label: "team_pay adds the direct reports"
+        code: |
+          m = Manager("Bo", 70000, 5000)
+          m.add_report(Employee("A", 40000))
+          m.add_report(Employee("B", 45000))
+          assert team_pay(m) == 160000
+          assert team_pay(Manager("Solo", 1, 2)) == 3
+        hidden: true
+      - label: "managers can report to managers, and lists are not shared"
+        code: |
+          boss = Manager("Big", 100, 10)
+          mid = Manager("Mid", 50, 5)
+          boss.add_report(mid)
+          assert team_pay(boss) == 165
+          assert mid.reports == []
+          assert isinstance(mid, Employee)
+        hidden: true
+
+  - id: oop-note-tags
+    topic: class-attributes
+    title: The Shared List Bug
+    difficulty: easy
+    mode: assert
+    statement: |
+      The starter `Note` class has a classic bug: every note shares the same tag list.
+      Fix it and finish the class.
+
+      * `Note(text)` stores `text` and gives **each note its own** list `tags`.
+      * The class attribute `max_tags = 3` is a limit shared by all notes.
+      * `add_tag(tag)` appends a tag; if the note already has `Note.max_tags` tags, raise
+        `ValueError` instead. Adding a tag that is already present does nothing.
+      * Changing `Note.max_tags` must change the limit for every note.
+    topics:
+      syntax: ["class attribute max_tags = 3", "self.tags = [] in __init__", "Note.max_tags"]
+      concepts: ["a mutable class attribute is shared by all objects", "class attributes as shared settings"]
+    starter: |
+      class Note:
+          max_tags = 3
+          tags = []
+
+          def __init__(self, text):
+              self.text = text
+
+          def add_tag(self, tag):
+              self.tags.append(tag)
+    solution: |
+      class Note:
+          max_tags = 3
+
+          def __init__(self, text):
+              self.text = text
+              self.tags = []
+
+          def add_tag(self, tag):
+              if tag in self.tags:
+                  return
+              if len(self.tags) >= Note.max_tags:
+                  raise ValueError("too many tags")
+              self.tags.append(tag)
+    hints:
+      - "tags = [] in the class body is created once and shared. Move it into __init__ as self.tags = []."
+      - "Check the limit with len(self.tags) >= Note.max_tags before appending."
+    tests:
+      - label: "two notes keep separate tag lists"
+        code: |
+          Note.max_tags = 3
+          a = Note("buy milk"); b = Note("call mum")
+          a.add_tag("shopping")
+          assert a.tags == ["shopping"] and b.tags == [], (a.tags, b.tags)
+      - label: "a fourth tag raises ValueError"
+        code: |
+          Note.max_tags = 3
+          n = Note("x")
+          for t in "abc":
+              n.add_tag(t)
+          try:
+              n.add_tag("d")
+          except ValueError:
+              pass
+          else:
+              assert False, "the 4th tag should raise ValueError"
+          assert n.tags == ["a", "b", "c"]
+      - label: "duplicate tags are ignored"
+        code: |
+          Note.max_tags = 3
+          n = Note("x")
+          n.add_tag("a"); n.add_tag("a")
+          assert n.tags == ["a"]
+        hidden: true
+      - label: "changing Note.max_tags affects every note"
+        code: |
+          Note.max_tags = 1
+          try:
+              n = Note("x")
+              n.add_tag("a")
+              try:
+                  n.add_tag("b")
+              except ValueError:
+                  pass
+              else:
+                  assert False, "with max_tags = 1 the 2nd tag should fail"
+          finally:
+              Note.max_tags = 3
+          assert "max_tags" not in vars(n)
+        hidden: true
+
+  - id: ticket-counter
+    topic: class-attributes
+    title: Class Attributes
+    difficulty: medium
+    mode: assert
+    statement: |
+      Create a class `Ticket` that numbers tickets automatically.
+
+      * A **class attribute** `issued` counts how many tickets have been created, across
+        all instances. It starts at 0.
+      * `Ticket(event)` stores `event` and gives the ticket an instance attribute `number`:
+        the first ticket gets 1, the next 2, and so on.
+      * `str(ticket)` returns `"#<number> <event>"`, e.g. `"#3 Concert"`.
+      * A class method `Ticket.reset()` sets the counter back to 0.
+    topics:
+      syntax: ["attributes defined in the class body", "ClassName.attribute", "@classmethod and cls"]
+      concepts: ["class attributes are shared by every instance", "self.x = ... creates an instance attribute that hides the class one", "always update shared counters through the class"]
+    starter: |
+      class Ticket:
+          issued = 0
+
+          def __init__(self, event):
+              self.event = event
+              self.issued += 1
+              self.number = self.issued
+    solution: |
+      class Ticket:
+          issued = 0
+
+          def __init__(self, event):
+              Ticket.issued += 1
+              self.event = event
+              self.number = Ticket.issued
+
+          def __str__(self):
+              return f"#{self.number} {self.event}"
+
+          @classmethod
+          def reset(cls):
+              cls.issued = 0
+    hints:
+      - "self.issued += 1 creates a new attribute on that one ticket; the class counter never changes."
+      - "Update the shared counter with Ticket.issued += 1."
+      - "@classmethod methods receive the class as cls: cls.issued = 0."
+    tests:
+      - label: "tickets are numbered 1, 2, 3"
+        code: |
+          Ticket.reset()
+          a = Ticket("Concert")
+          b = Ticket("Concert")
+          c = Ticket("Match")
+          assert (a.number, b.number, c.number) == (1, 2, 3)
+          assert Ticket.issued == 3
+      - label: "str(ticket) looks like '#2 Play'"
+        code: |
+          Ticket.reset()
+          Ticket("Opera")
+          assert str(Ticket("Play")) == "#2 Play"
+      - label: "reset() starts numbering again"
+        code: |
+          Ticket.reset()
+          Ticket("x"); Ticket("y")
+          Ticket.reset()
+          assert Ticket.issued == 0
+          assert Ticket("z").number == 1
+        hidden: true
+      - label: "issued is a class attribute, not stored on each ticket"
+        code: |
+          Ticket.reset()
+          t = Ticket("x")
+          assert "issued" not in vars(t)
+        hidden: true
+
+  - id: oop-person-name
+    topic: properties
+    title: Computed Properties
+    difficulty: easy
+    mode: assert
+    statement: |
+      Create a class `Person` with **read-only computed properties**.
+
+      * `Person(first, last)` stores `first` and `last`.
+      * `full_name` is a property returning `"<first> <last>"`.
+      * `initials` is a property returning the capitalised first letters with dots, e.g.
+        `"A.L."` for `Person("ada", "lovelace")`.
+
+      Because they are computed, changing `p.first` must update `p.full_name` immediately.
+      They are used without parentheses: `p.full_name`, not `p.full_name()`.
+    topics:
+      syntax: ["@property", "computed attributes", "str.upper()"]
+      concepts: ["don't store the same fact twice", "properties are accessed like attributes"]
+    starter: |
+      class Person:
+          def __init__(self, first, last):
+              self.first = first
+              self.last = last
+              self.full_name = first + " " + last
+    solution: |
+      class Person:
+          def __init__(self, first, last):
+              self.first = first
+              self.last = last
+
+          @property
+          def full_name(self):
+              return f"{self.first} {self.last}"
+
+          @property
+          def initials(self):
+              return f"{self.first[0].upper()}.{self.last[0].upper()}."
+    hints:
+      - "Storing full_name in __init__ makes it go stale when first changes."
+      - "Put @property above def full_name(self): and return the joined string."
+    tests:
+      - label: "full_name and initials"
+        code: |
+          p = Person("Ada", "Lovelace")
+          assert p.full_name == "Ada Lovelace"
+          assert p.initials == "A.L."
+      - label: "full_name follows changes to first"
+        code: |
+          p = Person("Ada", "Lovelace")
+          p.first = "Augusta"
+          assert p.full_name == "Augusta Lovelace"
+      - label: "initials are capitalised"
+        code: |
+          assert Person("grace", "hopper").initials == "G.H."
+        hidden: true
+      - label: "full_name and initials are properties"
+        code: |
+          assert isinstance(Person.full_name, property)
+          assert isinstance(Person.initials, property)
+        hidden: true
+
+  - id: oop-product-price
+    topic: properties
+    title: A Validated Price
+    difficulty: medium
+    mode: assert
+    statement: |
+      Create a class `Product` whose `price` is always valid.
+
+      * `Product(name, price)` stores `name` and sets `price` through the property.
+      * `price` is a property backed by `self._price`. Its setter raises `ValueError` if the
+        value is negative, and otherwise stores it rounded to 2 decimals.
+      * `apply_discount(percent)` lowers the price by that percentage (0–100) by assigning
+        `self.price`, so the rounding rule applies. A percent outside 0–100 raises `ValueError`.
+    topics:
+      syntax: ["@property", "@price.setter", "self._price", "round(x, 2)"]
+      math: ["new = price × (1 − percent / 100)"]
+      concepts: ["one setter enforces the rule everywhere", "validate before storing"]
+    starter: |
+      class Product:
+          def __init__(self, name, price):
+              self.name = name
+              self.price = price
+
+          def apply_discount(self, percent):
+              self.price = self.price * (1 - percent / 100)
+    solution: |
+      class Product:
+          def __init__(self, name, price):
+              self.name = name
+              self.price = price
+
+          @property
+          def price(self):
+              return self._price
+
+          @price.setter
+          def price(self, value):
+              if value < 0:
+                  raise ValueError("price cannot be negative")
+              self._price = round(value, 2)
+
+          def apply_discount(self, percent):
+              if not 0 <= percent <= 100:
+                  raise ValueError("percent must be between 0 and 100")
+              self.price = self.price * (1 - percent / 100)
+    hints:
+      - "Define the getter with @property, then the setter with @price.setter (same name)."
+      - "In the setter store self._price, never self.price (that would call the setter again)."
+    tests:
+      - label: "price is rounded to 2 decimals"
+        code: |
+          p = Product("Pen", 1.239)
+          assert p.price == 1.24
+      - label: "a 25% discount"
+        code: |
+          p = Product("Lamp", 40)
+          p.apply_discount(25)
+          assert p.price == 30
+      - label: "negative prices are rejected everywhere"
+        code: |
+          try:
+              Product("Bad", -1)
+          except ValueError:
+              pass
+          else:
+              assert False, "Product('Bad', -1) should raise ValueError"
+          p = Product("Ok", 5)
+          try:
+              p.price = -0.01
+          except ValueError:
+              pass
+          else:
+              assert False, "setting a negative price should raise ValueError"
+          assert p.price == 5
+        hidden: true
+      - label: "invalid discounts raise and change nothing; results are rounded"
+        code: |
+          p = Product("Mug", 9.99)
+          for bad in (-5, 101):
+              try:
+                  p.apply_discount(bad)
+              except ValueError:
+                  pass
+              else:
+                  assert False, f"apply_discount({bad}) should raise ValueError"
+          assert p.price == 9.99
+          p.apply_discount(33)
+          assert p.price == 6.69, p.price
+          assert isinstance(Product.price, property)
+        hidden: true
+
+  - id: temperature-property
+    topic: properties
+    title: Properties and Validation
+    difficulty: hard
+    mode: assert
+    statement: |
+      Create a class `Temperature` that stores a temperature in Celsius and keeps it valid.
+
+      * `Temperature(celsius)` sets the temperature.
+      * `celsius` is a **property**. Setting it below absolute zero (-273.15) raises
+        `ValueError`, both in the constructor and on later assignments like `t.celsius = -500`.
+      * `fahrenheit` is a property computed from Celsius (°F = °C × 9/5 + 32). It also has a
+        **setter**: `t.fahrenheit = 212` stores 100 °C (and the same absolute-zero check applies).
+      * Store the real value in a "private" attribute such as `self._celsius`.
+    topics:
+      syntax: ["@property", "@celsius.setter", "a leading underscore means \"internal, don't touch\""]
+      math: ["°F = °C × 9/5 + 32", "°C = (°F − 32) × 5/9", "absolute zero is −273.15 °C"]
+      concepts: ["properties look like attributes but run code", "computed attributes avoid storing the same fact twice", "a setter can reuse another setter's validation"]
+    starter: |
+      class Temperature:
+          def __init__(self, celsius):
+              self.celsius = celsius
+    solution: |
+      class Temperature:
+          def __init__(self, celsius):
+              self.celsius = celsius
+
+          @property
+          def celsius(self):
+              return self._celsius
+
+          @celsius.setter
+          def celsius(self, value):
+              if value < -273.15:
+                  raise ValueError("below absolute zero")
+              self._celsius = value
+
+          @property
+          def fahrenheit(self):
+              return self._celsius * 9 / 5 + 32
+
+          @fahrenheit.setter
+          def fahrenheit(self, value):
+              self.celsius = (value - 32) * 5 / 9
+    hints:
+      - "Decorate a getter with @property, then define the setter with @celsius.setter using the same name."
+      - "In __init__, assigning self.celsius = celsius already goes through the setter and its check."
+      - "The fahrenheit setter can convert and then assign self.celsius, reusing the validation."
+    tests:
+      - label: "100 °C is 212 °F"
+        code: |
+          t = Temperature(100)
+          assert t.celsius == 100
+          assert abs(t.fahrenheit - 212) < 1e-9
+      - label: "setting fahrenheit updates celsius"
+        code: |
+          t = Temperature(0)
+          t.fahrenheit = 212
+          assert abs(t.celsius - 100) < 1e-9
+      - label: "the constructor rejects values below absolute zero"
+        code: |
+          try:
+              Temperature(-300)
+          except ValueError:
+              pass
+          else:
+              assert False, "Temperature(-300) should raise ValueError"
+          assert Temperature(-273.15).celsius == -273.15
+        hidden: true
+      - label: "later assignments are validated too, and a failed one changes nothing"
+        code: |
+          t = Temperature(20)
+          for bad in ("celsius", "fahrenheit"):
+              try:
+                  setattr(t, bad, -1000)
+              except ValueError:
+                  pass
+              else:
+                  assert False, f"setting {bad} to -1000 should raise ValueError"
+          assert t.celsius == 20
+        hidden: true
+      - label: "celsius and fahrenheit are properties"
+        code: |
+          assert isinstance(Temperature.celsius, property)
+          assert isinstance(Temperature.fahrenheit, property)
+        hidden: true

@@ -1,0 +1,334 @@
+id: dicts-sets
+title: Dictionaries & Sets
+summary: |
+  Dictionaries map keys to values (a word to its count, a name to a score)
+  and sets keep unique items with lightning-fast membership tests. Together
+  they turn many slow nested-loop problems into one quick pass.
+topics:
+  syntax: ["{} dict literals, d[key] = value", "d.get(key, default)", "for key, value in d.items():", "key in d", "set(), .add(), set literals {1, 2}", "set operators & (both) | (either) - (difference)", "sorted() on keys, sets and tuples", "tuples (a, b)"]
+  math: ["set theory: intersection, union, difference"]
+  concepts: ["counting pattern: d[k] = d.get(k, 0) + 1", "dicts remember insertion order", "set membership is O(1), list membership is O(n)", "tuples sort by first item, then second, ..."]
+
+questions:
+  - id: unique-words
+    topic: sets
+    title: Distinct Words
+    difficulty: beginner
+    mode: stdout
+    statement: |
+      Count the distinct words in a line, ignoring case, and list them alphabetically.
+
+      **Input format:** one line of words separated by spaces (letters only, at least one word).
+
+      **Output format:** two lines: the number of distinct words, then the distinct words
+      in lowercase, sorted alphabetically and separated by single spaces.
+    topics:
+      syntax: ["set(list)", "sorted(set) returns a sorted list", "len(set)"]
+      concepts: ["a set drops duplicates automatically"]
+    starter: |
+      words = input().lower().split()
+    solution: |
+      words = input().lower().split()
+      unique = set(words)
+      print(len(unique))
+      print(" ".join(sorted(unique)))
+    hints:
+      - "Converting a list into a set removes the duplicates."
+      - "sorted() works on a set and gives back a sorted list."
+    tests:
+      - input: "the cat and The dog and THE bird"
+        output: "5\nand bird cat dog the"
+      - input: "hello"
+        output: "1\nhello"
+        hidden: true
+      - input: "a A a A"
+        output: "1\na"
+        hidden: true
+      - input: "zeta alpha mu"
+        output: "3\nalpha mu zeta"
+        hidden: true
+
+  - id: word-frequency
+    topic: counting
+    title: Word Frequency
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Count how many times each word appears (case-insensitive). Print the words in the
+      order they **first appear**, one per line, as `word count` in lowercase.
+
+      **Input format:** one line of words separated by spaces (letters only, at least one word).
+
+      **Output format:** one line per distinct word.
+    topics:
+      syntax: ["d.get(word, 0) + 1", "for word, count in d.items():"]
+      concepts: ["the counting pattern", "dicts keep keys in insertion order"]
+    starter: |
+      words = input().lower().split()
+      counts = {}
+    solution: |
+      words = input().lower().split()
+      counts = {}
+      for w in words:
+          counts[w] = counts.get(w, 0) + 1
+      for w, c in counts.items():
+          print(w, c)
+    hints:
+      - "counts.get(w, 0) returns 0 when w is not in the dict yet."
+      - "Looping over counts.items() gives you key and value together, in insertion order."
+    tests:
+      - input: "to be or not to be"
+        output: "to 2\nbe 2\nor 1\nnot 1"
+      - input: "Spam spam SPAM eggs"
+        output: "spam 3\neggs 1"
+        hidden: true
+      - input: "one"
+        output: "one 1"
+        hidden: true
+      - input: "b a b a c"
+        output: "b 2\na 2\nc 1"
+        hidden: true
+
+  - id: first-unique-char
+    topic: counting
+    title: First Non-Repeating Character
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Find the first character in a string that appears **exactly once**. Print its
+      index (0-based). If every character repeats, print `-1`.
+
+      **Input format:** one line of lowercase letters (length 1–10^5).
+
+      **Output format:** one integer.
+
+      Aim for two passes over the string (one to count, one to find), not a nested loop.
+    topics:
+      syntax: ["dict counting", "for i in range(len(s))"]
+      concepts: ["two-pass technique: count first, then search", "why s.count(ch) inside a loop is slow (O(n²))"]
+    starter: |
+      s = input()
+      counts = {}
+    solution: |
+      s = input()
+      counts = {}
+      for ch in s:
+          counts[ch] = counts.get(ch, 0) + 1
+      answer = -1
+      for i in range(len(s)):
+          if counts[s[i]] == 1:
+              answer = i
+              break
+      print(answer)
+    hints:
+      - "First pass: count every character in a dict."
+      - "Second pass: walk the string again and stop at the first character whose count is 1."
+    tests:
+      - input: "swiss"
+        output: "1"
+        explain: "'s' repeats; 'w' at index 1 appears once."
+      - input: "aabb"
+        output: "-1"
+        hidden: true
+      - input: "z"
+        output: "0"
+        hidden: true
+      - input: "aabbccd"
+        output: "6"
+        hidden: true
+
+  - id: anagram-check
+    topic: counting
+    title: Anagram Detector
+    difficulty: easy
+    mode: stdout
+    statement: |
+      Two phrases are **anagrams** if one uses exactly the same letters as the other, the
+      same number of times each. Ignore spaces and letter case.
+
+      **Input format:** two lines, each a phrase made of letters and spaces (at least one letter).
+
+      **Output format:** `YES` or `NO`.
+    topics:
+      syntax: ["building a count dict for each phrase", "comparing dicts with =="]
+      concepts: ["two dicts are equal when they have the same keys and values, in any order", "a set comparison is not enough: counts matter"]
+    starter: |
+      a = input()
+      b = input()
+    solution: |
+      a = input()
+      b = input()
+      count_a = {}
+      for ch in a.lower():
+          if ch != " ":
+              count_a[ch] = count_a.get(ch, 0) + 1
+      count_b = {}
+      for ch in b.lower():
+          if ch != " ":
+              count_b[ch] = count_b.get(ch, 0) + 1
+      if count_a == count_b:
+          print("YES")
+      else:
+          print("NO")
+    hints:
+      - "Count the letters of each phrase into its own dict, skipping spaces."
+      - "Dicts compare equal with == when every key has the same value."
+    tests:
+      - input: "Listen\nSilent"
+        output: "YES"
+      - input: "aab\nabb"
+        output: "NO"
+        explain: "Same set of letters, but different counts."
+      - input: "Dormitory\ndirty room"
+        output: "YES"
+        hidden: true
+      - input: "abc\nabcd"
+        output: "NO"
+        hidden: true
+      - input: "a\nA"
+        output: "YES"
+        hidden: true
+
+  - id: set-operations
+    topic: sets
+    title: Shared and Exclusive
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Two friends list the IDs of games they own. Report:
+
+      1. the games **both** own,
+      2. the games only the **first** friend owns,
+      3. the games owned by **exactly one** of them.
+
+      Each answer is printed sorted ascending, separated by single spaces. If an answer is
+      empty, print `-` instead.
+
+      **Input format:** two lines of space-separated integers (each line has 1 to 10^5
+      numbers, duplicates possible).
+
+      **Output format:** three lines.
+    topics:
+      syntax: ["a & b (intersection)", "a - b (difference)", "a ^ b (symmetric difference)", "sorted() on a set"]
+      math: ["intersection, difference, symmetric difference of sets"]
+      concepts: ["duplicates disappear once the data is in a set"]
+    starter: |
+      a = set([int(x) for x in input().split()])
+      b = set([int(x) for x in input().split()])
+    solution: |
+      a = set([int(x) for x in input().split()])
+      b = set([int(x) for x in input().split()])
+      for group in [a & b, a - b, a ^ b]:
+          if group:
+              print(" ".join([str(x) for x in sorted(group)]))
+          else:
+              print("-")
+    hints:
+      - "Python sets have operators: & for both, - for only-in-the-left, ^ for exactly one side."
+      - "An empty set is falsy, so `if group:` detects the empty case."
+    tests:
+      - input: "1 2 3 4\n3 4 5"
+        output: "3 4\n1 2\n1 2 5"
+      - input: "1 1 2\n1 2 2"
+        output: "1 2\n-\n-"
+        hidden: true
+      - input: "10\n20"
+        output: "-\n10\n10 20"
+        hidden: true
+      - input: "5 -1 3\n3 -2"
+        output: "3\n-1 5\n-2 -1 5"
+        hidden: true
+
+  - id: group-by-first-letter
+    topic: nesting-grouping
+    title: Group Words by First Letter
+    difficulty: medium
+    mode: stdout
+    statement: |
+      Group words by their first letter. For each letter that starts at least one word,
+      print a line `letter: words`, where the words are **distinct**, sorted
+      alphabetically and separated by single spaces. Print the letters in alphabetical order.
+
+      **Input format:** one line of lowercase words separated by spaces (at least one word).
+
+      **Output format:** one line per starting letter.
+    topics:
+      syntax: ["dict of lists or dict of sets", "if key not in d: d[key] = ...", "sorted(d) sorts the keys"]
+      concepts: ["grouping pattern: key → collection of items", "a set inside a dict removes duplicate words"]
+    starter: |
+      words = input().split()
+      groups = {}
+    solution: |
+      words = input().split()
+      groups = {}
+      for w in words:
+          first = w[0]
+          if first not in groups:
+              groups[first] = set()
+          groups[first].add(w)
+      for letter in sorted(groups):
+          print(f"{letter}: {' '.join(sorted(groups[letter]))}")
+    hints:
+      - "Use the first letter as the key; the value is a collection of words."
+      - "A set as the value takes care of duplicates; sort it when printing."
+    tests:
+      - input: "banana apple blueberry avocado cherry apple"
+        output: "a: apple avocado\nb: banana blueberry\nc: cherry"
+      - input: "zoo"
+        output: "z: zoo"
+        hidden: true
+      - input: "dog dog dog"
+        output: "d: dog"
+        hidden: true
+      - input: "mm ma mb a"
+        output: "a: a\nm: ma mb mm"
+        hidden: true
+
+  - id: top-k-letters
+    topic: iterate-sort
+    title: Most Common Letters
+    difficulty: hard
+    mode: stdout
+    statement: |
+      Find the `k` most frequent letters in a text. Ignore case and ignore everything that
+      is not a letter. Rank letters by count (highest first); when counts tie, the
+      letter that comes **earlier in the alphabet** ranks higher.
+
+      **Input format:** line 1 is the text (it contains at least one letter); line 2 is `k`
+      (1 ≤ k). If there are fewer than `k` different letters, print all of them.
+
+      **Output format:** one line per letter, `letter count`, in rank order.
+    topics:
+      syntax: ["tuples (-count, letter)", "sorted() on a list of tuples", "slicing [:k]"]
+      concepts: ["tuples are compared item by item, so (-count, letter) sorts by count descending, then letter ascending", "negating a number flips the sort direction"]
+    starter: |
+      text = input()
+      k = int(input())
+      counts = {}
+    solution: |
+      text = input()
+      k = int(input())
+      counts = {}
+      for ch in text.lower():
+          if ch.isalpha():
+              counts[ch] = counts.get(ch, 0) + 1
+      ranked = sorted([(-c, ch) for ch, c in counts.items()])
+      for neg_count, ch in ranked[:k]:
+          print(ch, -neg_count)
+    hints:
+      - "Count the letters into a dict first."
+      - "sorted() sorts tuples by their first item, then by the second to break ties."
+      - "Storing -count makes the biggest counts sort first while letters still sort A→Z."
+    tests:
+      - input: "Hello, World!\n2"
+        output: "l 3\no 2"
+      - input: "abcabc\n5"
+        output: "a 2\nb 2\nc 2"
+        hidden: true
+        explain: "Only 3 letters exist; ties are broken alphabetically."
+      - input: "zzz yy x\n1"
+        output: "z 3"
+        hidden: true
+      - input: "The quick brown fox jumps over the lazy dog\n3"
+        output: "o 4\ne 3\nh 2"
+        hidden: true
