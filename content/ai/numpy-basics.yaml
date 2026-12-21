@@ -64,7 +64,7 @@ lessons:
       print("Minimum per sensor:", readings.min(axis=0))
       print("Maximum per timestamp:", readings.max(axis=1))
       print("Index of smallest value in one row:", readings[0].argmin())
-    syntax: ["arr.sum(axis=...)", "arr.mean / max / min", "np.argmax(arr, axis=1)", "np.cumsum", "int(np_value)"]
+    syntax: ["Reduce over rows or columns", "Find the index of an extremum along an axis", "Calculate cumulative totals"]
     math: ["sum, mean, maximum", "running (cumulative) totals"]
     concepts: ["axis=0 gives one value per column, axis=1 one per row", "argmax returns an index, max returns a value"]
   - id: np-broadcasting
@@ -212,7 +212,7 @@ questions:
 
       Constraints: `1 <= num <= 100`.
     topics:
-      syntax: ["np.linspace(a, b, num)", "points[1] - points[0]"]
+      syntax: ["Generate evenly spaced points with np.linspace()", "Read neighboring entries of an array"]
       math: ["(b - a) / (num - 1) gaps between num points"]
     starter: |
       import numpy as np
@@ -321,7 +321,7 @@ questions:
       `[low, high]`, in their original order.
       Use a mask, not a loop.
     topics:
-      syntax: ["arr >= low", "(mask1) & (mask2)", "arr[mask]"]
+      syntax: ["Compare array values element by element", "Combine Boolean masks", "Select array entries using a mask"]
       concepts: ["boolean masks", "operator precedence: & binds tighter than >="]
     starter: |
       import numpy as np
@@ -373,7 +373,7 @@ questions:
 
       Constraints: `1 <= rows, cols <= 20`.
     topics:
-      syntax: ["np.zeros((r, c), dtype=int)", "board[::2, ::2] = 1", "board[1::2, 1::2] = 1"]
+      syntax: ["Create an integer array", "Use stepped row and column slices", "Assign values to selected positions"]
       concepts: ["assigning to a slice", "step slicing in two dimensions"]
     starter: |
       import numpy as np
@@ -480,7 +480,7 @@ questions:
 
       `scores` is a non-empty rectangular list of lists.
     topics:
-      syntax: ["np.argmax(scores, axis=1)", "np.bincount(x, minlength=k)"]
+      syntax: ["Find a maximum's index along an axis", "Count integer labels with np.bincount()"]
       concepts: ["argmax turns scores into a decision", "counting class frequencies"]
     starter: |
       import numpy as np
@@ -634,7 +634,7 @@ questions:
       `X` is a non-empty list of equal-length lists of numbers.
     topics:
       syntax: ["X.mean(axis=0)", "X - row_vector (broadcasting)"]
-      math: ["arithmetic mean"]
+      math: ["Column means and deviations from the mean"]
       concepts: ["axis=0 runs down the rows (one result per column)", "broadcasting a (cols,) array against an (rows, cols) array"]
     starter: |
       import numpy as np
@@ -677,8 +677,8 @@ questions:
     statement: |
       Given a rectangular array of nonnegative counts, return a float array of the same shape. Each nonzero row should represent its original counts as proportions of that row's total. A row with total zero stays all zeros.
     topics:
-      syntax: ["M.sum(axis=1, keepdims=True)", "np.where(totals == 0, 1, totals)"]
-      math: ["relative frequency = count / total"]
+      syntax: ["Reduce to one total per row", "Broadcast row totals", "Apply a mask for zero totals"]
+      math: ["Relative frequencies within one row"]
       concepts: ["keepdims for broadcasting", "guarding against division by zero"]
     starter: |
       import numpy as np

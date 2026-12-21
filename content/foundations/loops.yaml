@@ -44,7 +44,7 @@ lessons:
           if x % 2 == 0:
               count_even += 1
       print(total, count_even)
-    syntax: ["+=, *=, -=", "for _ in range(n): x = int(input())"]
+    syntax: ["Read input inside a loop", "Update a running counter or total"]
     math: ["sum 1 + 2 + ... + n", "factorial n!", "divisors: d divides n when n % d == 0"]
     concepts: ["initialise before the loop, update inside, use after", "a product starts at 1, a sum at 0"]
   - id: while-loops
@@ -160,8 +160,8 @@ questions:
       Average: <average rounded to 2 decimals>
       ```
     topics:
-      syntax: ["for _ in range(n)", "+= to accumulate", "f-string :.2f"]
-      math: ["average = sum / count"]
+      syntax: ["Repeat a fixed number of input reads", "Update a running sum and count"]
+      math: ["Arithmetic mean"]
       concepts: ["accumulator pattern: start at 0, add inside the loop"]
     starter: |
       n = int(input())
@@ -570,7 +570,7 @@ questions:
       integer (so leading zeros disappear: 120 reversed is 21).
     topics:
       syntax: ["while n > 0:", "//= and %"]
-      math: ["n % 10 is the last digit", "n // 10 drops the last digit", "building a number: rev = rev * 10 + digit"]
+      math: ["Decimal place values", "Relate a digit to the number that remains"]
       concepts: ["while loops that shrink a value until it reaches 0", "the special case n = 0"]
     starter: |
       n = int(input())
@@ -790,7 +790,7 @@ questions:
 
       **Output format:** `n` lines. Trailing spaces do not matter.
     topics:
-      syntax: ["nested for loops", "print(j, end=\" \")", "print() to end a row"]
+      syntax: ["Use nested loops for rows and their entries", "Control when print() adds a newline"]
       concepts: ["the inner loop's range depends on the outer variable"]
     starter: |
       n = int(input())

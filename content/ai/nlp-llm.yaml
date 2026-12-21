@@ -433,7 +433,7 @@ questions:
       Return `[[a, b], new_corpus]`. If no word has two or more symbols,
       return `[None, corpus]` unchanged.
     topics:
-      syntax: ["Counter of tuples", "zip(word, word[1:])", "while loop with a manual index", "min(..., key=...)"]
+      syntax: ["Visit adjacent token pairs", "Count pairs with a frequency table", "Choose among tied candidates"]
       concepts: ["subword tokenization", "greedy merges", "vocabulary grows by one symbol per merge"]
     starter: |
       from collections import Counter

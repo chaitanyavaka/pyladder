@@ -30,6 +30,9 @@ questions:
     Support add and multiply. args must contain exactly two integers and booleans do not qualify. Return the result, or None for an unknown tool or invalid arguments.
 
     Implement `local_tool(name, args)`.
+  topics:
+    syntax: ["Dictionary lookup for callable tools", "Exact type checks for Python integers"]
+    concepts: ["Validating tool arguments before a call", "Handling unsupported tool names"]
   starter: |
     def local_tool(name, args):
         pass
@@ -76,6 +79,9 @@ questions:
     Process up to budget actions on start, where budget is nonnegative. Each action is [name, integer]. Tools add and multiply update the value. Stop before the first unknown action. Return the list of values after successful actions.
 
     Implement `run_plan(start, actions, budget)`.
+  topics:
+    syntax: ["Looping over an action list", "Updating an accumulated value"]
+    concepts: ["Step budgets", "Stopping on an unsupported action"]
   starter: |
     def run_plan(start, actions, budget):
         pass

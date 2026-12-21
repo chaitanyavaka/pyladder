@@ -26,7 +26,7 @@ lessons:
       print("Degree of the hall:", len(rooms[room]))
       print("Immediate departures:", rooms[room])
       print("The starting room is already visited:", {room})
-    syntax: ["[[] for _ in range(n)]", "for u, v in edges:", "stack = [start]; stack.pop()", "visited set or [False] * n"]
+    syntax: ["Store neighbors by node", "Unpack pairs from an edge list", "Use a stack for traversal"]
     math: ["vertices V and edges E", "directed vs undirected edges", "DFS is O(V + E)"]
     concepts: ["adjacency list", "depth-first search", "connected components", "mark visited when you push"]
   - id: graph-grids
@@ -46,7 +46,7 @@ lessons:
           nr, nc = r + dr, c + dc
           if 0 <= nr < len(field) and 0 <= nc < len(field[0]):
               print((nr, nc), "plant" if field[nr][nc] else "empty")
-    syntax: ["for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):", "0 <= nr < rows and 0 <= nc < cols", "nested for r / for c loops"]
+    syntax: ["Generate four-way neighbors", "Check grid bounds before indexing", "Track visited cells"]
     math: ["a rows x cols grid has rows*cols nodes and about 4 edges per node"]
     concepts: ["implicit graph (neighbours computed, not stored)", "flood fill", "marking visited by overwriting the cell"]
   - id: graph-bfs-shortest
@@ -67,7 +67,7 @@ lessons:
       for other in neighbors[room]:
           queue.append((other, steps + 1))
       print("Frontier after visiting the lobby:", list(queue))
-    syntax: ["from collections import deque", "queue.append(x) / queue.popleft()", "dist = [-1] * n"]
+    syntax: ["Use a deque as a queue", "Store a distance per node", "Mark unseen vertices"]
     math: ["BFS layers: distance d is processed before distance d + 1", "O(V + E)"]
     concepts: ["shortest path in an unweighted graph", "multi-source BFS", "-1 for unreachable"]
   - id: graph-topo
@@ -89,7 +89,7 @@ lessons:
       print("Available first:", sorted(step for step in remaining if remaining[step] == 0))
       remaining["bake"] -= 1  # Finished mixing.
       print("Unfinished prerequisites for baking:", remaining["bake"])
-    syntax: ["indegree = [0] * n", "deque or heapq of ready nodes", "DFS stack of (node, parent)"]
+    syntax: ["Count incoming edges", "Queue currently available nodes"]
     math: ["DAG: directed acyclic graph", "a topological order exists iff there is no directed cycle", "a forest with V nodes and C components has V - C edges"]
     concepts: ["in-degree", "Kahn's algorithm", "cycle detection (directed and undirected)", "heap of ready nodes for the smallest order"]
 
@@ -113,7 +113,7 @@ questions:
 
       **Goal:** O(V + E log E) (the log is just for sorting each list).
     topics:
-      syntax: ["[[] for _ in range(n)] (not [[]] * n, which shares one list!)", "list.sort()"]
+      syntax: ["Create one independent neighbor list per vertex", "Unpack edges into endpoints"]
       concepts: ["an undirected edge appears in both endpoints' lists"]
     starter: |
       def build_adjacency(n, edges):
@@ -224,7 +224,7 @@ questions:
       **Goal:** O(rows * cols). Every time you find unvisited land, count an
       island and "sink" (mark) the whole island with DFS or BFS.
     topics:
-      syntax: ["for r in range(rows): for c in range(cols):", "4 directions as (dr, dc) pairs"]
+      syntax: ["Scan rows and columns", "Generate adjacent grid coordinates"]
       concepts: ["a grid is a graph whose neighbours are up/down/left/right", "flood fill", "marking cells as visited by overwriting them"]
     starter: |
       def num_islands(grid):
@@ -361,7 +361,7 @@ questions:
 
       1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(n + len(prerequisites)) time.
     topics:
-      syntax: ["indegree = [0] * n", "deque of nodes with in-degree 0"]
+      syntax: ["Count incoming edges", "Use adjacency lists and a queue"]
       math: ["directed acyclic graphs (DAGs)"]
       concepts: ["topological sort (Kahn's algorithm)", "cycle detection in a directed graph"]
     starter: |
@@ -467,7 +467,7 @@ questions:
       **Goal:** O(V + E) with an iterative DFS (a stack), so deep graphs don't hit
       Python's recursion limit.
     topics:
-      syntax: ["stack = [source]", "seen = {source}"]
+      syntax: ["Use a stack and a set of visited nodes"]
       concepts: ["reachability", "iterative DFS"]
     starter: |
       def valid_path(n, edges, source, destination):
@@ -531,7 +531,7 @@ questions:
       **Goal:** O(V + E). Colour a start node 0, its neighbours 1, their neighbours
       0, ... If an edge ever joins two nodes of the same colour, it is impossible.
     topics:
-      syntax: ["color = [-1] * n", "1 - color[node] flips 0 and 1"]
+      syntax: ["Store a color or an unseen marker per node", "Traverse neighbors"]
       math: ["a graph is bipartite iff it has no cycle of odd length"]
       concepts: ["two-colouring with DFS/BFS", "restart from every uncoloured node (several components)"]
     starter: |
@@ -602,7 +602,7 @@ questions:
       **Goal:** O(rows * cols). Careful when `color` equals the original colour:
       nothing changes (and a naive fill would loop forever).
     topics:
-      syntax: ["old = image[sr][sc]", "stack of (row, col)"]
+      syntax: ["Read and update a grid cell", "Compare the original and replacement values"]
       concepts: ["flood fill", "only spread into cells with the original colour", "early return when nothing would change"]
     starter: |
       def flood_fill(image, sr, sc, color):
@@ -662,7 +662,7 @@ questions:
       **Goal:** O(rows * cols). Flood-fill each new island and count the cells
       you visit.
     topics:
-      syntax: ["best = max(best, area)"]
+      syntax: ["Count visited cells in one component", "Track a maximum across components"]
       concepts: ["flood fill that also counts", "visit every cell at most once"]
     starter: |
       def max_island_area(grid):
@@ -725,7 +725,7 @@ questions:
 
       **Goal:** O(V + E) with BFS.
     topics:
-      syntax: ["dist = [-1] * n", "deque([start])"]
+      syntax: ["Initialize distance markers", "Use a deque for a breadth-first queue"]
       concepts: ["BFS layers give shortest distances", "dist == -1 doubles as 'not visited'"]
     starter: |
       from collections import deque
@@ -788,7 +788,7 @@ questions:
       orange in the queue at minute 0.
     topics:
       syntax: ["queue of (row, col, minute)", "count fresh oranges up front"]
-      concepts: ["multi-source BFS", "BFS layers = minutes", "fresh count tells whether everything was reached"]
+      concepts: ["Breadth-first layers as time steps", "Starting a search from several cells"]
     starter: |
       from collections import deque
 
@@ -864,7 +864,7 @@ questions:
       differ in exactly one position. Generate them by trying all 26 letters at
       each position: O(N * L * 26).
     topics:
-      syntax: ["word[:i] + ch + word[i + 1:]", "a set for O(1) lookups", "string.ascii_lowercase or 'abcdefghijklmnopqrstuvwxyz'"]
+      syntax: ["Replace a single character using slices", "Check membership in a set"]
       concepts: ["implicit graph of words", "BFS shortest path counting nodes, not edges"]
     starter: |
       from collections import deque

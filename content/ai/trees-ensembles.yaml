@@ -27,6 +27,9 @@ questions:
     Send values below threshold left and the rest right. Return the weighted mean of the groups' Gini impurity, where binary Gini is 2*p*(1-p). Empty groups contribute zero and an empty dataset scores zero.
 
     Implement `split_impurity(values, labels, threshold)`.
+  topics:
+    math: ["Gini impurity for binary labels", "Weighted averages by group size"]
+    concepts: ["Threshold splits", "Empty groups"]
   starter: |
     def split_impurity(values, labels, threshold):
         pass
@@ -94,6 +97,9 @@ questions:
     Each row is one model's predictions of 0 or 1 for the same examples. Return the majority label for each example and use 0 on ties. Return an empty list if there are no models.
 
     Implement `ensemble_vote(predictions)`.
+  topics:
+    syntax: ["Transposing model predictions", "Counting votes"]
+    concepts: ["Majority voting and tie handling"]
   starter: |
     def ensemble_vote(predictions):
         pass

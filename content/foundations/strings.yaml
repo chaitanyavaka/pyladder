@@ -81,7 +81,7 @@ lessons:
       for word in words:
           labels.append("Tree: " + word.upper())
       print("\n".join(labels))
-    syntax: ["result = \"\" then result += ...", "str(n) to add numbers", "\" \".join(words[::-1])"]
+    syntax: ["Accumulate text across steps", "Join pieces into a string"]
     concepts: ["filter: only add the characters you want", "transform: add a changed version", "palindrome: s == s[::-1]"]
   - id: checks-ascii
     title: "Character checks and ord() / chr()"
@@ -204,7 +204,7 @@ questions:
       **Output format:** one line with the middle character(s).
     topics:
       syntax: ["len(s) // 2", "s[i]", "s[i - 1:i + 1]"]
-      math: ["odd/even length with % 2", "middle index = length // 2"]
+      math: ["Middle positions for odd and even lengths", "Integer division"]
     starter: |
       word = input()
       mid = len(word) / 2
@@ -343,7 +343,7 @@ questions:
 
       **Output format:** the transformed word.
     topics:
-      syntax: ["result = \"\"", "result += ...", "ch.upper() / ch.lower()"]
+      syntax: ["Apply upper() and lower()", "Check the position of each character", "Collect transformed pieces"]
       concepts: ["build a new string because strings are immutable", "index parity with i % 2"]
     starter: |
       word = input()
@@ -482,7 +482,7 @@ questions:
 
       **Output format:** four lines.
     topics:
-      syntax: [".strip()", ".upper()", ".lower()", ".replace(\" \", \"_\")"]
+      syntax: ["Trim whitespace with strip()", "Change case", "Replace characters in a string"]
       concepts: ["methods return new strings; save the result in a variable"]
     starter: |
       text = input()
@@ -530,7 +530,7 @@ questions:
       Starts with it: <True/False>
       ```
     topics:
-      syntax: ["pattern in text", "text.count(pattern)", "text.find(pattern)", "text.startswith(pattern)"]
+      syntax: ["Count occurrences with str.count()", "Look up a position with str.find()", "Check a prefix with str.startswith()"]
       concepts: ["find returns -1 when the pattern is missing", "count does not count overlapping matches"]
     starter: |
       text = input()

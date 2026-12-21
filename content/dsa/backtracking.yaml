@@ -41,10 +41,7 @@ lessons:
                 make_badges(badge + color)
 
     make_badges("")
-  concepts:
-  - Pruning
-  - Feasible prefixes
-  - Constraint state
+  concepts: ["Representing partial choices", "Undoing changes after exploring a branch"]
 
 questions:
   - id: subsets
@@ -66,7 +63,7 @@ questions:
     topics:
       syntax: ["path[:] to copy the current path"]
       math: ["2**n subsets"]
-      concepts: ["include / exclude decision tree"]
+      concepts: ["Include-or-skip decisions", "Tracking a branch's current choices", "Recording a copy of a completed selection"]
     starter: |
       def subsets(nums):
           pass
@@ -126,7 +123,7 @@ questions:
     topics:
       syntax: ["a used set or a list of booleans"]
       math: ["n! orderings"]
-      concepts: ["choose an unused element, recurse, un-choose"]
+      concepts: ["Available versus used candidates", "Restoring the search state after a branch"]
     starter: |
       def permute(nums):
           pass
@@ -189,7 +186,7 @@ questions:
     topics:
       syntax: ["passing strings down the recursion: go(s + '(', ...)"]
       math: ["Catalan numbers count the answers: 1, 2, 5, 14, 42, ..."]
-      concepts: ["pruning: never build an invalid prefix"]
+      concepts: ["Valid prefixes of balanced parentheses", "Tracking the number of opening and closing choices"]
     starter: |
       def generate_parentheses(n):
           pass
@@ -248,7 +245,7 @@ questions:
       candidates at or after the last one used. That stops duplicates. Stop
       early when the remaining target goes below zero.
     topics:
-      syntax: ["go(start, remaining)"]
+      syntax: ["Write a recursive helper with parameters for the current search state", "Append and remove items when backtracking"]
       concepts: ["start index to avoid duplicate combinations", "reuse allowed: recurse with the same index", "pruning when remaining < 0"]
     starter: |
       def combination_sum(candidates, target):

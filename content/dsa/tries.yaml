@@ -27,6 +27,9 @@ questions:
     Build a trie of nonempty words. For each nonempty query return word for a complete entry, prefix for a proper prefix only, or missing for neither.
 
     Implement `classify_queries(words, queries)`.
+  topics:
+    concepts: ["Trie traversal", "Word-ending markers", "Missing edges and partial matches"]
+    syntax: ["Reading nested dictionaries"]
   starter: |
     def classify_queries(words, queries):
         pass
@@ -88,6 +91,9 @@ questions:
     Insert each nonempty word into a trie and count how many input words pass through each node, including duplicates. Return the counts for each requested nonempty prefix.
 
     Implement `prefix_counts(words, prefixes)`.
+  topics:
+    concepts: ["Counts along a trie path", "Repeated input words"]
+    syntax: ["Creating child entries in a dictionary", "Updating a stored count"]
   starter: |
     def prefix_counts(words, prefixes):
         pass

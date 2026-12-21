@@ -27,9 +27,9 @@ lessons:
       print("Incoming neighbors:", costs[r - 1][c], costs[r][c - 1])
       print("Current cell cost:", costs[r][c])
       print("A rock can be marked separately:", [[False, True], [False, False]])
-    syntax: ["[[0] * cols for _ in range(rows)]", "grid[r][c]", "len(grid), len(grid[0])"]
-    math: ["paths in an r x c grid = C(r + c - 2, r - 1)"]
-    concepts: ["cell = from above + from the left", "first row and first column as base cases", "blocked cells contribute 0"]
+    syntax: ["Build a table with independent rows", "Read neighboring cells"]
+    math: ["Counting grid routes", "Comparing candidate path costs"]
+    concepts: ["Dependencies between grid cells", "Handling blocked positions and boundaries"]
   - id: dp2-lcs
     title: "Two strings: LCS and edit distance"
     learn: |
@@ -49,8 +49,8 @@ lessons:
               if x == y:
                   runs[i][j] = 1 + runs[i - 1][j - 1]
       print("Longest contiguous match:", max(map(max, runs)))
-    syntax: ["[[0] * (m + 1) for _ in range(n + 1)]", "a[i - 1] == b[j - 1]"]
-    math: ["deletions to make two strings equal = len(a) + len(b) - 2 * LCS"]
+    syntax: ["Build and index a two-dimensional table", "Compare characters from two prefixes"]
+    math: ["Common subsequence length", "Counting insertions, deletions and substitutions"]
     concepts: ["prefix-pair state dp[i][j]", "diagonal on match, up/left otherwise", "empty-prefix base row and column"]
   - id: dp2-knapsack
     title: "0/1 knapsack and subset sums"
@@ -70,8 +70,8 @@ lessons:
       new_states = {total + weight for total in reachable}
       print("New states if the item is taken once:", sorted(new_states))
       print("All states after one update:", sorted(reachable | new_states))
-    syntax: ["range(target, x - 1, -1)", "zip(weights, values)", "can[s] = can[s] or can[s - x]"]
-    math: ["sum(nums) must be even to split into two equal halves", "P - N = target and P + N = total gives P = (total + target) / 2"]
+    syntax: ["Maintain a table of reachable sums", "Iterate over capacities in a chosen direction"]
+    math: ["Subset totals", "Positive and negative contributions to a signed sum"]
     concepts: ["take-or-skip per item, each item once", "1-D rolling row updated right to left", "boolean DP vs counting DP vs max-value DP"]
   - id: dp2-interval
     title: "Interval DP over ranges"
@@ -92,9 +92,9 @@ lessons:
           first = items[left:split + 1]
           second = items[split + 1:right + 1]
           print("Candidate split:", first, second)
-    syntax: ["for length in range(2, n + 1): for i in range(n - length + 1)", "@functools.cache def solve(i, j)", "min(... for k in range(i, j))"]
+    syntax: ["Visit intervals in a consistent order", "Use memoization for pairs of indexes", "Compare candidate splits"]
     math: ["multiplying a p x q by a q x r matrix costs p * q * r", "O(n^3) for n^2 ranges x n split points"]
-    concepts: ["state = a contiguous range", "try every split point", "solve short ranges first", "padding the ends with sentinels"]
+    concepts: ["Subproblems defined by contiguous ranges", "Dependencies between smaller and larger intervals"]
   - id: dp2-strings
     title: "Palindromes and string ranges"
     learn: |
@@ -115,7 +115,7 @@ lessons:
               pairs[i][j] = pairs[i + 1][j] + pairs[i][j - 1] - pairs[i + 1][j - 1]
               pairs[i][j] += int(text[i] == text[j])
       print("Equal-letter pairs:", pairs[0][-1])
-    syntax: ["while lo >= 0 and hi < len(s) and s[lo] == s[hi]", "s[lo:hi + 1]", "for i in range(n - 1, -1, -1)"]
+    syntax: ["Compare endpoints of a substring", "Traverse increasing and decreasing indexes", "Store an answer for each range"]
     math: ["a string of length n has 2n - 1 centers", "n(n + 1) / 2 substrings in total"]
     concepts: ["expand around center", "range DP on dp[i][j] for a substring", "subsequence vs substring"]
 
@@ -136,8 +136,8 @@ questions:
       **Goal:** O(rows * cols) with a DP table (or a single row). Do not use
       `math.comb`: practise the table.
     topics:
-      syntax: ["[[1] * cols for _ in range(rows)]"]
-      concepts: ["paths to a cell = paths to the cell above + paths to the cell on the left"]
+      syntax: ["Build a grid-shaped table with independent rows", "Read neighboring entries"]
+      concepts: ["Combine path counts from valid predecessors", "Initialize boundary cells"]
     starter: |
       def unique_paths(rows, cols):
           pass
@@ -250,7 +250,7 @@ questions:
       **Goal:** O(rows * cols). Do not change the caller's grid.
     topics:
       syntax: ["float('inf') for cells outside the grid"]
-      concepts: ["cheapest to a cell = its cost + min(cheapest above, cheapest left)"]
+      concepts: ["Separate the cost of reaching a predecessor from the cost of entering a cell"]
     starter: |
       def min_path_sum(grid):
           pass
@@ -302,7 +302,7 @@ questions:
       **Goal:** O(len(a) * len(b)) with a 2-D table where `dp[i][j]` is the
       answer for the first `i` characters of `a` and the first `j` of `b`.
     topics:
-      syntax: ["[[0] * (m + 1) for _ in range(n + 1)]", "nested for loops over i and j"]
+      syntax: ["Store results for pairs of prefixes", "Compare characters by index"]
       concepts: ["2-D DP on two strings", "match: 1 + diagonal; no match: max(up, left)", "an extra row/column of zeros for empty prefixes"]
     starter: |
       def lcs(a, b):
@@ -358,7 +358,7 @@ questions:
       **Goal:** O(len(a) * len(b)). The characters you keep form a common
       subsequence, so keep as many as possible.
     topics:
-      math: ["answer = len(a) + len(b) - 2 * LCS(a, b)"]
+      math: ["Relating a shared subsequence to deletions from each string"]
       concepts: ["reusing the LCS table", "what you keep vs what you delete"]
     starter: |
       def min_deletions(a, b):
@@ -636,7 +636,7 @@ questions:
 
       1 ≤ len(nums) ≤ 20, 0 ≤ nums[i] ≤ 1,000, sum(nums) ≤ 1,000, and −1,000 ≤ target ≤ 1,000. Aim for time proportional to the number of entries times the range of possible sums.
     topics:
-      math: ["P - N = target and P + N = total, so P = (total + target) / 2", "no answer if total + target is odd or negative"]
+      math: ["Partitioning a sum into positive and negative contributions", "Counting distinct sign choices"]
       concepts: ["counting knapsack: number of subsets with a given sum", "or a dict of {running sum: ways}"]
     starter: |
       def sign_ways(nums, target):
@@ -726,7 +726,7 @@ questions:
 
       **Goal:** O(k^3) interval DP.
     topics:
-      syntax: ["@functools.cache", "min(... for k in range(i, j))"]
+      syntax: ["Traverse possible splits in a matrix chain", "Compare candidate costs"]
       math: ["multiplying p x q by q x r costs p * q * r"]
       concepts: ["state: cheapest way to multiply matrices i..j", "try every last split point"]
     starter: |
@@ -1041,7 +1041,7 @@ questions:
 
       **Goal:** O(n^2) range DP: `dp[i][j]` is the answer for `s[i..j]`.
     topics:
-      syntax: ["for i in range(n - 1, -1, -1): for j in range(i + 1, n)"]
+      syntax: ["Fill a table of substring ranges", "Choose an order that respects shorter-range dependencies"]
       concepts: ["matching ends add 2 to the inside range", "otherwise drop one end", "fill i from the bottom so dp[i + 1] is ready"]
     starter: |
       def longest_pal_subseq(s):

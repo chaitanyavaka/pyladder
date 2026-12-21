@@ -57,7 +57,7 @@ questions:
       Average: <mean rounded to 2 decimals>
       ```
     topics:
-      syntax: ["input().split()", "[int(x) for x in parts]", "len(), sum(), min(), max()"]
+      syntax: ["Parse integer tokens from one line", "Use list statistics"]
       math: ["mean = sum / count"]
     starter: |
       parts = input().split()
@@ -99,7 +99,7 @@ questions:
 
       **Output format:** one line.
     topics:
-      syntax: ["list comprehension with if: [x * x for x in nums if x % 2 == 0]", "\" \".join() needs strings"]
+      syntax: ["Filter and transform values with a comprehension"]
       math: ["even means x % 2 == 0 (also true for negative evens and 0)"]
       concepts: ["an empty list is falsy: if not result:"]
     starter: |
@@ -345,7 +345,7 @@ questions:
 
       **Output format:** the merged list separated by single spaces.
     topics:
-      syntax: ["while i < len(a) and j < len(b):", "list.extend() or slicing a[i:]"]
+      syntax: ["Walk through two lists with separate indexes", "Add any remaining items"]
       concepts: ["two-pointer technique", "after one list runs out, copy the rest of the other", "this runs in O(n + m) time"]
     starter: |
       a = [int(x) for x in input().split()]

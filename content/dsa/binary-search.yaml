@@ -64,7 +64,7 @@ questions:
 
       **Goal:** O(log n). Do not use `list.index` or `in` (both are O(n)).
     topics:
-      syntax: ["mid = (lo + hi) // 2"]
+      syntax: ["Choose a midpoint using integer division", "Update an interval's bounds"]
       concepts: ["discard the half that cannot contain the target"]
     starter: |
       def search(nums, target):

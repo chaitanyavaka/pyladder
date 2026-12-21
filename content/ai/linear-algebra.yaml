@@ -90,7 +90,7 @@ lessons:
       print("Residual:", target - a @ guess)
       print("Determinant after swapping rows:", np.linalg.det(a[::-1]))
     syntax: ["np.linalg.det", "np.linalg.inv", "np.linalg.solve(A, b)", "np.eye(n)", "abs(x) < 1e-10"]
-    math: ["det [[a, b], [c, d]] = ad - bc", "A A⁻¹ = I", "A x = b ⇒ x = A⁻¹ b", "area of a triangle = |det| / 2"]
+    math: ["Systems of linear equations", "Determinants and invertibility", "Signed area from edge vectors"]
     concepts: ["singular (non-invertible) matrices", "floating-point tolerance"]
   - id: la-projections
     title: "Projections and orthogonal bases"
@@ -111,7 +111,7 @@ lessons:
       print("Outer product shape:", np.outer(axis, axis).shape)
       print("Dot product of coordinate axes:", axis @ np.array([0., 1.]))
     syntax: ["np.outer(u, u)", "(a @ b) / (b @ b) * b", "np.allclose"]
-    math: ["proj_b(a) = (a·b / b·b) b", "projection matrix P = u uᵀ / uᵀu, P² = P", "orthonormal: uᵢ·uⱼ = 0, ‖uᵢ‖ = 1"]
+    math: ["Parallel and perpendicular components", "Projection matrices and repeated projection"]
     concepts: ["closest point on a line", "orthogonal residual", "Gram-Schmidt process"]
 
 questions:
@@ -125,7 +125,7 @@ questions:
     statement: |
       Given equally long non-empty vectors a and b, return their scalar dot product. The vectors contain numbers and may include zeros and negative entries. Perpendicular vectors have a dot product of zero.
     topics:
-      syntax: ["np.dot(a, b)", "a @ b", "np.array"]
+      syntax: ["NumPy's dot product operation", "Pairing entries of equal-length vectors"]
       math: ["dot product"]
     starter: |
       import numpy as np
@@ -262,7 +262,7 @@ questions:
       product with absolute value below `1e-9` as zero.
     topics:
       syntax: ["np.dot(a, b)", "abs(x) < 1e-9"]
-      math: ["a·b = ‖a‖‖b‖ cos θ", "cos θ > 0 ⇔ θ < 90°"]
+      math: ["How the sign of a dot product relates to an angle", "Floating-point comparisons near zero"]
     starter: |
       import numpy as np
 
@@ -480,7 +480,7 @@ questions:
       line up (`X` has a different number of columns than `W` has rows), return
       `None` instead.
     topics:
-      syntax: ["X @ W + b", "X.shape[1] != W.shape[0]", "list(Y.shape)"]
+      syntax: ["Matrix multiplication and broadcasting", "Checking compatible matrix dimensions"]
       math: ["matrix shape rule (n×d_in)(d_in×d_out) = (n×d_out)"]
       concepts: ["a dense layer is a matrix product plus a bias", "checking shapes before multiplying"]
     starter: |
@@ -660,7 +660,7 @@ questions:
       Use the Gram matrix relationship and NumPy operations without Python loops.
     topics:
       syntax: ["Read a matrix diagonal", "Broadcast a vector across both axes", "Clip floating-point roundoff"]
-      math: ["‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b", "Gram matrix"]
+      math: ["Squared distances and Gram matrix entries", "Squared vector lengths from a diagonal"]
       concepts: ["vectorizing pairwise computations", "floating-point round-off"]
     starter: |
       import numpy as np
@@ -707,8 +707,9 @@ questions:
     statement: |
       Given three planar points p, q, and r, each as [x, y], return the area of the triangle they form. Use the determinant definition of area. The result is nonnegative regardless of point order, and collinear points have area zero.
     topics:
-      syntax: ["np.array([q - p, r - p])", "np.linalg.det", "abs()"]
-      math: ["det [[a, b], [c, d]] = ad - bc", "determinant = signed area"]
+      syntax: ["Represent planar points and edge vectors as arrays", "Use a determinant routine"]
+      math: ["Signed area and orientation", "Area of a triangle from its edge vectors"]
+      concepts: ["Using two edges from the same vertex", "Degenerate triangles with collinear points"]
     starter: |
       import numpy as np
 
@@ -940,7 +941,7 @@ questions:
       Given equally sized vectors a and b, with b nonzero, return [projection, residual]. The projection is the closest vector to a on the line through b. The residual is the difference between a and that projection. Both outputs have the same length as a, and the residual is perpendicular to b.
     topics:
       syntax: ["np.dot", "scalar * array", "returning a list of arrays"]
-      math: ["orthogonal projection formula", "orthogonal ⇔ dot product is 0"]
+      math: ["Components parallel and perpendicular to a vector", "Dot products and vector lengths"]
       concepts: ["decomposing a vector into parallel + perpendicular parts"]
     starter: |
       import numpy as np
@@ -992,7 +993,7 @@ questions:
       The projection leaves vectors along u unchanged and sends vectors perpendicular to u to zero. The magnitude of u does not change the line.
     topics:
       syntax: ["np.outer(u, u)", "u @ u", "points @ P.T"]
-      math: ["P = u uᵀ / uᵀu", "P is symmetric and P @ P = P"]
+      math: ["Outer products and vector lengths", "How a projection changes parallel and perpendicular vectors"]
       concepts: ["projection is a linear map", "applying a matrix to many row vectors at once"]
     starter: |
       import numpy as np
@@ -1048,7 +1049,7 @@ questions:
       Write `gram_schmidt(vectors)` that returns the basis as a list of rows (an
       empty list if every vector is zero).
     topics:
-      syntax: ["for e in basis: v = v - (v @ e) * e", "np.linalg.norm", "np.array(list_of_rows)"]
+      syntax: ["Loop through a list of previously accepted vectors", "Compute dot products and vector norms"]
       math: ["projection onto a unit vector (v·e)e", "orthonormal basis", "linear dependence"]
       concepts: ["Gram-Schmidt process", "QR decomposition", "dropping dependent vectors"]
     starter: |

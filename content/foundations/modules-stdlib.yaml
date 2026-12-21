@@ -138,7 +138,7 @@ questions:
       * `0 ≤ radius ≤ 10⁶`
     topics:
       syntax: ["import math", "math.pi", "round(x, 2)"]
-      math: ["area = πr²", "circumference = 2πr"]
+      math: ["Area and circumference of a circle", "The radius and the role of pi"]
     starter: |
       def circle_measures(radius):
           pi = 3.14
@@ -188,7 +188,7 @@ questions:
       `0 ≤ items ≤ 10⁹`, `per_page, per_box ≥ 1`.
     topics:
       syntax: ["from math import ceil, floor"]
-      math: ["ceil rounds up, floor rounds down"]
+      math: ["Rounding up and rounding down for different kinds of groups"]
     starter: |
       def pages_needed(items, per_page, per_box):
           return [items // per_page, items // per_box]
@@ -517,7 +517,7 @@ questions:
       subtracts them, dropping anything ≤ 0.
     topics:
       syntax: ["from collections import Counter", "Counter(list)", "c1 + c2, c1 - c2", "dict(counter)"]
-      concepts: ["multisets: counting with dicts"]
+      concepts: ["Combining counts by key", "Keeping items that occur in only one input"]
     starter: |
       def merge_inventory(a, b, sold):
           stock = {}
@@ -754,7 +754,7 @@ questions:
       * `product`: all numbers multiplied together using `functools.reduce`
         (the product of an empty list is `1`).
     topics:
-      syntax: ["itertools.accumulate(nums)", "accumulate(nums, max)", "functools.reduce(f, items, initial)", "lambda a, b: a * b"]
+      syntax: ["Use itertools.accumulate with a binary function", "Use functools.reduce for an aggregate product"]
       math: ["prefix sums", "running maximum"]
     starter: |
       from itertools import accumulate
@@ -800,7 +800,7 @@ questions:
     topics:
       syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None)", "a nested helper function", "set of tuples for fast lookups"]
       math: ["paths(r, c) = paths(r−1, c) + paths(r, c−1)"]
-      concepts: ["memoisation turns exponential recursion into polynomial time", "cached arguments must be hashable"]
+      concepts: ["Caching results by grid coordinates", "Blocked cells and path-count base cases"]
     starter: |
       from functools import lru_cache
 

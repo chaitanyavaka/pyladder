@@ -29,7 +29,7 @@ lessons:
       print(np.var(x), np.std(x, ddof=1))
       print(np.percentile(x, [25, 75]))
     syntax: ["np.mean / np.median", "np.var(x, ddof=0 or 1) / np.std", "np.percentile(x, [25, 75])", "np.average(x, weights=w)"]
-    math: ["mean μ = Σxᵢ/n", "variance σ² = Σ(xᵢ-μ)²/n", "sample variance ÷ (n-1)", "weighted mean Σwᵢxᵢ / Σwᵢ", "IQR = Q3 - Q1, outlier fences Q1 - 1.5·IQR and Q3 + 1.5·IQR"]
+    math: ["Mean and median", "Population versus sample spread", "Weighted averages", "Quartiles and outlier fences"]
     concepts: ["mean vs median under outliers", "population vs sample statistics"]
   - id: st-scaling
     title: "Scaling and standardizing features"
@@ -49,7 +49,7 @@ lessons:
       print("Full span:", np.ptp(x))
       print("Quartiles:", np.percentile(x, [25, 50, 75]))
     syntax: ["(x - x.mean()) / x.std()", "(x - x.min()) / (x.max() - x.min())", "np.zeros_like / np.full_like"]
-    math: ["z-score z = (x - μ)/σ", "min-max (x - min)/(max - min)", "robust scaling (x - median)/IQR"]
+    math: ["Centering and scaling", "Z-scores", "Interquartile spread"]
     concepts: ["feature scaling", "outliers distort mean, std, min and max", "constant features"]
   - id: st-probability
     title: "Probability, conditioning and Bayes' rule"
@@ -68,7 +68,7 @@ lessons:
       for weather, windy in outcomes:
           print(weather, "windy" if windy else "calm")
       print("Outcomes with rain:", sum(weather == "rain" for weather, _ in outcomes))
-    syntax: ["itertools.product(range(1, 7), repeat=2)", "sum of a column of a 2-D list", "guarding division by zero"]
+    syntax: ["Use a Cartesian product to enumerate outcomes", "Count outcomes that meet a condition"]
     math: ["P(A) = favourable / total", "P(A | B) = P(A ∩ B) / P(B)", "Bayes: P(H|E) = P(E|H)P(H) / P(E)", "law of total probability"]
     concepts: ["sample space", "conditioning shrinks the sample space", "base-rate fallacy"]
   - id: st-activations
@@ -237,7 +237,7 @@ questions:
       with `weights=` can help.
     topics:
       syntax: ["np.average(x, weights=w)", "np.sum(w * x) / np.sum(w)"]
-      math: ["weighted mean Σwᵢxᵢ / Σwᵢ", "weighted variance"]
+      math: ["Weighted means and weighted variance", "Total weight as a denominator"]
     starter: |
       import numpy as np
 
@@ -318,7 +318,7 @@ questions:
 
       Outliers are the values strictly below q1 minus 1.5 times that range or strictly above q3 plus 1.5 times that range. Preserve their original order. Values exactly on the fences are included in the data and excluded from outliers.
     topics:
-      syntax: ["np.percentile(x, [25, 75])", "(x < low) | (x > high)", "x[mask]"]
+      syntax: ["Read multiple percentiles", "Use a Boolean mask to select values outside an interval"]
       math: ["quartiles", "IQR = Q3 - Q1", "1.5·IQR fences"]
       concepts: ["robust statistics", "outliers"]
     starter: |
@@ -713,7 +713,7 @@ questions:
 
       The grand total is positive.
     topics:
-      syntax: ["sum(row) for row in table", "sum(row[b] for row in table)"]
+      syntax: ["Sum rows or columns of a table", "Index into a nested list"]
       math: ["P(A | B) = P(A ∩ B) / P(B)", "marginal probability"]
       concepts: ["conditioning restricts to one column"]
     starter: |
@@ -943,8 +943,8 @@ questions:
       be **numerically stable**: subtract the maximum of the scaled logits before
       calling `np.exp` (logits may be in the thousands, `T` may be as small as 0.01).
     topics:
-      syntax: ["z = np.array(logits) / T", "np.exp(z - z.max())", "e / e.sum()"]
-      math: ["softmax(z/T)", "T → 0 gives argmax, T → ∞ gives uniform"]
+      syntax: ["Scale a NumPy array by a scalar", "Shift array values before exponentiation"]
+      math: ["Temperature scaling", "Softmax as a probability distribution"]
       concepts: ["sampling temperature", "overflow in exp"]
     starter: |
       import numpy as np
@@ -1002,7 +1002,7 @@ questions:
       entropy 0; two equally common characters give exactly 1 bit.)
     topics:
       syntax: ["collections.Counter(text)", "np.log2"]
-      math: ["entropy H = -Σ p log₂ p", "bits"]
+      math: ["Character probabilities", "Base-two logarithms", "Shannon entropy in bits"]
       concepts: ["entropy as average surprise / information"]
     starter: |
       import numpy as np

@@ -250,7 +250,7 @@ questions:
       **Goal:** O(n). Start with the widest pair and move inwards.
     topics:
       syntax: ["min() and max()"]
-      math: ["area = width * min(h1, h2)"]
+      math: ["Rectangle area", "How the shorter side limits height"]
       concepts: ["greedy pointer move: always move the shorter wall, because keeping it can never give a bigger area"]
     starter: |
       def max_area(heights):

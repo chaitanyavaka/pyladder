@@ -48,7 +48,7 @@ lessons:
       print("Sorted by start time:", bookings)
       print("Do the first two share a time?", second[0] < first[1])
       print("Earlier and later ending times:", min(first[1], second[1]), max(first[1], second[1]))
-    syntax: ["intervals.sort(key=lambda iv: iv[0])", "result[-1][1] = max(result[-1][1], end)", "for start, end in intervals"]
+    syntax: ["Sort intervals by an endpoint", "Read start and end values", "Compare neighboring spans"]
     math: ["[a, b] and [c, d] overlap when a < d and c < b"]
     concepts: ["sort by start, then compare with the last kept interval", "touching vs overlapping"]
   - id: greedy-scheduling
@@ -67,9 +67,9 @@ lessons:
       print("Earliest finish first:", sorted(bookings, key=lambda pair: pair[1]))
       events = [(start, 1) for start, _ in bookings] + [(end, -1) for _, end in bookings]
       print("Event order with endings before starts at a tie:", sorted(events))
-    syntax: ["sort(key=lambda iv: iv[1])", "float('-inf') as 'nothing yet'", "heapq or sorted event lists"]
-    math: ["the most intervals you can keep = n - fewest removals"]
-    concepts: ["earliest-finish-first greedy", "sweep line over sorted events", "maximum overlap = rooms needed"]
+    syntax: ["Sort intervals by finish time", "Track events in order"]
+    math: ["Relationships between retained and discarded intervals"]
+    concepts: ["Choosing by finish time", "Tracking concurrent intervals"]
   - id: greedy-reach
     title: "Reach and jump problems"
     learn: |
@@ -90,7 +90,7 @@ lessons:
               break
       else:
           print("Reserve after the final day:", reserve)
-    syntax: ["enumerate(nums)", "max(reach, i + nums[i])", "dict of last positions: {ch: i for i, ch in enumerate(s)}"]
+    syntax: ["Track an index while scanning", "Keep the last position of each symbol"]
     math: ["windows (layers) of reachable indices"]
     concepts: ["farthest-reach greedy", "BFS by layers without a queue", "extending the current window to a known end"]
 
@@ -398,7 +398,7 @@ questions:
       **Goal:** O(n) without re-sorting. Three phases: copy intervals that end
       before `new` starts, merge every interval that overlaps `new`, copy the rest.
     topics:
-      syntax: ["while i < n and ...: i += 1 (three loops sharing one index)"]
+      syntax: ["Scan sorted intervals", "Collect results in a new list", "Update the endpoints of a span"]
       concepts: ["intervals fully left, overlapping, fully right"]
     starter: |
       def insert_interval(intervals, new):
@@ -458,7 +458,7 @@ questions:
       **Goal:** O(n log n). Sort by end and shoot each arrow as far right as
       possible.
     topics:
-      syntax: ["points.sort(key=lambda p: p[1])"]
+      syntax: ["Sort intervals by endpoint", "Compare positions with interval boundaries"]
       concepts: ["shoot at the end of the balloon that finishes first", "one arrow covers every balloon starting at or before it"]
     starter: |
       def min_arrows(points):
@@ -549,8 +549,8 @@ questions:
       **keep**? Greedy: sort by **end** time and always keep the interval that
       finishes first. It leaves the most room for the rest.
     topics:
-      syntax: ["sorted(intervals, key=lambda iv: iv[1])"]
-      concepts: ["activity selection: earliest finish time first", "answer = total - kept"]
+      syntax: ["Sort intervals by their finish times", "Track the last endpoint chosen"]
+      concepts: ["Compare feasible sets of nonoverlapping intervals", "Relate keeping intervals to removing them"]
     starter: |
       def erase_overlap(intervals):
           pass
@@ -606,7 +606,7 @@ questions:
         walk through them like a timeline, counting rooms in use.
       * **Heap:** sort by start; keep a min-heap of end times of rooms in use.
     topics:
-      syntax: ["sorted(s for s, _ in intervals)", "heapq (alternative approach)"]
+      syntax: ["Sort start and finish times independently", "Keep track of active intervals"]
       concepts: ["sweep line over events", "the answer is the maximum number of meetings happening at once"]
     starter: |
       def min_meeting_rooms(intervals):
@@ -715,7 +715,7 @@ questions:
       **Goal:** O(n) greedy. Think of the indices reachable with `k` jumps as a
       window; the next window ends at the farthest point reachable from inside it.
     topics:
-      syntax: ["for i in range(len(nums) - 1)"]
+      syntax: ["Track bounds and counts while scanning the list"]
       concepts: ["layers of reachability (BFS without a queue)", "jump only when you reach the end of the current window"]
     starter: |
       def min_jumps(nums):
@@ -773,7 +773,7 @@ questions:
       string, extending the current piece's end to the last index of each letter
       you meet; when you reach that end, cut.
     topics:
-      syntax: ["{ch: i for i, ch in enumerate(s)} keeps the last index", "result.append(end - start + 1)"]
+      syntax: ["Record the last position of a symbol", "Track a changing boundary during a scan"]
       concepts: ["a piece must reach the last occurrence of every letter inside it", "same 'extend the reach' idea as jump game"]
     starter: |
       def partition_labels(s):

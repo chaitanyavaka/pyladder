@@ -51,7 +51,7 @@ lessons:
       masked = np.where(allowed, scores, -np.inf)
       print("Masked scores:", masked)
       print("Masked entries after exponentiation:", np.exp(masked))
-    syntax: ["np.triu(np.ones((n, n), dtype=bool), k=1)", "scores[mask] = -np.inf", "np.where(mask, -np.inf, scores)", "a | b on boolean arrays"]
+    syntax: ["Make a Boolean mask from array positions", "Use an upper-triangular selection", "Replace masked scores before normalization"]
     math: ["exp(-inf) = 0"]
     concepts: ["no peeking at future tokens", "padding tokens", "mask before softmax"]
   - id: multi-head
@@ -111,7 +111,7 @@ lessons:
       p = np.array([0.1, 0.5, 0.15, 0.25])
       order = np.argsort(-p, kind="stable")
       print(order, np.cumsum(p[order]))
-    syntax: ["np.argsort(-p, kind=\"stable\")", "np.cumsum", "p / p.sum()", "set(previous_tokens)"]
+    syntax: ["Keep track of original token indexes during sorting", "Use cumulative sums and Boolean masks"]
     math: ["cumulative sums", "renormalization"]
     concepts: ["truncation sampling", "deterministic tie-breaking", "adaptive cut-offs (min-p, top-p) vs fixed top-k"]
   - id: kv-cache
@@ -131,7 +131,7 @@ lessons:
       print("Entries:", tile.size, "bytes per entry:", tile.itemsize)
       print("Bytes in one tile:", tile.nbytes)
       print("Append a row:", np.concatenate([tile, np.ones((1, 8))]).shape)
-    syntax: ["list.append", "np.array(list_of_vectors)", "np.repeat(K, n_rep, axis=0)", "class with __init__ / __len__"]
+    syntax: ["Inspect array shapes and value sizes", "Expand a chosen axis by repeating entries"]
     math: ["memory = product of dimensions × bytes", "1 GiB = 2^30 bytes"]
     concepts: ["incremental decoding", "trading memory for compute", "grouped-query attention"]
 
@@ -211,7 +211,7 @@ questions:
       output is the weighted average of the value rows, weighted by query `i`'s
       attention.
     topics:
-      syntax: ["Q @ K.T", "max(axis=1, keepdims=True)", "sum(axis=1, keepdims=True)", "weights @ V"]
+      syntax: ["Multiply queries and keys in batches", "Reduce across keys while preserving array dimensions"]
       math: ["matrix products", "row-wise softmax"]
       concepts: ["output is a convex combination of values"]
     starter: |
@@ -454,7 +454,7 @@ questions:
       Write `attention(Q, K, V, causal)` returning `[output, weights]`. Use a
       numerically stable softmax.
     topics:
-      syntax: ["Q @ K.T", "np.sqrt(d)", "np.triu(np.ones((n, n), dtype=bool), k=1)", "scores[mask] = -np.inf", "max(axis=1, keepdims=True)"]
+      syntax: ["Use matrix multiplication for scores and values", "Apply a Boolean mask", "Normalize rows of scores"]
       math: ["matrix multiplication", "softmax", "scaling by √d"]
       concepts: ["queries, keys and values", "attention weights as a soft lookup", "causal (look-ahead) masking", "why scale by √d"]
     starter: |
@@ -516,7 +516,7 @@ questions:
     statement: |
       Given X with n tokens as rows and d_model features as columns, return an array shaped (h, n, d_head), where d_head is d_model divided by h. Each head receives its corresponding contiguous feature group from each token, in order. d_model is divisible by h.
     topics:
-      syntax: ["X.reshape(n, h, d_head)", ".transpose(1, 0, 2)"]
+      syntax: ["Reshape a feature axis into smaller groups", "Reorder axes with transpose()"]
       concepts: ["heads are slices of the feature dimension", "reshape alone is not enough: the axes must be reordered"]
     starter: |
       import numpy as np
@@ -564,7 +564,7 @@ questions:
       `n × (h·d_head)` array where row `i` is head 0's output for token `i`,
       followed by head 1's, and so on.
     topics:
-      syntax: ["H.transpose(1, 0, 2)", ".reshape(n, h * d_head)"]
+      syntax: ["Reorder head, token and feature axes", "Combine adjacent dimensions with reshape()"]
       concepts: ["merge is the exact inverse of split"]
     starter: |
       import numpy as np
@@ -619,7 +619,7 @@ questions:
       `n × d_model` output. No mask. Note the scale is `√d_head`, not
       `√d_model`.
     topics:
-      syntax: ["Qh @ Kh.transpose(0, 2, 1) (batched over heads)", "max(axis=-1, keepdims=True)", "split / merge helpers"]
+      syntax: ["Use batched matrix multiplication", "Select the key axis when normalizing", "Recombine head features"]
       math: ["d_head = d_model / h"]
       concepts: ["heads run independently and in parallel", "Wo mixes information across heads"]
     starter: |
@@ -695,7 +695,7 @@ questions:
       `seq_len × d_model` array. `d_model` is even. Positions start at 0.
       Try to build it without Python loops.
     topics:
-      syntax: ["np.arange(seq_len)[:, None]", "np.arange(0, d_model, 2)", "PE[:, 0::2] = ... and PE[:, 1::2] = ...", "np.power or **"]
+      syntax: ["Broadcast positions and frequencies", "Assign alternating columns with stepped slices"]
       math: ["sine and cosine", "exponents", "frequencies / wavelengths"]
       concepts: ["why attention needs position information", "column broadcasting (seq_len×1) against (d_model/2)"]
     starter: |
@@ -757,7 +757,7 @@ questions:
       `positions[r]` is the position of row `r`. Return the rotated `n × d`
       array.
     topics:
-      syntax: ["X[:, 0::2], X[:, 1::2]", "np.arange(0, d, 2) / d", "np.array(positions)[:, None] * freqs", "out[:, 0::2] = ..."]
+      syntax: ["Separate alternating columns into feature pairs", "Apply NumPy trigonometric operations", "Write results to selected columns"]
       math: ["2-D rotation", "frequencies base^(-2i/d) shrink geometrically"]
       concepts: ["rotary embeddings", "low dimensions rotate fast, high dimensions slowly"]
     starter: |
@@ -904,7 +904,7 @@ questions:
       new list of floats (do not modify the input list).
     topics:
       syntax: ["set(previous_tokens)", "list(logits) to copy", "float()"]
-      concepts: ["why dividing a negative logit would backfire", "penalties act on logits before softmax"]
+      concepts: ["Apply a penalty once per distinct token", "How the score's sign changes the effect of a penalty"]
     starter: |
       def apply_repetition_penalty(logits, previous_tokens, penalty):
           out = [float(x) for x in logits]
@@ -1123,7 +1123,7 @@ questions:
       Each cached token has both a key vector and a value vector for each KV head in every layer. Return a single integer byte count for the entire batch.
     topics:
       syntax: ["integer multiplication"]
-      math: ["product of dimensions", "1 GiB = 2^30 bytes"]
+      math: ["Count entries in a tensor", "Convert a number of entries to bytes"]
       concepts: ["the cache grows linearly with context length and batch size", "fewer KV heads (GQA) means a smaller cache"]
     starter: |
       def kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch, bytes_per_value):
@@ -1254,7 +1254,7 @@ questions:
       with its `q`, you get exactly the rows of full **causal** attention,
       without ever recomputing old keys and values. The tests check this.
     topics:
-      syntax: ["self.keys = []", "np.array(self.keys)", "__len__"]
+      syntax: ["Append entries to a Python list", "Convert stored vectors to arrays when needed"]
       math: ["softmax", "scaled dot product"]
       concepts: ["incremental decoding", "the cache holds only the past, so causality is automatic"]
     starter: |

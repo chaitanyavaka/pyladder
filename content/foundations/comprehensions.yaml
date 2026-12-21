@@ -26,7 +26,7 @@ lessons:
       words = ["hi", "there"]
       print([w.upper() for w in words])
       print(" ".join([str(x) for x in doubled]))
-    syntax: ["[expression for x in iterable]", "[int(t) for t in input().split()]", "\" \".join([str(x) for x in nums])"]
+    syntax: ["Choose an expression and iterable for a list comprehension", "Parse integers from text", "Join strings for display"]
     concepts: ["a comprehension always builds a NEW list", "the loop variable only exists inside the brackets"]
 
   - id: comp-filter
@@ -41,7 +41,7 @@ lessons:
       names = ["oak", "", "aspen", "fir"]
       print("Keep nonempty entries:", [name for name in names if name])
       print("Keep entries with a matching first letter:", [name for name in names if name.startswith("a")])
-    syntax: ["[x for x in items if condition]", "modulo % for divisibility", "if not some_list:"]
+    syntax: ["Add a filtering condition to a comprehension", "Check whether a collection is empty"]
     math: ["d divides n exactly when n % d == 0"]
     concepts: ["filtering keeps the original order", "an empty list is falsy"]
 
@@ -60,8 +60,8 @@ lessons:
       print([x if x > 0 else 0 for x in nums])
       size = 7
       print("big" if size > 10 else "medium" if size > 5 else "small")
-    syntax: ["value_if_true if condition else value_if_false", "[a if cond else b for x in items]", "chained a if c1 else b if c2 else c"]
-    concepts: ["if/else in front = choose a value; if at the end = filter", "conditions are checked left to right"]
+    syntax: ["Use a conditional expression to select an output value", "Separate transforming from filtering"]
+    concepts: ["Selecting one output for every input", "Ordering overlapping conditions"]
 
   - id: dict-set-comp
     title: "Dict and set comprehensions"
@@ -77,7 +77,7 @@ lessons:
       print("Distinct row labels:", {row for row, _ in seats})
       prices = {"map": 10, "pen": 2}
       print("Add a fixed fee to prices:", {item: cost + 1 for item, cost in prices.items()})
-    syntax: ["{expr for x in items} set comprehension", "{key: value for x in items} dict comprehension", "for k, v in d.items()", "sorted() on a set or dict keys"]
+    syntax: ["Write a set or dictionary comprehension", "Unpack dictionary items"]
     concepts: ["sets drop duplicates", "a repeated key keeps the last value", "{} is an empty dict"]
 
   - id: nested-comp
@@ -92,7 +92,7 @@ lessons:
       rows, columns = ["A", "B"], [1, 2, 3]
       print("Seat names:", [f"{row}{col}" for row in rows for col in columns])
       print("Seats organized by row:", [[f"{row}{col}" for col in columns] for row in rows])
-    syntax: ["[x for row in grid for x in row]", "[[... for c in ...] for r in ...]", "reading a grid with [ [int(t) for t in input().split()] for _ in range(r) ]"]
+    syntax: ["Visit nested lists with multiple loop clauses", "Build the rows of a rectangular table", "Read multiple input rows"]
     math: ["transpose: cell (r, c) moves to (c, r)", "pairs i < j: j starts at i + 1"]
     concepts: ["two for clauses = nested loops, outer first", "a comprehension inside a comprehension builds a 2D list"]
 
@@ -185,7 +185,7 @@ questions:
       **Input:** one line of space-separated integers (-100 ≤ C ≤ 100).
     topics:
       syntax: ["Parse multiple numbers from one input line", "Transform each number in a comprehension", "Format decimals with f-strings"]
-      math: ["F = C × 9 / 5 + 32"]
+      math: ["Celsius-to-Fahrenheit conversion"]
     starter: |
       temps = input().split()
       print(" ".join(temps))

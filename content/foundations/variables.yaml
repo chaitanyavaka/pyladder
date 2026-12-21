@@ -26,7 +26,7 @@ lessons:
       print(f"{city} forecast: {temperature} degrees")
       label, value = "humidity", 65
       print(f"{label} = {value}%")
-    syntax: ["name = value", "input() returns the typed line", "f\"text {variable}\"", "a, b = b, a"]
+    syntax: ["Assign values to variables", "Read input as text", "Insert values in an f-string", "Assign several variables together"]
     concepts: ["a variable is a label for a value", "reassignment replaces the old value", "names are case-sensitive"]
   - id: type-conversion
     title: "Turning text into numbers: int(), float(), str()"
@@ -59,7 +59,7 @@ lessons:
       print("With and without grouping:", (3 + 4) * 2, 3 + 4 * 2)
       print("Square side length and area:", 6, 6 ** 2)
     syntax: ["+ - * /", "// floor division", "% remainder", "** power", "( ) to group"]
-    math: ["a = (a // b) × b + a % b", "operator precedence (PEMDAS)", "n % 10 is the last digit"]
+    math: ["How a quotient and remainder relate to the dividend", "Order of operations"]
     concepts: ["/ always gives a float", "// and % on negative numbers round toward minus infinity"]
   - id: booleans-compare
     title: "Booleans, None and comparisons"
@@ -198,7 +198,7 @@ questions:
       After: a=<a> b=<b>
       ```
     topics:
-      syntax: ["tuple swap: a, b = b, a"]
+      syntax: ["Assign multiple values in one operation", "Use an intermediate variable to preserve a value"]
       concepts: ["a = b alone loses the old value of a", "a temporary variable is the classic alternative"]
     starter: |
       a = input()
@@ -331,7 +331,7 @@ questions:
       ```
     topics:
       syntax: ["int(input())", "f-strings"]
-      math: ["area = w × h", "perimeter = 2 × (w + h)", "parentheses change the order of operations"]
+      math: ["Area of a rectangle", "Perimeter as the total length of its sides"]
     starter: |
       w = int(input())
       h = int(input())
@@ -425,7 +425,7 @@ questions:
       exactly as Python prints them (e.g. `3.5`, `2.0`). When `a` is negative, `a ** b`
       means the power of the value stored in `a`, so -7 to the power 2 is 49.
     topics:
-      syntax: ["+ - * / // % **", "f\"{a} + {b} = {a + b}\""]
+      syntax: ["Use arithmetic operators in expressions", "Insert computed values in f-strings"]
       math: ["floor division and remainder", "powers"]
       concepts: ["/ always gives a float", "// rounds down, even for negative numbers"]
     starter: |
@@ -850,7 +850,7 @@ questions:
 
       **Output format:** two lines, as described.
     topics:
-      syntax: ["tuple swap: a, b = b, a", "print() with several values"]
+      syntax: ["Swap two values", "Extract and remove a decimal digit"]
       math: ["n // 100 gives the hundreds digit", "n % 10 gives the last digit", "(n // 10) % 10 gives the tens digit"]
     starter: |
       a = int(input())

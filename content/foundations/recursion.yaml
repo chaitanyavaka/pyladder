@@ -28,8 +28,8 @@ lessons:
           print("Finished", n)
 
       print_labels(3)
-    syntax: ["a function calling itself", "if base_case: return answer"]
-    math: ["recurrence relations: n! = n × (n − 1)!", "1 + 2 + ... + n = n + (1 + ... + (n − 1))"]
+    syntax: ["Write a base case in a recursive function", "Call the function on a smaller input"]
+    math: ["Decompose a product or sum into a smaller problem"]
     concepts: ["every recursion needs a base case", "each call must move toward the base case", "the call stack and RecursionError"]
 
   - id: rec-numbers
@@ -112,7 +112,7 @@ lessons:
       print(triangular(4))
       print(triangular(5))
       print("Reused results:", triangular.cache_info().hits)
-    syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None) above def", "or a dict memo: if n in memo: return memo[n]"]
+    syntax: ["Use a caching decorator", "Look up saved results in a dictionary"]
     math: ["Fibonacci F(n) = F(n−1) + F(n−2)", "counting paths: ways(n) = ways(n−1) + ways(n−2) + ..."]
     concepts: ["overlapping sub-problems", "memoization turns exponential time into linear", "cached arguments must be hashable"]
 
@@ -715,7 +715,7 @@ questions:
 
       **Constraints:** 1 ≤ len(nums) ≤ 2000.
     topics:
-      syntax: ["mid = len(nums) // 2", "nums[:mid], nums[mid:]"]
+      syntax: ["Split a list around its middle", "Compare recursive results"]
       concepts: ["split, solve, combine", "recursion depth is only about log₂(n)"]
     starter: |
       def biggest(nums):

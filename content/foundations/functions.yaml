@@ -29,7 +29,7 @@ lessons:
       print(area(3, 4))
       result = shout("hi")
       print(result)
-    syntax: ["def name(a, b):", "return expression", "calling: name(1, 2)"]
+    syntax: ["Declare parameters in a function definition", "Return a computed value"]
     concepts: ["return vs print", "a function without return gives back None", "return ends the function right away"]
 
   - id: params-defaults
@@ -56,7 +56,7 @@ lessons:
           return items
 
       print(add_item("a"), add_item("b"))
-    syntax: ["def f(a, b=10):", "f(b=3, a=1) keyword arguments", "items=None then if items is None:"]
+    syntax: ["Set parameter defaults", "Pass arguments by name", "Use a sentinel for an omitted mutable value"]
     concepts: ["defaults are evaluated once, at definition time", "never use a mutable default argument like [] or {}"]
 
   - id: args-kwargs
@@ -91,7 +91,7 @@ lessons:
       whole, fraction = split_price(375)
       print("Whole units:", whole, "fractional units:", fraction)
       print("Quotient and remainder for 19 divided by 4:", divmod(19, 4))
-    syntax: ["return a, b", "x, y = f()", "divmod(a, b)"]
+    syntax: ["Return several values as a tuple", "Unpack a function result"]
     math: ["a == (a // b) * b + a % b"]
     concepts: ["a returned tuple can be unpacked into separate names"]
 
@@ -394,7 +394,7 @@ questions:
       once, so every call without a list would keep adding to the **same** list. Your
       function must not have that bug.
     topics:
-      syntax: ["tags=None", "if tags is None:"]
+      syntax: ["Use None to detect a missing optional list", "Create an independent list when needed"]
       concepts: ["default values are created once, when def runs", "None as a 'nothing passed' marker"]
     starter: |
       def add_tag(tag, tags=[]):
@@ -483,7 +483,7 @@ questions:
       Because `discount` and `tax` come after `*prices`, callers can only set them **by
       keyword**: `checkout(10, 20, discount=50)`.
     topics:
-      syntax: ["def f(*args, option=default):", "round(x, 2)"]
+      syntax: ["Accept variable positional arguments", "Name keyword-only parameters"]
       math: ["taking p% off multiplies by (1 − p/100)", "adding p% multiplies by (1 + p/100)"]
       concepts: ["keyword-only parameters", "an empty *args tuple sums to 0"]
     starter: |
@@ -728,7 +728,7 @@ questions:
       Use `sorted()` with a `lambda` as the key. **Constraints:** every word is non-empty.
     topics:
       syntax: ["Read the last character with negative indexing", "Use a lambda as a sort key"]
-      concepts: ["a lambda is a one-expression function", "stable sorting keeps ties in order"]
+      concepts: ["Computing a sort key from one element at a time"]
     starter: |
       def sort_by_last(words):
           return sorted(words, key=lambda w: w[0])
@@ -842,7 +842,7 @@ questions:
       Solve it with `filter()` and `map()` plus `lambda` functions (a list comprehension
       also works, but this exercise is about practising the functional tools).
     topics:
-      syntax: ["lambda x: x * x", "filter(function, items)", "map(function, items)", "list() to turn a map/filter result into a list"]
+      syntax: ["Use lambda expressions as short callables", "Apply map() and filter() to an iterable"]
       concepts: ["map and filter return lazy iterators, not lists", "0 is not positive"]
     starter: |
       def positive_squares(nums):
@@ -879,7 +879,7 @@ questions:
 
       First write a small helper function `is_pal(word)`, then pass it to `filter()`.
     topics:
-      syntax: ["filter(is_pal, words)", "word[::-1] reverses a string", "str.lower()"]
+      syntax: ["Pass a predicate to filter()", "Collect lazy results into a list"]
       concepts: ["your own functions can be passed to filter just like lambdas"]
     starter: |
       def is_pal(word):

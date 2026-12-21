@@ -60,7 +60,7 @@ questions:
 
       **Goal:** O(n), one short recursive function.
     topics:
-      concepts: ["depth = 1 + max(depth of left, depth of right)", "base case: None has depth 0"]
+      concepts: ["Measure tree depth using subtree results", "Recognize an empty subtree"]
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -311,7 +311,7 @@ questions:
 
       **Goal:** O(n) breadth-first search with a `collections.deque`.
     topics:
-      syntax: ["collections.deque([root])", "for _ in range(len(queue)) to process exactly one level"]
+      syntax: ["Use a deque", "Count the nodes waiting at the current level"]
       concepts: ["breadth-first search", "queue = FIFO"]
     starter: |
       class TreeNode:

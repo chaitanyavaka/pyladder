@@ -35,6 +35,9 @@ questions:
     Write count_lines(text) that returns the number of lines containing at least one non-whitespace character. Empty text and text with only blank lines return 0.
 
     Write and read the input using a file in a directory created with tempfile.mkdtemp(). Use UTF-8 and remove the temporary directory when finished.
+  topics:
+    concepts: ["Empty lines and whitespace-only lines", "Temporary directory cleanup"]
+    syntax: ["Reading and writing UTF-8 text", "Splitting text into lines and trimming whitespace"]
   starter: |
     def count_lines(text):
         pass
@@ -86,6 +89,9 @@ questions:
     Write saved_total(stock) that returns the total quantity in a dictionary of item names and integer quantities. An empty inventory totals 0.
 
     Save the dictionary as JSON in a directory created with tempfile.mkdtemp(). Read the saved data before computing the total, and remove the temporary directory when finished.
+  topics:
+    concepts: ["JSON serialization and deserialization", "Temporary directory cleanup"]
+    syntax: ["Reading and writing files", "Iterating over dictionary values"]
   starter: |
     def saved_total(stock):
         pass

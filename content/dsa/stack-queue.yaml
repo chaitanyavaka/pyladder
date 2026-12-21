@@ -442,7 +442,7 @@ questions:
     topics:
       syntax: ["appending a sentinel 0 to flush the stack", "stack of (start_index, height) pairs"]
       math: ["area = height * width"]
-      concepts: ["monotonic increasing stack", "how far left a bar can extend = where its popped predecessors started"]
+      concepts: ["How the nearest shorter bars bound a rectangle", "Why a decreasing height can settle earlier candidates"]
     starter: |
       def largest_rectangle(heights):
           pass

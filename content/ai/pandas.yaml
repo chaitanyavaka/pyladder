@@ -47,7 +47,7 @@ lessons:
       print("Flags:", long_delay.tolist())
       print("One selected column:\n", table.loc[long_delay, "route"])
       print("Delay order:", table["delay"].sort_values().tolist())
-    syntax: ["df[df[\"col\"] > x]", "(cond1) & (cond2), |, ~", "df[\"col\"].isin(list)", "df[\"col\"].str.contains(s, case=False, regex=False)", "df.sort_values(by=[...], ascending=[...])"]
+    syntax: ["Build a row mask from multiple conditions", "Filter values by membership", "Search a string column", "Sort by one or more columns"]
     concepts: ["boolean row filtering", "sorting by several keys", "stable ordering of ties"]
   - id: pd-groupby
     title: "Grouping and aggregating"
@@ -67,7 +67,7 @@ lessons:
       print("Median delay:\n", groups["delay"].median())
       print("Broadcast each route's maximum back to its rows:", groups["delay"].transform("max").tolist())
     syntax: ["df.groupby(col)[col2].sum()", "df.groupby(col).agg(name=(col, func))", "df[col].value_counts()", "groupby(...).transform(\"sum\")", ".to_dict(orient=\"index\")"]
-    math: ["sum, mean, count", "share = value / group total"]
+    math: ["Group totals, group counts and proportions"]
     concepts: ["split-apply-combine", "aggregate vs transform"]
   - id: pd-missing
     title: "Cleaning missing and duplicate data"
@@ -103,7 +103,7 @@ lessons:
       south = pd.Series({"Tuesday": 12, "Wednesday": 9})
       print("Aligned by day:\n", pd.concat([north, south], axis=1, keys=["north", "south"]))
       print("Days they share:", north.index.intersection(south.index).tolist())
-    syntax: ["pd.concat([df1, df2])", "reset_index(drop=True)", "pd.merge(left, right, on=..., how=...)", "df.pivot_table(index=, columns=, values=, aggfunc=, fill_value=)"]
+    syntax: ["Stack tables with pandas concat", "Merge on a shared key", "Build a pivot table from record fields"]
     concepts: ["stacking vs joining", "inner vs left joins", "long vs wide formats"]
 
 questions:
@@ -125,7 +125,7 @@ questions:
       * `columns` - the column names as a list, in their original order,
       * `mean_price` - the mean of the `"price"` column as a float.
     topics:
-      syntax: ["pd.DataFrame(records)", "df.shape[0] or len(df)", "df.columns.tolist()", "df[\"price\"].mean()"]
+      syntax: ["Create a pandas DataFrame", "Inspect its shape, column labels and numeric columns"]
     starter: |
       import pandas as pd
 
@@ -211,7 +211,7 @@ questions:
 
       Given a list of requested ids and a column name, return a list of values from that column in the order requested by ids. Every requested ID exists. If an ID is requested more than once, include its value each time.
     topics:
-      syntax: ["df.set_index(\"id\")", "df.loc[ids, column]", ".tolist()"]
+      syntax: ["Assign row labels from a column", "Select rows by label with loc"]
       concepts: ["labels vs positions (loc vs iloc)"]
     starter: |
       import pandas as pd
@@ -326,7 +326,7 @@ questions:
       (A to Z). Return a plain list (an empty list if nobody qualifies).
       `records` is never empty.
     topics:
-      syntax: ["pd.DataFrame(records)", "df[df[\"score\"] >= x]", "df.sort_values(by=[\"a\", \"b\"], ascending=[False, True])", "df[\"name\"].tolist()"]
+      syntax: ["Build a Boolean mask", "Sort by multiple columns with separate directions"]
       concepts: ["boolean row filtering", "sorting by several keys"]
     starter: |
       import pandas as pd
@@ -516,7 +516,7 @@ questions:
       most frequent first; labels with the same count are ordered A to Z. If
       there are fewer than `k` distinct labels, return all of them.
     topics:
-      syntax: ["df[\"label\"].value_counts()", "series.reset_index()", "sort_values with two keys", "df.head(k)", "df.values.tolist()"]
+      syntax: ["Count values in a pandas Series", "Control the order of the counts"]
       concepts: ["class balance", "value_counts does not promise an order between ties - sort yourself"]
     starter: |
       import pandas as pd
@@ -563,7 +563,7 @@ questions:
     statement: |
       Given a non-empty list of sales records, each containing region and amount, return a dictionary keyed by region. Each value has three keys: orders for the number of records, total for their combined amount, and average for their mean amount. Every region present in the input appears in the result, including regions with just one sale.
     topics:
-      syntax: ["df.groupby(\"region\")", ".agg(name=(\"col\", \"func\"))", "df.to_dict(orient=\"index\")"]
+      syntax: ["Group rows by a column", "Apply multiple summary statistics per group"]
       math: ["count, sum, mean"]
       concepts: ["split-apply-combine", "named aggregations"]
     starter: |
@@ -686,7 +686,7 @@ questions:
       player's team`. If a team's total is 0, every share in it is `0.0`.
     topics:
       syntax: ["Group a Series by a key", "Use transform to align group statistics with individual rows"]
-      math: ["share = value / group total"]
+      math: ["One row's proportion of its group's total"]
       concepts: ["transform keeps the original shape", "aggregate vs transform"]
     starter: |
       import pandas as pd
@@ -936,7 +936,7 @@ questions:
 
       Return [id, email] pairs in ascending ID order, one per distinct ID. If an ID repeats, use its first occurrence in the combined order, with every record from old preceding every record from new.
     topics:
-      syntax: ["pd.concat([a, b])", "drop_duplicates(subset=\"id\", keep=\"first\")", "sort_values(\"id\")", ".values.tolist()"]
+      syntax: ["Stack tables row by row", "Remove repeated keys while retaining the earliest entry"]
       concepts: ["stacking tables", "deduplicating by a key"]
     starter: |
       import pandas as pd
@@ -983,7 +983,7 @@ questions:
 
       Return [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.
     topics:
-      syntax: ["pd.merge(left, right, on=\"key\", how=\"left\")", "df.groupby(...)[\"col\"].sum()", "fillna(0)", "sort_values"]
+      syntax: ["Join tables using a shared key", "Aggregate numeric values per group", "Fill missing totals"]
       concepts: ["primary and foreign keys", "inner vs left join", "why a left join produces NaN"]
     starter: |
       import pandas as pd
@@ -1110,7 +1110,7 @@ questions:
 
       Return a dictionary containing months, products and table. The months and products values are the distinct labels in ascending order. table is a matrix following those row and column orders. Combine quantities for repeated month-product pairs. Use zero when there were no sales for a pair.
     topics:
-      syntax: ["df.pivot_table(index=, columns=, values=, aggfunc=\"sum\", fill_value=0)", "pivot.index.tolist()", "pivot.columns.tolist()", "pivot.values.tolist()"]
+      syntax: ["Choose index, column and value fields for a pivot", "Aggregate repeated entries", "Convert a table to label lists and rows"]
       concepts: ["long vs wide format", "aggregating duplicates in a pivot", "a pivot's index and columns come out sorted"]
     starter: |
       import pandas as pd

@@ -675,7 +675,7 @@ questions:
 
       `1 <= k <= len(X_train)`.
     topics:
-      syntax: ["np.sqrt(((X - x) ** 2).sum(axis=1))", "np.argsort(d, kind=\"stable\")[:k]", "collections.Counter"]
+      syntax: ["Sort distances while retaining original indexes", "Read neighbors in ranked order", "Count labels"]
       math: ["Euclidean distance"]
       concepts: ["lazy learning (no training phase)", "majority vote", "deterministic tie-breaking", "broadcasting one point against many"]
     starter: |
@@ -750,7 +750,7 @@ questions:
       Try to compute all point-to-centroid distances at once with
       broadcasting: `X[:, None, :] - C[None, :, :]` has shape `(n, k, d)`.
     topics:
-      syntax: ["X[:, None, :] - C[None, :, :]", "np.argmin(D, axis=1)", "X[labels == j].mean(axis=0)", "arr.copy()"]
+      syntax: ["Broadcast points against a collection of centers", "Find indexes of smallest values along an axis", "Select cluster members with masks"]
       math: ["Euclidean distance", "centroid = mean of points"]
       concepts: ["unsupervised learning", "broadcasting to 3-D", "handling empty clusters"]
     starter: |

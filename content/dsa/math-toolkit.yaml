@@ -27,7 +27,7 @@ lessons:
                   cells += 1
           print(n, "by", n, "visits", cells, "cells")
     syntax: ["nested for loops", "// integer division"]
-    math: ["Big-O: O(1), O(log n), O(n), O(n log n), O(n^2)", "arithmetic series 1 + 2 + ... + n = n(n + 1)/2", "log2(n) = number of halvings to reach 1"]
+    math: ["Counting an arithmetic series", "Growth of nested loops"]
     concepts: ["count how often the innermost line runs", "drop constants and smaller terms", "hidden costs of built-ins like in, sum and slicing"]
   - id: digits-bases
     title: "Digits & number bases"
@@ -63,7 +63,7 @@ lessons:
           print("Does", divisor, "divide 30?", 30 % divisor == 0)
       print("One Euclidean step:", (18, 30 % 18))
       print("Library GCD for comparison:", gcd(30, 18))
-    syntax: ["while d * d <= n:", "a, b = b, a % b", "[True] * n"]
+    syntax: ["Use remainder for divisibility", "Update two values together", "Stop a loop at a boundary"]
     math: ["divisor pairs d and n / d", "Euclid's algorithm", "gcd(a, b) * lcm(a, b) = a * b", "fundamental theorem of arithmetic (unique prime factorisation)"]
     concepts: ["stop at the square root", "sieve: precompute primes for a whole range"]
   - id: modular-power
@@ -114,7 +114,7 @@ questions:
 
       0 ≤ n ≤ 10⁹. Use an O(1) calculation without visiting the individual pairs.
     topics:
-      math: ["counting pairs i < j", "n(n - 1) / 2"]
+      math: ["Triangular numbers", "Counting ordered index pairs with a smaller first index"]
       concepts: ["replace a loop with a formula"]
     starter: |
       def pair_steps(n):
@@ -264,7 +264,7 @@ questions:
 
       **Constraints:** `-2**31 <= n <= 2**31 - 1`
     topics:
-      syntax: ["rev = rev * 10 + digit"]
+      syntax: ["Extract or remove a digit with arithmetic", "Build a number one place at a time"]
       math: ["reversing a number's digits"]
     starter: |
       def is_number_palindrome(n):
@@ -501,7 +501,7 @@ questions:
 
       1 ≤ a, b ≤ 10¹². Practice Euclid's algorithm without calling math.gcd. Aim for O(log(min(a, b))) steps.
     topics:
-      syntax: ["while b:", "tuple swap: a, b = b, a % b"]
+      syntax: ["Use remainder and simultaneous assignment"]
       math: ["Euclid's algorithm", "gcd(a, b) * lcm(a, b) == a * b"]
     starter: |
       def gcd_lcm(a, b):
@@ -855,7 +855,7 @@ questions:
       **Goal:** O(n + q) overall.
     topics:
       syntax: ["building a list with append in a loop", "itertools.accumulate (optional)"]
-      math: ["prefix sums: sum(l..r) = prefix[r + 1] - prefix[l]"]
+      math: ["Cumulative sums", "A range sum as the difference of two prefix totals"]
       concepts: ["precompute once, answer many queries in O(1)"]
     starter: |
       def range_sums(nums, queries):
@@ -903,7 +903,7 @@ questions:
 
       **Goal:** O(n): compute the total once, then keep a running left sum.
     topics:
-      math: ["right sum = total - left sum - nums[i]"]
+      math: ["Relate two partial sums to the whole array"]
       concepts: ["running (prefix) sum"]
     starter: |
       def pivot_index(nums):

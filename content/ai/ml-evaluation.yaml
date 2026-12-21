@@ -26,6 +26,9 @@ questions:
     Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.
 
     Implement `threshold_counts(scores, labels, threshold)`.
+  topics:
+    concepts: ["Turning scores into predictions with a threshold", "Distinguishing false positives and false negatives"]
+    syntax: ["Pairing scores with actual labels", "Counting outcomes by category"]
   starter: |
     def threshold_counts(scores, labels, threshold):
         pass
@@ -87,6 +90,9 @@ questions:
     Assign indexes 0 through n-1 to k nonempty or empty folds by index modulo k, where k is positive. Return each fold's indexes in ascending order.
 
     Implement `held_out_folds(n, k)`.
+  topics:
+    syntax: ["Remainders and stepped ranges", "Building groups of indexes"]
+    concepts: ["Held-out folds", "Round-robin assignments"]
   starter: |
     def held_out_folds(n, k):
         pass

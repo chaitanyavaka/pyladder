@@ -34,6 +34,9 @@ questions:
     Write a decorator factory that caps a function's return value at cap. Apply it to a function that sums values, then return its decorated result.
 
     Implement `clamped_total(values, cap)`.
+  topics:
+    concepts: ["What a decorator wraps", "How a wrapper changes a return value"]
+    syntax: ["Function factories and closures", "Forwarding positional and keyword arguments"]
   starter: |
     def clamped_total(values, cap):
         pass
@@ -79,6 +82,9 @@ questions:
     Use a context manager that adds open on entry and close on exit. In its body add work, then if fail is true raise and catch ValueError outside the with block and add recovered. Return the log.
 
     Implement `phase_log(fail)`.
+  topics:
+    concepts: ["Entry, body and cleanup of a with block", "Exceptions and cleanup order"]
+    syntax: ["contextlib.contextmanager", "try and finally"]
   starter: |
     def phase_log(fail):
         pass

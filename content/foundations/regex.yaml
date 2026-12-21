@@ -24,6 +24,9 @@ questions:
   function: valid_label
   statement: |
     Given a string text, return True if the entire string is an inventory label, and False otherwise. A label contains exactly two uppercase ASCII letters, one hyphen and exactly three ASCII digits. Reject extra characters, whitespace and digits outside ASCII.
+  topics:
+    syntax: ["Regex character classes and quantifiers", "re.fullmatch()"]
+    concepts: ["Matching the entire string", "ASCII letters and digits"]
   starter: |
     def valid_label(text):
         pass
@@ -60,6 +63,9 @@ questions:
   function: readings
   statement: |
     Given a string text, return the integer values of all meter readings in the order they appear. A reading is the exact text ppm= immediately followed by one or more ASCII digits. A marker without digits contributes nothing. Leading zeros do not change the returned value.
+  topics:
+    syntax: ["Literal text and capture groups", "Finding repeated matches", "Converting digit text to integers"]
+    concepts: ["Separating a field marker from its value"]
   starter: |
     def readings(text):
         pass

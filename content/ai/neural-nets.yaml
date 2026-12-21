@@ -244,7 +244,7 @@ questions:
       of class probabilities (each row sums to 1). Make the softmax
       numerically stable by subtracting each row's maximum.
     topics:
-      syntax: ["logits.max(axis=1, keepdims=True)", "e.sum(axis=1, keepdims=True)", "np.maximum"]
+      syntax: ["Multiply feature and weight matrices", "Reduce along the class axis", "Keep compatible shapes for broadcasting"]
       math: ["function composition", "row-wise softmax"]
       concepts: ["hidden layers", "keepdims for row-wise broadcasting", "stable softmax"]
     starter: |
@@ -420,7 +420,7 @@ questions:
       Write `softmax_cross_entropy(logits, labels)` returning
       `[loss, grad]` (a float and an `n × C` array).
     topics:
-      syntax: ["np.arange(n), labels fancy indexing: P[np.arange(n), labels]", "np.zeros((n, C)); onehot[np.arange(n), labels] = 1", "keepdims=True"]
+      syntax: ["Select one class position per row with NumPy indexing", "Represent class labels as indicator vectors", "Keep reduced dimensions for broadcasting"]
       math: ["natural log", "log-sum-exp", "chain rule", "one-hot encoding"]
       concepts: ["cross-entropy loss", "why we never compute log(softmax) naively", "the gradient is 'prediction minus target'"]
     starter: |

@@ -28,6 +28,9 @@ questions:
     Return an integer with bits at the given nonnegative positions set to 1. Repeated positions are allowed.
 
     Implement `active_mask(positions)`.
+  topics:
+    syntax: ["Left shifts to build a single-bit mask", "Bitwise OR to set flags"]
+    concepts: ["Repeated requests to set one flag"]
   starter: |
     def active_mask(positions):
         pass
@@ -65,6 +68,9 @@ questions:
     Starting from a nonnegative integer mask, toggle every listed bit position in order and return the final mask.
 
     Implement `toggle_switches(mask, positions)`.
+  topics:
+    syntax: ["Left shifts and bitwise XOR"]
+    concepts: ["Toggling a flag twice"]
   starter: |
     def toggle_switches(mask, positions):
         pass

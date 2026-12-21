@@ -30,6 +30,9 @@ questions:
     Create a Standard class whose cost(units) returns 2 times units and an Express subclass whose override adds 5 using super(). Return the cost for the requested kind, standard or express.
 
     Implement `shipping_quote(kind, units)`.
+  topics:
+    concepts: ["Method overriding", "Keeping a shared method signature across subclasses"]
+    syntax: ["Subclass definitions and super()"]
   starter: |
     def shipping_quote(kind, units):
         pass
@@ -76,6 +79,9 @@ questions:
     Create a FeePolicy object with apply(subtotal), then a Receipt that stores a policy object. Use that policy to add the flat fee once to the sum of prices. Return the total.
 
     Implement `receipt_total(prices, fee)`.
+  topics:
+    concepts: ["Object composition", "Passing a policy into another object", "Delegating work to a dependency"]
+    syntax: ["Constructor arguments and instance attributes"]
   starter: |
     def receipt_total(prices, fee):
         pass

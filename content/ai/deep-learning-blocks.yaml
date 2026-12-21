@@ -50,7 +50,7 @@ lessons:
       X = np.array([[1.0, 10.0], [3.0, 30.0]])
       print("per feature:", X.mean(axis=0), X.var(axis=0))
       print("per row:", X.mean(axis=1, keepdims=True).ravel())
-    syntax: ["X.mean(axis=0)", "X.var(axis=1, keepdims=True)", "np.sqrt(var + eps)"]
+    syntax: ["NumPy means and variances along an axis", "Preserve reduced dimensions for broadcasting"]
     math: ["mean", "biased variance (divide by n)", "root mean square"]
     concepts: ["batch statistics vs per-example statistics", "learned scale gamma and shift beta", "eps for numerical safety"]
   - id: optimizers
@@ -70,7 +70,7 @@ lessons:
       for step in range(1, 5):
           velocity *= decay
           print("Old velocity's contribution at step", step, "=", round(velocity, 3))
-    syntax: ["element-wise numpy arithmetic", "g ** 2 and np.sqrt", "for t, g in enumerate(grads, start=1)", "math.cos(math.pi * x)"]
+    syntax: ["Number iterations with enumerate()", "Keep arrays for optimizer state", "Update parameters using array operations"]
     math: ["exponential moving average", "bias correction 1 - β^t", "cosine from 1 down to -1"]
     concepts: ["velocity / momentum", "per-parameter adaptive step sizes", "warmup and decay"]
   - id: regularization-init
@@ -113,7 +113,7 @@ lessons:
       losses = [2.5, 2.1, 2.2]
       print("Lowest validation loss observed:", min(losses))
     syntax: ["range(0, n, batch_size)", "slicing order[start:start + bs]", "X[idx] with an index list"]
-    math: ["mean squared error and its gradient", "number of batches = ceil(n / batch_size)"]
+    math: ["Complete batches and the remaining examples"]
     concepts: ["epoch", "mini-batch gradient descent", "validation loss", "patience"]
 
 questions:
@@ -135,8 +135,8 @@ questions:
       give an output of at least 1.
     topics:
       syntax: ["integer division //"]
-      math: ["floor division"]
-      concepts: ["'same' padding keeps the size when p = (k - 1) / 2 and s = 1"]
+      math: ["Padded dimensions", "Counting full steps with floor division"]
+      concepts: ["How kernel widths and strides affect output dimensions", "When padding preserves spatial size"]
     starter: |
       def conv_output_size(n, k, p, s):
           pass
@@ -188,7 +188,7 @@ questions:
       Return the float output array of shape
       `((H + 2p - kh) // s + 1, (W + 2p - kw) // s + 1)`.
     topics:
-      syntax: ["np.pad(x, padding)", "nested for loops over output positions", "x[r:r + kh, c:c + kw]"]
+      syntax: ["Pad an array", "Slice a two-dimensional patch", "Combine corresponding array entries"]
       math: ["sliding dot product"]
       concepts: ["cross-correlation vs convolution", "stride skips positions"]
     starter: |
@@ -319,7 +319,7 @@ questions:
       `batch_norm(X, gamma, beta, eps)` returning the `n × d` output.
     topics:
       syntax: ["X.mean(axis=0)", "X.var(axis=0)", "broadcasting a length-d vector over rows"]
-      math: ["standardization z = (x - μ) / σ"]
+      math: ["Standardization with a mean and standard deviation", "Variance and numerical stability"]
       concepts: ["batch statistics", "a constant column becomes beta"]
     starter: |
       import numpy as np
@@ -376,7 +376,7 @@ questions:
       Write `layer_norm(X, gamma, beta, eps)` for `X` of shape `n × d`
       (`gamma`, `beta` of length `d`).
     topics:
-      syntax: ["X.mean(axis=1, keepdims=True)", "X.var(axis=1, keepdims=True)"]
+      syntax: ["Compute means and variances across row features", "Keep reduced dimensions for broadcasting"]
       concepts: ["per-example statistics", "keepdims makes an n×1 column that broadcasts across features"]
     starter: |
       import numpy as np
@@ -429,7 +429,7 @@ questions:
 
       Write `rms_norm(X, gamma, eps)` for `X` of shape `n × d`.
     topics:
-      syntax: ["(X ** 2).mean(axis=1, keepdims=True)"]
+      syntax: ["Square elements in a NumPy array", "Reduce across features within a row"]
       math: ["root mean square √(mean(x²))"]
       concepts: ["RMSNorm keeps the sign pattern and direction of each row"]
     starter: |
@@ -601,7 +601,7 @@ questions:
       Write `adam(w, grads, lr, b1, b2, eps)` that applies one step per gradient
       in `grads` and returns the final weights.
     topics:
-      syntax: ["enumerate(grads, start=1)", "g ** 2", "np.sqrt"]
+      syntax: ["Number gradient steps with enumerate()", "Use elementwise math on arrays"]
       math: ["exponential moving averages", "bias correction"]
       concepts: ["first moment (mean) and second moment (uncentered variance)", "the first Adam step moves each weight by about lr, whatever the gradient's size"]
     starter: |
@@ -850,7 +850,7 @@ questions:
       Write `init_scales(fan_in, fan_out)`.
     topics:
       syntax: ["math.sqrt"]
-      math: ["variance of U(-a, a) is a²/3", "so a = √(3·Var) = √(6 / (fan_in + fan_out))"]
+      math: ["Uniform and normal initialization scales", "Fan-in and fan-out", "Variance of a uniform distribution"]
       concepts: ["vanishing / exploding activations", "ReLU halves the variance, so He uses 2/fan_in"]
     starter: |
       import math
@@ -1051,8 +1051,8 @@ questions:
       last batch holds whatever is left and may be smaller. No items gives
       `[]`.
     topics:
-      syntax: ["range(0, len(order), batch_size)", "order[start:start + batch_size]", "[items[i] for i in ...]"]
-      math: ["number of batches = ceil(n / batch_size)"]
+      syntax: ["Visit positions at a fixed step", "Slice contiguous groups", "Use one list to reorder another"]
+      math: ["Full batches and the leftover items"]
       concepts: ["epoch", "shuffling", "partial last batch"]
     starter: |
       def make_batches(items, order, batch_size):
@@ -1174,7 +1174,7 @@ questions:
       `[w, b, losses]` (final weights array, final bias float, list of epoch
       losses).
     topics:
-      syntax: ["X[start:start + batch_size]", "Xb.T @ err", "np.mean"]
+      syntax: ["Slice matching batches from features and targets", "Matrix-vector multiplication", "Collect a loss value after each epoch"]
       math: ["gradient of MSE: (2/m)·Xᵀ(Xw + b - y)"]
       concepts: ["one update per batch, not per epoch", "loss curve per epoch", "batch_size = n is full-batch gradient descent"]
     starter: |

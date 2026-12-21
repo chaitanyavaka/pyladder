@@ -27,6 +27,9 @@ questions:
     Return a new matrix rotated 90 degrees clockwise. Each input row has the same positive length. Return an empty list for an empty board.
 
     Implement `rotate_board(board)`.
+  topics:
+    concepts: ["Clockwise coordinate rotation", "Rows and columns of a rectangular matrix"]
+    syntax: ["Indexing rows and columns", "Reordering lists"]
   starter: |
     def rotate_board(board):
         pass
@@ -72,6 +75,9 @@ questions:
     grid is a rectangular matrix containing 1 for a planted plot and 0 for an empty plot. Return the total number of sides of planted plots that border an empty plot or the outside of the grid.
 
     Only horizontal and vertical sides count. Shared sides between two planted plots do not count. An empty grid or a grid without any plants has total exposure 0.
+  topics:
+    concepts: ["Grid boundaries and shared edges", "Four-way neighbors"]
+    syntax: ["Nested loops over coordinates", "Checking row and column bounds"]
   starter: |
     def exposed_edges(grid):
         pass

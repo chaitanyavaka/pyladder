@@ -64,8 +64,8 @@ def check_topics(topics, where, p):
             continue
         if val in (None, []):
             continue
-        if not isinstance(val, list) or not all(isinstance(v, str) for v in val):
-            p.error(where, f"topics.{key} must be a list of strings")
+        if not isinstance(val, list) or not all(isinstance(v, str) and v.strip() for v in val):
+            p.error(where, f"topics.{key} must be a list of nonblank strings")
             continue
         out[key] = val
     return out
@@ -93,8 +93,11 @@ def build_lessons(doc, questions, where_m, p, strict):
             p.error(lw, "duplicate lesson id")
         order[lid] = i
         topics = {k: les[k] for k in ("syntax", "math", "concepts") if les.get(k)}
+        skills = check_topics(topics, lw, p)
+        if not skills:
+            (p.error if strict else p.warn)(lw, "include at least one skill to study")
         out = {"id": lid, "title": les.get("title", ""), "learn": (les.get("learn") or "").strip(),
-               "topics": check_topics(topics, lw, p)}
+               "topics": skills}
         example = les.get("example")
         if not isinstance(example, str) or not example.strip():
             (p.error if strict else p.warn)(lw, "missing runnable 'example'")
@@ -196,6 +199,10 @@ def validate_question(q, where, p, seen_ids):
             if not isinstance(t.get("code"), str):
                 p.error(tw, "assert test needs 'code' (a string of Python with assert statements)")
 
+    skills = check_topics(q.get("topics"), where, p)
+    if not skills:
+        p.error(where, "include at least one skill to study")
+
     for pkg in q.get("packages", []) or []:
         if importlib.util.find_spec(pkg) is None:
             p.error(where, f"package '{pkg}' is not installed locally; cannot validate")
@@ -230,7 +237,7 @@ def validate_question(q, where, p, seen_ids):
         "difficulty": q["difficulty"],
         "mode": q["mode"],
         "statement": q["statement"].strip(),
-        "topics": check_topics(q.get("topics"), where, p),
+        "topics": skills,
         "starter": q["starter"].rstrip() + "\n",
         "solution": q["solution"].rstrip() + "\n",
         "hints": hints,

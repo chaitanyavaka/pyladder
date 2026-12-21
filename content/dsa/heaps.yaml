@@ -135,7 +135,7 @@ questions:
 
       **Goal:** O(n log n) with a max-heap (store negative weights in `heapq`).
     topics:
-      syntax: ["heapq.heapify([-s for s in stones])", "-heapq.heappop(h)"]
+      syntax: ["Build a heap from a list", "Use negated priorities with a min-heap"]
       concepts: ["simulating a max-heap with negated values"]
     starter: |
       import heapq
@@ -191,7 +191,7 @@ questions:
       k largest values seen so far**. Its top is then the answer.
     topics:
       syntax: ["heapq.heappush", "heapq.heappop", "len(heap) > k"]
-      concepts: ["a size-k min-heap holds the k largest items; its smallest is the k-th largest"]
+      concepts: ["Rank by value when duplicate values count separately", "Keep a shortlist with a heap"]
     starter: |
       import heapq
 
@@ -532,7 +532,7 @@ questions:
       **Goal:** each `add` in O(log k): keep a min-heap of at most `k` values.
     topics:
       syntax: ["self.heap as an attribute", "heapq.heappush then heapq.heappop when too big"]
-      concepts: ["a size-k min-heap holds the k largest values", "don't re-sort on every call"]
+      concepts: ["Retain state across calls", "Maintain a heap's size and priority order"]
     starter: |
       import heapq
 
@@ -966,7 +966,7 @@ questions:
       every project you can now afford into a max-heap of profits, then take the
       most profitable one.
     topics:
-      syntax: ["sorted(zip(capital, profit))", "an index pointer into the sorted list", "max-heap of -profit"]
+      syntax: ["Pair projects with their required capital and profit", "Use a heap for available projects"]
       concepts: ["greedy: the biggest affordable profit is always the best next step", "unlocking options as capital grows"]
     starter: |
       import heapq

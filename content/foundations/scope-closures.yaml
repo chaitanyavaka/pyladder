@@ -56,7 +56,7 @@ lessons:
       note = make_label("Note")
       print(warning("Wet floor"))
       print(note("Exit on the right"))
-    syntax: ["return inner", "nonlocal inside the inner function", "lambda x, i=i: ..."]
+    syntax: ["Return an inner function", "Capture a value with a default argument"]
     concepts: ["closures remember enclosing variables", "each factory call has its own state", "late binding in loops"]
 
   - id: higher-order
@@ -74,7 +74,7 @@ lessons:
 
       show_before_and_after(str.upper, "cedar")
       show_before_and_after(abs, -6)
-    syntax: ["def f(func, ...): ... func(x)", "functions in lists", "for f in funcs: x = f(x)"]
+    syntax: ["Pass a function as an argument", "Apply callables in sequence"]
     concepts: ["functions are first-class values", "separating behaviour from control flow"]
 
   - id: functools-tools
@@ -447,7 +447,7 @@ questions:
       lambda looks up `i` only when it is called, after the loop has finished. Fix it so each
       function remembers its own `i`.
     topics:
-      syntax: ["lambda x, i=i: x + i", "or a factory def make_adder(i): ..."]
+      syntax: ["Capture a loop value with a default argument or a function factory"]
       concepts: ["late binding: closures read variables at call time", "default values are evaluated at definition time"]
     starter: |
       def make_adders(n):
@@ -525,7 +525,7 @@ questions:
       returns the result: `apply_n(f, 3, x)` is `f(f(f(x)))`. With `n = 0` it returns `x`
       unchanged.
     topics:
-      syntax: ["for _ in range(n): x = f(x)"]
+      syntax: ["Call a function repeatedly inside a loop", "Carry the most recent value between steps"]
     starter: |
       def apply_n(f, n, x):
           return f(x)
@@ -566,7 +566,7 @@ questions:
 
       `pipeline()` with no functions returns a function that gives back its input unchanged.
     topics:
-      syntax: ["*funcs", "returning an inner function", "for f in funcs: value = f(value)"]
+      syntax: ["Accept a list of callables", "Return a function", "Pass the result of each call to the next step"]
       concepts: ["function composition", "data pipelines (as in ML preprocessing)"]
     starter: |
       def pipeline(*funcs):
@@ -613,6 +613,7 @@ questions:
     topics:
       syntax: ["Use functools.reduce with a two-argument function", "Supply an initial accumulator"]
       concepts: ["the initial value makes the empty case work"]
+      math: ["Identity values for multiplication"]
     starter: |
       from functools import reduce
 
@@ -689,7 +690,7 @@ questions:
       * `from_binary`: `from_binary("101")` returns `5`, by pre-filling `int`'s `base`
         keyword.
     topics:
-      syntax: ["from functools import partial", "partial(power, exp=2)", "partial(int, base=2)"]
+      syntax: ["Use functools.partial to pre-fill arguments", "Use keyword arguments to name pre-filled values"]
       concepts: ["partial returns a new callable with some arguments fixed"]
     starter: |
       from functools import partial
@@ -742,7 +743,7 @@ questions:
       Store the operations in a **dict** that maps each symbol to a function (lambdas are
       fine), instead of an if/elif chain. Divisors are never zero.
     topics:
-      syntax: ["{\"+\": lambda a, b: a + b, ...}", "ops.get(op)"]
+      syntax: ["Store functions as dictionary values", "Look up a callable by a key"]
       concepts: ["looking up behaviour by key"]
     starter: |
       def calc(a, op, b):
@@ -801,7 +802,7 @@ questions:
       Unknown commands are ignored. Use a dispatch dict: give **every** handler the same
       signature `(value, arg)` so one line can call any of them.
     topics:
-      syntax: ["name, *rest = cmd.split()", "handlers[name](value, arg)"]
+      syntax: ["Split a command into fields", "Use starred unpacking", "Match a command name to a callable"]
       concepts: ["uniform handler signatures make dispatch simple"]
     starter: |
       def run_commands(commands):

@@ -60,7 +60,7 @@ questions:
       whose name is **not** in `values` are left exactly as written (so a
       missing variable is easy to spot), and everything else is untouched.
     topics:
-      syntax: ["re.sub(pattern, function, text)", "match.group(1) / match.group(0)", "raw strings r\"...\"", "\\s* and \\w in regular expressions"]
+      syntax: ["Use regex capture groups", "Capture a placeholder name separately from its delimiters", "Use a replacement callback"]
       concepts: ["prompt templates", "separating instructions from data"]
     starter: |
       import re

@@ -29,6 +29,9 @@ questions:
     Jobs are numbered 0 through n-1. Each edge [a,b] requires a before b. Return the lexicographically smallest valid order or an empty list if there is a cycle. Edges are distinct.
 
     Implement `job_order(n, edges)`.
+  topics:
+    concepts: ["Dependency graphs", "In-degree and ready jobs", "Smallest-first tie-breaking"]
+    syntax: ["Priority queue basics with heapq"]
   starter: |
     def job_order(n, edges):
         pass
@@ -93,6 +96,9 @@ questions:
     Each directed edge is [source,destination,cost] with a nonnegative cost. Return the minimum total cost from start to end, or -1 if unreachable.
 
     Implement `courier_cost(n, edges, start, end)`.
+  topics:
+    concepts: ["Tentative distances in a weighted graph", "When a queued distance becomes outdated"]
+    syntax: ["Min-heaps for cost and node pairs"]
   starter: |
     def courier_cost(n, edges, start, end):
         pass

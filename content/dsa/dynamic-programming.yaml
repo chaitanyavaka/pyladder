@@ -27,7 +27,7 @@ lessons:
           following = older + 2 * newer
           print("Season", season, "uses", older, "and", newer, "to get", following)
           older, newer = newer, following
-    syntax: ["dp = [0] * (n + 1)", "@functools.cache", "a, b = b, a + b"]
+    syntax: ["Initialize a table of small results", "Update several state variables together"]
     math: ["recurrence relations", "Fibonacci numbers", "plain recursion can be O(2^n)"]
     concepts: ["state: what does dp[i] mean?", "base cases", "top-down memoization vs bottom-up tabulation", "keeping only the last two values (O(1) memory)"]
   - id: dp-choices
@@ -45,7 +45,7 @@ lessons:
       offer = 5
       print("Take this offer after skipping the previous:", exclusive + offer)
       print("Skip it and keep the best previous state:", max(inclusive, exclusive))
-    syntax: ["prev, curr = curr, max(curr, prev + x)", "slicing a[1:] and a[:-1]"]
+    syntax: ["Store previous results in separate variables", "Compare candidate totals"]
     math: ["max over two choices"]
     concepts: ["take-or-skip decision per position", "reducing a new problem to a known one (circle -> two rows, values -> buckets)"]
   - id: dp-unbounded
@@ -64,7 +64,7 @@ lessons:
       for size in options:
           if size <= capacity:
               print(capacity, "-", size, "=", capacity - size)
-    syntax: ["[0] + [float('inf')] * amount", "nested loops: for c in coins / for a in range(c, amount + 1)"]
+    syntax: ["Visit coin values and amounts with nested loops", "Initialize states for possible and impossible amounts"]
     math: ["combinations vs permutations (order matters or not)", "perfect squares 1, 4, 9, 16, ..."]
     concepts: ["state = remaining amount", "float('inf') for 'impossible so far'", "loop order decides what you count"]
   - id: dp-subsequence
@@ -85,7 +85,7 @@ lessons:
           best = max(best, price - cheapest)
           cheapest = min(cheapest, price)
           print("Best so far:", best)
-    syntax: ["max(x, current + x)", "dp = [1] * n", "max(dp)"]
+    syntax: ["Track a current run and a best result", "Store a result per ending position"]
     math: ["a negative times a negative is positive (track min and max products)"]
     concepts: ["state 'ending at i'", "Kadane's algorithm", "O(n^2) look-back over earlier indices"]
   - id: dp-partition
@@ -104,7 +104,7 @@ lessons:
       prefix, suffix = text[:cut], text[cut:]
       print("One possible split:", prefix, suffix)
       print("Which parts are known?", prefix in known, suffix in known)
-    syntax: ["dp = [True] + [False] * len(s)", "s[j:i] slices", "any(...) with a generator", "set for O(1) word lookup"]
+    syntax: ["Slice suffixes from a prefix", "Keep a table of prefix states", "Use a set for fast word lookup"]
     math: ["counting splits by adding up ways"]
     concepts: ["prefix state dp[i] = first i characters", "the empty prefix as base case", "valid last piece + valid rest"]
 
@@ -172,7 +172,7 @@ questions:
 
       **Goal:** O(n) time, O(1) memory.
     topics:
-      concepts: ["dp[i] = cheapest cost to stand at position i", "the top is position len(cost)"]
+      concepts: ["Distinguish the cost of reaching a stair from the cost of stepping off it"]
     starter: |
       def min_cost_climb(cost):
           pass
@@ -223,7 +223,7 @@ questions:
       to any set of step sizes.
     topics:
       syntax: ["Read earlier entries from a dynamic programming table", "Filter steps that would go below the starting position"]
-      concepts: ["the last move was one of the step sizes", "dp[0] = 1: one way to climb nothing"]
+      concepts: ["Count routes to an exact landing spot", "Choose a starting state for no moves"]
     starter: |
       def count_climbs(n, steps):
           pass
@@ -271,7 +271,7 @@ questions:
 
       **Goal:** O(n) time, O(1) memory.
     topics:
-      concepts: ["state: best total using the first i houses", "choice at each house: skip it, or take it plus the best from two houses back"]
+      concepts: ["Take-or-skip decisions", "How a choice changes the range available for the next choice"]
     starter: |
       def rob(nums):
           pass
@@ -320,7 +320,7 @@ questions:
       1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 1,000. Aim for O(n) time.
     topics:
       syntax: ["nums[1:] and nums[:-1]", "a helper function inside the solution"]
-      concepts: ["you never take both the first and the last house, so drop one of them"]
+      concepts: ["Circular adjacency", "Comparing cases with different endpoints excluded"]
     starter: |
       def rob_circle(nums):
           pass
@@ -404,7 +404,7 @@ questions:
       them, so collect the total for each value and the problem becomes
       "Never Two Neighbours" over values `0, 1, 2, ...`.
     topics:
-      syntax: ["points = [0] * (max(nums) + 1)", "points[x] += x"]
+      syntax: ["Accumulate points by number", "Process distinct values in sorted order"]
       concepts: ["turning a new problem into a solved one", "neighbouring values act like neighbouring houses"]
     starter: |
       def delete_and_earn(nums):
@@ -460,8 +460,8 @@ questions:
 
       **Goal:** O(amount * len(coins)).
     topics:
-      syntax: ["dp = [0] + [float('inf')] * amount"]
-      concepts: ["state: dp[a] = fewest coins for amount a", "transition: dp[a] = 1 + min(dp[a - c]) over coins c", "why greedy is not enough here"]
+      syntax: ["Initialize a table for amounts", "Use an unreachable-state marker"]
+      concepts: ["Forming a target from a smaller amount", "Separating impossible cases from valid coin counts"]
     starter: |
       def coin_change(coins, amount):
           pass
@@ -515,9 +515,9 @@ questions:
 
       **Goal:** O(len(coins) * amount).
     topics:
-      syntax: ["for c in coins: for a in range(c, amount + 1)"]
+      syntax: ["Visit denominations and amounts with nested loops", "Initialize a counting table"]
       math: ["combinations vs permutations"]
-      concepts: ["coins in the outer loop so each combination is counted once", "dp[0] = 1"]
+      concepts: ["Combinations versus orderings", "What the empty choice contributes"]
     starter: |
       def coin_ways(amount, coins):
           pass
@@ -570,7 +570,7 @@ questions:
     topics:
       syntax: ["while j * j <= i", "[0] + [float('inf')] * n"]
       math: ["perfect squares", "every number is a sum of at most four squares (Lagrange)"]
-      concepts: ["unbounded DP over amounts"]
+      concepts: ["Possible square values", "Subproblem states for smaller totals"]
     starter: |
       def num_squares(n):
           pass
@@ -627,7 +627,7 @@ questions:
 
       1 ≤ len(nums) ≤ 100,000 and −10,000 ≤ nums[i] ≤ 10,000. Aim for O(n) time and O(1) extra space.
     topics:
-      syntax: ["max(x, current + x)"]
+      syntax: ["Compare two candidate totals with max()", "Track a current and a best value separately"]
       concepts: ["best sum ending exactly here: extend or restart", "the answer is the best over all end positions"]
     starter: |
       def max_subarray(nums):
@@ -772,8 +772,8 @@ questions:
       after multiplying by another negative number, so track **both** the largest
       and the smallest product ending at each index.
     topics:
-      syntax: ["simultaneous assignment hi, lo = ..., ..."]
-      math: ["negative x negative = positive", "multiplying by 0 resets the product"]
+      syntax: ["Update related values without losing their previous values"]
+      math: ["How multiplying by a negative number reverses the ordering of two products"]
       concepts: ["two states per index: max and min ending here"]
     starter: |
       def max_product(nums):
@@ -829,8 +829,8 @@ questions:
       **Goal:** O(n^2) slices: `ok[i]` says whether the first `i` characters can be
       split.
     topics:
-      syntax: ["set(words)", "s[j:i]", "any(...)"]
-      concepts: ["prefix state", "ok[0] = True for the empty prefix"]
+      syntax: ["Slice a candidate word", "Check membership in a set"]
+      concepts: ["Test valid splits of a prefix", "Decide what an empty prefix represents"]
     starter: |
       def word_break(s, words):
           pass
@@ -886,7 +886,7 @@ questions:
       into Words?", but add counts instead of OR-ing booleans.
     topics:
       syntax: ["s.startswith(w, j) or s[i - len(w):i] == w"]
-      concepts: ["counting DP: ways[i] = sum of ways[j] over valid last words"]
+      concepts: ["Count valid segmentations of prefixes", "Avoid recounting the same final split"]
     starter: |
       def count_splits(s, words):
           pass

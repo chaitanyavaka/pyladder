@@ -47,7 +47,7 @@ lessons:
       first, remaining = (a, local[1:]) if a < b else (b, express[1:])
       print("First departure:", first)
       print("Next from that timetable:", remaining[0])
-    syntax: ["mid = len(nums) // 2", "nums[:mid] and nums[mid:]", "out + a[i:] + b[j:]"]
+    syntax: ["Split lists using slices", "Compare heads of sorted sequences", "Advance indexes independently"]
     math: ["T(n) = 2T(n/2) + O(n) = O(n log n)", "log2(n) levels of recursion"]
     concepts: ["divide and conquer", "two-pointer merge", "stability"]
   - id: quick-sort
@@ -123,7 +123,7 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 500`
     topics:
-      syntax: ["nums[i], nums[i + 1] = nums[i + 1], nums[i]", "a swapped flag to stop early"]
+      syntax: ["Compare neighboring items", "Swap two list positions", "Count changes"]
       math: ["the number of swaps equals the number of out-of-order pairs"]
     starter: |
       def bubble_sort(nums):
@@ -182,7 +182,7 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 500`
     topics:
-      syntax: ["tracking the index of the minimum", "for j in range(i + 1, n)"]
+      syntax: ["Scan a suffix of a list", "Keep the position of the smallest candidate", "Swap two list entries"]
       math: ["at most n - 1 swaps, but always about n^2 / 2 comparisons"]
     starter: |
       def selection_sort(nums):
@@ -244,7 +244,7 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 200`
     topics:
-      syntax: ["while j >= 0 and nums[j] > key:", "nums[:] or list(nums) to copy"]
+      syntax: ["Shift items in a list", "Copy intermediate snapshots"]
       concepts: ["sorted prefix grows by one each step", "append a copy, not the list itself"]
     starter: |
       def insertion_trace(nums):
@@ -305,7 +305,7 @@ questions:
 
       **Constraints:** `0 <= len(a), len(b) <= 10**4`
     topics:
-      syntax: ["while i < len(a) and j < len(b):", "out.extend(a[i:])"]
+      syntax: ["Advance two indexes independently", "Append a remaining slice"]
       concepts: ["two pointers over two lists", "leftovers after one list runs out"]
     starter: |
       def merge(a, b):
@@ -444,7 +444,7 @@ questions:
       **Goal:** O(n log n).
     topics:
       syntax: ["a recursive helper that returns (sorted_list, count)"]
-      math: ["inversions across the split = sum of len(left) - i when taking from right"]
+      math: ["Count ordered pairs within a half and across a split"]
       concepts: ["augmenting a known algorithm to count while it works"]
     starter: |
       def count_inversions(nums):
@@ -519,7 +519,7 @@ questions:
 
       **Goal:** O(hi - lo) time, O(1) extra memory.
     topics:
-      syntax: ["write pointer starting at lo", "for i in range(lo, hi):"]
+      syntax: ["Keep read and write indexes", "Move array values with swaps"]
       concepts: ["partition invariant: nums[lo:write] < pivot", "move the pivot into the gap at the end"]
     starter: |
       def partition(nums, lo, hi):
@@ -600,7 +600,7 @@ questions:
 
       **Goal:** O(n) time, O(1) extra memory.
     topics:
-      syntax: ["while mid <= high:"]
+      syntax: ["Advance or retreat the boundaries of a scan", "Swap two list positions"]
       concepts: ["three-way partition (Dutch national flag)", "do not advance mid after swapping with high"]
     starter: |
       def sort_colors(nums):
@@ -763,7 +763,7 @@ questions:
 
       **Goal:** O(n + max_value).
     topics:
-      syntax: ["counts = [0] * (max_value + 1)", "out.extend([v] * c)"]
+      syntax: ["Use a position in a list to hold the count for a score", "Repeat a value when constructing output"]
       math: ["O(n + k)"]
     starter: |
       def counting_sort(scores, max_value):
@@ -877,7 +877,7 @@ questions:
 
       **Goal:** O(n) with counting (sorting first is O(n log n), also fine).
     topics:
-      syntax: ["min(c, n) to cap a value", "for h in range(n, -1, -1):"]
+      syntax: ["Group citation counts into numeric buckets", "Scan possible thresholds in descending order"]
       concepts: ["buckets indexed by value", "running total from the top"]
     starter: |
       def h_index(citations):
@@ -938,7 +938,7 @@ questions:
 
       **Constraints:** `0 <= len(records) <= 10**4`, `0 <= grade <= 100`
     topics:
-      syntax: ["sorted(records, key=lambda r: r[1], reverse=True)", "list comprehension to pick names"]
+      syntax: ["Sort by a selected field", "Keep input order among tied values"]
       concepts: ["stability keeps ties in input order"]
     starter: |
       def rank_students(records):

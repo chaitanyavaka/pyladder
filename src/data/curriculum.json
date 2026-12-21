@@ -259,10 +259,10 @@
        "learn": "A **variable** is a name that points at a value: `name = \"Ada\"` stores the text\n`\"Ada\"` under the name `name`. Assigning again (`name = \"Grace\"`) simply points the\nname at a new value. `input()` waits for the user to type a line and gives it back\nas a **string**, so `city = input()` stores whatever was typed. To mix variables into\ntext, put an `f` before the quotes and the names inside braces: `f\"Hi, {name}!\"`.\nPython can even assign two names at once: `a, b = b, a` swaps them in one step.\nPitfall: variable names are case-sensitive, so `Name` and `name` are different.",
        "topics": {
         "syntax": [
-         "name = value",
-         "input() returns the typed line",
-         "f\"text {variable}\"",
-         "a, b = b, a"
+         "Assign values to variables",
+         "Read input as text",
+         "Insert values in an f-string",
+         "Assign several variables together"
         ],
         "concepts": [
          "a variable is a label for a value",
@@ -304,9 +304,8 @@
          "( ) to group"
         ],
         "math": [
-         "a = (a // b) × b + a % b",
-         "operator precedence (PEMDAS)",
-         "n % 10 is the last digit"
+         "How a quotient and remainder relate to the dividend",
+         "Order of operations"
         ],
         "concepts": [
          "/ always gives a float",
@@ -455,7 +454,8 @@
        "statement": "Read two values into variables `a` and `b`, print them, then **swap** them so `a`\nholds what `b` had and the other way round, and print them again.\n\n**Input format:** two lines: the value for `a`, then the value for `b`.\n\n**Output format:** two lines:\n```\nBefore: a=<a> b=<b>\nAfter: a=<a> b=<b>\n```",
        "topics": {
         "syntax": [
-         "tuple swap: a, b = b, a"
+         "Assign multiple values in one operation",
+         "Use an intermediate variable to preserve a value"
         ],
         "concepts": [
          "a = b alone loses the old value of a",
@@ -645,9 +645,8 @@
          "f-strings"
         ],
         "math": [
-         "area = w × h",
-         "perimeter = 2 × (w + h)",
-         "parentheses change the order of operations"
+         "Area of a rectangle",
+         "Perimeter as the total length of its sides"
         ]
        },
        "starter": "w = int(input())\nh = int(input())\n",
@@ -687,8 +686,8 @@
        "statement": "Read two integers `a` and `b` and show the result of every arithmetic operator.\n\n**Input format:** two lines: `a` (-100 ≤ a ≤ 100) and `b` (1 ≤ b ≤ 10).\n\n**Output format:** seven lines, in this order, with the real numbers filled in:\n```\na + b = ...\na - b = ...\na * b = ...\na / b = ...\na // b = ...\na % b = ...\na ** b = ...\n```\nFor example the first line for a = 7, b = 2 is `7 + 2 = 9`. Print `/` results\nexactly as Python prints them (e.g. `3.5`, `2.0`). When `a` is negative, `a ** b`\nmeans the power of the value stored in `a`, so -7 to the power 2 is 49.",
        "topics": {
         "syntax": [
-         "+ - * / // % **",
-         "f\"{a} + {b} = {a + b}\""
+         "Use arithmetic operators in expressions",
+         "Insert computed values in f-strings"
         ],
         "math": [
          "floor division and remainder",
@@ -796,8 +795,8 @@
        "statement": "Read two integers `a` and `b`, then:\n\n1. Swap them (so `a` holds the old `b` and vice-versa) and print `a b` on one line.\n2. Treat the **new** `a` as a three-digit number (100 ≤ a ≤ 999) and print\n   its hundreds, tens and units digits separated by spaces, **without using strings** for this step.\n\n**Input format:** two lines with integers `a` and `b`. It is guaranteed that `b` is between 100 and 999.\n\n**Output format:** two lines, as described.",
        "topics": {
         "syntax": [
-         "tuple swap: a, b = b, a",
-         "print() with several values"
+         "Swap two values",
+         "Extract and remove a decimal digit"
         ],
         "math": [
          "n // 100 gives the hundreds digit",
@@ -1306,8 +1305,8 @@
        "statement": "The **absolute value** of a number is its distance from zero: 5 stays 5, and -5\nbecomes 5. Compute it with an `if` statement (**do not use the built-in `abs()`**).\n\n**Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).\n\n**Output format:** the absolute value of `n`.",
        "topics": {
         "syntax": [
-         "if without else",
-         "n = -n"
+         "Compare a value with zero",
+         "Change a number's sign"
         ],
         "math": [
          "absolute value |n|"
@@ -2027,8 +2026,8 @@
        "learn": "Many loops build up an answer step by step in an **accumulator** variable created\n*before* the loop: a sum starts at `0` and grows with `total += x`, a product\nstarts at `1` and grows with `product *= x`, and a counter starts at `0` and does\n`count += 1` whenever something interesting happens. After the loop, the\naccumulator holds the final answer. Pitfall: creating the accumulator *inside*\nthe loop resets it on every pass.",
        "topics": {
         "syntax": [
-         "+=, *=, -=",
-         "for _ in range(n): x = int(input())"
+         "Read input inside a loop",
+         "Update a running counter or total"
         ],
         "math": [
          "sum 1 + 2 + ... + n",
@@ -2279,12 +2278,11 @@
        "statement": "Read `n` numbers and report their total and average.\n\n**Input format:** the first line is `n` (1 ≤ n ≤ 1000). Each of the next `n`\nlines holds one integer.\n\n**Output format:** two lines:\n```\nTotal: <sum>\nAverage: <average rounded to 2 decimals>\n```",
        "topics": {
         "syntax": [
-         "for _ in range(n)",
-         "+= to accumulate",
-         "f-string :.2f"
+         "Repeat a fixed number of input reads",
+         "Update a running sum and count"
         ],
         "math": [
-         "average = sum / count"
+         "Arithmetic mean"
         ],
         "concepts": [
          "accumulator pattern: start at 0, add inside the loop"
@@ -2544,9 +2542,8 @@
          "//= and %"
         ],
         "math": [
-         "n % 10 is the last digit",
-         "n // 10 drops the last digit",
-         "building a number: rev = rev * 10 + digit"
+         "Decimal place values",
+         "Relate a digit to the number that remains"
         ],
         "concepts": [
          "while loops that shrink a value until it reaches 0",
@@ -2755,9 +2752,8 @@
        "statement": "Print a triangle with `n` rows. Row `i` (counting from 1) contains the numbers\n`1 2 ... i` separated by single spaces. Use a loop inside a loop.\n\n**Input format:** one integer `n` (1 ≤ n ≤ 30).\n\n**Output format:** `n` lines. Trailing spaces do not matter.",
        "topics": {
         "syntax": [
-         "nested for loops",
-         "print(j, end=\" \")",
-         "print() to end a row"
+         "Use nested loops for rows and their entries",
+         "Control when print() adds a newline"
         ],
         "concepts": [
          "the inner loop's range depends on the outer variable"
@@ -2968,9 +2964,8 @@
        "learn": "Because strings can't be changed in place, you transform text by **building a new\nstring**: start with `result = \"\"` and add pieces with `result += piece` as you loop.\nDecide piece by piece what to add: an upper-cased letter, a count, or nothing at all\n(to filter characters out). For word-level changes, `split()` the text, work on the\nlist of words, then `join()` it back. Pitfall: remember the last piece. Patterns that\nwrite something when a value *changes* often need one final write after the loop.",
        "topics": {
         "syntax": [
-         "result = \"\" then result += ...",
-         "str(n) to add numbers",
-         "\" \".join(words[::-1])"
+         "Accumulate text across steps",
+         "Join pieces into a string"
         ],
         "concepts": [
          "filter: only add the characters you want",
@@ -3108,8 +3103,8 @@
          "s[i - 1:i + 1]"
         ],
         "math": [
-         "odd/even length with % 2",
-         "middle index = length // 2"
+         "Middle positions for odd and even lengths",
+         "Integer division"
         ]
        },
        "starter": "word = input()\nmid = len(word) / 2\nprint(word[mid])\n",
@@ -3153,10 +3148,9 @@
        "statement": "Tidy up a line of text with string methods. First remove the spaces at both ends,\nthen print four versions of the cleaned text:\n\n1. the cleaned text inside square brackets, like `[some text]`,\n2. all uppercase,\n3. all lowercase,\n4. with every space replaced by an underscore `_`.\n\n**Input format:** one line containing at least one non-space character.\n\n**Output format:** four lines.",
        "topics": {
         "syntax": [
-         ".strip()",
-         ".upper()",
-         ".lower()",
-         ".replace(\" \", \"_\")"
+         "Trim whitespace with strip()",
+         "Change case",
+         "Replace characters in a string"
         ],
         "concepts": [
          "methods return new strings; save the result in a variable"
@@ -3200,10 +3194,9 @@
        "statement": "Search a piece of text for a smaller string (the **pattern**). The search is\ncase-sensitive and counts non-overlapping occurrences.\n\n**Input format:** line 1 is the text; line 2 is the pattern (at least 1 character).\n\n**Output format:** four lines:\n```\nFound: <True/False>\nCount: <number of occurrences>\nFirst index: <index of the first occurrence, or -1>\nStarts with it: <True/False>\n```",
        "topics": {
         "syntax": [
-         "pattern in text",
-         "text.count(pattern)",
-         "text.find(pattern)",
-         "text.startswith(pattern)"
+         "Count occurrences with str.count()",
+         "Look up a position with str.find()",
+         "Check a prefix with str.startswith()"
         ],
         "concepts": [
          "find returns -1 when the pattern is missing",
@@ -3435,9 +3428,9 @@
        "statement": "Build a new version of a word where characters at **even** indexes (0, 2, 4, ...)\nare uppercase and characters at **odd** indexes are lowercase.\n\n**Input format:** one word made of letters (1–1000 characters).\n\n**Output format:** the transformed word.",
        "topics": {
         "syntax": [
-         "result = \"\"",
-         "result += ...",
-         "ch.upper() / ch.lower()"
+         "Apply upper() and lower()",
+         "Check the position of each character",
+         "Collect transformed pieces"
         ],
         "concepts": [
          "build a new string because strings are immutable",
@@ -3893,9 +3886,8 @@
        "statement": "Read a line of integers and print some quick statistics about them.\n\n**Input format:** one line of space-separated integers (at least one, at most 10^5).\n\n**Output format:** four lines:\n```\nCount: <how many numbers>\nSum: <total>\nMin: <smallest> Max: <largest>\nAverage: <mean rounded to 2 decimals>\n```",
        "topics": {
         "syntax": [
-         "input().split()",
-         "[int(x) for x in parts]",
-         "len(), sum(), min(), max()"
+         "Parse integer tokens from one line",
+         "Use list statistics"
         ],
         "math": [
          "mean = sum / count"
@@ -3938,8 +3930,7 @@
        "statement": "Keep only the even numbers from a list, square each of them, and print the\nresults in their original order separated by single spaces.\n\nIf there are no even numbers, print `none`.\n\n**Input format:** one line of space-separated integers (1 to 1000 of them).\n\n**Output format:** one line.",
        "topics": {
         "syntax": [
-         "list comprehension with if: [x * x for x in nums if x % 2 == 0]",
-         "\" \".join() needs strings"
+         "Filter and transform values with a comprehension"
         ],
         "math": [
          "even means x % 2 == 0 (also true for negative evens and 0)"
@@ -4189,8 +4180,8 @@
        "statement": "You are given two lists that are each already sorted in non-decreasing order.\nMerge them into one sorted list **without calling `sort()` or `sorted()`**: walk\nthrough both lists at the same time, always taking the smaller front value.\nThis is the heart of merge sort.\n\n**Input format:** two lines, each with space-separated integers in sorted order\n(each line has 1 to 10^5 numbers).\n\n**Output format:** the merged list separated by single spaces.",
        "topics": {
         "syntax": [
-         "while i < len(a) and j < len(b):",
-         "list.extend() or slicing a[i:]"
+         "Walk through two lists with separate indexes",
+         "Add any remaining items"
         ],
         "concepts": [
          "two-pointer technique",
@@ -4531,9 +4522,9 @@
        "statement": "Group words by their first letter. For each letter that starts at least one word,\nprint a line `letter: words`, where the words are **distinct**, sorted\nalphabetically and separated by single spaces. Print the letters in alphabetical order.\n\n**Input format:** one line of lowercase words separated by spaces (at least one word).\n\n**Output format:** one line per starting letter.",
        "topics": {
         "syntax": [
-         "dict of lists or dict of sets",
-         "if key not in d: d[key] = ...",
-         "sorted(d) sorts the keys"
+         "Read a string's first character",
+         "Initialize a dictionary bucket",
+         "Append values to a list"
         ],
         "concepts": [
          "grouping pattern: key → collection of items",
@@ -4644,9 +4635,9 @@
        "learn": "A **list comprehension** builds a new list by applying an expression to every item:\n`[x * 2 for x in nums]` reads as \"x times 2, for each x in nums\". It replaces the\nthree-line pattern `result = []`, `for x in nums:`, `result.append(x * 2)`.\nThe original list is not changed. A very common use is converting input:\n`[int(t) for t in input().split()]`. Pitfall: `\" \".join()` only accepts strings,\nso convert numbers with `str()` first.",
        "topics": {
         "syntax": [
-         "[expression for x in iterable]",
-         "[int(t) for t in input().split()]",
-         "\" \".join([str(x) for x in nums])"
+         "Choose an expression and iterable for a list comprehension",
+         "Parse integers from text",
+         "Join strings for display"
         ],
         "concepts": [
          "a comprehension always builds a NEW list",
@@ -4661,9 +4652,8 @@
        "learn": "Add an `if` at the **end** of a comprehension to keep only some items:\n`[x for x in nums if x > 0]` keeps the positive numbers. You can transform and\nfilter at the same time: `[x * x for x in nums if x % 2 == 0]` squares only the even\nnumbers. An empty result is just `[]`, which is falsy, so `if not result:` detects\n\"nothing matched\". Pitfall: the filter `if` has no `else`.",
        "topics": {
         "syntax": [
-         "[x for x in items if condition]",
-         "modulo % for divisibility",
-         "if not some_list:"
+         "Add a filtering condition to a comprehension",
+         "Check whether a collection is empty"
         ],
         "math": [
          "d divides n exactly when n % d == 0"
@@ -4681,13 +4671,12 @@
        "learn": "A **conditional expression** `a if condition else b` picks one of two values. Put it\nat the **front** of a comprehension to transform every item differently:\n`[\"even\" if x % 2 == 0 else \"odd\" for x in nums]`. Nothing is removed: each item\nproduces exactly one result. You can chain them, `a if c1 else b if c2 else c`, which\nis checked left to right. Pitfall: `[x for x in nums if x > 0 else 0]` is a syntax\nerror; the if/else goes before the `for`.",
        "topics": {
         "syntax": [
-         "value_if_true if condition else value_if_false",
-         "[a if cond else b for x in items]",
-         "chained a if c1 else b if c2 else c"
+         "Use a conditional expression to select an output value",
+         "Separate transforming from filtering"
         ],
         "concepts": [
-         "if/else in front = choose a value; if at the end = filter",
-         "conditions are checked left to right"
+         "Selecting one output for every input",
+         "Ordering overlapping conditions"
         ]
        },
        "example": "nums = [3, -1, 4, -5]\nprint([\"pos\" if x > 0 else \"neg\" for x in nums])\nprint([x if x > 0 else 0 for x in nums])\nsize = 7\nprint(\"big\" if size > 10 else \"medium\" if size > 5 else \"small\")\n"
@@ -4698,10 +4687,8 @@
        "learn": "Curly braces give you a **set comprehension** `{w[0] for w in words}` (duplicates\nvanish automatically) or, with a colon, a **dict comprehension**\n`{w: len(w) for w in words}`. A dict comprehension is perfect for building lookups or\ninverting a mapping: `{v: k for k, v in d.items()}`. If the same key is produced twice,\nthe **last** value wins. Pitfall: `{}` on its own is an empty *dict*, not a set; use\n`set()` for an empty set.",
        "topics": {
         "syntax": [
-         "{expr for x in items} set comprehension",
-         "{key: value for x in items} dict comprehension",
-         "for k, v in d.items()",
-         "sorted() on a set or dict keys"
+         "Write a set or dictionary comprehension",
+         "Unpack dictionary items"
         ],
         "concepts": [
          "sets drop duplicates",
@@ -4717,9 +4704,9 @@
        "learn": "A comprehension can contain **two `for` clauses**. They run like nested loops, in the\norder written: `[x for row in grid for x in row]` means \"for each row, for each x in\nthat row\" and flattens a grid. Putting a comprehension **inside** the expression\nbuilds a list of lists instead: `[[r * c for c in range(3)] for r in range(3)]` is a\n3x3 table. Pitfall: in the flattening form the outer loop comes first, not last.",
        "topics": {
         "syntax": [
-         "[x for row in grid for x in row]",
-         "[[... for c in ...] for r in ...]",
-         "reading a grid with [ [int(t) for t in input().split()] for _ in range(r) ]"
+         "Visit nested lists with multiple loop clauses",
+         "Build the rows of a rectangular table",
+         "Read multiple input rows"
         ],
         "math": [
          "transpose: cell (r, c) moves to (c, r)",
@@ -4832,7 +4819,7 @@
          "Format decimals with f-strings"
         ],
         "math": [
-         "F = C × 9 / 5 + 32"
+         "Celsius-to-Fahrenheit conversion"
         ]
        },
        "starter": "temps = input().split()\nprint(\" \".join(temps))\n",
@@ -5493,9 +5480,8 @@
        "learn": "`def name(params):` defines a **function**: a named, reusable block of code. The values\nyou pass in become its **parameters**, and `return value` sends a result back to the\ncaller and ends the function immediately. A function that never reaches a `return`\ngives back `None`. Pitfall: `print()` inside a function only shows text; the caller\n(and the checker on this site) only sees what you **return**.",
        "topics": {
         "syntax": [
-         "def name(a, b):",
-         "return expression",
-         "calling: name(1, 2)"
+         "Declare parameters in a function definition",
+         "Return a computed value"
         ],
         "concepts": [
          "return vs print",
@@ -5511,9 +5497,9 @@
        "learn": "A parameter with a **default** (`def greet(name, greeting=\"Hello\")`) can be left out by\nthe caller. Callers can also pass arguments **by name** (`greet(\"Ada\", greeting=\"Hi\")`),\nwhich makes calls readable and lets them skip defaults in the middle. Parameters\nwithout defaults must come first. Big pitfall: a default is created **once**, when the\nfunction is defined, so `def f(items=[])` shares one list between all calls; use\n`items=None` and create the list inside.",
        "topics": {
         "syntax": [
-         "def f(a, b=10):",
-         "f(b=3, a=1) keyword arguments",
-         "items=None then if items is None:"
+         "Set parameter defaults",
+         "Pass arguments by name",
+         "Use a sentinel for an omitted mutable value"
         ],
         "concepts": [
          "defaults are evaluated once, at definition time",
@@ -5546,9 +5532,8 @@
        "learn": "`return a, b` returns a **tuple** `(a, b)`, and the caller can unpack it straight\naway: `low, high = min_max(nums)`. This is how Python functions return several results\nwithout classes. The built-in `divmod(a, b)` is an example: it returns\n`(a // b, a % b)`. Pitfall: the number of names on the left must match the number of\nvalues returned.",
        "topics": {
         "syntax": [
-         "return a, b",
-         "x, y = f()",
-         "divmod(a, b)"
+         "Return several values as a tuple",
+         "Unpack a function result"
         ],
         "math": [
          "a == (a // b) * b + a % b"
@@ -5981,8 +5966,8 @@
        "statement": "Write `add_tag(tag, tags=None)` that appends `tag` to the list `tags` and returns that\nlist. If no list is passed, start a **brand-new empty list** for this call.\n\nThe classic bug is writing `def add_tag(tag, tags=[])`: the default list is created only\nonce, so every call without a list would keep adding to the **same** list. Your\nfunction must not have that bug.",
        "topics": {
         "syntax": [
-         "tags=None",
-         "if tags is None:"
+         "Use None to detect a missing optional list",
+         "Create an independent list when needed"
         ],
         "concepts": [
          "default values are created once, when def runs",
@@ -6084,8 +6069,8 @@
        "statement": "Write `checkout(*prices, discount=0, tax=0)` that adds up any number of prices, then\ntakes `discount` percent off, then adds `tax` percent, and returns the result\n**rounded to 2 decimals** with `round(x, 2)`.\n\nBecause `discount` and `tax` come after `*prices`, callers can only set them **by\nkeyword**: `checkout(10, 20, discount=50)`.",
        "topics": {
         "syntax": [
-         "def f(*args, option=default):",
-         "round(x, 2)"
+         "Accept variable positional arguments",
+         "Name keyword-only parameters"
         ],
         "math": [
          "taking p% off multiplies by (1 − p/100)",
@@ -6461,8 +6446,7 @@
          "Use a lambda as a sort key"
         ],
         "concepts": [
-         "a lambda is a one-expression function",
-         "stable sorting keeps ties in order"
+         "Computing a sort key from one element at a time"
         ]
        },
        "starter": "def sort_by_last(words):\n    return sorted(words, key=lambda w: w[0])\n",
@@ -6697,10 +6681,8 @@
        "statement": "Write `positive_squares(nums)` that returns a **list** with the square of every\nnumber in `nums` that is strictly greater than 0, in the original order.\n\nSolve it with `filter()` and `map()` plus `lambda` functions (a list comprehension\nalso works, but this exercise is about practising the functional tools).",
        "topics": {
         "syntax": [
-         "lambda x: x * x",
-         "filter(function, items)",
-         "map(function, items)",
-         "list() to turn a map/filter result into a list"
+         "Use lambda expressions as short callables",
+         "Apply map() and filter() to an iterable"
         ],
         "concepts": [
          "map and filter return lazy iterators, not lists",
@@ -6772,9 +6754,8 @@
        "statement": "Write `palindromes(words)` that returns the words (unchanged, in their original order)\nthat read the same forwards and backwards **ignoring case**, such as `\"Level\"`.\n\nFirst write a small helper function `is_pal(word)`, then pass it to `filter()`.",
        "topics": {
         "syntax": [
-         "filter(is_pal, words)",
-         "word[::-1] reverses a string",
-         "str.lower()"
+         "Pass a predicate to filter()",
+         "Collect lazy results into a list"
         ],
         "concepts": [
          "your own functions can be passed to filter just like lambdas"
@@ -6886,9 +6867,8 @@
        "learn": "When an inner function uses a variable of its enclosing function and is **returned**,\nit keeps that variable alive: this is a **closure**. A function that builds and returns\nsuch functions is a **factory**: `make_multiplier(3)` returns a function that triples\nits input. Each call of the factory creates fresh variables, so closures don't share\nstate. Pitfall (**late binding**): a closure looks the variable up when it is *called*,\nnot when it is created, so lambdas made in a loop all see the loop variable's final\nvalue unless you capture it with a default `lambda x, i=i: ...`.",
        "topics": {
         "syntax": [
-         "return inner",
-         "nonlocal inside the inner function",
-         "lambda x, i=i: ..."
+         "Return an inner function",
+         "Capture a value with a default argument"
         ],
         "concepts": [
          "closures remember enclosing variables",
@@ -6904,9 +6884,8 @@
        "learn": "A **higher-order function** takes a function as an argument or returns one. You've\nalready used some: `sorted(key=...)`, `map`, `filter`. Writing your own lets you\nseparate *what* to do from *how often* or *in what order*: `apply_n(f, 3, x)` calls\n`f` three times. To call a function stored in a variable, just add parentheses:\n`f(x)`. Pitfall: pass the function itself (`apply(len)`), not its result (`apply(len())`).",
        "topics": {
         "syntax": [
-         "def f(func, ...): ... func(x)",
-         "functions in lists",
-         "for f in funcs: x = f(x)"
+         "Pass a function as an argument",
+         "Apply callables in sequence"
         ],
         "concepts": [
          "functions are first-class values",
@@ -7225,8 +7204,7 @@
        "statement": "`make_adders(n)` should return a list of `n` functions where the function at index `i`\nadds `i` to its argument: `make_adders(3)[2](10) == 12`.\n\nThe starter code looks right but every function adds the **same** number, because each\nlambda looks up `i` only when it is called, after the loop has finished. Fix it so each\nfunction remembers its own `i`.",
        "topics": {
         "syntax": [
-         "lambda x, i=i: x + i",
-         "or a factory def make_adder(i): ..."
+         "Capture a loop value with a default argument or a function factory"
         ],
         "concepts": [
          "late binding: closures read variables at call time",
@@ -7308,7 +7286,8 @@
        "statement": "Write `apply_n(f, n, x)` that applies the function `f` to `x` exactly `n` times and\nreturns the result: `apply_n(f, 3, x)` is `f(f(f(x)))`. With `n = 0` it returns `x`\nunchanged.",
        "topics": {
         "syntax": [
-         "for _ in range(n): x = f(x)"
+         "Call a function repeatedly inside a loop",
+         "Carry the most recent value between steps"
         ]
        },
        "starter": "def apply_n(f, n, x):\n    return f(x)\n",
@@ -7347,9 +7326,9 @@
        "statement": "Write `pipeline(*funcs)` that returns a **new function** of one argument. Calling it\nruns the value through every function **from left to right**:\n`pipeline(f, g, h)(x) == h(g(f(x)))`.\n\n`pipeline()` with no functions returns a function that gives back its input unchanged.",
        "topics": {
         "syntax": [
-         "*funcs",
-         "returning an inner function",
-         "for f in funcs: value = f(value)"
+         "Accept a list of callables",
+         "Return a function",
+         "Pass the result of each call to the next step"
         ],
         "concepts": [
          "function composition",
@@ -7397,6 +7376,9 @@
         ],
         "concepts": [
          "the initial value makes the empty case work"
+        ],
+        "math": [
+         "Identity values for multiplication"
         ]
        },
        "starter": "from functools import reduce\n\ndef product(nums):\n    return reduce(lambda acc, x: acc * x, nums)\n",
@@ -7529,9 +7511,8 @@
        "statement": "The starter gives you `power(base, exp)`. Using `functools.partial`, define three new\nfunctions **as variables** (not with `def`):\n\n* `square`: `square(x)` returns x².\n* `cube`: `cube(x)` returns x³.\n* `from_binary`: `from_binary(\"101\")` returns `5`, by pre-filling `int`'s `base`\n  keyword.",
        "topics": {
         "syntax": [
-         "from functools import partial",
-         "partial(power, exp=2)",
-         "partial(int, base=2)"
+         "Use functools.partial to pre-fill arguments",
+         "Use keyword arguments to name pre-filled values"
         ],
         "concepts": [
          "partial returns a new callable with some arguments fixed"
@@ -7568,8 +7549,8 @@
        "statement": "Write `calc(a, op, b)` that applies the operator `op` to `a` and `b`. Supported\noperators: `\"+\"`, `\"-\"`, `\"*\"`, `\"/\"` (true division), `\"**\"` and `\"%\"`. For any other\noperator return `None`.\n\nStore the operations in a **dict** that maps each symbol to a function (lambdas are\nfine), instead of an if/elif chain. Divisors are never zero.",
        "topics": {
         "syntax": [
-         "{\"+\": lambda a, b: a + b, ...}",
-         "ops.get(op)"
+         "Store functions as dictionary values",
+         "Look up a callable by a key"
         ],
         "concepts": [
          "looking up behaviour by key"
@@ -7646,8 +7627,9 @@
        "statement": "A value starts at `0`. Write `run_commands(commands)` that applies each command string\nin order and returns the final value:\n\n* `\"add N\"`, `\"sub N\"`, `\"mul N\"`: add, subtract or multiply by the integer N;\n* `\"neg\"`: flip the sign;\n* `\"sq\"`: square the value.\n\nUnknown commands are ignored. Use a dispatch dict: give **every** handler the same\nsignature `(value, arg)` so one line can call any of them.",
        "topics": {
         "syntax": [
-         "name, *rest = cmd.split()",
-         "handlers[name](value, arg)"
+         "Split a command into fields",
+         "Use starred unpacking",
+         "Match a command name to a callable"
         ],
         "concepts": [
          "uniform handler signatures make dispatch simple"
@@ -7793,12 +7775,11 @@
        "learn": "A **recursive** function calls itself on a smaller version of the problem. Every\nrecursive function needs two parts: a **base case** that answers the smallest input\ndirectly (and stops the recursion), and a **recursive case** that does a little work\nand trusts a call on a smaller input to do the rest. Pitfall: if the input never\nreaches the base case, Python stops with `RecursionError: maximum recursion depth\nexceeded`.",
        "topics": {
         "syntax": [
-         "a function calling itself",
-         "if base_case: return answer"
+         "Write a base case in a recursive function",
+         "Call the function on a smaller input"
         ],
         "math": [
-         "recurrence relations: n! = n × (n − 1)!",
-         "1 + 2 + ... + n = n + (1 + ... + (n − 1))"
+         "Decompose a product or sum into a smaller problem"
         ],
         "concepts": [
          "every recursion needs a base case",
@@ -7871,9 +7852,8 @@
        "learn": "Some recursions solve the **same** sub-problem again and again: plain recursive\nFibonacci calls `fib(30)` over a million times. **Memoization** stores each answer the\nfirst time and reuses it. Python does it for you: put `@lru_cache(maxsize=None)` (from\n`functools`) on the line above `def`, and repeated calls return instantly. This is the\nheart of dynamic programming. Pitfall: arguments must be hashable (ints, strings,\ntuples), not lists.",
        "topics": {
         "syntax": [
-         "from functools import lru_cache",
-         "@lru_cache(maxsize=None) above def",
-         "or a dict memo: if n in memo: return memo[n]"
+         "Use a caching decorator",
+         "Look up saved results in a dictionary"
         ],
         "math": [
          "Fibonacci F(n) = F(n−1) + F(n−2)",
@@ -8726,8 +8706,8 @@
        "statement": "Write `biggest(nums)` that returns the largest number using **divide and conquer**:\nsplit the list into two halves, find the biggest of each half recursively, and return\nthe larger of the two. Don't use `max()` or `sorted()`.\n\n**Constraints:** 1 ≤ len(nums) ≤ 2000.",
        "topics": {
         "syntax": [
-         "mid = len(nums) // 2",
-         "nums[:mid], nums[mid:]"
+         "Split a list around its middle",
+         "Compare recursive results"
         ],
         "concepts": [
          "split, solve, combine",
@@ -9949,8 +9929,8 @@
          "round(x, 2)"
         ],
         "math": [
-         "area = πr²",
-         "circumference = 2πr"
+         "Area and circumference of a circle",
+         "The radius and the role of pi"
         ]
        },
        "starter": "def circle_measures(radius):\n    pi = 3.14\n    return [pi * radius ** 2, 2 * pi * radius]\n",
@@ -10023,7 +10003,7 @@
          "from math import ceil, floor"
         ],
         "math": [
-         "ceil rounds up, floor rounds down"
+         "Rounding up and rounding down for different kinds of groups"
         ]
        },
        "starter": "def pages_needed(items, per_page, per_box):\n    return [items // per_page, items // per_box]\n",
@@ -10498,7 +10478,8 @@
          "dict(counter)"
         ],
         "concepts": [
-         "multisets: counting with dicts"
+         "Combining counts by key",
+         "Keeping items that occur in only one input"
         ]
        },
        "starter": "def merge_inventory(a, b, sold):\n    stock = {}\n    for item in a + b:\n        stock[item] = 1\n    return stock\n",
@@ -11014,10 +10995,8 @@
        "statement": "Write `running_stats(nums)` that returns `[totals, records, product]`:\n\n* `totals`: the running sum after each number (`itertools.accumulate`).\n* `records`: the highest value seen so far after each number (`accumulate(nums, max)`).\n* `product`: all numbers multiplied together using `functools.reduce`\n  (the product of an empty list is `1`).",
        "topics": {
         "syntax": [
-         "itertools.accumulate(nums)",
-         "accumulate(nums, max)",
-         "functools.reduce(f, items, initial)",
-         "lambda a, b: a * b"
+         "Use itertools.accumulate with a binary function",
+         "Use functools.reduce for an aggregate product"
         ],
         "math": [
          "prefix sums",
@@ -11130,8 +11109,8 @@
          "paths(r, c) = paths(r−1, c) + paths(r, c−1)"
         ],
         "concepts": [
-         "memoisation turns exponential recursion into polynomial time",
-         "cached arguments must be hashable"
+         "Caching results by grid coordinates",
+         "Blocked cells and path-count base cases"
         ]
        },
        "starter": "from functools import lru_cache\n\n\ndef grid_paths(rows, cols, blocked):\n    walls = {tuple(cell) for cell in blocked}\n\n    def paths(r, c):\n        # paths into (r, c) = paths from above + paths from the left\n        # remember: blocked cells and cells outside the grid have 0 paths\n        return 0\n\n    return paths(rows - 1, cols - 1)\n",
@@ -11490,7 +11469,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Write count_lines(text) that returns the number of lines containing at least one non-whitespace character. Empty text and text with only blank lines return 0.\n\nWrite and read the input using a file in a directory created with tempfile.mkdtemp(). Use UTF-8 and remove the temporary directory when finished.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Empty lines and whitespace-only lines",
+         "Temporary directory cleanup"
+        ],
+        "syntax": [
+         "Reading and writing UTF-8 text",
+         "Splitting text into lines and trimming whitespace"
+        ]
+       },
        "starter": "def count_lines(text):\n    pass\n",
        "solution": "from pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef count_lines(text):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"notes.txt\"\n        path.write_text(text, encoding=\"utf-8\")\n        return sum(bool(line.strip()) for line in path.read_text(encoding=\"utf-8\").splitlines())\n    finally:\n        rmtree(folder)\n",
        "hints": [
@@ -11535,7 +11523,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Write saved_total(stock) that returns the total quantity in a dictionary of item names and integer quantities. An empty inventory totals 0.\n\nSave the dictionary as JSON in a directory created with tempfile.mkdtemp(). Read the saved data before computing the total, and remove the temporary directory when finished.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "JSON serialization and deserialization",
+         "Temporary directory cleanup"
+        ],
+        "syntax": [
+         "Reading and writing files",
+         "Iterating over dictionary values"
+        ]
+       },
        "starter": "def saved_total(stock):\n    pass\n",
        "solution": "import json\nfrom pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef saved_total(stock):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"stock.json\"\n        path.write_text(json.dumps(stock), encoding=\"utf-8\")\n        saved = json.loads(path.read_text(encoding=\"utf-8\"))\n        return sum(saved.values())\n    finally:\n        rmtree(folder)\n",
        "hints": [
@@ -11602,7 +11599,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Given a string text, return True if the entire string is an inventory label, and False otherwise. A label contains exactly two uppercase ASCII letters, one hyphen and exactly three ASCII digits. Reject extra characters, whitespace and digits outside ASCII.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Regex character classes and quantifiers",
+         "re.fullmatch()"
+        ],
+        "concepts": [
+         "Matching the entire string",
+         "ASCII letters and digits"
+        ]
+       },
        "starter": "def valid_label(text):\n    pass\n",
        "solution": "import re\ndef valid_label(text):\n    return bool(re.fullmatch(r\"[A-Z]{2}-[0-9]{3}\", text))\n",
        "hints": [
@@ -11647,7 +11653,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Given a string text, return the integer values of all meter readings in the order they appear. A reading is the exact text ppm= immediately followed by one or more ASCII digits. A marker without digits contributes nothing. Leading zeros do not change the returned value.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Literal text and capture groups",
+         "Finding repeated matches",
+         "Converting digit text to integers"
+        ],
+        "concepts": [
+         "Separating a field marker from its value"
+        ]
+       },
        "starter": "def readings(text):\n    pass\n",
        "solution": "import re\ndef readings(text):\n    return [int(value) for value in re.findall(r\"ppm=([0-9]+)\", text)]\n",
        "hints": [
@@ -12241,9 +12256,8 @@
        "statement": "Write a base class and two subclasses.\n\n* `Animal(name)` stores `name`. `sound()` returns `\"...\"`, and `speak()` returns\n  `\"<name> says <sound>\"` by calling `self.sound()`.\n* `Dog(Animal)` overrides `sound()` to return `\"Woof\"`.\n* `Cat(Animal)` overrides `sound()` to return `\"Meow\"`.\n* Write a function `chorus(animals)` that returns a list of `speak()` results for a\n  list of animals.\n\nDo not define `speak` in `Dog` or `Cat`: they must inherit it.",
        "topics": {
         "syntax": [
-         "class Dog(Animal):",
-         "overriding a method",
-         "calling self.sound() from the parent"
+         "Define subclasses",
+         "Override a method from a base class"
         ],
         "concepts": [
          "inheritance",
@@ -12341,9 +12355,8 @@
        "statement": "Model staff pay with inheritance.\n\n* `Employee(name, salary)` stores both. `annual_pay()` returns `salary`.\n  `str(e)` returns `\"<name>: <annual pay>\"`, e.g. `\"Ana: 50000\"`.\n* `Manager(name, salary, bonus)` inherits from `Employee`. Its `__init__` must use\n  `super().__init__(name, salary)` and also store `bonus` and an empty list `reports`.\n  `annual_pay()` returns the parent's pay **plus** the bonus (use `super().annual_pay()`).\n  `add_report(employee)` appends an employee to `reports`.\n* `team_pay(manager)` (a plain function) returns the manager's annual pay plus the\n  annual pay of every direct report.",
        "topics": {
         "syntax": [
-         "super().__init__(...)",
-         "super().annual_pay()",
-         "__str__ inherited from the parent"
+         "Call a base implementation with super()",
+         "Extend a calculation in a subclass"
         ],
         "concepts": [
          "extending, not replacing, a parent method",
@@ -12386,9 +12399,8 @@
        "statement": "The starter `Note` class has a classic bug: every note shares the same tag list.\nFix it and finish the class.\n\n* `Note(text)` stores `text` and gives **each note its own** list `tags`.\n* The class attribute `max_tags = 3` is a limit shared by all notes.\n* `add_tag(tag)` appends a tag; if the note already has `Note.max_tags` tags, raise\n  `ValueError` instead. Adding a tag that is already present does nothing.\n* Changing `Note.max_tags` must change the limit for every note.",
        "topics": {
         "syntax": [
-         "class attribute max_tags = 3",
-         "self.tags = [] in __init__",
-         "Note.max_tags"
+         "Define class attributes",
+         "Create independent collections in an instance"
         ],
         "concepts": [
          "a mutable class attribute is shared by all objects",
@@ -12528,7 +12540,8 @@
          "round(x, 2)"
         ],
         "math": [
-         "new = price × (1 − percent / 100)"
+         "Percentage discounts",
+         "Rounding a price to cents"
         ],
         "concepts": [
          "one setter enforces the rule everywhere",
@@ -12648,7 +12661,15 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Create a Standard class whose cost(units) returns 2 times units and an Express subclass whose override adds 5 using super(). Return the cost for the requested kind, standard or express.\n\nImplement `shipping_quote(kind, units)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Method overriding",
+         "Keeping a shared method signature across subclasses"
+        ],
+        "syntax": [
+         "Subclass definitions and super()"
+        ]
+       },
        "starter": "def shipping_quote(kind, units):\n    pass\n",
        "solution": "class Standard:\n    def cost(self, units):\n        return 2 * units\nclass Express(Standard):\n    def cost(self, units):\n        return super().cost(units) + 5\ndef shipping_quote(kind, units):\n    plan = Express() if kind == \"express\" else Standard()\n    return plan.cost(units)\n",
        "hints": [
@@ -12697,7 +12718,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Create a FeePolicy object with apply(subtotal), then a Receipt that stores a policy object. Use that policy to add the flat fee once to the sum of prices. Return the total.\n\nImplement `receipt_total(prices, fee)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Object composition",
+         "Passing a policy into another object",
+         "Delegating work to a dependency"
+        ],
+        "syntax": [
+         "Constructor arguments and instance attributes"
+        ]
+       },
        "starter": "def receipt_total(prices, fee):\n    pass\n",
        "solution": "class FeePolicy:\n    def __init__(self, fee):\n        self.fee = fee\n    def apply(self, subtotal):\n        return subtotal + self.fee\nclass Receipt:\n    def __init__(self, policy):\n        self.policy = policy\n    def total(self, prices):\n        return self.policy.apply(sum(prices))\ndef receipt_total(prices, fee):\n    return Receipt(FeePolicy(fee)).total(prices)\n",
        "hints": [
@@ -12768,7 +12798,15 @@
        "difficulty": "easy",
        "mode": "assert",
        "statement": "Implement running_tallies(values) as a generator. For each number it consumes, yield the sum of all numbers seen so far, including that number. Yield nothing for an empty input. Negative values can decrease the running total. The sample check consumes the generator so you can see its complete sequence.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Updating a running total",
+         "How a generator keeps its state between yields"
+        ],
+        "syntax": [
+         "Writing a generator with yield"
+        ]
+       },
        "starter": "def running_tallies(values):\n    pass\n",
        "solution": "def running_tallies(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\n",
        "hints": [
@@ -12797,7 +12835,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Use a lazy filter or generator expression and return at most limit positive values in order. limit is nonnegative.\n\nImplement `first_positive(values, limit)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Filtering a stream",
+         "Limiting how many values are consumed"
+        ],
+        "syntax": [
+         "Generator expressions",
+         "itertools.islice()"
+        ]
+       },
        "starter": "def first_positive(values, limit):\n    pass\n",
        "solution": "from itertools import islice\ndef first_positive(values, limit):\n    return list(islice((n for n in values if n > 0), limit))\n",
        "hints": [
@@ -12877,7 +12924,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Write a decorator factory that caps a function's return value at cap. Apply it to a function that sums values, then return its decorated result.\n\nImplement `clamped_total(values, cap)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "What a decorator wraps",
+         "How a wrapper changes a return value"
+        ],
+        "syntax": [
+         "Function factories and closures",
+         "Forwarding positional and keyword arguments"
+        ]
+       },
        "starter": "def clamped_total(values, cap):\n    pass\n",
        "solution": "from functools import wraps\ndef clamped_total(values, cap):\n    def capped(fn):\n        @wraps(fn)\n        def wrapped(*args, **kwargs):\n            return min(fn(*args, **kwargs), cap)\n        return wrapped\n    @capped\n    def total(items):\n        return sum(items)\n    return total(values)\n",
        "hints": [
@@ -12926,7 +12982,16 @@
        "difficulty": "easy",
        "mode": "function",
        "statement": "Use a context manager that adds open on entry and close on exit. In its body add work, then if fail is true raise and catch ValueError outside the with block and add recovered. Return the log.\n\nImplement `phase_log(fail)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Entry, body and cleanup of a with block",
+         "Exceptions and cleanup order"
+        ],
+        "syntax": [
+         "contextlib.contextmanager",
+         "try and finally"
+        ]
+       },
        "starter": "def phase_log(fail):\n    pass\n",
        "solution": "from contextlib import contextmanager\ndef phase_log(fail):\n    log = []\n    @contextmanager\n    def phase():\n        log.append(\"open\")\n        try:\n            yield\n        finally:\n            log.append(\"close\")\n    try:\n        with phase():\n            log.append(\"work\")\n            if fail:\n                raise ValueError(\"failed\")\n    except ValueError:\n        log.append(\"recovered\")\n    return log\n",
        "hints": [
@@ -13037,9 +13102,9 @@
        "statement": "Write `score_report(names, scores)` that pairs each name with its score and returns a\nlist of lines like `\"1. Ada: 92\"`, numbered from 1.\n\nIf one list is longer than the other, ignore the extra items. Use `zip()` to walk both\nlists together and `enumerate(..., start=1)` for the numbers, with no `range(len(...))`.",
        "topics": {
         "syntax": [
-         "zip(names, scores)",
-         "enumerate(iterable, start=1)",
-         "unpacking in a for loop: for i, (name, score) in ..."
+         "Pair sequences with zip()",
+         "Number rows with enumerate()",
+         "Unpack each paired row"
         ],
         "concepts": [
          "zip stops at the shortest input"
@@ -13122,7 +13187,8 @@
        "statement": "Write `split_ends(items)` that returns a list `[first, middle, last]`, where `first`\nand `last` are the first and last items and `middle` is a list of everything in between.\n\nDo it in one line with **star unpacking**: `first, *middle, last = items`.\n\n**Constraints:** `items` has at least 2 elements.",
        "topics": {
         "syntax": [
-         "first, *middle, last = items"
+         "Use a starred target to capture the remaining items",
+         "Unpack first and last items separately"
         ],
         "concepts": [
          "the starred name always receives a list (possibly empty)"
@@ -13706,9 +13772,8 @@
          "// integer division"
         ],
         "math": [
-         "Big-O: O(1), O(log n), O(n), O(n log n), O(n^2)",
-         "arithmetic series 1 + 2 + ... + n = n(n + 1)/2",
-         "log2(n) = number of halvings to reach 1"
+         "Counting an arithmetic series",
+         "Growth of nested loops"
         ],
         "concepts": [
          "count how often the innermost line runs",
@@ -13745,9 +13810,9 @@
        "learn": "A **prime** has exactly two divisors, 1 and itself. Divisors come in pairs\n`d` and `n // d`, so you only need to test `d` while `d * d <= n`: that turns an\nO(n) check into O(sqrt n). **Euclid's algorithm** finds the greatest common divisor\nwith `a, b = b, a % b` until `b` is 0, and `lcm(a, b) = a // gcd(a, b) * b`. To count\nmany primes at once, the **sieve of Eratosthenes** crosses out multiples.\nPitfall: 0 and 1 are **not** prime.",
        "topics": {
         "syntax": [
-         "while d * d <= n:",
-         "a, b = b, a % b",
-         "[True] * n"
+         "Use remainder for divisibility",
+         "Update two values together",
+         "Stop a loop at a boundary"
         ],
         "math": [
          "divisor pairs d and n / d",
@@ -13813,8 +13878,8 @@
        "statement": "Given the integer n, return how many pairs of positions (i, j) satisfy 0 ≤ i < j < n. Return 0 if there are fewer than two positions.\n\n**Constraints**\n\n0 ≤ n ≤ 10⁹. Use an O(1) calculation without visiting the individual pairs.",
        "topics": {
         "math": [
-         "counting pairs i < j",
-         "n(n - 1) / 2"
+         "Triangular numbers",
+         "Counting ordered index pairs with a smaller first index"
         ],
         "concepts": [
          "replace a loop with a formula"
@@ -14006,7 +14071,8 @@
        "statement": "Write `is_number_palindrome(n)` that returns `True` if the integer `n` reads\nthe same forwards and backwards, else `False`.\n\nDo it **with arithmetic only**: build the reversed number digit by digit\nusing `% 10` and `// 10` and compare. Negative numbers are never\npalindromes (the `-` is only on the left).\n\n**Constraints:** `-2**31 <= n <= 2**31 - 1`",
        "topics": {
         "syntax": [
-         "rev = rev * 10 + digit"
+         "Extract or remove a digit with arithmetic",
+         "Build a number one place at a time"
         ],
         "math": [
          "reversing a number's digits"
@@ -14308,8 +14374,7 @@
        "statement": "Given positive integers a and b, return [g, l]. Here g is their greatest common divisor and l is their least common multiple. When a and b are equal, both results equal that common value.\n\n**Constraints**\n\n1 ≤ a, b ≤ 10¹². Practice Euclid's algorithm without calling math.gcd. Aim for O(log(min(a, b))) steps.",
        "topics": {
         "syntax": [
-         "while b:",
-         "tuple swap: a, b = b, a % b"
+         "Use remainder and simultaneous assignment"
         ],
         "math": [
          "Euclid's algorithm",
@@ -14831,7 +14896,8 @@
          "itertools.accumulate (optional)"
         ],
         "math": [
-         "prefix sums: sum(l..r) = prefix[r + 1] - prefix[l]"
+         "Cumulative sums",
+         "A range sum as the difference of two prefix totals"
         ],
         "concepts": [
          "precompute once, answer many queries in O(1)"
@@ -14987,7 +15053,7 @@
        "statement": "Write `pivot_index(nums)` that returns the **leftmost** index `i` where the\nsum of everything to the left of `i` equals the sum of everything to the\nright of `i` (the item at `i` itself is in neither side). An empty side\nsums to 0. Return `-1` if there is no such index.\n\n**Constraints:** `0 <= len(nums) <= 10**4`, `-1000 <= nums[i] <= 1000`\n\n**Goal:** O(n): compute the total once, then keep a running left sum.",
        "topics": {
         "math": [
-         "right sum = total - left sum - nums[i]"
+         "Relate two partial sums to the whole array"
         ],
         "concepts": [
          "running (prefix) sum"
@@ -15236,9 +15302,9 @@
        "learn": "**Merge sort** is divide and conquer: split the list in half, sort each half\nrecursively, then **merge** the two sorted halves with two pointers, always taking\nthe smaller front item. There are log n levels of splitting and each level does\nO(n) merging work, so it is O(n log n) in every case. Taking from the left half on\nties makes it **stable**. Pitfall: the base case is a list of length 0 or 1, which\nis already sorted.",
        "topics": {
         "syntax": [
-         "mid = len(nums) // 2",
-         "nums[:mid] and nums[mid:]",
-         "out + a[i:] + b[j:]"
+         "Split lists using slices",
+         "Compare heads of sorted sequences",
+         "Advance indexes independently"
         ],
         "math": [
          "T(n) = 2T(n/2) + O(n) = O(n log n)",
@@ -15321,8 +15387,9 @@
        "statement": "Implement **bubble sort**: repeatedly walk through the list and swap two\nneighbours whenever the left one is **strictly greater** than the right one,\nuntil a full pass makes no swap.\n\nWrite `bubble_sort(nums)` that returns `[sorted_list, swaps]`, where `swaps`\nis the total number of neighbour swaps you performed. Do not use `sorted()`\nor `.sort()`: the swap count shows whether you really bubbled.\n\n**Constraints:** `0 <= len(nums) <= 500`",
        "topics": {
         "syntax": [
-         "nums[i], nums[i + 1] = nums[i + 1], nums[i]",
-         "a swapped flag to stop early"
+         "Compare neighboring items",
+         "Swap two list positions",
+         "Count changes"
         ],
         "math": [
          "the number of swaps equals the number of out-of-order pairs"
@@ -15454,8 +15521,9 @@
        "statement": "Implement **selection sort**: for each position `i` from left to right, find\nthe **smallest** value in `nums[i:]` (the **leftmost** one if there are ties)\nand swap it into position `i`. Only swap when that smallest value is not\nalready at `i`.\n\nWrite `selection_sort(nums)` that returns `[sorted_list, swaps]`. Notice how\nfew swaps it needs compared with bubble sort.\n\n**Constraints:** `0 <= len(nums) <= 500`",
        "topics": {
         "syntax": [
-         "tracking the index of the minimum",
-         "for j in range(i + 1, n)"
+         "Scan a suffix of a list",
+         "Keep the position of the smallest candidate",
+         "Swap two list entries"
         ],
         "math": [
          "at most n - 1 swaps, but always about n^2 / 2 comparisons"
@@ -15583,8 +15651,8 @@
        "statement": "Implement **insertion sort** and record its progress. For each index `i`\nfrom `1` to `len(nums) - 1`, take `nums[i]` and slide it left past every\nitem that is **strictly greater**, so `nums[0..i]` becomes sorted.\n\nWrite `insertion_trace(nums)` that returns a list of **snapshots**: a copy of\nthe whole list after each `i` is inserted (so `len(nums) - 1` snapshots, or\nnone for lists shorter than 2).\n\n**Constraints:** `0 <= len(nums) <= 200`",
        "topics": {
         "syntax": [
-         "while j >= 0 and nums[j] > key:",
-         "nums[:] or list(nums) to copy"
+         "Shift items in a list",
+         "Copy intermediate snapshots"
         ],
         "concepts": [
          "sorted prefix grows by one each step",
@@ -15730,8 +15798,8 @@
        "statement": "Write `merge(a, b)` that takes two lists, each already sorted in\nnon-decreasing order, and returns **one** sorted list with all their items.\n\nUse two pointers, one per list, and always take the smaller front item. When\nthe fronts are equal, take the one from `a` first. Do not call `sorted()`:\nmerging is the heart of merge sort and runs in O(len(a) + len(b)).\n\n**Constraints:** `0 <= len(a), len(b) <= 10**4`",
        "topics": {
         "syntax": [
-         "while i < len(a) and j < len(b):",
-         "out.extend(a[i:])"
+         "Advance two indexes independently",
+         "Append a remaining slice"
         ],
         "concepts": [
          "two pointers over two lists",
@@ -15987,7 +16055,7 @@
          "a recursive helper that returns (sorted_list, count)"
         ],
         "math": [
-         "inversions across the split = sum of len(left) - i when taking from right"
+         "Count ordered pairs within a half and across a split"
         ],
         "concepts": [
          "augmenting a known algorithm to count while it works"
@@ -16080,8 +16148,8 @@
        "statement": "Write `partition(nums, lo, hi)` that uses `pivot = nums[hi]` and rearranges\n**only** `nums[lo..hi]` (inclusive) **in place** so that:\n\n* every item smaller than the pivot comes first,\n* then the pivot itself,\n* then every item greater than or equal to the pivot.\n\nReturn the pivot's final index. Items outside `lo..hi` must not move.\n\n**Constraints:** `0 <= lo <= hi < len(nums) <= 10**4`\n\n**Goal:** O(hi - lo) time, O(1) extra memory.",
        "topics": {
         "syntax": [
-         "write pointer starting at lo",
-         "for i in range(lo, hi):"
+         "Keep read and write indexes",
+         "Move array values with swaps"
         ],
         "concepts": [
          "partition invariant: nums[lo:write] < pivot",
@@ -16135,7 +16203,8 @@
        "statement": "`nums` contains only the values `0`, `1` and `2`. Write `sort_colors(nums)`\nthat sorts it **in place** in a **single pass**, without counting first and\nwithout `sort()`.\n\nKeep three pointers: `low` (next place for a 0), `mid` (the item being\nlooked at) and `high` (next place for a 2, from the right). Everything\nbefore `low` is 0, between `low` and `mid` is 1, and after `high` is 2.\n\n**Constraints:** `0 <= len(nums) <= 10**4`\n\n**Goal:** O(n) time, O(1) extra memory.",
        "topics": {
         "syntax": [
-         "while mid <= high:"
+         "Advance or retreat the boundaries of a scan",
+         "Swap two list positions"
         ],
         "concepts": [
          "three-way partition (Dutch national flag)",
@@ -16246,8 +16315,8 @@
        "statement": "Every value in `scores` is an integer between `0` and `max_value`. Write\n`counting_sort(scores, max_value)` that returns a new list with the scores\nin ascending order, **without comparing items**: count how many times each\nvalue occurs, then rebuild the list from the counts.\n\n**Constraints:** `0 <= len(scores) <= 10**5`, `0 <= max_value <= 1000`\n\n**Goal:** O(n + max_value).",
        "topics": {
         "syntax": [
-         "counts = [0] * (max_value + 1)",
-         "out.extend([v] * c)"
+         "Use a position in a list to hold the count for a score",
+         "Repeat a value when constructing output"
         ],
         "math": [
          "O(n + k)"
@@ -16475,8 +16544,8 @@
        "statement": "A researcher's papers have the citation counts in `citations`. Their\n**h-index** is the largest `h` such that at least `h` papers each have\n**at least** `h` citations.\n\nWrite `h_index(citations)`. A paper with more than `n` citations (where `n`\nis the number of papers) can be treated as having exactly `n`, so buckets\n`0..n` are enough: count papers per bucket, then walk from `n` down, adding\nup how many papers have at least that many citations.\n\n**Constraints:** `0 <= len(citations) <= 5000`, `0 <= citations[i] <= 1000`\n\n**Goal:** O(n) with counting (sorting first is O(n log n), also fine).",
        "topics": {
         "syntax": [
-         "min(c, n) to cap a value",
-         "for h in range(n, -1, -1):"
+         "Group citation counts into numeric buckets",
+         "Scan possible thresholds in descending order"
         ],
         "concepts": [
          "buckets indexed by value",
@@ -16570,8 +16639,8 @@
        "statement": "`records` is a list of `[name, grade]` pairs in the order students handed\nin their work. Write `rank_students(records)` that returns just the\n**names**, ordered by grade from **highest to lowest**. Students with the\nsame grade must stay in their original (hand-in) order.\n\nPython's `sorted()` is **stable**, so a single sort with the right key does\nit.\n\n**Constraints:** `0 <= len(records) <= 10**4`, `0 <= grade <= 100`",
        "topics": {
         "syntax": [
-         "sorted(records, key=lambda r: r[1], reverse=True)",
-         "list comprehension to pick names"
+         "Sort by a selected field",
+         "Keep input order among tied values"
         ],
         "concepts": [
          "stability keeps ties in input order"
@@ -17134,7 +17203,9 @@
          "dict: value -> index"
         ],
         "concepts": [
-         "complement lookup: need = target - x"
+         "Complement lookup",
+         "Keeping earlier positions accessible",
+         "Avoiding reuse of the same position"
         ]
        },
        "starter": "def two_sum(nums, target):\n    pass\n",
@@ -18022,7 +18093,8 @@
          "min() and max()"
         ],
         "math": [
-         "area = width * min(h1, h2)"
+         "Rectangle area",
+         "How the shorter side limits height"
         ],
         "concepts": [
          "greedy pointer move: always move the shorter wall, because keeping it can never give a bigger area"
@@ -18360,7 +18432,7 @@
          "sum(nums[:k]) for the first window"
         ],
         "math": [
-         "new_sum = old_sum + nums[i] - nums[i - k]"
+         "Running totals over fixed-length windows"
         ],
         "concepts": [
          "fixed-size sliding window"
@@ -18739,7 +18811,7 @@
          "max(counts.values())"
         ],
         "math": [
-         "changes needed = length - most frequent count"
+         "Relate window length to the count of one repeated character"
         ],
         "concepts": [
          "variable-size window with a validity condition"
@@ -19293,8 +19365,8 @@
          "area = height * width"
         ],
         "concepts": [
-         "monotonic increasing stack",
-         "how far left a bar can extend = where its popped predecessors started"
+         "How the nearest shorter bars bound a rectangle",
+         "Why a decreasing height can settle earlier candidates"
         ]
        },
        "starter": "def largest_rectangle(heights):\n    pass\n",
@@ -19445,7 +19517,8 @@
        "statement": "`nums` is sorted in increasing order with **no duplicates**. Return the\nindex of `target`, or `-1` if it is not there.\n\n**Constraints:** `0 <= len(nums) <= 10**4`\n\n**Goal:** O(log n). Do not use `list.index` or `in` (both are O(n)).",
        "topics": {
         "syntax": [
-         "mid = (lo + hi) // 2"
+         "Choose a midpoint using integer division",
+         "Update an interval's bounds"
         ],
         "concepts": [
          "discard the half that cannot contain the target"
@@ -20116,7 +20189,8 @@
        "statement": "Write `reverse_list(head)` that reverses a singly linked list **in place**\nand returns the new head. An empty list is `None`.\n\nKeep the `ListNode` class from the starter: the tests build lists with it.\n\n**Constraints:** `0 <=` number of nodes `<= 5000`\n\n**Goal:** O(n) time and O(1) extra memory (do not copy values into a\nPython list).",
        "topics": {
         "syntax": [
-         "prev, cur = None, head"
+         "Track node references",
+         "Save the next link before changing a link"
         ],
         "concepts": [
          "save cur.next before you overwrite it"
@@ -20221,8 +20295,9 @@
        "statement": "`a` and `b` are heads of two linked lists, each sorted in non-decreasing\norder (either may be `None`). Write `merge_two(a, b)` that splices their\nnodes together into **one sorted list** and returns its head.\n\n**Constraints:** each list has `0..50` nodes\n\n**Goal:** O(n + m), reusing the existing nodes. A **dummy head** node makes\nthe code much simpler.",
        "topics": {
         "syntax": [
-         "dummy = tail = ListNode()",
-         "tail.next = a or b"
+         "Create a temporary head node",
+         "Advance a tail reference",
+         "Link in an unconsumed suffix"
         ],
         "concepts": [
          "dummy head node",
@@ -20434,9 +20509,8 @@
        "learn": "Skip a branch as soon as it breaks a constraint. Track just the state needed to check each candidate, such as unmatched openings or occupied columns.",
        "topics": {
         "concepts": [
-         "Pruning",
-         "Feasible prefixes",
-         "Constraint state"
+         "Representing partial choices",
+         "Undoing changes after exploring a branch"
         ]
        },
        "example": "def make_badges(badge):\n    if len(badge) == 3:\n        print(badge)\n        return\n    for color in \"RGB\":\n        if not badge or color != badge[-1]:\n            make_badges(badge + color)\n\nmake_badges(\"\")\n"
@@ -20457,7 +20531,9 @@
          "2**n subsets"
         ],
         "concepts": [
-         "include / exclude decision tree"
+         "Include-or-skip decisions",
+         "Tracking a branch's current choices",
+         "Recording a copy of a completed selection"
         ]
        },
        "starter": "def subsets(nums):\n    pass\n",
@@ -20650,7 +20726,8 @@
          "n! orderings"
         ],
         "concepts": [
-         "choose an unused element, recurse, un-choose"
+         "Available versus used candidates",
+         "Restoring the search state after a branch"
         ]
        },
        "starter": "def permute(nums):\n    pass\n",
@@ -20956,7 +21033,8 @@
          "Catalan numbers count the answers: 1, 2, 5, 14, 42, ..."
         ],
         "concepts": [
-         "pruning: never build an invalid prefix"
+         "Valid prefixes of balanced parentheses",
+         "Tracking the number of opening and closing choices"
         ]
        },
        "starter": "def generate_parentheses(n):\n    pass\n",
@@ -21037,7 +21115,8 @@
        "statement": "`candidates` holds **distinct positive** integers. Return every unique\ncombination of candidates that adds up to `target`. **Each candidate may\nbe used any number of times.**\n\nTwo combinations are the same if they use the same numbers the same number\nof times (`[2, 2, 3]` and `[3, 2, 2]` are one combination). Any order.\n\n**Constraints:** `1 <= len(candidates) <= 30`, `2 <= candidates[i] <= 40`,\n`1 <= target <= 40`\n\n**Goal:** backtracking with a **start index** so that you only pick\ncandidates at or after the last one used. That stops duplicates. Stop\nearly when the remaining target goes below zero.",
        "topics": {
         "syntax": [
-         "go(start, remaining)"
+         "Write a recursive helper with parameters for the current search state",
+         "Append and remove items when backtracking"
         ],
         "concepts": [
          "start index to avoid duplicate combinations",
@@ -21347,8 +21426,8 @@
        "statement": "Write `max_depth(root)` that returns the number of nodes on the **longest\npath from the root down to a leaf**. An empty tree (`None`) has depth 0.\n\nKeep the `TreeNode` class from the starter: the tests build trees with it.\nTrees in the test labels are written level by level, with `None` for a\nmissing child (the way LeetCode shows them).\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`\n\n**Goal:** O(n), one short recursive function.",
        "topics": {
         "concepts": [
-         "depth = 1 + max(depth of left, depth of right)",
-         "base case: None has depth 0"
+         "Measure tree depth using subtree results",
+         "Recognize an empty subtree"
         ]
        },
        "starter": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef max_depth(root):\n    pass\n",
@@ -21510,8 +21589,8 @@
        "statement": "Write `level_order(root)` that returns the node values **level by\nlevel**, left to right, as a list of lists (one inner list per level).\nAn empty tree gives `[]`.\n\n**Constraints:** `0 <=` number of nodes `<= 2000`\n\n**Goal:** O(n) breadth-first search with a `collections.deque`.",
        "topics": {
         "syntax": [
-         "collections.deque([root])",
-         "for _ in range(len(queue)) to process exactly one level"
+         "Use a deque",
+         "Count the nodes waiting at the current level"
         ],
         "concepts": [
          "breadth-first search",
@@ -21756,7 +21835,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Build a trie of nonempty words. For each nonempty query return word for a complete entry, prefix for a proper prefix only, or missing for neither.\n\nImplement `classify_queries(words, queries)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Trie traversal",
+         "Word-ending markers",
+         "Missing edges and partial matches"
+        ],
+        "syntax": [
+         "Reading nested dictionaries"
+        ]
+       },
        "starter": "def classify_queries(words, queries):\n    pass\n",
        "solution": "def classify_queries(words, queries):\n    root = {}\n    for word in words:\n        node = root\n        for char in word:\n            node = node.setdefault(char, {})\n        node[\"\"] = True\n    result = []\n    for query in queries:\n        node = root\n        for char in query:\n            if char not in node:\n                result.append(\"missing\")\n                break\n            node = node[char]\n        else:\n            result.append(\"word\" if \"\" in node else \"prefix\")\n    return result\n",
        "hints": [
@@ -21821,7 +21909,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Insert each nonempty word into a trie and count how many input words pass through each node, including duplicates. Return the counts for each requested nonempty prefix.\n\nImplement `prefix_counts(words, prefixes)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Counts along a trie path",
+         "Repeated input words"
+        ],
+        "syntax": [
+         "Creating child entries in a dictionary",
+         "Updating a stored count"
+        ]
+       },
        "starter": "def prefix_counts(words, prefixes):\n    pass\n",
        "solution": "def prefix_counts(words, prefixes):\n    root = {}\n    for word in words:\n        node = root\n        for char in word:\n            edge = node.setdefault(char, [0, {}])\n            edge[0] += 1\n            node = edge[1]\n    output = []\n    for prefix in prefixes:\n        node = root\n        for char in prefix:\n            if char not in node:\n                output.append(0)\n                break\n            count, node = node[char]\n        else:\n            output.append(count)\n    return output\n",
        "hints": [
@@ -22022,8 +22119,8 @@
        "statement": "You have stones with the given weights. Each turn, take the **two heaviest**\nstones `x <= y` and smash them together:\n\n* if `x == y`, both are destroyed;\n* otherwise the `x` stone is destroyed and the other becomes `y - x`.\n\nWhen at most one stone remains, return its weight (or `0` if none remain).\n\n**Constraints:** `1 <= len(stones) <= 30`, `1 <= stones[i] <= 1000`\n\n**Goal:** O(n log n) with a max-heap (store negative weights in `heapq`).",
        "topics": {
         "syntax": [
-         "heapq.heapify([-s for s in stones])",
-         "-heapq.heappop(h)"
+         "Build a heap from a list",
+         "Use negated priorities with a min-heap"
         ],
         "concepts": [
          "simulating a max-heap with negated values"
@@ -22214,7 +22311,8 @@
          "len(heap) > k"
         ],
         "concepts": [
-         "a size-k min-heap holds the k largest items; its smallest is the k-th largest"
+         "Rank by value when duplicate values count separately",
+         "Keep a shortlist with a heap"
         ]
        },
        "starter": "import heapq\n\ndef find_kth_largest(nums, k):\n    pass\n",
@@ -22477,8 +22575,8 @@
          "heapq.heappush then heapq.heappop when too big"
         ],
         "concepts": [
-         "a size-k min-heap holds the k largest values",
-         "don't re-sort on every call"
+         "Retain state across calls",
+         "Maintain a heap's size and priority order"
         ]
        },
        "starter": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        pass\n\n    def add(self, val):\n        pass\n",
@@ -23348,9 +23446,8 @@
        "statement": "You start with capital `w` and may finish **at most `k`** projects, one after\nanother. Project `i` needs you to have at least `capital[i]` before starting\nit (the money is not spent), and finishing it adds `profit[i]` to your capital.\nEach project can be done once.\n\nReturn your **largest possible final capital**.\n\n**Constraints:** `1 <= k <= 10**5`, `0 <= w <= 10**9`,\n`1 <= len(profit) == len(capital) <= 10**5`\n\n**Goal:** O(n log n). Sort projects by required capital. Each round, push\nevery project you can now afford into a max-heap of profits, then take the\nmost profitable one.",
        "topics": {
         "syntax": [
-         "sorted(zip(capital, profit))",
-         "an index pointer into the sorted list",
-         "max-heap of -profit"
+         "Pair projects with their required capital and profit",
+         "Use a heap for available projects"
         ],
         "concepts": [
          "greedy: the biggest affordable profit is always the best next step",
@@ -23511,10 +23608,9 @@
        "learn": "A graph is **nodes** joined by **edges**. Store it as an **adjacency list**:\n`adj[u]` is the list of `u`'s neighbours; for an *undirected* edge add each\nend to the other's list. **Depth-first search** walks as deep as it can with a\nstack (or recursion) and a `visited` set so no node is processed twice.\nStarting a fresh DFS from every unvisited node finds the **connected components**.\nPitfall: `[[]] * n` makes n references to *one* list; use `[[] for _ in range(n)]`.",
        "topics": {
         "syntax": [
-         "[[] for _ in range(n)]",
-         "for u, v in edges:",
-         "stack = [start]; stack.pop()",
-         "visited set or [False] * n"
+         "Store neighbors by node",
+         "Unpack pairs from an edge list",
+         "Use a stack for traversal"
         ],
         "math": [
          "vertices V and edges E",
@@ -23536,9 +23632,9 @@
        "learn": "A 2-D grid is a graph in disguise: each cell is a node and its neighbours are\nthe cells **up, down, left and right**. Loop over a `directions` list of\n`(dr, dc)` pairs and **check the bounds** `0 <= r < rows and 0 <= c < cols`\nbefore touching a neighbour. A DFS from one cell that spreads to matching\nneighbours is called a **flood fill**; it can count or measure whole regions.\nPitfall: mark a cell as visited (or overwrite it) *before* pushing it, or the\nsame cell gets pushed many times.",
        "topics": {
         "syntax": [
-         "for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):",
-         "0 <= nr < rows and 0 <= nc < cols",
-         "nested for r / for c loops"
+         "Generate four-way neighbors",
+         "Check grid bounds before indexing",
+         "Track visited cells"
         ],
         "math": [
          "a rows x cols grid has rows*cols nodes and about 4 edges per node"
@@ -23557,9 +23653,9 @@
        "learn": "**Breadth-first search** uses a queue (`collections.deque`) and visits nodes in\norder of distance: first the start, then everything 1 step away, then 2 steps,\nand so on. So the first time BFS reaches a node, it has found the **shortest\npath** (when every edge costs the same). Store the distance with each queued\nitem, or in a `dist` list. BFS can also start from **many sources at once** by\nputting them all in the queue first. Pitfall: a plain list with `pop(0)` is\nO(n) per pop; use `deque.popleft()`.",
        "topics": {
         "syntax": [
-         "from collections import deque",
-         "queue.append(x) / queue.popleft()",
-         "dist = [-1] * n"
+         "Use a deque as a queue",
+         "Store a distance per node",
+         "Mark unseen vertices"
         ],
         "math": [
          "BFS layers: distance d is processed before distance d + 1",
@@ -23579,9 +23675,8 @@
        "learn": "In a **directed** graph (like \"course b must come before course a\"), a\n**topological order** lists every node so all edges point forward. It exists\nexactly when there is **no cycle**. **Kahn's algorithm** counts each node's\n**in-degree**, starts with the nodes whose in-degree is 0, and every time it\ntakes a node it lowers its successors' in-degrees, releasing new zero nodes.\nIf fewer than `n` nodes come out, there is a cycle. In an **undirected** graph,\na cycle shows up when DFS meets an already-visited node that is not the one it\njust came from. Pitfall: in a prerequisite pair `[a, b]`, the edge goes `b -> a`.",
        "topics": {
         "syntax": [
-         "indegree = [0] * n",
-         "deque or heapq of ready nodes",
-         "DFS stack of (node, parent)"
+         "Count incoming edges",
+         "Queue currently available nodes"
         ],
         "math": [
          "DAG: directed acyclic graph",
@@ -23607,8 +23702,8 @@
        "statement": "An **undirected** graph has nodes numbered `0` to `n - 1`. `edges` is a\nlist of pairs `[u, v]`, each meaning \"u and v are connected\".\n\nReturn the graph's **adjacency list**: a list of length `n` where item `i`\nis the list of neighbours of node `i`, **sorted in increasing order**.\nNodes without edges get an empty list. There are no duplicate edges and no\nself-loops.\n\n**Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`\n\n**Goal:** O(V + E log E) (the log is just for sorting each list).",
        "topics": {
         "syntax": [
-         "[[] for _ in range(n)] (not [[]] * n, which shares one list!)",
-         "list.sort()"
+         "Create one independent neighbor list per vertex",
+         "Unpack edges into endpoints"
         ],
         "concepts": [
          "an undirected edge appears in both endpoints' lists"
@@ -23886,8 +23981,7 @@
        "statement": "An undirected graph has nodes `0..n-1` and the given `edges` (pairs `[u, v]`).\nReturn `True` if you can walk from `source` to `destination` along edges,\notherwise `False`. A node can always reach itself.\n\n**Constraints:** `1 <= n <= 2 * 10**5`, `0 <= len(edges) <= 2 * 10**5`\n\n**Goal:** O(V + E) with an iterative DFS (a stack), so deep graphs don't hit\nPython's recursion limit.",
        "topics": {
         "syntax": [
-         "stack = [source]",
-         "seen = {source}"
+         "Use a stack and a set of visited nodes"
         ],
         "concepts": [
          "reachability",
@@ -24038,8 +24132,8 @@
        "statement": "An undirected graph has nodes `0..n-1` and `edges`. Can you split the nodes\ninto **two teams** so that **every edge joins players from different teams**?\nReturn `True` or `False`. The graph may have several separate components.\n\n**Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`, no self-loops\n\n**Goal:** O(V + E). Colour a start node 0, its neighbours 1, their neighbours\n0, ... If an edge ever joins two nodes of the same colour, it is impossible.",
        "topics": {
         "syntax": [
-         "color = [-1] * n",
-         "1 - color[node] flips 0 and 1"
+         "Store a color or an unseen marker per node",
+         "Traverse neighbors"
         ],
         "math": [
          "a graph is bipartite iff it has no cycle of odd length"
@@ -24191,8 +24285,8 @@
        "statement": "`grid` is a map: `1` is land and `0` is water. An **island** is a group of\nland cells connected **horizontally or vertically** (not diagonally).\nReturn the number of islands.\n\n**Constraints:** `0 <= rows, cols <= 200`\n\n**Goal:** O(rows * cols). Every time you find unvisited land, count an\nisland and \"sink\" (mark) the whole island with DFS or BFS.",
        "topics": {
         "syntax": [
-         "for r in range(rows): for c in range(cols):",
-         "4 directions as (dr, dc) pairs"
+         "Scan rows and columns",
+         "Generate adjacent grid coordinates"
         ],
         "concepts": [
          "a grid is a graph whose neighbours are up/down/left/right",
@@ -24365,8 +24459,8 @@
        "statement": "`image` is a grid of integer colours. Starting at cell `(sr, sc)`, change the\ncolour of that cell and of **every cell connected to it** (up/down/left/right)\nthat has the **same original colour** to `color`, just like a paint-bucket\ntool. Return the image.\n\n**Constraints:** `1 <= rows, cols <= 50`, `0 <= colours < 2**16`\n\n**Goal:** O(rows * cols). Careful when `color` equals the original colour:\nnothing changes (and a naive fill would loop forever).",
        "topics": {
         "syntax": [
-         "old = image[sr][sc]",
-         "stack of (row, col)"
+         "Read and update a grid cell",
+         "Compare the original and replacement values"
         ],
         "concepts": [
          "flood fill",
@@ -24574,7 +24668,8 @@
        "statement": "`grid` holds `1` for land and `0` for water. An island is a group of land\ncells joined up/down/left/right; its **area** is how many cells it has.\nReturn the area of the **largest** island, or `0` if there is no land.\n\n**Constraints:** `1 <= rows, cols <= 50`\n\n**Goal:** O(rows * cols). Flood-fill each new island and count the cells\nyou visit.",
        "topics": {
         "syntax": [
-         "best = max(best, area)"
+         "Count visited cells in one component",
+         "Track a maximum across components"
         ],
         "concepts": [
          "flood fill that also counts",
@@ -24871,8 +24966,8 @@
        "statement": "An undirected graph has nodes `0..n-1` and `edges`. Return a list `dist` of\nlength `n` where `dist[i]` is the **fewest edges** on a path from `start` to\n`i`, or `-1` if `i` cannot be reached. `dist[start]` is `0`.\n\n**Constraints:** `1 <= n <= 10**4`, `0 <= len(edges) <= 5 * 10**4`\n\n**Goal:** O(V + E) with BFS.",
        "topics": {
         "syntax": [
-         "dist = [-1] * n",
-         "deque([start])"
+         "Initialize distance markers",
+         "Use a deque for a breadth-first queue"
         ],
         "concepts": [
          "BFS layers give shortest distances",
@@ -25047,9 +25142,8 @@
          "count fresh oranges up front"
         ],
         "concepts": [
-         "multi-source BFS",
-         "BFS layers = minutes",
-         "fresh count tells whether everything was reached"
+         "Breadth-first layers as time steps",
+         "Starting a search from several cells"
         ]
        },
        "starter": "from collections import deque\n\ndef minutes_to_rot(grid):\n    pass\n",
@@ -25190,9 +25284,8 @@
        "statement": "You may change a word **one letter at a time**, and every intermediate word\n(and the final word) must be in `words`. Return the **number of words** in\nthe shortest chain from `begin` to `end`, counting both ends, or `0` if no\nchain exists. `begin` does not need to be in `words`; `end` does.\n\nAll words have the same length and use lowercase letters; `begin != end`.\n\n**Constraints:** `1 <= len(begin) <= 10`, `1 <= len(words) <= 5000`\n\n**Goal:** BFS where the neighbours of a word are all words in the set that\ndiffer in exactly one position. Generate them by trying all 26 letters at\neach position: O(N * L * 26).",
        "topics": {
         "syntax": [
-         "word[:i] + ch + word[i + 1:]",
-         "a set for O(1) lookups",
-         "string.ascii_lowercase or 'abcdefghijklmnopqrstuvwxyz'"
+         "Replace a single character using slices",
+         "Check membership in a set"
         ],
         "concepts": [
          "implicit graph of words",
@@ -25298,8 +25391,8 @@
        "statement": "You have n courses, numbered 0 through n − 1. Each pair [a, b] in prerequisites means that b must be finished before a.\n\nReturn True if there is a way to finish every course, or False if the requirements make that impossible. A course may depend on more than one other course. With no prerequisites, all courses can be finished.\n\n**Constraints**\n\n1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(n + len(prerequisites)) time.",
        "topics": {
         "syntax": [
-         "indegree = [0] * n",
-         "deque of nodes with in-degree 0"
+         "Count incoming edges",
+         "Use adjacency lists and a queue"
         ],
         "math": [
          "directed acyclic graphs (DAGs)"
@@ -25819,7 +25912,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Jobs are numbered 0 through n-1. Each edge [a,b] requires a before b. Return the lexicographically smallest valid order or an empty list if there is a cycle. Edges are distinct.\n\nImplement `job_order(n, edges)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Dependency graphs",
+         "In-degree and ready jobs",
+         "Smallest-first tie-breaking"
+        ],
+        "syntax": [
+         "Priority queue basics with heapq"
+        ]
+       },
        "starter": "def job_order(n, edges):\n    pass\n",
        "solution": "from heapq import heapify, heappop, heappush\ndef job_order(n, edges):\n    graph = [[] for _ in range(n)]\n    degree = [0] * n\n    for a, b in edges:\n        graph[a].append(b)\n        degree[b] += 1\n    ready = [i for i in range(n) if degree[i] == 0]\n    heapify(ready)\n    order = []\n    while ready:\n        a = heappop(ready)\n        order.append(a)\n        for b in graph[a]:\n            degree[b] -= 1\n            if degree[b] == 0:\n                heappush(ready, b)\n    return order if len(order) == n else []\n",
        "hints": [
@@ -25892,7 +25994,15 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Each directed edge is [source,destination,cost] with a nonnegative cost. Return the minimum total cost from start to end, or -1 if unreachable.\n\nImplement `courier_cost(n, edges, start, end)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Tentative distances in a weighted graph",
+         "When a queued distance becomes outdated"
+        ],
+        "syntax": [
+         "Min-heaps for cost and node pairs"
+        ]
+       },
        "starter": "def courier_cost(n, edges, start, end):\n    pass\n",
        "solution": "from heapq import heappop, heappush\ndef courier_cost(n, edges, start, end):\n    graph = [[] for _ in range(n)]\n    for a, b, cost in edges:\n        graph[a].append((b, cost))\n    distance = [float(\"inf\")] * n\n    distance[start] = 0\n    heap = [(0, start)]\n    while heap:\n        cost, node = heappop(heap)\n        if cost != distance[node]:\n            continue\n        if node == end:\n            return cost\n        for next_node, weight in graph[node]:\n            candidate = cost + weight\n            if candidate < distance[next_node]:\n                distance[next_node] = candidate\n                heappush(heap, (candidate, next_node))\n    return -1\n",
        "hints": [
@@ -26001,9 +26111,9 @@
        "learn": "An interval is a pair `[start, end]`. Two intervals `[a, b]` and `[c, d]`\noverlap when `a < d and c < b` (decide whether touching counts!). After you\n**sort by start**, an interval can only overlap the one just before it, so a\nsingle left-to-right pass is enough: either extend the last kept interval or\nstart a new one.\n**Pitfall:** when extending, use `max(last_end, end)`: a long interval can\nswallow several shorter ones that come after it.",
        "topics": {
         "syntax": [
-         "intervals.sort(key=lambda iv: iv[0])",
-         "result[-1][1] = max(result[-1][1], end)",
-         "for start, end in intervals"
+         "Sort intervals by an endpoint",
+         "Read start and end values",
+         "Compare neighboring spans"
         ],
         "math": [
          "[a, b] and [c, d] overlap when a < d and c < b"
@@ -26021,17 +26131,15 @@
        "learn": "To keep the **most** non-overlapping intervals (or hit them with the fewest\npoints), sort by **end** time and always keep the interval that finishes\nfirst: it leaves the most room for the rest. To count how many intervals are\nactive at once (rooms needed), use a **sweep line**: turn each interval into\na `+1` event at its start and a `-1` event at its end, sort the events and\ntrack the running total.\n**Pitfall:** sorting by start instead of end gives wrong answers for\n\"keep as many as possible\" problems.",
        "topics": {
         "syntax": [
-         "sort(key=lambda iv: iv[1])",
-         "float('-inf') as 'nothing yet'",
-         "heapq or sorted event lists"
+         "Sort intervals by finish time",
+         "Track events in order"
         ],
         "math": [
-         "the most intervals you can keep = n - fewest removals"
+         "Relationships between retained and discarded intervals"
         ],
         "concepts": [
-         "earliest-finish-first greedy",
-         "sweep line over sorted events",
-         "maximum overlap = rooms needed"
+         "Choosing by finish time",
+         "Tracking concurrent intervals"
         ]
        },
        "example": "bookings = [(1, 4), (2, 3), (3, 6)]\nprint(\"Earliest finish first:\", sorted(bookings, key=lambda pair: pair[1]))\nevents = [(start, 1) for start, _ in bookings] + [(end, -1) for _, end in bookings]\nprint(\"Event order with endings before starts at a tie:\", sorted(events))\n"
@@ -26042,9 +26150,8 @@
        "learn": "Many array problems ask \"how far can I get?\". Instead of trying every path,\nwalk left to right and keep **the farthest point reachable so far**. If you\nare ever standing past it, you are stuck. Counting the *fewest* jumps is the\nsame idea done in layers: everything reachable with `k` jumps forms a window,\nand the next window ends at the farthest point any of them can reach.\n**Pitfall:** do not simulate every jump length; that is exponential.",
        "topics": {
         "syntax": [
-         "enumerate(nums)",
-         "max(reach, i + nums[i])",
-         "dict of last positions: {ch: i for i, ch in enumerate(s)}"
+         "Track an index while scanning",
+         "Keep the last position of each symbol"
         ],
         "math": [
          "windows (layers) of reachable indices"
@@ -26708,7 +26815,9 @@
        "statement": "`intervals` is sorted by start and contains **no overlaps**. Insert\n`new` (`[start, end]`) and return the list, still sorted and without\noverlaps (merge where needed; touching intervals merge too).\n\n**Constraints:** `0 <= len(intervals) <= 10**4`\n\n**Goal:** O(n) without re-sorting. Three phases: copy intervals that end\nbefore `new` starts, merge every interval that overlaps `new`, copy the rest.",
        "topics": {
         "syntax": [
-         "while i < n and ...: i += 1 (three loops sharing one index)"
+         "Scan sorted intervals",
+         "Collect results in a new list",
+         "Update the endpoints of a span"
         ],
         "concepts": [
          "intervals fully left, overlapping, fully right"
@@ -26902,7 +27011,8 @@
        "statement": "Each balloon is a horizontal range `[x_start, x_end]`. An arrow shot straight\nup at position `x` pops every balloon with `x_start <= x <= x_end` (touching\nthe edge counts). Return the **fewest arrows** that pop all the balloons.\n\n**Constraints:** `0 <= len(points) <= 10**5`, `-2**31 <= x_start <= x_end < 2**31`\n\n**Goal:** O(n log n). Sort by end and shoot each arrow as far right as\npossible.",
        "topics": {
         "syntax": [
-         "points.sort(key=lambda p: p[1])"
+         "Sort intervals by endpoint",
+         "Compare positions with interval boundaries"
         ],
         "concepts": [
          "shoot at the end of the balloon that finishes first",
@@ -27048,11 +27158,12 @@
        "statement": "Return the **minimum number of intervals to remove** so that the remaining\nintervals do not overlap. Intervals that only touch (`[1, 2]` and\n`[2, 3]`) do not overlap.\n\n**Constraints:** `0 <= len(intervals) <= 10**5`\n\n**Goal:** O(n log n). Equivalent question: how many intervals can you\n**keep**? Greedy: sort by **end** time and always keep the interval that\nfinishes first. It leaves the most room for the rest.",
        "topics": {
         "syntax": [
-         "sorted(intervals, key=lambda iv: iv[1])"
+         "Sort intervals by their finish times",
+         "Track the last endpoint chosen"
         ],
         "concepts": [
-         "activity selection: earliest finish time first",
-         "answer = total - kept"
+         "Compare feasible sets of nonoverlapping intervals",
+         "Relate keeping intervals to removing them"
         ]
        },
        "starter": "def erase_overlap(intervals):\n    pass\n",
@@ -27189,8 +27300,8 @@
        "statement": "Each item of `intervals` is a meeting `[start, end]`. Return the **minimum\nnumber of rooms** needed so that every meeting gets a room. A room freed\nat time `t` can host a meeting starting at `t`.\n\n**Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`\n\n**Goal:** O(n log n). Two good approaches:\n\n* **Sweep line:** sort all start times and all end times separately and\n  walk through them like a timeline, counting rooms in use.\n* **Heap:** sort by start; keep a min-heap of end times of rooms in use.",
        "topics": {
         "syntax": [
-         "sorted(s for s, _ in intervals)",
-         "heapq (alternative approach)"
+         "Sort start and finish times independently",
+         "Keep track of active intervals"
         ],
         "concepts": [
          "sweep line over events",
@@ -27434,7 +27545,7 @@
        "statement": "You start at index `0` of `nums`; from index `i` you may jump forward **up\nto** `nums[i]` positions. The last index is guaranteed to be reachable.\nReturn the **fewest jumps** needed to land on the last index.\n\n**Constraints:** `1 <= len(nums) <= 10**4`, `0 <= nums[i] <= 1000`\n\n**Goal:** O(n) greedy. Think of the indices reachable with `k` jumps as a\nwindow; the next window ends at the farthest point reachable from inside it.",
        "topics": {
         "syntax": [
-         "for i in range(len(nums) - 1)"
+         "Track bounds and counts while scanning the list"
         ],
         "concepts": [
          "layers of reachability (BFS without a queue)",
@@ -27539,8 +27650,8 @@
        "statement": "Cut the lowercase string `s` into **as many pieces as possible** so that\nevery letter appears in **only one** piece. Return the list of piece lengths,\nfrom left to right.\n\n**Constraints:** `1 <= len(s) <= 500`, lowercase letters only\n\n**Goal:** O(n). First record the **last index** of every letter. Then walk the\nstring, extending the current piece's end to the last index of each letter\nyou meet; when you reach that end, cut.",
        "topics": {
         "syntax": [
-         "{ch: i for i, ch in enumerate(s)} keeps the last index",
-         "result.append(end - start + 1)"
+         "Record the last position of a symbol",
+         "Track a changing boundary during a scan"
         ],
         "concepts": [
          "a piece must reach the last occurrence of every letter inside it",
@@ -27667,9 +27778,8 @@
        "learn": "Dynamic programming (DP) means: **define a state, write how it is built\nfrom smaller states, and compute each state once**. The simplest shape is\n`f(i) = f(i - 1) + f(i - 2)`: the answer for step `i` depends on the last\none or two steps. Plain recursion recomputes the same values exponentially\noften; a table `dp[i]` filled from small `i` upward (or `@functools.cache`)\nmakes it O(n).\n**Pitfall:** get the base cases right (`dp[0]`, `dp[1]`) before anything else.",
        "topics": {
         "syntax": [
-         "dp = [0] * (n + 1)",
-         "@functools.cache",
-         "a, b = b, a + b"
+         "Initialize a table of small results",
+         "Update several state variables together"
         ],
         "math": [
          "recurrence relations",
@@ -27691,8 +27801,8 @@
        "learn": "Many DP problems are a sequence of **yes/no decisions** with a rule between\nneighbours. For each position ask: what is the best total if I *skip* this\nitem, and if I *take* it? Taking an item usually means you must look further\nback (`dp[i - 2]`), skipping means you keep `dp[i - 1]`. So\n`dp[i] = max(dp[i - 1], dp[i - 2] + value[i])`.\n**Pitfall:** a circular row (first and last are neighbours) is just two\nstraight rows: one without the first item and one without the last.",
        "topics": {
         "syntax": [
-         "prev, curr = curr, max(curr, prev + x)",
-         "slicing a[1:] and a[:-1]"
+         "Store previous results in separate variables",
+         "Compare candidate totals"
         ],
         "math": [
          "max over two choices"
@@ -27710,8 +27820,8 @@
        "learn": "When you can reuse items as often as you like (coins, square numbers, step\nsizes), make the state the **amount**: `dp[a]` = best answer for amount `a`.\nEvery item `c` gives a transition from `dp[a - c]`. For \"fewest items\" take a\n`min(... + 1)`; for \"how many ways\" add the counts up.\n**Pitfall:** to count *combinations* (order does not matter) loop over coins\nin the **outer** loop; looping over amounts outside counts every *ordering*.",
        "topics": {
         "syntax": [
-         "[0] + [float('inf')] * amount",
-         "nested loops: for c in coins / for a in range(c, amount + 1)"
+         "Visit coin values and amounts with nested loops",
+         "Initialize states for possible and impossible amounts"
         ],
         "math": [
          "combinations vs permutations (order matters or not)",
@@ -27731,9 +27841,8 @@
        "learn": "For \"best contiguous run\" problems, let `dp[i]` be the best answer that\n**ends exactly at index `i`**: it either extends the run ending at `i - 1` or\nstarts fresh at `i` (Kadane's algorithm). For subsequences (elements kept in\norder but not necessarily adjacent), `dp[i]` looks back at **every** earlier\n`j` that may come before `i`, which costs O(n^2).\n**Pitfall:** the answer is `max(dp)`, not `dp[-1]`: the best run can end\nanywhere.",
        "topics": {
         "syntax": [
-         "max(x, current + x)",
-         "dp = [1] * n",
-         "max(dp)"
+         "Track a current run and a best result",
+         "Store a result per ending position"
         ],
         "math": [
          "a negative times a negative is positive (track min and max products)"
@@ -27752,10 +27861,9 @@
        "learn": "To split a string into valid pieces (dictionary words, letter codes), let\n`dp[i]` describe the **first `i` characters**. `dp[i]` is built from every\n`j < i` where `s[j:i]` is a valid last piece and `dp[j]` works. `dp[0]` (the\nempty prefix) is the base case: true, or 1 way.\n**Pitfall:** off-by-one errors: `dp` has `len(s) + 1` entries, and `s[j:i]`\nis the piece that ends just before position `i`.",
        "topics": {
         "syntax": [
-         "dp = [True] + [False] * len(s)",
-         "s[j:i] slices",
-         "any(...) with a generator",
-         "set for O(1) word lookup"
+         "Slice suffixes from a prefix",
+         "Keep a table of prefix states",
+         "Use a set for fast word lookup"
         ],
         "math": [
          "counting splits by adding up ways"
@@ -27845,8 +27953,7 @@
        "statement": "Stepping on stair `i` costs `cost[i]`. You may start on stair `0` or stair\n`1` (both free to reach), and from any stair you climb **1 or 2** stairs. The\ntop is just past the last stair. Return the **cheapest total cost** to reach\nthe top.\n\n**Constraints:** `2 <= len(cost) <= 1000`, `0 <= cost[i] <= 999`\n\n**Goal:** O(n) time, O(1) memory.",
        "topics": {
         "concepts": [
-         "dp[i] = cheapest cost to stand at position i",
-         "the top is position len(cost)"
+         "Distinguish the cost of reaching a stair from the cost of stepping off it"
         ]
        },
        "starter": "def min_cost_climb(cost):\n    pass\n",
@@ -27939,8 +28046,8 @@
          "Filter steps that would go below the starting position"
         ],
         "concepts": [
-         "the last move was one of the step sizes",
-         "dp[0] = 1: one way to climb nothing"
+         "Count routes to an exact landing spot",
+         "Choose a starting state for no moves"
         ]
        },
        "starter": "def count_climbs(n, steps):\n    pass\n",
@@ -28028,8 +28135,8 @@
        "statement": "Houses stand in a row and `nums[i]` is the money in house `i`. You may\ntake money from any houses **except two adjacent ones**. Return the\nlargest total you can collect.\n\n**Constraints:** `0 <= len(nums) <= 100`, `0 <= nums[i] <= 400`\n\n**Goal:** O(n) time, O(1) memory.",
        "topics": {
         "concepts": [
-         "state: best total using the first i houses",
-         "choice at each house: skip it, or take it plus the best from two houses back"
+         "Take-or-skip decisions",
+         "How a choice changes the range available for the next choice"
         ]
        },
        "starter": "def rob(nums):\n    pass\n",
@@ -28124,7 +28231,8 @@
          "a helper function inside the solution"
         ],
         "concepts": [
-         "you never take both the first and the last house, so drop one of them"
+         "Circular adjacency",
+         "Comparing cases with different endpoints excluded"
         ]
        },
        "starter": "def rob_circle(nums):\n    pass\n",
@@ -28231,8 +28339,8 @@
        "statement": "Repeat as often as you like: pick any number `x` still in `nums`, earn `x`\npoints and remove that copy of `x`, but also **remove every copy of `x - 1`\nand `x + 1`** (they earn nothing). Return the **most points** you can earn.\n\n**Constraints:** `1 <= len(nums) <= 2 * 10**4`, `1 <= nums[i] <= 10**4`\n\n**Goal:** O(n + max(nums)). If you take one `x` you may as well take all of\nthem, so collect the total for each value and the problem becomes\n\"Never Two Neighbours\" over values `0, 1, 2, ...`.",
        "topics": {
         "syntax": [
-         "points = [0] * (max(nums) + 1)",
-         "points[x] += x"
+         "Accumulate points by number",
+         "Process distinct values in sorted order"
         ],
         "concepts": [
          "turning a new problem into a solved one",
@@ -28333,12 +28441,12 @@
        "statement": "`coins` lists the coin values you have (unlimited supply of each). Return\nthe **fewest coins** that add up exactly to `amount`, or `-1` if it cannot\nbe done. An amount of `0` needs `0` coins.\n\nWatch out: always grabbing the biggest coin (greedy) fails, e.g. coins\n`[1, 3, 4]` and amount `6` (greedy gives 4+1+1, but 3+3 is better).\n\n**Constraints:** `1 <= len(coins) <= 12`, `1 <= coins[i] <= 10**4`,\n`0 <= amount <= 10**4`\n\n**Goal:** O(amount * len(coins)).",
        "topics": {
         "syntax": [
-         "dp = [0] + [float('inf')] * amount"
+         "Initialize a table for amounts",
+         "Use an unreachable-state marker"
         ],
         "concepts": [
-         "state: dp[a] = fewest coins for amount a",
-         "transition: dp[a] = 1 + min(dp[a - c]) over coins c",
-         "why greedy is not enough here"
+         "Forming a target from a smaller amount",
+         "Separating impossible cases from valid coin counts"
         ]
        },
        "starter": "def coin_change(coins, amount):\n    pass\n",
@@ -28432,14 +28540,15 @@
        "statement": "Using unlimited coins of the values in `coins` (distinct), in how many\n**different combinations** can you make exactly `amount`? Order does not\nmatter: `1 + 2` and `2 + 1` are the same combination. Making `0` has exactly\none way (use no coins).\n\n**Constraints:** `0 <= amount <= 5000`, `1 <= len(coins) <= 300`, `1 <= coins[i] <= 5000`\n\n**Goal:** O(len(coins) * amount).",
        "topics": {
         "syntax": [
-         "for c in coins: for a in range(c, amount + 1)"
+         "Visit denominations and amounts with nested loops",
+         "Initialize a counting table"
         ],
         "math": [
          "combinations vs permutations"
         ],
         "concepts": [
-         "coins in the outer loop so each combination is counted once",
-         "dp[0] = 1"
+         "Combinations versus orderings",
+         "What the empty choice contributes"
         ]
        },
        "starter": "def coin_ways(amount, coins):\n    pass\n",
@@ -28541,7 +28650,8 @@
          "every number is a sum of at most four squares (Lagrange)"
         ],
         "concepts": [
-         "unbounded DP over amounts"
+         "Possible square values",
+         "Subproblem states for smaller totals"
         ]
        },
        "starter": "def num_squares(n):\n    pass\n",
@@ -28619,7 +28729,8 @@
        "statement": "Return the largest sum of any non-empty contiguous span of nums. A span can contain a single value, and the answer can be negative when every value is negative.\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 100,000 and −10,000 ≤ nums[i] ≤ 10,000. Aim for O(n) time and O(1) extra space.",
        "topics": {
         "syntax": [
-         "max(x, current + x)"
+         "Compare two candidate totals with max()",
+         "Track a current and a best value separately"
         ],
         "concepts": [
          "best sum ending exactly here: extend or restart",
@@ -28847,11 +28958,10 @@
        "statement": "Return the **largest product** of a non-empty **contiguous** part of `nums`.\n\n**Constraints:** `1 <= len(nums) <= 2 * 10**4`, `-10 <= nums[i] <= 10`\n\n**Goal:** O(n). Unlike sums, a very negative product can become the best one\nafter multiplying by another negative number, so track **both** the largest\nand the smallest product ending at each index.",
        "topics": {
         "syntax": [
-         "simultaneous assignment hi, lo = ..., ..."
+         "Update related values without losing their previous values"
         ],
         "math": [
-         "negative x negative = positive",
-         "multiplying by 0 resets the product"
+         "How multiplying by a negative number reverses the ordering of two products"
         ],
         "concepts": [
          "two states per index: max and min ending here"
@@ -28961,13 +29071,12 @@
        "statement": "Return `True` if the string `s` can be cut into one or more pieces that are\nall in the list `words` (each word may be used any number of times).\n\n**Constraints:** `1 <= len(s) <= 300`, `1 <= len(words) <= 1000`, lowercase letters\n\n**Goal:** O(n^2) slices: `ok[i]` says whether the first `i` characters can be\nsplit.",
        "topics": {
         "syntax": [
-         "set(words)",
-         "s[j:i]",
-         "any(...)"
+         "Slice a candidate word",
+         "Check membership in a set"
         ],
         "concepts": [
-         "prefix state",
-         "ok[0] = True for the empty prefix"
+         "Test valid splits of a prefix",
+         "Decide what an empty prefix represents"
         ]
        },
        "starter": "def word_break(s, words):\n    pass\n",
@@ -29070,7 +29179,8 @@
          "s.startswith(w, j) or s[i - len(w):i] == w"
         ],
         "concepts": [
-         "counting DP: ways[i] = sum of ways[j] over valid last words"
+         "Count valid segmentations of prefixes",
+         "Avoid recounting the same final split"
         ]
        },
        "starter": "def count_splits(s, words):\n    pass\n",
@@ -29273,17 +29383,16 @@
        "learn": "In a grid where you may only move **right or down**, the answer for cell\n`(r, c)` depends only on the cell above `(r - 1, c)` and the cell to the left\n`(r, c - 1)`. Fill the table row by row, left to right, and every value you\nneed is already there. Count paths with `+`, find the cheapest path with\n`min(...) + cost`.\n**Pitfall:** `[[0] * cols] * rows` makes every row the **same list**; use a\ncomprehension `[[0] * cols for _ in range(rows)]`.",
        "topics": {
         "syntax": [
-         "[[0] * cols for _ in range(rows)]",
-         "grid[r][c]",
-         "len(grid), len(grid[0])"
+         "Build a table with independent rows",
+         "Read neighboring cells"
         ],
         "math": [
-         "paths in an r x c grid = C(r + c - 2, r - 1)"
+         "Counting grid routes",
+         "Comparing candidate path costs"
         ],
         "concepts": [
-         "cell = from above + from the left",
-         "first row and first column as base cases",
-         "blocked cells contribute 0"
+         "Dependencies between grid cells",
+         "Handling blocked positions and boundaries"
         ]
        },
        "example": "costs = [[2, 5, 1], [4, 3, 6]]\nr, c = 1, 1\nprint(\"Incoming neighbors:\", costs[r - 1][c], costs[r][c - 1])\nprint(\"Current cell cost:\", costs[r][c])\nprint(\"A rock can be marked separately:\", [[False, True], [False, False]])\n"
@@ -29294,11 +29403,12 @@
        "learn": "With two strings, let `dp[i][j]` describe the **first `i` characters of `a`**\nand the **first `j` characters of `b`**. Compare the last characters\n`a[i - 1]` and `b[j - 1]`: if they match, extend the diagonal `dp[i - 1][j - 1]`;\nif not, take the best of dropping a character from one string (`dp[i - 1][j]`)\nor the other (`dp[i][j - 1]`). Row 0 and column 0 are the empty prefixes.\n**Pitfall:** the table is `(len(a) + 1) x (len(b) + 1)`; mixing up `i` and\n`i - 1` is the classic bug.",
        "topics": {
         "syntax": [
-         "[[0] * (m + 1) for _ in range(n + 1)]",
-         "a[i - 1] == b[j - 1]"
+         "Build and index a two-dimensional table",
+         "Compare characters from two prefixes"
         ],
         "math": [
-         "deletions to make two strings equal = len(a) + len(b) - 2 * LCS"
+         "Common subsequence length",
+         "Counting insertions, deletions and substitutions"
         ],
         "concepts": [
          "prefix-pair state dp[i][j]",
@@ -29314,13 +29424,12 @@
        "learn": "Each item can be used **at most once**. The state is *(items considered so\nfar, capacity or target sum)*. For every item you either skip it (`dp[i - 1][c]`)\nor take it (`dp[i - 1][c - w] + value`). Because row `i` only reads row\n`i - 1`, you can keep a **single row** and loop capacities **downward**, so an\nitem is never counted twice. Subset sum and equal partition are the same\nthing with booleans instead of values.\n**Pitfall:** looping capacities upward silently turns 0/1 into \"unlimited\ncopies\".",
        "topics": {
         "syntax": [
-         "range(target, x - 1, -1)",
-         "zip(weights, values)",
-         "can[s] = can[s] or can[s - x]"
+         "Maintain a table of reachable sums",
+         "Iterate over capacities in a chosen direction"
         ],
         "math": [
-         "sum(nums) must be even to split into two equal halves",
-         "P - N = target and P + N = total gives P = (total + target) / 2"
+         "Subset totals",
+         "Positive and negative contributions to a signed sum"
         ],
         "concepts": [
          "take-or-skip per item, each item once",
@@ -29336,19 +29445,17 @@
        "learn": "Some problems are about a range `i..j` (a chain of matrices, a piece of a\nstick, a row of balloons). Let `dp[i][j]` be the best answer for that range\nand try every **split point** `k` inside it:\n`dp[i][j] = min over k of dp[i][k] + dp[k][j] + cost(i, k, j)`. Short ranges\nmust be solved before long ones, so loop over the **range length** first (or\nuse memoized recursion).\n**Pitfall:** in burst-balloons style problems, think of `k` as the **last**\nitem handled in the range, not the first; that is what makes the two sides\nindependent.",
        "topics": {
         "syntax": [
-         "for length in range(2, n + 1): for i in range(n - length + 1)",
-         "@functools.cache def solve(i, j)",
-         "min(... for k in range(i, j))"
+         "Visit intervals in a consistent order",
+         "Use memoization for pairs of indexes",
+         "Compare candidate splits"
         ],
         "math": [
          "multiplying a p x q by a q x r matrix costs p * q * r",
          "O(n^3) for n^2 ranges x n split points"
         ],
         "concepts": [
-         "state = a contiguous range",
-         "try every split point",
-         "solve short ranges first",
-         "padding the ends with sentinels"
+         "Subproblems defined by contiguous ranges",
+         "Dependencies between smaller and larger intervals"
         ]
        },
        "example": "items = [\"a\", \"b\", \"c\", \"d\"]\nleft, right = 0, 3\nfor split in range(left, right):\n    first = items[left:split + 1]\n    second = items[split + 1:right + 1]\n    print(\"Candidate split:\", first, second)\n"
@@ -29359,9 +29466,9 @@
        "learn": "A substring `s[i..j]` is a palindrome when `s[i] == s[j]` **and** the inside\n`s[i+1..j-1]` is a palindrome. That is a range state that reads the range\none shorter on each side. An even simpler trick for substrings is **expand\naround the center**: every palindrome has a center (a character or a gap\nbetween two), so grow outwards from each of the `2n - 1` centers. For\npalindromic **subsequences** (characters may be skipped) use\n`dp[i][j] = dp[i+1][j-1] + 2` on a match, else `max(dp[i+1][j], dp[i][j-1])`.\n**Pitfall:** do not forget the even-length centers like `\"abba\"`.",
        "topics": {
         "syntax": [
-         "while lo >= 0 and hi < len(s) and s[lo] == s[hi]",
-         "s[lo:hi + 1]",
-         "for i in range(n - 1, -1, -1)"
+         "Compare endpoints of a substring",
+         "Traverse increasing and decreasing indexes",
+         "Store an answer for each range"
         ],
         "math": [
          "a string of length n has 2n - 1 centers",
@@ -29385,10 +29492,12 @@
        "statement": "A robot starts in the top-left cell of a grid with `rows` rows and `cols`\ncolumns and wants to reach the bottom-right cell. It may only move **one cell\nright** or **one cell down** at a time. Return the number of different paths.\n\n**Constraints:** `1 <= rows, cols <= 100` (the answer fits easily in a Python int)\n\n**Goal:** O(rows * cols) with a DP table (or a single row). Do not use\n`math.comb`: practise the table.",
        "topics": {
         "syntax": [
-         "[[1] * cols for _ in range(rows)]"
+         "Build a grid-shaped table with independent rows",
+         "Read neighboring entries"
         ],
         "concepts": [
-         "paths to a cell = paths to the cell above + paths to the cell on the left"
+         "Combine path counts from valid predecessors",
+         "Initialize boundary cells"
         ]
        },
        "starter": "def unique_paths(rows, cols):\n    pass\n",
@@ -29622,7 +29731,7 @@
          "float('inf') for cells outside the grid"
         ],
         "concepts": [
-         "cheapest to a cell = its cost + min(cheapest above, cheapest left)"
+         "Separate the cost of reaching a predecessor from the cost of entering a cell"
         ]
        },
        "starter": "def min_path_sum(grid):\n    pass\n",
@@ -29741,8 +29850,8 @@
        "statement": "Return the length of the longest sequence of characters that appears, in\norder (not necessarily contiguous), in **both** strings `a` and `b`.\n\n**Constraints:** `0 <= len(a), len(b) <= 1000`, lowercase letters.\n\n**Goal:** O(len(a) * len(b)) with a 2-D table where `dp[i][j]` is the\nanswer for the first `i` characters of `a` and the first `j` of `b`.",
        "topics": {
         "syntax": [
-         "[[0] * (m + 1) for _ in range(n + 1)]",
-         "nested for loops over i and j"
+         "Store results for pairs of prefixes",
+         "Compare characters by index"
         ],
         "concepts": [
          "2-D DP on two strings",
@@ -29822,7 +29931,7 @@
        "statement": "In one step you may delete one character from **either** string. Return the\n**fewest steps** needed to make `a` and `b` equal.\n\n**Constraints:** `0 <= len(a), len(b) <= 500`, lowercase letters\n\n**Goal:** O(len(a) * len(b)). The characters you keep form a common\nsubsequence, so keep as many as possible.",
        "topics": {
         "math": [
-         "answer = len(a) + len(b) - 2 * LCS(a, b)"
+         "Relating a shared subsequence to deletions from each string"
         ],
         "concepts": [
          "reusing the LCS table",
@@ -30309,8 +30418,8 @@
        "statement": "Give every position in nums either a plus or a minus sign. Return how many sign assignments make the signed sum equal target. Choices at different positions count separately, even when values repeat. Adding zero and subtracting zero are two choices.\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 20, 0 ≤ nums[i] ≤ 1,000, sum(nums) ≤ 1,000, and −1,000 ≤ target ≤ 1,000. Aim for time proportional to the number of entries times the range of possible sums.",
        "topics": {
         "math": [
-         "P - N = target and P + N = total, so P = (total + target) / 2",
-         "no answer if total + target is odd or negative"
+         "Partitioning a sum into positive and negative contributions",
+         "Counting distinct sign choices"
         ],
         "concepts": [
          "counting knapsack: number of subsets with a given sum",
@@ -30425,8 +30534,8 @@
        "statement": "Matrix `i` has `dims[i]` rows and `dims[i + 1]` columns, so `dims` of length\n`k + 1` describes a chain of `k` matrices. Multiplying a `p x q` matrix by a\n`q x r` matrix costs `p * q * r` scalar multiplications. Matrix\nmultiplication is associative, so you may choose where to put the brackets.\nReturn the **smallest total cost** to multiply the whole chain. A chain of one\nmatrix costs `0`.\n\n**Constraints:** `2 <= len(dims) <= 100`, `1 <= dims[i] <= 100`\n\n**Goal:** O(k^3) interval DP.",
        "topics": {
         "syntax": [
-         "@functools.cache",
-         "min(... for k in range(i, j))"
+         "Traverse possible splits in a matrix chain",
+         "Compare candidate costs"
         ],
         "math": [
          "multiplying p x q by q x r costs p * q * r"
@@ -30879,7 +30988,8 @@
        "statement": "Return the length of the longest **subsequence** of `s` (characters kept in\norder, others deleted) that is a palindrome.\n\n**Constraints:** `1 <= len(s) <= 1000`\n\n**Goal:** O(n^2) range DP: `dp[i][j]` is the answer for `s[i..j]`.",
        "topics": {
         "syntax": [
-         "for i in range(n - 1, -1, -1): for j in range(i + 1, n)"
+         "Fill a table of substring ranges",
+         "Choose an order that respects shorter-range dependencies"
         ],
         "concepts": [
          "matching ends add 2 to the inside range",
@@ -30975,7 +31085,15 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Return an integer with bits at the given nonnegative positions set to 1. Repeated positions are allowed.\n\nImplement `active_mask(positions)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Left shifts to build a single-bit mask",
+         "Bitwise OR to set flags"
+        ],
+        "concepts": [
+         "Repeated requests to set one flag"
+        ]
+       },
        "starter": "def active_mask(positions):\n    pass\n",
        "solution": "def active_mask(positions):\n    mask = 0\n    for position in positions:\n        mask |= 1 << position\n    return mask\n",
        "hints": [
@@ -31020,7 +31138,14 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Starting from a nonnegative integer mask, toggle every listed bit position in order and return the final mask.\n\nImplement `toggle_switches(mask, positions)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Left shifts and bitwise XOR"
+        ],
+        "concepts": [
+         "Toggling a flag twice"
+        ]
+       },
        "starter": "def toggle_switches(mask, positions):\n    pass\n",
        "solution": "def toggle_switches(mask, positions):\n    for position in positions:\n        mask ^= 1 << position\n    return mask\n",
        "hints": [
@@ -31090,7 +31215,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Return a new matrix rotated 90 degrees clockwise. Each input row has the same positive length. Return an empty list for an empty board.\n\nImplement `rotate_board(board)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Clockwise coordinate rotation",
+         "Rows and columns of a rectangular matrix"
+        ],
+        "syntax": [
+         "Indexing rows and columns",
+         "Reordering lists"
+        ]
+       },
        "starter": "def rotate_board(board):\n    pass\n",
        "solution": "def rotate_board(board):\n    return [list(column) for column in zip(*board[::-1])]\n",
        "hints": [
@@ -31164,7 +31298,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "grid is a rectangular matrix containing 1 for a planted plot and 0 for an empty plot. Return the total number of sides of planted plots that border an empty plot or the outside of the grid.\n\nOnly horizontal and vertical sides count. Shared sides between two planted plots do not count. An empty grid or a grid without any plants has total exposure 0.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Grid boundaries and shared edges",
+         "Four-way neighbors"
+        ],
+        "syntax": [
+         "Nested loops over coordinates",
+         "Checking row and column bounds"
+        ]
+       },
        "starter": "def exposed_edges(grid):\n    pass\n",
        "solution": "def exposed_edges(grid):\n    count = 0\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell:\n                for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                    nr, nc = r + dr, c + dc\n                    if not (0 <= nr < len(grid) and 0 <= nc < len(row)) or grid[nr][nc] == 0:\n                        count += 1\n    return count\n",
        "hints": [
@@ -31323,11 +31466,9 @@
        "learn": "Reductions such as `sum`, `mean`, `max`, `argmax` and `cumsum` collapse data.\nWith no `axis` they use every element. `axis=0` collapses the **rows**, giving\none result per column; `axis=1` collapses the **columns**, giving one result\nper row. `argmax` returns the *position* of the largest value, which is how a\nclassifier turns per-class scores into a predicted class. Pitfall: mixing up the\naxes; remember \"axis=k is the axis that disappears\".",
        "topics": {
         "syntax": [
-         "arr.sum(axis=...)",
-         "arr.mean / max / min",
-         "np.argmax(arr, axis=1)",
-         "np.cumsum",
-         "int(np_value)"
+         "Reduce over rows or columns",
+         "Find the index of an extremum along an axis",
+         "Calculate cumulative totals"
         ],
         "math": [
          "sum, mean, maximum",
@@ -31670,8 +31811,8 @@
        "statement": "Write `even_points(a, b, num)` that returns `[points, step]`, where `points`\nis that array and `step` is the gap between neighbouring points as a float.\nWhen `num` is 1 the step is `0.0`.\n\nConstraints: `1 <= num <= 100`.",
        "topics": {
         "syntax": [
-         "np.linspace(a, b, num)",
-         "points[1] - points[0]"
+         "Generate evenly spaced points with np.linspace()",
+         "Read neighboring entries of an array"
         ],
         "math": [
          "(b - a) / (num - 1) gaps between num points"
@@ -31958,9 +32099,9 @@
        "statement": "A comparison such as `arr > 3` produces a **boolean mask**: an array of\n`True`/`False` the same shape as `arr`. Indexing with a mask,\n`arr[mask]`, keeps only the elements where the mask is `True`. Combine\nmasks with `&` (and), `|` (or) and `~` (not), wrapping each comparison\nin parentheses.\n\nA sensor produces `readings`. Write `valid_readings(readings, low, high)`\nthat returns a 1-D array of the readings that lie in the closed range\n`[low, high]`, in their original order.\nUse a mask, not a loop.",
        "topics": {
         "syntax": [
-         "arr >= low",
-         "(mask1) & (mask2)",
-         "arr[mask]"
+         "Compare array values element by element",
+         "Combine Boolean masks",
+         "Select array entries using a mask"
         ],
         "concepts": [
          "boolean masks",
@@ -32072,9 +32213,9 @@
        "statement": "Slices can skip elements: `arr[::2]` takes every second element and\n`arr[1::2]` every second one starting at index 1. Assigning to a slice\nchanges all of those positions at once.\n\nWrite `checkerboard(rows, cols)` that returns a `rows x cols` integer array\nwhere cell `(r, c)` is `1` when `r + c` is even and `0` otherwise (so the\ntop-left corner is `1`). Use slicing, not loops.\n\nConstraints: `1 <= rows, cols <= 20`.",
        "topics": {
         "syntax": [
-         "np.zeros((r, c), dtype=int)",
-         "board[::2, ::2] = 1",
-         "board[1::2, 1::2] = 1"
+         "Create an integer array",
+         "Use stepped row and column slices",
+         "Assign values to selected positions"
         ],
         "concepts": [
          "assigning to a slice",
@@ -32360,8 +32501,8 @@
        "statement": "A classifier outputs one **score per class** for every example, so a batch of\npredictions is a matrix with one row per example and one column per class.\nThe predicted class is the column with the highest score.\n\nWrite `predict_classes(scores)` that returns `[classes, counts]`:\n\n* `classes` - the predicted class index for each row (if several columns\n  share the highest score, the smallest index wins, which is what\n  `np.argmax` does),\n* `counts` - a list whose entry `k` is how many rows were predicted as class `k`,\n  for every class `0 .. n_classes-1`.\n\n`scores` is a non-empty rectangular list of lists.",
        "topics": {
         "syntax": [
-         "np.argmax(scores, axis=1)",
-         "np.bincount(x, minlength=k)"
+         "Find a maximum's index along an axis",
+         "Count integer labels with np.bincount()"
         ],
         "concepts": [
          "argmax turns scores into a decision",
@@ -32814,7 +32955,7 @@
          "X - row_vector (broadcasting)"
         ],
         "math": [
-         "arithmetic mean"
+         "Column means and deviations from the mean"
         ],
         "concepts": [
          "axis=0 runs down the rows (one result per column)",
@@ -32989,11 +33130,12 @@
        "statement": "Given a rectangular array of nonnegative counts, return a float array of the same shape. Each nonzero row should represent its original counts as proportions of that row's total. A row with total zero stays all zeros.",
        "topics": {
         "syntax": [
-         "M.sum(axis=1, keepdims=True)",
-         "np.where(totals == 0, 1, totals)"
+         "Reduce to one total per row",
+         "Broadcast row totals",
+         "Apply a mask for zero totals"
         ],
         "math": [
-         "relative frequency = count / total"
+         "Relative frequencies within one row"
         ],
         "concepts": [
          "keepdims for broadcasting",
@@ -33932,10 +34074,9 @@
          "abs(x) < 1e-10"
         ],
         "math": [
-         "det [[a, b], [c, d]] = ad - bc",
-         "A A⁻¹ = I",
-         "A x = b ⇒ x = A⁻¹ b",
-         "area of a triangle = |det| / 2"
+         "Systems of linear equations",
+         "Determinants and invertibility",
+         "Signed area from edge vectors"
         ],
         "concepts": [
          "singular (non-invertible) matrices",
@@ -33955,9 +34096,8 @@
          "np.allclose"
         ],
         "math": [
-         "proj_b(a) = (a·b / b·b) b",
-         "projection matrix P = u uᵀ / uᵀu, P² = P",
-         "orthonormal: uᵢ·uⱼ = 0, ‖uᵢ‖ = 1"
+         "Parallel and perpendicular components",
+         "Projection matrices and repeated projection"
         ],
         "concepts": [
          "closest point on a line",
@@ -33977,9 +34117,8 @@
        "statement": "Given equally long non-empty vectors a and b, return their scalar dot product. The vectors contain numbers and may include zeros and negative entries. Perpendicular vectors have a dot product of zero.",
        "topics": {
         "syntax": [
-         "np.dot(a, b)",
-         "a @ b",
-         "np.array"
+         "NumPy's dot product operation",
+         "Pairing entries of equal-length vectors"
         ],
         "math": [
          "dot product"
@@ -34260,8 +34399,8 @@
          "abs(x) < 1e-9"
         ],
         "math": [
-         "a·b = ‖a‖‖b‖ cos θ",
-         "cos θ > 0 ⇔ θ < 90°"
+         "How the sign of a dot product relates to an angle",
+         "Floating-point comparisons near zero"
         ]
        },
        "starter": "import numpy as np\n\ndef angle_type(a, b):\n    dot = np.dot(a, b)\n    return [dot, \"acute\"]\n",
@@ -34710,9 +34849,8 @@
        "statement": "A fully connected (dense) neural network layer maps a batch `X` of shape\n`(n, d_in)` to outputs of shape `(n, d_out)` with a weight matrix `W` of shape\n`(d_in, d_out)` and a bias vector `b` of length `d_out`:\n\n`Y = X @ W + b`\n\n(the bias broadcasts across the rows). Write `dense(X, W, b)` returning\n`[Y, shape]` where `shape` is the list `[n, d_out]`. If the shapes do not\nline up (`X` has a different number of columns than `W` has rows), return\n`None` instead.",
        "topics": {
         "syntax": [
-         "X @ W + b",
-         "X.shape[1] != W.shape[0]",
-         "list(Y.shape)"
+         "Matrix multiplication and broadcasting",
+         "Checking compatible matrix dimensions"
         ],
         "math": [
          "matrix shape rule (n×d_in)(d_in×d_out) = (n×d_out)"
@@ -35162,8 +35300,8 @@
          "Clip floating-point roundoff"
         ],
         "math": [
-         "‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b",
-         "Gram matrix"
+         "Squared distances and Gram matrix entries",
+         "Squared vector lengths from a diagonal"
         ],
         "concepts": [
          "vectorizing pairwise computations",
@@ -35350,13 +35488,16 @@
        "statement": "Given three planar points p, q, and r, each as [x, y], return the area of the triangle they form. Use the determinant definition of area. The result is nonnegative regardless of point order, and collinear points have area zero.",
        "topics": {
         "syntax": [
-         "np.array([q - p, r - p])",
-         "np.linalg.det",
-         "abs()"
+         "Represent planar points and edge vectors as arrays",
+         "Use a determinant routine"
         ],
         "math": [
-         "det [[a, b], [c, d]] = ad - bc",
-         "determinant = signed area"
+         "Signed area and orientation",
+         "Area of a triangle from its edge vectors"
+        ],
+        "concepts": [
+         "Using two edges from the same vertex",
+         "Degenerate triangles with collinear points"
         ]
        },
        "starter": "import numpy as np\n\ndef triangle_area(p, q, r):\n    p, q, r = np.array(p, dtype=float), np.array(q, dtype=float), np.array(r, dtype=float)\n    return float(np.linalg.det(np.array([q - p, r - p])))\n",
@@ -35804,8 +35945,8 @@
          "returning a list of arrays"
         ],
         "math": [
-         "orthogonal projection formula",
-         "orthogonal ⇔ dot product is 0"
+         "Components parallel and perpendicular to a vector",
+         "Dot products and vector lengths"
         ],
         "concepts": [
          "decomposing a vector into parallel + perpendicular parts"
@@ -35983,8 +36124,8 @@
          "points @ P.T"
         ],
         "math": [
-         "P = u uᵀ / uᵀu",
-         "P is symmetric and P @ P = P"
+         "Outer products and vector lengths",
+         "How a projection changes parallel and perpendicular vectors"
         ],
         "concepts": [
          "projection is a linear map",
@@ -36181,9 +36322,8 @@
        "statement": "**Gram-Schmidt** turns vectors into an **orthonormal** set (unit length,\nmutually perpendicular) spanning the same space. Go through the vectors in\norder; for each `v`:\n\n1. subtract its projection onto every unit vector `e` already in the basis:\n   `v ← v - (v·e) e`,\n2. if what is left has length `<= 1e-10`, `v` was dependent on earlier\n   vectors: skip it,\n3. otherwise divide by its length and add it to the basis.\n\nWrite `gram_schmidt(vectors)` that returns the basis as a list of rows (an\nempty list if every vector is zero).",
        "topics": {
         "syntax": [
-         "for e in basis: v = v - (v @ e) * e",
-         "np.linalg.norm",
-         "np.array(list_of_rows)"
+         "Loop through a list of previously accepted vectors",
+         "Compute dot products and vector norms"
         ],
         "math": [
          "projection onto a unit vector (v·e)e",
@@ -36400,11 +36540,10 @@
          "np.average(x, weights=w)"
         ],
         "math": [
-         "mean μ = Σxᵢ/n",
-         "variance σ² = Σ(xᵢ-μ)²/n",
-         "sample variance ÷ (n-1)",
-         "weighted mean Σwᵢxᵢ / Σwᵢ",
-         "IQR = Q3 - Q1, outlier fences Q1 - 1.5·IQR and Q3 + 1.5·IQR"
+         "Mean and median",
+         "Population versus sample spread",
+         "Weighted averages",
+         "Quartiles and outlier fences"
         ],
         "concepts": [
          "mean vs median under outliers",
@@ -36424,9 +36563,9 @@
          "np.zeros_like / np.full_like"
         ],
         "math": [
-         "z-score z = (x - μ)/σ",
-         "min-max (x - min)/(max - min)",
-         "robust scaling (x - median)/IQR"
+         "Centering and scaling",
+         "Z-scores",
+         "Interquartile spread"
         ],
         "concepts": [
          "feature scaling",
@@ -36442,9 +36581,8 @@
        "learn": "With equally likely outcomes, `P(event) = favourable outcomes / all outcomes`.\nA **conditional probability** restricts attention to the cases where `B`\nhappened: `P(A | B) = P(A and B) / P(B)`, which with a table of counts is just\n\"count of A within column B / total of column B\". **Bayes' rule** flips a\ncondition around: `P(H | E) = P(E | H) · P(H) / P(E)`, where\n`P(E) = P(E | H) P(H) + P(E | not H) P(not H)`. Pitfall: `P(A | B)` and\n`P(B | A)` are different numbers; mixing them up is the classic base-rate\nfallacy.",
        "topics": {
         "syntax": [
-         "itertools.product(range(1, 7), repeat=2)",
-         "sum of a column of a 2-D list",
-         "guarding division by zero"
+         "Use a Cartesian product to enumerate outcomes",
+         "Count outcomes that meet a condition"
         ],
         "math": [
          "P(A) = favourable / total",
@@ -36643,8 +36781,8 @@
          "np.sum(w * x) / np.sum(w)"
         ],
         "math": [
-         "weighted mean Σwᵢxᵢ / Σwᵢ",
-         "weighted variance"
+         "Weighted means and weighted variance",
+         "Total weight as a denominator"
         ]
        },
        "starter": "import numpy as np\n\ndef weighted_stats(values, weights):\n    x = np.array(values, dtype=float)\n    w = np.array(weights, dtype=float)\n    return [float(x.mean()), float(x.var())]\n",
@@ -36756,9 +36894,8 @@
        "statement": "Given a non-empty list of numbers, return [q1, q3, outliers]. q1 and q3 are the 25th and 75th percentiles with linear interpolation. The interquartile range is q3 minus q1.\n\nOutliers are the values strictly below q1 minus 1.5 times that range or strictly above q3 plus 1.5 times that range. Preserve their original order. Values exactly on the fences are included in the data and excluded from outliers.",
        "topics": {
         "syntax": [
-         "np.percentile(x, [25, 75])",
-         "(x < low) | (x > high)",
-         "x[mask]"
+         "Read multiple percentiles",
+         "Use a Boolean mask to select values outside an interval"
         ],
         "math": [
          "quartiles",
@@ -37303,8 +37440,8 @@
        "statement": "A survey is summarised as a table of counts: `table[i][j]` is how many people\nhad answer `i` to question A and answer `j` to question B.\n\nWrite `conditional(table, a, b)` returning `[p_a, p_a_given_b]`:\n\n* `p_a = P(A = a)` - the count of row `a` divided by the grand total,\n* `p_a_given_b = P(A = a | B = b)` - `table[a][b]` divided by the total of\n  **column** `b`. If that column is all zeros, use `0.0`.\n\nThe grand total is positive.",
        "topics": {
         "syntax": [
-         "sum(row) for row in table",
-         "sum(row[b] for row in table)"
+         "Sum rows or columns of a table",
+         "Index into a nested list"
         ],
         "math": [
          "P(A | B) = P(A ∩ B) / P(B)",
@@ -37785,13 +37922,12 @@
        "statement": "LLMs pick the next token by sampling from `softmax(logits / T)`. The\n**temperature** `T > 0` controls how adventurous they are: small `T` puts\nnearly all probability on the top token, large `T` spreads it out evenly.\n\nWrite `softmax_t(logits, T)` returning the probabilities as an array. It must\nbe **numerically stable**: subtract the maximum of the scaled logits before\ncalling `np.exp` (logits may be in the thousands, `T` may be as small as 0.01).",
        "topics": {
         "syntax": [
-         "z = np.array(logits) / T",
-         "np.exp(z - z.max())",
-         "e / e.sum()"
+         "Scale a NumPy array by a scalar",
+         "Shift array values before exponentiation"
         ],
         "math": [
-         "softmax(z/T)",
-         "T → 0 gives argmax, T → ∞ gives uniform"
+         "Temperature scaling",
+         "Softmax as a probability distribution"
         ],
         "concepts": [
          "sampling temperature",
@@ -37920,8 +38056,9 @@
          "np.log2"
         ],
         "math": [
-         "entropy H = -Σ p log₂ p",
-         "bits"
+         "Character probabilities",
+         "Base-two logarithms",
+         "Shannon entropy in bits"
         ],
         "concepts": [
          "entropy as average surprise / information"
@@ -38276,11 +38413,10 @@
        "learn": "A condition on a column gives a boolean Series, and `df[condition]` keeps the\nrows where it is `True`. Combine conditions with `&` and `|` (each wrapped in\nparentheses), test membership with `df[\"city\"].isin([...])`, and search text\nwith `df[\"title\"].str.contains(word, case=False)`. `df.sort_values(by=[...],\nascending=[...])` sorts by several columns at once. Pitfall: Python's `and`\n/ `or` do not work on Series; use `&` / `|`.",
        "topics": {
         "syntax": [
-         "df[df[\"col\"] > x]",
-         "(cond1) & (cond2), |, ~",
-         "df[\"col\"].isin(list)",
-         "df[\"col\"].str.contains(s, case=False, regex=False)",
-         "df.sort_values(by=[...], ascending=[...])"
+         "Build a row mask from multiple conditions",
+         "Filter values by membership",
+         "Search a string column",
+         "Sort by one or more columns"
         ],
         "concepts": [
          "boolean row filtering",
@@ -38303,8 +38439,7 @@
          ".to_dict(orient=\"index\")"
         ],
         "math": [
-         "sum, mean, count",
-         "share = value / group total"
+         "Group totals, group counts and proportions"
         ],
         "concepts": [
          "split-apply-combine",
@@ -38340,10 +38475,9 @@
        "learn": "`pd.concat([df1, df2])` stacks tables with the same columns on top of each\nother. `pd.merge(left, right, on=\"key\", how=...)` joins tables side by side\nlike SQL: `how=\"inner\"` keeps only matching keys, `how=\"left\"` keeps every\nleft row and fills missing matches with `NaN`. `df.pivot_table(index=...,\ncolumns=..., values=..., aggfunc=\"sum\")` reshapes long data (one row per\nevent) into a wide grid. Pitfall: after `concat` the index has repeated\nlabels; call `reset_index(drop=True)` if you need clean positions.",
        "topics": {
         "syntax": [
-         "pd.concat([df1, df2])",
-         "reset_index(drop=True)",
-         "pd.merge(left, right, on=..., how=...)",
-         "df.pivot_table(index=, columns=, values=, aggfunc=, fill_value=)"
+         "Stack tables with pandas concat",
+         "Merge on a shared key",
+         "Build a pivot table from record fields"
         ],
         "concepts": [
          "stacking vs joining",
@@ -38363,10 +38497,8 @@
        "statement": "The first thing to do with any dataset is look at its size and columns.\n\n`records` is a non-empty list of dicts that all have the same keys, one of\nwhich is `\"price\"`. Write `overview(records)` that builds a DataFrame and\nreturns `[n_rows, columns, mean_price]`:\n\n* `n_rows` - the number of rows,\n* `columns` - the column names as a list, in their original order,\n* `mean_price` - the mean of the `\"price\"` column as a float.",
        "topics": {
         "syntax": [
-         "pd.DataFrame(records)",
-         "df.shape[0] or len(df)",
-         "df.columns.tolist()",
-         "df[\"price\"].mean()"
+         "Create a pandas DataFrame",
+         "Inspect its shape, column labels and numeric columns"
         ]
        },
        "starter": "import pandas as pd\n\ndef overview(records):\n    df = pd.DataFrame(records)\n    pass\n",
@@ -38634,9 +38766,8 @@
        "statement": "records contains dictionaries with an integer id, a name string and an integer age. IDs are unique.\n\nGiven a list of requested ids and a column name, return a list of values from that column in the order requested by ids. Every requested ID exists. If an ID is requested more than once, include its value each time.",
        "topics": {
         "syntax": [
-         "df.set_index(\"id\")",
-         "df.loc[ids, column]",
-         ".tolist()"
+         "Assign row labels from a column",
+         "Select rows by label with loc"
         ],
         "concepts": [
          "labels vs positions (loc vs iloc)"
@@ -38806,10 +38937,8 @@
        "statement": "`pd.DataFrame(records)` turns a list of dicts into a table, one row per\ndict. A boolean condition selects rows (`df[df[\"score\"] >= 50]`), and\n`df.sort_values(by=[...], ascending=[...])` sorts by one or more columns.\n\n`records` is a list of `{\"name\": str, \"score\": number}`. Write\n`top_students(records, min_score)` that returns the **names** of the\nstudents whose score is at least `min_score`, ordered by score from\nhighest to lowest; students with equal scores are ordered by name\n(A to Z). Return a plain list (an empty list if nobody qualifies).\n`records` is never empty.",
        "topics": {
         "syntax": [
-         "pd.DataFrame(records)",
-         "df[df[\"score\"] >= x]",
-         "df.sort_values(by=[\"a\", \"b\"], ascending=[False, True])",
-         "df[\"name\"].tolist()"
+         "Build a Boolean mask",
+         "Sort by multiple columns with separate directions"
         ],
         "concepts": [
          "boolean row filtering",
@@ -39258,11 +39387,8 @@
        "statement": "`records` is a list of `{\"id\": int, \"label\": str}` (for example, support\ntickets labelled by topic). Write `top_categories(records, k)` that\nreturns the `k` most frequent labels as a list of `[label, count]` pairs,\nmost frequent first; labels with the same count are ordered A to Z. If\nthere are fewer than `k` distinct labels, return all of them.",
        "topics": {
         "syntax": [
-         "df[\"label\"].value_counts()",
-         "series.reset_index()",
-         "sort_values with two keys",
-         "df.head(k)",
-         "df.values.tolist()"
+         "Count values in a pandas Series",
+         "Control the order of the counts"
         ],
         "concepts": [
          "class balance",
@@ -39450,9 +39576,8 @@
        "statement": "Given a non-empty list of sales records, each containing region and amount, return a dictionary keyed by region. Each value has three keys: orders for the number of records, total for their combined amount, and average for their mean amount. Every region present in the input appears in the result, including regions with just one sale.",
        "topics": {
         "syntax": [
-         "df.groupby(\"region\")",
-         ".agg(name=(\"col\", \"func\"))",
-         "df.to_dict(orient=\"index\")"
+         "Group rows by a column",
+         "Apply multiple summary statistics per group"
         ],
         "math": [
          "count, sum, mean"
@@ -39650,7 +39775,7 @@
          "Use transform to align group statistics with individual rows"
         ],
         "math": [
-         "share = value / group total"
+         "One row's proportion of its group's total"
         ],
         "concepts": [
          "transform keeps the original shape",
@@ -40290,10 +40415,8 @@
        "statement": "old and new are lists of records with integer id and string email. Either list can be empty, but at least one has a record.\n\nReturn [id, email] pairs in ascending ID order, one per distinct ID. If an ID repeats, use its first occurrence in the combined order, with every record from old preceding every record from new.",
        "topics": {
         "syntax": [
-         "pd.concat([a, b])",
-         "drop_duplicates(subset=\"id\", keep=\"first\")",
-         "sort_values(\"id\")",
-         ".values.tolist()"
+         "Stack tables row by row",
+         "Remove repeated keys while retaining the earliest entry"
         ],
         "concepts": [
          "stacking tables",
@@ -40432,10 +40555,9 @@
        "statement": "customers is a list of records with customer_id and name. orders contains customer_id and amount and may be empty. Customer names are unique.\n\nReturn [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.",
        "topics": {
         "syntax": [
-         "pd.merge(left, right, on=\"key\", how=\"left\")",
-         "df.groupby(...)[\"col\"].sum()",
-         "fillna(0)",
-         "sort_values"
+         "Join tables using a shared key",
+         "Aggregate numeric values per group",
+         "Fill missing totals"
         ],
         "concepts": [
          "primary and foreign keys",
@@ -40670,10 +40792,9 @@
        "statement": "Each record contains month (YYYY-MM), product (a string) and units (an integer). Turn the non-empty records list into a monthly sales table.\n\nReturn a dictionary containing months, products and table. The months and products values are the distinct labels in ascending order. table is a matrix following those row and column orders. Combine quantities for repeated month-product pairs. Use zero when there were no sales for a pair.",
        "topics": {
         "syntax": [
-         "df.pivot_table(index=, columns=, values=, aggfunc=\"sum\", fill_value=0)",
-         "pivot.index.tolist()",
-         "pivot.columns.tolist()",
-         "pivot.values.tolist()"
+         "Choose index, column and value fields for a pivot",
+         "Aggregate repeated entries",
+         "Convert a table to label lists and rows"
         ],
         "concepts": [
          "long vs wide format",
@@ -41861,9 +41982,9 @@
        "statement": "**k-NN** has no training step at all: to classify a new point, find the\n`k` training points closest to it (Euclidean distance\n`√Σ(aᵢ - bᵢ)²`) and take a **majority vote** of their labels.\n\nWrite `knn_predict(X_train, y_train, X_test, k)` that returns a list\nwith one predicted label (an int) per row of `X_test`. Rules for ties,\nso the answer is unique:\n\n* if several training points are equally far, the one that appears\n  **earlier** in `X_train` counts as closer,\n* if several labels get the same number of votes, predict the\n  **smallest** label.\n\n`1 <= k <= len(X_train)`.",
        "topics": {
         "syntax": [
-         "np.sqrt(((X - x) ** 2).sum(axis=1))",
-         "np.argsort(d, kind=\"stable\")[:k]",
-         "collections.Counter"
+         "Sort distances while retaining original indexes",
+         "Read neighbors in ranked order",
+         "Count labels"
         ],
         "math": [
          "Euclidean distance"
@@ -42094,10 +42215,9 @@
        "statement": "**k-means** groups unlabeled points into `k` clusters by repeating two\nsteps until nothing changes:\n\n1. **assign** every point to its nearest centroid (Euclidean distance),\n2. **update** every centroid to the mean of the points assigned to it.\n\nWrite `kmeans_step(X, centroids)` that performs **one** assign + update\nand returns `[labels, new_centroids]`:\n\n* `labels`: for each point, the index of its nearest centroid. If two\n  centroids are equally near, use the smaller index.\n* `new_centroids`: a `k×d` array. A centroid that received no points\n  stays where it was.\n\nTry to compute all point-to-centroid distances at once with\nbroadcasting: `X[:, None, :] - C[None, :, :]` has shape `(n, k, d)`.",
        "topics": {
         "syntax": [
-         "X[:, None, :] - C[None, :, :]",
-         "np.argmin(D, axis=1)",
-         "X[labels == j].mean(axis=0)",
-         "arr.copy()"
+         "Broadcast points against a collection of centers",
+         "Find indexes of smallest values along an axis",
+         "Select cluster members with masks"
         ],
         "math": [
          "Euclidean distance",
@@ -42394,7 +42514,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.\n\nImplement `threshold_counts(scores, labels, threshold)`.",
-       "topics": {},
+       "topics": {
+        "concepts": [
+         "Turning scores into predictions with a threshold",
+         "Distinguishing false positives and false negatives"
+        ],
+        "syntax": [
+         "Pairing scores with actual labels",
+         "Counting outcomes by category"
+        ]
+       },
        "starter": "def threshold_counts(scores, labels, threshold):\n    pass\n",
        "solution": "def threshold_counts(scores, labels, threshold):\n    counts = [0, 0, 0, 0]\n    for score, label in zip(scores, labels):\n        if score >= threshold:\n            counts[0 if label else 1] += 1\n        else:\n            counts[3 if label else 2] += 1\n    return counts\n",
        "hints": [
@@ -42467,7 +42596,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Assign indexes 0 through n-1 to k nonempty or empty folds by index modulo k, where k is positive. Return each fold's indexes in ascending order.\n\nImplement `held_out_folds(n, k)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Remainders and stepped ranges",
+         "Building groups of indexes"
+        ],
+        "concepts": [
+         "Held-out folds",
+         "Round-robin assignments"
+        ]
+       },
        "starter": "def held_out_folds(n, k):\n    pass\n",
        "solution": "def held_out_folds(n, k):\n    return [list(range(fold, n, k)) for fold in range(k)]\n",
        "hints": [
@@ -42557,7 +42695,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Send values below threshold left and the rest right. Return the weighted mean of the groups' Gini impurity, where binary Gini is 2*p*(1-p). Empty groups contribute zero and an empty dataset scores zero.\n\nImplement `split_impurity(values, labels, threshold)`.",
-       "topics": {},
+       "topics": {
+        "math": [
+         "Gini impurity for binary labels",
+         "Weighted averages by group size"
+        ],
+        "concepts": [
+         "Threshold splits",
+         "Empty groups"
+        ]
+       },
        "starter": "def split_impurity(values, labels, threshold):\n    pass\n",
        "solution": "def split_impurity(values, labels, threshold):\n    if not labels:\n        return 0.0\n    groups = [[], []]\n    for value, label in zip(values, labels):\n        groups[value >= threshold].append(label)\n    score = 0.0\n    for group in groups:\n        if group:\n            p = sum(group) / len(group)\n            score += len(group) * 2 * p * (1 - p)\n    return score / len(labels)\n",
        "hints": [
@@ -42636,7 +42783,15 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Each row is one model's predictions of 0 or 1 for the same examples. Return the majority label for each example and use 0 on ties. Return an empty list if there are no models.\n\nImplement `ensemble_vote(predictions)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Transposing model predictions",
+         "Counting votes"
+        ],
+        "concepts": [
+         "Majority voting and tie handling"
+        ]
+       },
        "starter": "def ensemble_vote(predictions):\n    pass\n",
        "solution": "def ensemble_vote(predictions):\n    return [int(sum(votes) * 2 > len(votes)) for votes in zip(*predictions)]\n",
        "hints": [
@@ -42725,7 +42880,15 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Return the nearest center index for each point using squared Euclidean distance. All vectors have the same dimension and at least one center exists. Break ties by earliest index.\n\nImplement `assign_centers(points, centers)`.",
-       "topics": {},
+       "topics": {
+        "math": [
+         "Squared Euclidean distance",
+         "Comparing distances across centers"
+        ],
+        "concepts": [
+         "Stable tie-breaking by center order"
+        ]
+       },
        "starter": "def assign_centers(points, centers):\n    pass\n",
        "solution": "def assign_centers(points, centers):\n    return [min(range(len(centers)), key=lambda i: sum((x-y)**2 for x,y in zip(p, centers[i]))) for p in points]\n",
        "hints": [
@@ -42804,7 +42967,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Each label is an index into centers. Add the squared Euclidean distance from each point to its assigned center and return the total. Empty points yield zero.\n\nImplement `cluster_error(points, centers, labels)`.",
-       "topics": {},
+       "topics": {
+        "math": [
+         "Squared Euclidean distance",
+         "Within-cluster variation"
+        ],
+        "syntax": [
+         "Looking up a center by its index",
+         "Pairing points and labels"
+        ]
+       },
        "starter": "def cluster_error(points, centers, labels):\n    pass\n",
        "solution": "def cluster_error(points, centers, labels):\n    error = 0\n    for point, label in zip(points, labels):\n        error += sum((x-y)**2 for x,y in zip(point, centers[label]))\n    return error\n",
        "hints": [
@@ -43307,9 +43479,9 @@
        "statement": "Stack two dense layers and you have a **multi-layer perceptron**, a\nuniversal function approximator. For classification into `C` classes:\n\n```\nH      = relu(X W1 + b1)          # hidden layer\nlogits = H W2 + b2                # one score per class\nP      = softmax(logits)          # row by row\n```\n\nWrite `mlp_forward(X, W1, b1, W2, b2)` returning `P`, the `n × C` array\nof class probabilities (each row sums to 1). Make the softmax\nnumerically stable by subtracting each row's maximum.",
        "topics": {
         "syntax": [
-         "logits.max(axis=1, keepdims=True)",
-         "e.sum(axis=1, keepdims=True)",
-         "np.maximum"
+         "Multiply feature and weight matrices",
+         "Reduce along the class axis",
+         "Keep compatible shapes for broadcasting"
         ],
         "math": [
          "function composition",
@@ -43613,9 +43785,9 @@
        "statement": "Classifiers (and LLMs predicting the next token) are trained with\n**cross-entropy**: the average of `-log p(correct class)`. For logits\n`z` of shape `n × C` and integer `labels`:\n\n`loss = (1/n) Σᵢ -log softmax(zᵢ)[labelᵢ]`\n\nCompute `log softmax` stably with the **log-sum-exp** trick:\n`log softmax(z)ⱼ = zⱼ - m - log Σₖ exp(zₖ - m)` with `m = max(z)`.\n\nA beautiful result of the chain rule: the gradient of this loss with\nrespect to the logits is simply\n\n`∂loss/∂z = (softmax(z) - onehot(labels)) / n`\n\nwhere `onehot` puts a 1 in each row at the label's column.\n\nWrite `softmax_cross_entropy(logits, labels)` returning\n`[loss, grad]` (a float and an `n × C` array).",
        "topics": {
         "syntax": [
-         "np.arange(n), labels fancy indexing: P[np.arange(n), labels]",
-         "np.zeros((n, C)); onehot[np.arange(n), labels] = 1",
-         "keepdims=True"
+         "Select one class position per row with NumPy indexing",
+         "Represent class labels as indicator vectors",
+         "Keep reduced dimensions for broadcasting"
         ],
         "math": [
          "natural log",
@@ -44085,9 +44257,8 @@
        "learn": "Normalization keeps activations at a healthy scale so deep networks train.\nAll variants compute `x_hat = (x - mean) / sqrt(var + eps)` and then\n`y = gamma * x_hat + beta` with learned `gamma` (scale) and `beta` (shift).\n**Batch norm** takes mean and variance of each *feature* over the batch\n(axis 0); **layer norm** takes them over the features of each *example*\n(axis 1), which is what transformers use; **RMSNorm** (Llama) skips the mean:\n`y = gamma * x / sqrt(mean(x²) + eps)`. Pitfall: use the biased variance\n(divide by n, `np.var`'s default), and do not forget `eps`.",
        "topics": {
         "syntax": [
-         "X.mean(axis=0)",
-         "X.var(axis=1, keepdims=True)",
-         "np.sqrt(var + eps)"
+         "NumPy means and variances along an axis",
+         "Preserve reduced dimensions for broadcasting"
         ],
         "math": [
          "mean",
@@ -44108,10 +44279,9 @@
        "learn": "Plain **SGD** updates `w = w - lr * g`. **Momentum** keeps a velocity\n`v = beta * v + g` and steps `w = w - lr * v`, smoothing noisy gradients.\n**Adam** keeps two moving averages, `m = b1*m + (1-b1)*g` and\n`v = b2*v + (1-b2)*g²`, divides out their start-up bias\n(`m_hat = m / (1 - b1^t)`, `v_hat = v / (1 - b2^t)`) and steps\n`w = w - lr * m_hat / (sqrt(v_hat) + eps)`. A **learning-rate schedule** such\nas linear warmup then cosine decay changes `lr` over training. Pitfall: the\nstep counter `t` starts at 1, not 0, or the bias correction divides by zero.",
        "topics": {
         "syntax": [
-         "element-wise numpy arithmetic",
-         "g ** 2 and np.sqrt",
-         "for t, g in enumerate(grads, start=1)",
-         "math.cos(math.pi * x)"
+         "Number iterations with enumerate()",
+         "Keep arrays for optimizer state",
+         "Update parameters using array operations"
         ],
         "math": [
          "exponential moving average",
@@ -44161,8 +44331,7 @@
          "X[idx] with an index list"
         ],
         "math": [
-         "mean squared error and its gradient",
-         "number of batches = ceil(n / batch_size)"
+         "Complete batches and the remaining examples"
         ],
         "concepts": [
          "epoch",
@@ -44186,10 +44355,12 @@
          "integer division //"
         ],
         "math": [
-         "floor division"
+         "Padded dimensions",
+         "Counting full steps with floor division"
         ],
         "concepts": [
-         "'same' padding keeps the size when p = (k - 1) / 2 and s = 1"
+         "How kernel widths and strides affect output dimensions",
+         "When padding preserves spatial size"
         ]
        },
        "starter": "def conv_output_size(n, k, p, s):\n    pass\n",
@@ -44272,9 +44443,9 @@
        "statement": "Implement a single-channel 2-D convolution (cross-correlation, as in\nPyTorch: the kernel is **not** flipped).\n\nWrite `conv2d(image, kernel, stride, padding)`:\n\n1. Pad the image with `padding` rows/columns of zeros on every side.\n2. Slide the `kh × kw` kernel from the top-left corner, moving `stride`\n   cells at a time, and at each position output the sum of the\n   element-wise product of kernel and patch.\n\nReturn the float output array of shape\n`((H + 2p - kh) // s + 1, (W + 2p - kw) // s + 1)`.",
        "topics": {
         "syntax": [
-         "np.pad(x, padding)",
-         "nested for loops over output positions",
-         "x[r:r + kh, c:c + kw]"
+         "Pad an array",
+         "Slice a two-dimensional patch",
+         "Combine corresponding array entries"
         ],
         "math": [
          "sliding dot product"
@@ -44855,7 +45026,8 @@
          "broadcasting a length-d vector over rows"
         ],
         "math": [
-         "standardization z = (x - μ) / σ"
+         "Standardization with a mean and standard deviation",
+         "Variance and numerical stability"
         ],
         "concepts": [
          "batch statistics",
@@ -45086,8 +45258,8 @@
        "statement": "Transformers use **layer norm**: the same formula as batch norm, but the\nmean and (biased) variance are taken over the features of **each row**,\nso every example is normalized on its own and the batch size does not\nmatter:\n\n`out = gamma * (x - mean_row) / sqrt(var_row + eps) + beta`\n\nWrite `layer_norm(X, gamma, beta, eps)` for `X` of shape `n × d`\n(`gamma`, `beta` of length `d`).",
        "topics": {
         "syntax": [
-         "X.mean(axis=1, keepdims=True)",
-         "X.var(axis=1, keepdims=True)"
+         "Compute means and variances across row features",
+         "Keep reduced dimensions for broadcasting"
         ],
         "concepts": [
          "per-example statistics",
@@ -45304,7 +45476,8 @@
        "statement": "Llama-style models replace layer norm with the cheaper **RMSNorm**. It does\nnot subtract the mean and has no `beta`; it only rescales each row by its\nroot mean square:\n\n`out = gamma * x / sqrt(mean(x²) + eps)`   (mean over the row's features)\n\nWrite `rms_norm(X, gamma, eps)` for `X` of shape `n × d`.",
        "topics": {
         "syntax": [
-         "(X ** 2).mean(axis=1, keepdims=True)"
+         "Square elements in a NumPy array",
+         "Reduce across features within a row"
         ],
         "math": [
          "root mean square √(mean(x²))"
@@ -45650,9 +45823,8 @@
        "statement": "**Adam** adapts the step size of every parameter. Start with `m = v = 0`\nand, for step `t = 1, 2, ...` with gradient `g`:\n\n```\nm = b1 * m + (1 - b1) * g\nv = b2 * v + (1 - b2) * g²\nm_hat = m / (1 - b1^t)\nv_hat = v / (1 - b2^t)\nw = w - lr * m_hat / (sqrt(v_hat) + eps)\n```\n\nWrite `adam(w, grads, lr, b1, b2, eps)` that applies one step per gradient\nin `grads` and returns the final weights.",
        "topics": {
         "syntax": [
-         "enumerate(grads, start=1)",
-         "g ** 2",
-         "np.sqrt"
+         "Number gradient steps with enumerate()",
+         "Use elementwise math on arrays"
         ],
         "math": [
          "exponential moving averages",
@@ -46118,8 +46290,9 @@
          "math.sqrt"
         ],
         "math": [
-         "variance of U(-a, a) is a²/3",
-         "so a = √(3·Var) = √(6 / (fan_in + fan_out))"
+         "Uniform and normal initialization scales",
+         "Fan-in and fan-out",
+         "Variance of a uniform distribution"
         ],
         "concepts": [
          "vanishing / exploding activations",
@@ -46487,12 +46660,12 @@
        "statement": "Each epoch visits every example once, in the order given by a\npermutation `order` of the indices `0 .. n-1` (in real training it is a\nfresh random shuffle each epoch; here it is given).\n\nWrite `make_batches(items, order, batch_size)` returning the list of\nbatches: consecutive groups of `batch_size` items taken in `order`. The\nlast batch holds whatever is left and may be smaller. No items gives\n`[]`.",
        "topics": {
         "syntax": [
-         "range(0, len(order), batch_size)",
-         "order[start:start + batch_size]",
-         "[items[i] for i in ...]"
+         "Visit positions at a fixed step",
+         "Slice contiguous groups",
+         "Use one list to reorder another"
         ],
         "math": [
-         "number of batches = ceil(n / batch_size)"
+         "Full batches and the leftover items"
         ],
         "concepts": [
          "epoch",
@@ -46767,9 +46940,9 @@
        "statement": "Put it together: train `y ≈ X w + b` with mini-batch gradient descent on\nthe mean squared error. For each of `epochs` epochs, walk through the\nrows **in their given order** in batches of `batch_size` (last batch may\nbe smaller). For each batch `(Xb, yb)` with `m` rows:\n\n```\nerr = Xb w + b - yb\ndw  = (2 / m) * Xbᵀ err\ndb  = (2 / m) * sum(err)\nw   = w - lr * dw\nb   = b - lr * db\n```\n\nAfter each epoch record the MSE on the **full** dataset:\n`mean((X w + b - y)²)`.\n\nWrite `train_linear(X, y, w, b, lr, batch_size, epochs)` returning\n`[w, b, losses]` (final weights array, final bias float, list of epoch\nlosses).",
        "topics": {
         "syntax": [
-         "X[start:start + batch_size]",
-         "Xb.T @ err",
-         "np.mean"
+         "Slice matching batches from features and targets",
+         "Matrix-vector multiplication",
+         "Collect a loss value after each epoch"
         ],
         "math": [
          "gradient of MSE: (2/m)·Xᵀ(Xw + b - y)"
@@ -47667,10 +47840,9 @@
        "statement": "LLM tokenizers use **byte-pair encoding (BPE)**. Every word starts as a\nlist of single characters; training then repeats one step many times:\nfind the **most frequent adjacent pair** of symbols in the corpus and\nmerge it into one new symbol. Frequent words end up as single tokens,\nrare words as several subword pieces.\n\n`corpus` is a list of words, each a list of symbols. Write\n`bpe_merge_step(corpus)` that does one step:\n\n1. Count every adjacent pair `(a, b)` at every position of every word\n   (so `[\"a\", \"a\", \"a\"]` contains `(\"a\", \"a\")` twice).\n2. Pick the pair with the highest count. Break ties by the smallest pair\n   (compare `a` first, then `b`, as strings).\n3. In every word, scan left to right and replace each occurrence of\n   `a` followed by `b` with the single symbol `a + b`. A symbol that was\n   just merged cannot be reused, so `[\"a\", \"a\", \"a\"]` becomes\n   `[\"aa\", \"a\"]`.\n\nReturn `[[a, b], new_corpus]`. If no word has two or more symbols,\nreturn `[None, corpus]` unchanged.",
        "topics": {
         "syntax": [
-         "Counter of tuples",
-         "zip(word, word[1:])",
-         "while loop with a manual index",
-         "min(..., key=...)"
+         "Visit adjacent token pairs",
+         "Count pairs with a frequency table",
+         "Choose among tied candidates"
         ],
         "concepts": [
          "subword tokenization",
@@ -48099,10 +48271,9 @@
        "learn": "A **mask** says which keys a query may not look at. Masked scores are set\nto `-inf` *before* the softmax, so `exp(-inf) = 0` gives them weight 0.\nA **causal** mask blocks the future: query `i` sees only keys `j <= i`,\nwhich is the upper triangle above the diagonal (`np.triu(..., k=1)`). A\n**padding** mask blocks fake tokens added to make a batch rectangular.\nPitfall: masking *after* the softmax (or multiplying weights by 0)\nleaves rows that no longer sum to 1.",
        "topics": {
         "syntax": [
-         "np.triu(np.ones((n, n), dtype=bool), k=1)",
-         "scores[mask] = -np.inf",
-         "np.where(mask, -np.inf, scores)",
-         "a | b on boolean arrays"
+         "Make a Boolean mask from array positions",
+         "Use an upper-triangular selection",
+         "Replace masked scores before normalization"
         ],
         "math": [
          "exp(-inf) = 0"
@@ -48164,10 +48335,8 @@
        "learn": "At each step the model gives a probability for every token and the\ndecoder chooses one. Tricks reshape that distribution first. A\n**repetition penalty** makes already-used tokens less likely (divide a\npositive logit by the penalty, multiply a negative one). **Min-p** keeps\ntokens whose probability is at least `min_p × max probability`. **Top-p\n(nucleus)** sorts tokens by probability and keeps the smallest set whose\ntotal reaches `p`. Kept probabilities are then renormalized to sum to 1.\nPitfall: dividing a *negative* logit by the penalty would make that token\n*more* likely.",
        "topics": {
         "syntax": [
-         "np.argsort(-p, kind=\"stable\")",
-         "np.cumsum",
-         "p / p.sum()",
-         "set(previous_tokens)"
+         "Keep track of original token indexes during sorting",
+         "Use cumulative sums and Boolean masks"
         ],
         "math": [
          "cumulative sums",
@@ -48187,10 +48356,8 @@
        "learn": "When generating, every new token attends to all previous tokens, whose\nkeys and values never change. A **KV cache** stores them, so each step\nonly computes the new token's q, k and v and attends over the cache:\nthe result is identical to full causal attention but far cheaper. The cost\nis memory: `2 (K and V) × layers × kv_heads × head_dim × seq_len × batch ×\nbytes_per_value`. **Grouped-query attention** (GQA) shrinks it by letting\nseveral query heads share one KV head. Pitfall: forgetting the factor 2 for\nkeys *and* values.",
        "topics": {
         "syntax": [
-         "list.append",
-         "np.array(list_of_vectors)",
-         "np.repeat(K, n_rep, axis=0)",
-         "class with __init__ / __len__"
+         "Inspect array shapes and value sizes",
+         "Expand a chosen axis by repeating entries"
         ],
         "math": [
          "memory = product of dimensions × bytes",
@@ -48393,10 +48560,8 @@
        "statement": "Now do all queries at once. With `Q` (`n × d`), `K` (`m × d`) and `V`\n(`m × d_v`):\n\n`output = softmax(Q Kᵀ / √d) V`   (softmax along each row)\n\nWrite `attend(Q, K, V)` returning the `n × d_v` output. Row `i` of the\noutput is the weighted average of the value rows, weighted by query `i`'s\nattention.",
        "topics": {
         "syntax": [
-         "Q @ K.T",
-         "max(axis=1, keepdims=True)",
-         "sum(axis=1, keepdims=True)",
-         "weights @ V"
+         "Multiply queries and keys in batches",
+         "Reduce across keys while preserving array dimensions"
         ],
         "math": [
          "matrix products",
@@ -49535,11 +49700,9 @@
        "statement": "**Attention** lets every token look at every other token and mix in the\ninformation it finds relevant. With queries `Q` (`n × d`), keys `K`\n(`m × d`) and values `V` (`m × d_v`):\n\n```\nscores  = Q Kᵀ / √d                 # n × m: how well query i matches key j\nweights = softmax(scores) row-wise  # each row sums to 1\noutput  = weights V                 # n × d_v: weighted mix of values\n```\n\nDividing by `√d` keeps scores from growing with the dimension, which\nwould make the softmax too peaked.\n\nIn a decoder (GPT-style) model a token must not peek at the future: with\n`causal=True`, query `i` may only attend to keys `j <= i`. Implement it\nby setting `scores[i, j] = -inf` for `j > i` before the softmax (then\n`n == m`).\n\nWrite `attention(Q, K, V, causal)` returning `[output, weights]`. Use a\nnumerically stable softmax.",
        "topics": {
         "syntax": [
-         "Q @ K.T",
-         "np.sqrt(d)",
-         "np.triu(np.ones((n, n), dtype=bool), k=1)",
-         "scores[mask] = -np.inf",
-         "max(axis=1, keepdims=True)"
+         "Use matrix multiplication for scores and values",
+         "Apply a Boolean mask",
+         "Normalize rows of scores"
         ],
         "math": [
          "matrix multiplication",
@@ -49989,8 +50152,8 @@
        "statement": "Given X with n tokens as rows and d_model features as columns, return an array shaped (h, n, d_head), where d_head is d_model divided by h. Each head receives its corresponding contiguous feature group from each token, in order. d_model is divisible by h.",
        "topics": {
         "syntax": [
-         "X.reshape(n, h, d_head)",
-         ".transpose(1, 0, 2)"
+         "Reshape a feature axis into smaller groups",
+         "Reorder axes with transpose()"
         ],
         "concepts": [
          "heads are slices of the feature dimension",
@@ -50231,8 +50394,8 @@
        "statement": "After every head has computed its output, the heads are glued back\ntogether: the inverse of `split_heads`.\n\nWrite `merge_heads(H)` that turns `H` of shape `(h, n, d_head)` into an\n`n × (h·d_head)` array where row `i` is head 0's output for token `i`,\nfollowed by head 1's, and so on.",
        "topics": {
         "syntax": [
-         "H.transpose(1, 0, 2)",
-         ".reshape(n, h * d_head)"
+         "Reorder head, token and feature axes",
+         "Combine adjacent dimensions with reshape()"
         ],
         "concepts": [
          "merge is the exact inverse of split"
@@ -50433,9 +50596,9 @@
        "statement": "Put it together. For `X` (`n × d_model`), square projection matrices\n`Wq, Wk, Wv, Wo` (`d_model × d_model`) and `h` heads:\n\n```\nQ, K, V = X Wq, X Wk, X Wv                     # n × d_model each\nsplit each into heads                          # h × n × d_head\nfor every head:  softmax(Qh Khᵀ / √d_head) Vh   # h × n × d_head\nmerge heads                                    # n × d_model\noutput = merged Wo\n```\n\nWrite `multi_head_attention(X, Wq, Wk, Wv, Wo, h)` returning the\n`n × d_model` output. No mask. Note the scale is `√d_head`, not\n`√d_model`.",
        "topics": {
         "syntax": [
-         "Qh @ Kh.transpose(0, 2, 1) (batched over heads)",
-         "max(axis=-1, keepdims=True)",
-         "split / merge helpers"
+         "Use batched matrix multiplication",
+         "Select the key axis when normalizing",
+         "Recombine head features"
         ],
         "math": [
          "d_head = d_model / h"
@@ -51214,10 +51377,8 @@
        "statement": "Attention treats its inputs as a *set*, so transformers add a\n**positional encoding** to each token's embedding to tell the model\nwhere the token sits. The original transformer uses sine and cosine\nwaves of different frequencies, for position `pos` and dimension pair\n`i`:\n\n```\nPE[pos, 2i]   = sin(pos / 10000^(2i / d_model))\nPE[pos, 2i+1] = cos(pos / 10000^(2i / d_model))\n```\n\nWrite `positional_encoding(seq_len, d_model)` returning the\n`seq_len × d_model` array. `d_model` is even. Positions start at 0.\nTry to build it without Python loops.",
        "topics": {
         "syntax": [
-         "np.arange(seq_len)[:, None]",
-         "np.arange(0, d_model, 2)",
-         "PE[:, 0::2] = ... and PE[:, 1::2] = ...",
-         "np.power or **"
+         "Broadcast positions and frequencies",
+         "Assign alternating columns with stepped slices"
         ],
         "math": [
          "sine and cosine",
@@ -51408,10 +51569,9 @@
        "statement": "Llama, Mistral and most modern LLMs encode position by **rotating** the\nqueries and keys. Split each `d`-dimensional row into pairs\n`(x[2i], x[2i+1])` for `i = 0 .. d/2 - 1`. The pair at position `pos` is\nrotated by the angle `θ = pos · base^(-2i/d)`:\n\n```\nx'[2i]   = x[2i] · cos θ - x[2i+1] · sin θ\nx'[2i+1] = x[2i] · sin θ + x[2i+1] · cos θ\n```\n\nWrite `rope(X, positions, base)` where `X` is `n × d` (`d` even) and\n`positions[r]` is the position of row `r`. Return the rotated `n × d`\narray.",
        "topics": {
         "syntax": [
-         "X[:, 0::2], X[:, 1::2]",
-         "np.arange(0, d, 2) / d",
-         "np.array(positions)[:, None] * freqs",
-         "out[:, 0::2] = ..."
+         "Separate alternating columns into feature pairs",
+         "Apply NumPy trigonometric operations",
+         "Write results to selected columns"
         ],
         "math": [
          "2-D rotation",
@@ -51663,8 +51823,8 @@
          "float()"
         ],
         "concepts": [
-         "why dividing a negative logit would backfire",
-         "penalties act on logits before softmax"
+         "Apply a penalty once per distinct token",
+         "How the score's sign changes the effect of a penalty"
         ]
        },
        "starter": "def apply_repetition_penalty(logits, previous_tokens, penalty):\n    out = [float(x) for x in logits]\n    for t in previous_tokens:\n        out[t] = out[t] / penalty\n    return out\n",
@@ -52048,8 +52208,8 @@
          "integer multiplication"
         ],
         "math": [
-         "product of dimensions",
-         "1 GiB = 2^30 bytes"
+         "Count entries in a tensor",
+         "Convert a number of entries to bytes"
         ],
         "concepts": [
          "the cache grows linearly with context length and batch size",
@@ -52386,9 +52546,8 @@
        "statement": "Write a class `KVCache` for one attention head:\n\n* `KVCache()` starts empty.\n* `append(k, v)` stores the key and value vectors of one new token\n  (lists or arrays).\n* `len(cache)` is the number of stored tokens.\n* `attend(q)` returns the attention output for query vector `q` over\n  **all** stored tokens: `softmax(K q / √d) V` with `K`, `V` the stacked\n  stored keys and values (stable softmax). It must not change the cache.\n\nIf at every step you append the newest token's `(k, v)` and then attend\nwith its `q`, you get exactly the rows of full **causal** attention,\nwithout ever recomputing old keys and values. The tests check this.",
        "topics": {
         "syntax": [
-         "self.keys = []",
-         "np.array(self.keys)",
-         "__len__"
+         "Append entries to a Python list",
+         "Convert stored vectors to arrays when needed"
         ],
         "math": [
          "softmax",
@@ -52479,8 +52638,7 @@
          "\" \".join(words)"
         ],
         "math": [
-         "stride = size - overlap",
-         "number of chunks ≈ ceil(n / step)"
+         "How overlap changes the stride between chunks"
         ],
         "concepts": [
          "chunk size vs context",
@@ -52521,10 +52679,9 @@
        "learn": "Dense retrieval embeds every chunk and the query as vectors and ranks chunks by\n**cosine similarity** `cos(a, b) = a·b / (‖a‖‖b‖)`, which measures direction, not\nlength. If you normalise every vector to length 1 first, cosine similarity is a\nplain dot product, so a whole matrix of similarities is one product `A_n B_nᵀ`.\nVector databases do exactly this (with clever approximate indexes for millions of\nvectors). Pitfall: an all-zero vector has no direction; guard the division so it\nscores 0 instead of `nan`.",
        "topics": {
         "syntax": [
-         "A @ B.T",
-         "np.linalg.norm(A, axis=1, keepdims=True)",
-         "np.divide(..., where=norms > 0)",
-         "np.argsort(-scores, kind=\"stable\")"
+         "Compute vector lengths along an axis",
+         "Normalize without dividing by zero",
+         "Rank candidates with a stable sort"
         ],
         "math": [
          "dot product",
@@ -52547,14 +52704,13 @@
        "learn": "Keyword and vector search fail in different ways, so production systems run\nboth and **fuse** the rankings. **Reciprocal Rank Fusion** ignores the raw scores\n(which live on different scales) and uses only positions:\n`RRF(d) = Σ 1 / (k + rank(d))` over every list that contains `d`, ranks starting at\n1 and usually `k = 60`. A **re-ranker** then rescores the few best candidates with\na slower, more precise model, and **MMR** (maximal marginal relevance) picks\nresults that are relevant *and* not near-duplicates of each other. Pitfall:\nadding a BM25 score of 12.3 to a cosine of 0.8 is meaningless; fuse ranks, not\nraw scores.",
        "topics": {
         "syntax": [
-         "enumerate(ranking, start=1)",
-         "dict.get(key, 0)",
-         "sorted(..., key=lambda d: (-score[d], d))",
-         "max(...) over a selected set"
+         "Number items in a ranking",
+         "Accumulate scores by document",
+         "Use a sort key for ties"
         ],
         "math": [
-         "reciprocal rank 1 / (k + rank)",
-         "MMR = λ·sim(q, d) - (1 - λ)·max sim(d, selected)"
+         "Reciprocal rank",
+         "Relevance and redundancy as separate scores"
         ],
         "concepts": [
          "hybrid search",
@@ -52620,9 +52776,8 @@
        "statement": "The simplest chunker cuts a text every `size` characters, no matter\nwhere words end.\n\nWrite `char_chunks(text, size)` that returns the list of consecutive\nslices of `text`, each `size` characters long except possibly the last\none. Empty text gives `[]`. `size >= 1`.",
        "topics": {
         "syntax": [
-         "range(0, len(text), size)",
-         "text[i:i + size]",
-         "list comprehensions"
+         "Visit fixed-size positions with range()",
+         "Slice text, including its final shorter segment"
         ],
         "concepts": [
          "fixed-size chunking",
@@ -52710,9 +52865,8 @@
          "while loops"
         ],
         "concepts": [
-         "chunking for RAG",
-         "stride = chunk_size - overlap",
-         "off-by-one errors at the end"
+         "Window size versus the distance between starts",
+         "Repeated words at adjacent chunk boundaries"
         ]
        },
        "starter": "def chunk_words(text, chunk_size, overlap):\n    words = text.split()\n    chunks = []\n    return chunks\n",
@@ -53251,9 +53405,9 @@
        "statement": "Vector search compares many query embeddings with many document\nembeddings at once. Normalise every row to length 1 and the whole\ntable of cosine similarities is a single matrix product.\n\nWrite `cosine_matrix(A, B)` where `A` is `n × d` and `B` is `m × d`.\nReturn the `n × m` array whose entry `[i][j]` is the cosine similarity\nof row `i` of `A` and row `j` of `B`. A row that is all zeros has\nsimilarity `0` with everything.",
        "topics": {
         "syntax": [
-         "np.linalg.norm(A, axis=1, keepdims=True)",
-         "np.divide(A, norms, out=np.zeros_like(A), where=norms > 0)",
-         "A @ B.T"
+         "Compute row-wise vector lengths",
+         "Use masked division",
+         "Multiply two matrices of vectors"
         ],
         "math": [
          "unit vectors",
@@ -53467,10 +53621,8 @@
        "statement": "The \"R\" in RAG: embed the user's question, compare it with every chunk\nembedding and keep the most similar chunks. Similarity is the **cosine\nsimilarity** `(q · c) / (‖q‖ ‖c‖)` (a chunk with an all-zero embedding\nhas similarity 0).\n\nWrite `retrieve_top_k(query, chunk_vectors, k)` that returns the\n**indices** of the `k` most similar chunks, most similar first. Equal\nsimilarities are ordered by smaller index. If `k` is larger than the\nnumber of chunks, return all of them. The query is never all zeros.\nTry to score every chunk with one matrix-vector product.",
        "topics": {
         "syntax": [
-         "C @ q",
-         "np.linalg.norm(C, axis=1)",
-         "np.argsort(-scores, kind=\"stable\")",
-         "np.where to avoid dividing by zero"
+         "Calculate norms for rows",
+         "Sort scores while preserving the original indexes"
         ],
         "math": [
          "cosine similarity",
@@ -53659,10 +53811,8 @@
        "statement": "Top-k always returns `k` chunks, even when none of them is relevant,\nand irrelevant context makes models hallucinate. Real retrievers also\napply a **minimum similarity**.\n\nWrite `search_with_threshold(query, vectors, k, min_score)` that\ncomputes the cosine similarity between `query` and every row of\n`vectors` (an all-zero row scores 0; the query is never all zeros) and\nreturns up to `k` pairs `[index, score]`, best first, keeping only\nscores `>= min_score`. Equal scores are ordered by smaller index.",
        "topics": {
         "syntax": [
-         "V @ q",
-         "np.argsort(-scores, kind=\"stable\")",
-         "float(np_scalar)",
-         "list of [int, float] pairs"
+         "Rank candidates with a stable sort",
+         "Filter ranked results by a cutoff"
         ],
         "math": [
          "cosine similarity",
@@ -54019,10 +54169,8 @@
        "statement": "Two-stage retrieval: a fast retriever returns candidates with a\nfirst-stage `score`, then a more careful **re-ranker** reorders them.\nOur re-ranker measures **coverage**: the fraction of the query's\ndistinct tokens that appear in the candidate's text (tokens are\nlowercase runs of `a-z0-9`; a query with no tokens gives coverage 0).\n\n`candidates` is a list of dicts `{\"id\": str, \"text\": str, \"score\": float}`.\nWrite `rerank(query, candidates, top_n)` that sorts by coverage\n(highest first), then by the first-stage `score` (highest first), then\nby `id` (alphabetical), and returns the ids of the first `top_n`.",
        "topics": {
         "syntax": [
-         "set(tokens(query))",
-         "len(a & b) / len(a)",
-         "sorted(..., key=lambda c: (-coverage, -score, id))",
-         "slicing [:top_n]"
+         "Compute shared terms with set operations",
+         "Sort records by multiple criteria"
         ],
         "math": [
          "fractions / ratios",
@@ -54170,10 +54318,8 @@
        "statement": "The top results of a search are often near-duplicates, which wastes\nthe context window. **MMR** picks results one at a time, balancing\nrelevance against similarity to what is already selected:\n\n`MMR(d) = λ · sim(q, d) - (1 - λ) · max over selected s of sim(d, s)`\n\n(with nothing selected yet, the max term is 0). `sim` is cosine\nsimilarity (all vectors are non-zero).\n\nWrite `mmr(query, docs, k, lam)` that repeatedly selects the\nnot-yet-selected document with the highest MMR score until `k` are\nselected (or none are left) and returns their indices **in selection\norder**. On an exact tie pick the smaller index.",
        "topics": {
         "syntax": [
-         "normalised rows: D / np.linalg.norm(D, axis=1, keepdims=True)",
-         "Dn @ qn and Dn @ Dn.T",
-         "max(... for s in selected)",
-         "while loop over remaining candidates"
+         "Normalize arrays of vectors by row",
+         "Compare similarity to previously selected candidates"
         ],
         "math": [
          "cosine similarity",
@@ -54366,8 +54512,8 @@
          "len()"
         ],
         "math": [
-         "precision = hits / k",
-         "recall = hits / relevant"
+         "Precision and recall",
+         "How the cutoff changes the denominator"
         ],
         "concepts": [
          "precision vs recall trade-off",
@@ -54618,10 +54764,9 @@
        "statement": "Relevance is often graded (3 = perfect, 1 = somewhat useful, 0 = not\nrelevant), and a perfect result at rank 1 is worth more than at rank 5.\n**DCG@k** discounts each result by its position `i` (starting at 1):\n\n`DCG@k = Σ for i = 1..k of rel_i / log2(i + 1)`\n\n**nDCG@k** divides by the **ideal** DCG@k: the DCG of the best possible\nordering (all graded documents sorted by grade, highest first, top k).\n\n`grades` maps a document id to its grade; ids not in `grades` have grade\n0. Write `ndcg_at_k(retrieved, grades, k)` returning a float. If the\nideal DCG is 0, return `0.0`.",
        "topics": {
         "syntax": [
-         "enumerate(retrieved[:k], start=1)",
-         "grades.get(doc, 0)",
-         "sorted(grades.values(), reverse=True)[:k]",
-         "math.log2"
+         "Visit ranked items with one-based positions",
+         "Look up relevance grades with a default",
+         "Sort and truncate a ranking"
         ],
         "math": [
          "logarithmic discount 1 / log2(i + 1)",
@@ -54851,9 +54996,9 @@
        "statement": "Put the retrieved chunks into the prompt as numbered sources, within a\nbudget. `chunks` is a list of `{\"source\": str, \"text\": str}`, best\nfirst. Walk them in order and include a chunk if the total number of\nwords (`len(text.split())`) of the included chunk texts stays\n`<= budget`; if a chunk does not fit, **skip it** and try the next\n(a smaller one may still fit). Number the included chunks 1, 2, 3...\n\nWrite `grounded_prompt(question, chunks, budget)` returning exactly\nthis text (lines separated by `\\n`, no trailing newline):\n\n```\nAnswer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n[1] (SOURCE) TEXT\n[2] (SOURCE) TEXT\n\nQuestion: QUESTION\n```\n\nwith one `[n] (source) text` line per included chunk. If no chunk is\nincluded, the sources section is the single line `(no sources)`.",
        "topics": {
         "syntax": [
-         "list of lines + \"\\n\".join(lines)",
-         "f\"[{n}] ({source}) {text}\"",
-         "running word total"
+         "Build a sequence of output lines",
+         "Join lines with a newline separator",
+         "Test whether a chunk fits the budget"
         ],
         "concepts": [
          "grounding instructions",
@@ -55123,10 +55268,9 @@
        "statement": "LLM apps keep prompts as **templates** with placeholders that are filled\nin at run time. Here a placeholder is a name inside double braces,\noptionally with spaces: `{{name}}` or `{{ name }}`. A name starts with a\nletter or `_`, followed by letters, digits or `_`.\n\nWrite `fill_template(template, values)` that replaces every placeholder\nwhose name is a key of `values` with `str(values[name])`. Placeholders\nwhose name is **not** in `values` are left exactly as written (so a\nmissing variable is easy to spot), and everything else is untouched.",
        "topics": {
         "syntax": [
-         "re.sub(pattern, function, text)",
-         "match.group(1) / match.group(0)",
-         "raw strings r\"...\"",
-         "\\s* and \\w in regular expressions"
+         "Use regex capture groups",
+         "Capture a placeholder name separately from its delimiters",
+         "Use a replacement callback"
         ],
         "concepts": [
          "prompt templates",
@@ -55824,7 +55968,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Support add and multiply. args must contain exactly two integers and booleans do not qualify. Return the result, or None for an unknown tool or invalid arguments.\n\nImplement `local_tool(name, args)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Dictionary lookup for callable tools",
+         "Exact type checks for Python integers"
+        ],
+        "concepts": [
+         "Validating tool arguments before a call",
+         "Handling unsupported tool names"
+        ]
+       },
        "starter": "def local_tool(name, args):\n    pass\n",
        "solution": "import operator\ndef local_tool(name, args):\n    tools = {\"add\": operator.add, \"multiply\": operator.mul}\n    if name not in tools or len(args) != 2 or any(type(x) is not int for x in args):\n        return None\n    return tools[name](*args)\n",
        "hints": [
@@ -55884,7 +56037,16 @@
        "difficulty": "medium",
        "mode": "function",
        "statement": "Process up to budget actions on start, where budget is nonnegative. Each action is [name, integer]. Tools add and multiply update the value. Stop before the first unknown action. Return the list of values after successful actions.\n\nImplement `run_plan(start, actions, budget)`.",
-       "topics": {},
+       "topics": {
+        "syntax": [
+         "Looping over an action list",
+         "Updating an accumulated value"
+        ],
+        "concepts": [
+         "Step budgets",
+         "Stopping on an unsupported action"
+        ]
+       },
        "starter": "def run_plan(start, actions, budget):\n    pass\n",
        "solution": "def run_plan(start, actions, budget):\n    output = []\n    for name, value in actions[:budget]:\n        if name == \"add\":\n            start += value\n        elif name == \"multiply\":\n            start *= value\n        else:\n            break\n        output.append(start)\n    return output\n",
        "hints": [

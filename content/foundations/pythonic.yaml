@@ -81,7 +81,7 @@ questions:
       If one list is longer than the other, ignore the extra items. Use `zip()` to walk both
       lists together and `enumerate(..., start=1)` for the numbers, with no `range(len(...))`.
     topics:
-      syntax: ["zip(names, scores)", "enumerate(iterable, start=1)", "unpacking in a for loop: for i, (name, score) in ..."]
+      syntax: ["Pair sequences with zip()", "Number rows with enumerate()", "Unpack each paired row"]
       concepts: ["zip stops at the shortest input"]
     starter: |
       def score_report(names, scores):
@@ -122,7 +122,7 @@ questions:
 
       **Constraints:** `items` has at least 2 elements.
     topics:
-      syntax: ["first, *middle, last = items"]
+      syntax: ["Use a starred target to capture the remaining items", "Unpack first and last items separately"]
       concepts: ["the starred name always receives a list (possibly empty)"]
     starter: |
       def split_ends(items):

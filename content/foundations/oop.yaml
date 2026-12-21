@@ -819,7 +819,7 @@ questions:
 
       Do not define `speak` in `Dog` or `Cat`: they must inherit it.
     topics:
-      syntax: ["class Dog(Animal):", "overriding a method", "calling self.sound() from the parent"]
+      syntax: ["Define subclasses", "Override a method from a base class"]
       concepts: ["inheritance", "polymorphism: the same speak() gives different results"]
     starter: |
       class Animal:
@@ -1015,7 +1015,7 @@ questions:
       * `team_pay(manager)` (a plain function) returns the manager's annual pay plus the
         annual pay of every direct report.
     topics:
-      syntax: ["super().__init__(...)", "super().annual_pay()", "__str__ inherited from the parent"]
+      syntax: ["Call a base implementation with super()", "Extend a calculation in a subclass"]
       concepts: ["extending, not replacing, a parent method", "a subclass object works wherever the parent is expected"]
     starter: |
       class Employee:
@@ -1111,7 +1111,7 @@ questions:
         `ValueError` instead. Adding a tag that is already present does nothing.
       * Changing `Note.max_tags` must change the limit for every note.
     topics:
-      syntax: ["class attribute max_tags = 3", "self.tags = [] in __init__", "Note.max_tags"]
+      syntax: ["Define class attributes", "Create independent collections in an instance"]
       concepts: ["a mutable class attribute is shared by all objects", "class attributes as shared settings"]
     starter: |
       class Note:
@@ -1332,7 +1332,7 @@ questions:
         `self.price`, so the rounding rule applies. A percent outside 0–100 raises `ValueError`.
     topics:
       syntax: ["@property", "@price.setter", "self._price", "round(x, 2)"]
-      math: ["new = price × (1 − percent / 100)"]
+      math: ["Percentage discounts", "Rounding a price to cents"]
       concepts: ["one setter enforces the rule everywhere", "validate before storing"]
     starter: |
       class Product:

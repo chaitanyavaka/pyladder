@@ -28,6 +28,9 @@ questions:
     Return the nearest center index for each point using squared Euclidean distance. All vectors have the same dimension and at least one center exists. Break ties by earliest index.
 
     Implement `assign_centers(points, centers)`.
+  topics:
+    math: ["Squared Euclidean distance", "Comparing distances across centers"]
+    concepts: ["Stable tie-breaking by center order"]
   starter: |
     def assign_centers(points, centers):
         pass
@@ -72,6 +75,9 @@ questions:
     Each label is an index into centers. Add the squared Euclidean distance from each point to its assigned center and return the total. Empty points yield zero.
 
     Implement `cluster_error(points, centers, labels)`.
+  topics:
+    math: ["Squared Euclidean distance", "Within-cluster variation"]
+    syntax: ["Looking up a center by its index", "Pairing points and labels"]
   starter: |
     def cluster_error(points, centers, labels):
         pass

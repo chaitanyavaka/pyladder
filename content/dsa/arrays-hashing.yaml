@@ -169,7 +169,7 @@ questions:
       **Goal:** one pass, O(n), with a dictionary that maps value -> index.
     topics:
       syntax: ["enumerate(nums)", "dict: value -> index"]
-      concepts: ["complement lookup: need = target - x"]
+      concepts: ["Complement lookup", "Keeping earlier positions accessible", "Avoiding reuse of the same position"]
     starter: |
       def two_sum(nums, target):
           pass

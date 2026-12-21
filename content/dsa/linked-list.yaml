@@ -63,7 +63,7 @@ questions:
       **Goal:** O(n) time and O(1) extra memory (do not copy values into a
       Python list).
     topics:
-      syntax: ["prev, cur = None, head"]
+      syntax: ["Track node references", "Save the next link before changing a link"]
       concepts: ["save cur.next before you overwrite it"]
     starter: |
       class ListNode:
@@ -236,7 +236,7 @@ questions:
       **Goal:** O(n + m), reusing the existing nodes. A **dummy head** node makes
       the code much simpler.
     topics:
-      syntax: ["dummy = tail = ListNode()", "tail.next = a or b"]
+      syntax: ["Create a temporary head node", "Advance a tail reference", "Link in an unconsumed suffix"]
       concepts: ["dummy head node", "merge step of merge sort"]
     starter: |
       class ListNode:

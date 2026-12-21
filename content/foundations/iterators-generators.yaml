@@ -26,6 +26,9 @@ questions:
   mode: assert
   statement: |
     Implement running_tallies(values) as a generator. For each number it consumes, yield the sum of all numbers seen so far, including that number. Yield nothing for an empty input. Negative values can decrease the running total. The sample check consumes the generator so you can see its complete sequence.
+  topics:
+    concepts: ["Updating a running total", "How a generator keeps its state between yields"]
+    syntax: ["Writing a generator with yield"]
   starter: |
     def running_tallies(values):
         pass
@@ -55,6 +58,9 @@ questions:
     Use a lazy filter or generator expression and return at most limit positive values in order. limit is nonnegative.
 
     Implement `first_positive(values, limit)`.
+  topics:
+    concepts: ["Filtering a stream", "Limiting how many values are consumed"]
+    syntax: ["Generator expressions", "itertools.islice()"]
   starter: |
     def first_positive(values, limit):
         pass

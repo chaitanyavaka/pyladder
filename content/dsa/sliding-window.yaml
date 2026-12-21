@@ -56,7 +56,7 @@ questions:
       instead update the previous window's sum.
     topics:
       syntax: ["sum(nums[:k]) for the first window"]
-      math: ["new_sum = old_sum + nums[i] - nums[i - k]"]
+      math: ["Running totals over fixed-length windows"]
       concepts: ["fixed-size sliding window"]
     starter: |
       def max_window_sum(nums, k):
@@ -275,7 +275,7 @@ questions:
       `window_length - (count of its most common letter) <= k`.
     topics:
       syntax: ["dict counts or [0] * 26 with ord(ch) - ord('A')", "max(counts.values())"]
-      math: ["changes needed = length - most frequent count"]
+      math: ["Relate window length to the count of one repeated character"]
       concepts: ["variable-size window with a validity condition"]
     starter: |
       def character_replacement(s, k):

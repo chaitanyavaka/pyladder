@@ -19,6 +19,9 @@ Write hints in reveal order. Start with a question or observation that helps
 the learner get started. Follow with a narrower check, trade-off, or edge case.
 Leave the final expression, code, and expected answer for the learner to work out.
 
+Study lists name techniques, tools, rules, or ideas worth reviewing. Leave complete
+expressions and recurrences that solve the challenge for learners to work out.
+
 A module is split into **lessons** (its topics). Each lesson has a short
 explanation, a runnable example, and the topics to master; every
 lesson needs **at least 2 questions** (3 is better), easiest first. Learners
@@ -58,7 +61,7 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `difficulty` | yes | `beginner`, `easy`, `medium`, `hard` |
 | `mode` | yes | `stdout`, `function` or `assert` (see below) |
 | `statement` | yes | Markdown. Do **not** repeat examples: visible tests are shown as examples automatically. Include constraints. |
-| `topics` | no | `syntax` / `math` / `concepts` lists specific to this question |
+| `topics` | yes | At least one skill to study in `syntax`, `math`, or `concepts` |
 | `starter` | yes | code shown in the editor at first |
 | `solution` | yes | reference solution, shown after the learner solves it |
 | `hints` | yes | Progressive hints, revealed one at a time |
