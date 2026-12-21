@@ -9,20 +9,25 @@ import { Book, Code, Lock, Play } from './Icons'
 import ProblemPanel from './ProblemPanel'
 import Sidebar from './Sidebar'
 
-export default function Workspace({ loc, progress, theme }: { loc: Located; progress: Progress; theme: Theme }) {
+interface WorkspaceProps {
+  loc: Located
+  progress: Progress
+  theme: Theme
+  review: boolean
+  showCode: boolean
+}
+
+export default function Workspace({ loc, progress, theme, review, showCode }: WorkspaceProps) {
   const [drawer, setDrawer] = useState(false)
-  const [mobileView, setMobileView] = useState<'problem' | 'code'>('problem')
+  const [mobileView, setMobileView] = useState<'problem' | 'code'>(showCode ? 'code' : 'problem')
   const narrow = useMedia('(max-width: 900px)')
   const unlocked = isUnlocked(loc, progress)
+  const reviewing = review && Boolean(progress.solved[loc.question.id])
   const closeDrawer = useCallback(() => setDrawer(false), [])
 
   useEffect(() => {
-    setMobileView('problem')
-  }, [loc.question.id])
-
-  useEffect(() => {
-    if (unlocked) store.setLast(loc.question.id)
-  }, [loc.question.id, unlocked])
+    if (unlocked && !reviewing) store.setLast(loc.question.id)
+  }, [loc.question.id, reviewing, unlocked])
 
   useEffect(() => {
     document.title = `${loc.question.title} · PyLadder`
@@ -58,8 +63,8 @@ export default function Workspace({ loc, progress, theme }: { loc: Located; prog
     )
   }
 
-  const problem = <ProblemPanel key={loc.question.id} loc={loc} progress={progress} onOpenCurriculum={() => setDrawer(true)} />
-  const editor = <EditorArea key={loc.question.id} loc={loc} theme={theme} narrow={narrow} />
+  const problem = <ProblemPanel key={loc.question.id} loc={loc} progress={progress} review={reviewing} onOpenCurriculum={() => setDrawer(true)} />
+  const editor = <EditorArea key={loc.question.id} loc={loc} theme={theme} narrow={narrow} review={reviewing} />
 
   return (
     <div className={`workspace${narrow ? ' workspace-mobile' : ''}`}>

@@ -4,16 +4,17 @@ import { markdown } from '../lib/format'
 import { go } from '../lib/hooks'
 import type { Progress } from '../lib/progress'
 import type { LessonAddress, Track } from '../types'
-import { Check, ChevronDown, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
 import { LearningTopics, TryIt } from './LessonTools'
 
 interface RoadmapProps {
   track: Track
   progress: Progress
   lesson?: LessonAddress
+  backHref?: string
 }
 
-export default function Roadmap({ track, progress, lesson }: RoadmapProps) {
+export default function Roadmap({ track, progress, lesson, backHref }: RoadmapProps) {
   const total = trackQuestions(track.id).length
   const solved = trackSolvedCount(track, progress)
   const pct = total ? Math.round((solved / total) * 100) : 0
@@ -169,6 +170,11 @@ export default function Roadmap({ track, progress, lesson }: RoadmapProps) {
                         )}
                         {open && (
                           <div className="rm-learn">
+                            {backHref && key === linkedLesson && (
+                              <a className="btn btn-secondary lesson-return" href={backHref}>
+                                <ChevronLeft size={16} /> Back to challenge
+                              </a>
+                            )}
                             <LearningTopics topics={l.topics} />
                             <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(l.learn) }} />
                             {l.example && <TryIt code={l.example} />}

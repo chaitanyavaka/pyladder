@@ -1,10 +1,12 @@
 import { useEffect } from 'react'
 import Home from './components/Home'
+import ProgressTransfer from './components/ProgressTransfer'
+import ReviewQueue from './components/ReviewQueue'
 import Roadmap from './components/Roadmap'
 import TopBar from './components/TopBar'
 import Workspace from './components/Workspace'
 import { curriculum, locate } from './lib/curriculum'
-import { go, lessonHref, useRoute, useTheme } from './lib/hooks'
+import { challengeHref, go, lessonHref, useRoute, useTheme } from './lib/hooks'
 import { useProgress } from './lib/progress'
 
 export default function App() {
@@ -21,11 +23,16 @@ export default function App() {
   const track = route.name === 'track' ? curriculum.tracks.find((t) => t.id === route.id) : undefined
 
   let page
-  if (route.name === 'question' && loc) page = <Workspace key={loc.track.id} loc={loc} progress={p} theme={theme} />
+  if (route.name === 'question' && loc) {
+    page = <Workspace key={challengeHref(route)} loc={loc} progress={p} theme={theme} review={route.review} showCode={route.showCode} />
+  }
   else if (route.name === 'track' && track) {
-    const key = route.lesson ? lessonHref(route.lesson) : track.id
-    page = <Roadmap key={key} track={track} progress={p} lesson={route.lesson} />
+    const key = route.lesson ? lessonHref(route.lesson, route.from) : track.id
+    const backHref = route.from && locate(route.from.id) ? challengeHref({ ...route.from, showCode: true }) : undefined
+    page = <Roadmap key={key} track={track} progress={p} lesson={route.lesson} backHref={backHref} />
   } else if (route.name === 'home') page = <Home progress={p} tracks={curriculum.tracks} />
+  else if (route.name === 'review') page = <ReviewQueue progress={p} />
+  else if (route.name === 'progress') page = <ProgressTransfer />
   else
     page = (
       <div className="empty-state">

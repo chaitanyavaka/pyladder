@@ -74,9 +74,14 @@ function verdict(outcome: Outcome) {
   }
 }
 
-export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme: Theme; narrow: boolean }) {
+export default function EditorArea({ loc, theme, narrow, review }: {
+  loc: Located
+  theme: Theme
+  narrow: boolean
+  review: boolean
+}) {
   const q = loc.question
-  const [code, setCode] = useState(() => savedCode.get(q.id) ?? q.starter)
+  const [code, setCode] = useState(() => savedCode.get(q.id, review) ?? q.starter)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [busy, setBusy] = useState<TestAction | 'play' | null>(null)
   const [tab, setTab] = useState<'edit' | 'cases' | 'result' | 'play'>(narrow ? 'edit' : 'cases')
@@ -90,11 +95,10 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
   const visible = q.tests.filter((t) => !t.hidden)
   const hiddenCount = q.tests.length - visible.length
 
-  // Save code as you type.
-  useEffect(() => {
-    const t = window.setTimeout(() => savedCode.set(q.id, code), 300)
-    return () => window.clearTimeout(t)
-  }, [code, q.id])
+  function updateCode(value: string) {
+    setCode(value)
+    savedCode.set(q.id, value, review)
+  }
 
   useEffect(() => {
     localStorage.setItem('pyladder:font', String(fontSize))
@@ -105,7 +109,6 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
     setBusy(kind)
     setTab('result')
     const tests = kind === 'run' ? visible : q.tests
-    if (kind === 'submit') progress.addAttempt(q.id)
     const t0 = performance.now()
     const report = await runner.runTests(q, code, tests)
     const o: Outcome = { kind, tests, report, ms: Math.round(performance.now() - t0) }
@@ -114,7 +117,12 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
     setCaseIdx(bad === -1 ? 0 : bad)
     setBusy(null)
     const allPassed = !report.timedOut && !report.crashed && report.results.length > 0 && report.results.every((r) => r.passed)
-    if (kind === 'submit' && allPassed) {
+    if (kind === 'submit' && !report.crashed && !review) progress.recordSubmit(q.id, allPassed)
+
+    if (kind === 'submit' && allPassed && review) {
+      progress.completeReview(q.id)
+    }
+    if (kind === 'submit' && allPassed && !review) {
       const first = !progress.get().solved[q.id]
       progress.markSolved(q.id)
       if (first) {
@@ -171,7 +179,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
   function resetCode() {
     if (code !== q.starter && !window.confirm('Replace your code with the starter code?')) return
     setCode(q.starter)
-    savedCode.clear(q.id)
+    savedCode.clear(q.id, review)
   }
 
   function indentSelection() {
@@ -180,7 +188,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
     const start = input.selectionStart
     const end = input.selectionEnd
     const indent = '    '
-    setCode(code.slice(0, start) + indent + code.slice(start))
+    updateCode(code.slice(0, start) + indent + code.slice(start))
     input.focus()
     requestAnimationFrame(() => input.setSelectionRange(start + indent.length, end + indent.length))
   }
@@ -206,7 +214,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
         <Editor
           language="python"
           value={code}
-          onChange={(val) => setCode(val ?? '')}
+          onChange={(val) => updateCode(val ?? '')}
           theme={theme === 'dark' ? 'pyladder-dark' : 'pyladder-light'}
           beforeMount={defineThemes}
           onMount={onMount}
@@ -300,8 +308,8 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
                   <div className="accepted-main">
                     <span className="accepted-icon"><Trophy size={20} /></span>
                     <div>
-                      <h3>Accepted {reward && <span className="xp-gain"><Bolt size={12} /> +{reward.xp} XP</span>}</h3>
-                      <p>{v.sub}</p>
+                      <h3>{review ? 'Review complete' : 'Accepted'} {reward && <span className="xp-gain"><Bolt size={12} /> +{reward.xp} XP</span>}</h3>
+                      <p>{review ? 'All tests passed. Your next review is in one week.' : v.sub}</p>
                       {reward?.module ? (
                         <p className="milestone"><Sparkle size={13} /> Module complete: <b>{reward.module}</b>. The next module is unlocked.</p>
                       ) : reward?.lesson ? (
@@ -310,7 +318,9 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
                     </div>
                   </div>
                   <div className="accepted-actions">
-                    {next ? (
+                    {review ? (
+                      <a className="btn btn-success" href="#/review">Back to review queue</a>
+                    ) : next ? (
                       <button className="btn btn-success" onClick={() => go.question(next.question.id)}>
                         Next: {next.question.title} <ChevronRight size={14} />
                       </button>
@@ -390,7 +400,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
                 className="mobile-code-input"
                 aria-label="Python code"
                 value={code}
-                onChange={(event) => setCode(event.target.value)}
+                onChange={(event) => updateCode(event.target.value)}
                 spellCheck={false}
                 autoCapitalize="off"
                 autoCorrect="off"

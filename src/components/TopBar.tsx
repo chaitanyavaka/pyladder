@@ -85,7 +85,8 @@ export default function TopBar({ theme, onTheme, loc, roadmapTrack }: { theme: T
           </button>
           {menu && (
             <div className="menu" role="menu">
-              <p className="menu-note">Progress and code are saved in this browser only.</p>
+              <a className="menu-item" role="menuitem" href="#/review" onClick={() => setMenu(false)}>Review queue</a>
+              <a className="menu-item" role="menuitem" href="#/progress" onClick={() => setMenu(false)}>Progress transfer</a>
               <button
                 role="menuitem"
                 className="menu-item danger"

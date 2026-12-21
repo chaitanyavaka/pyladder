@@ -3,25 +3,50 @@ import type { LessonAddress } from '../types'
 
 export type Route =
   | { name: 'home' }
-  | { name: 'question'; id: string }
-  | { name: 'track'; id: string; lesson?: LessonAddress }
+  | { name: 'review' }
+  | { name: 'progress' }
+  | { name: 'question'; id: string; review: boolean; showCode: boolean }
+  | { name: 'track'; id: string; lesson?: LessonAddress; from?: ChallengeLink }
 
-export function lessonHref({ trackId, moduleId, lessonId }: LessonAddress) {
-  return '#/track/' + [trackId, moduleId, lessonId].map(encodeURIComponent).join('/')
+export interface ChallengeLink {
+  id: string
+  review?: boolean
+  showCode?: boolean
+}
+
+export function challengeHref({ id, review, showCode }: ChallengeLink) {
+  const params = new URLSearchParams()
+  if (review) params.set('review', '1')
+  if (showCode) params.set('view', 'code')
+  return '#/q/' + encodeURIComponent(id) + (params.size ? '?' + params : '')
+}
+
+export function lessonHref({ trackId, moduleId, lessonId }: LessonAddress, from?: ChallengeLink) {
+  const path = '#/track/' + [trackId, moduleId, lessonId].map(encodeURIComponent).join('/')
+  if (!from) return path
+  const params = new URLSearchParams({ from: from.id })
+  if (from.review) params.set('review', '1')
+  return path + '?' + params
 }
 
 function parse(hash: string): Route {
+  const [path, query] = hash.split('?', 2)
+  const params = new URLSearchParams(query)
+  const review = params.get('review') === '1'
   let parts: string[]
   try {
-    parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+    parts = path.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
   } catch {
     return { name: 'home' }
   }
   const [page, id, moduleId, lessonId] = parts
-  if (page === 'q' && id) return { name: 'question', id }
+  if (page === 'review') return { name: 'review' }
+  if (page === 'progress') return { name: 'progress' }
+  if (page === 'q' && id) return { name: 'question', id, review, showCode: params.get('view') === 'code' }
   if (page === 'track' && id) {
     const lesson = moduleId && lessonId ? { trackId: id, moduleId, lessonId } : undefined
-    return { name: 'track', id, lesson }
+    const fromId = params.get('from')
+    return { name: 'track', id, lesson, from: lesson && fromId ? { id: fromId, review } : undefined }
   }
   return { name: 'home' }
 }

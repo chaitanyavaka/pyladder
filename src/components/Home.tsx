@@ -55,6 +55,7 @@ export default function Home({ progress, tracks }: { progress: Progress; tracks:
               </button>
             )}
             <a className="btn btn-ghost btn-lg" href="#ladder">See the ladder</a>
+            <a className="btn btn-ghost btn-lg" href="#/review">Review queue</a>
           </div>
           <ul className="hero-stats">
             <li><b>{totalQuestions}</b> questions</li>

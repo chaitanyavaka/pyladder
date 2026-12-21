@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { lessonHref } from '../lib/hooks'
+import { lessonHref, type ChallengeLink } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
 import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
@@ -15,9 +15,10 @@ interface LearningTopicsProps {
   topics: Topics
   title?: string
   linkSkill?: (skill: string) => StudyLesson
+  from?: ChallengeLink
 }
 
-export function LearningTopics({ topics, title = 'What to learn', linkSkill }: LearningTopicsProps) {
+export function LearningTopics({ topics, title = 'What to learn', linkSkill, from }: LearningTopicsProps) {
   const listed = new Set<string>()
   const groups = skillGroups.flatMap((group) => {
     const start = listed.size + 1
@@ -46,7 +47,7 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill }: L
                 <li key={item}>
                   {lesson ? (
                     <a
-                      href={lessonHref(lesson)}
+                      href={lessonHref(lesson, from)}
                       aria-label={item + ', lesson: ' + lesson.title}
                       title={lesson.trackTitle + ' · ' + lesson.title}
                     >

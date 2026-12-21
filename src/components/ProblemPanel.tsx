@@ -9,7 +9,7 @@ import type { Located } from '../types'
 import { Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
 import { LearningTopics, TryIt } from './LessonTools'
 
-function LessonCard({ loc }: { loc: Located }) {
+function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
   const { lesson, module } = loc
   const [open, setOpen] = useState(() => loc.indexInLesson === 0)
   return (
@@ -28,6 +28,7 @@ function LessonCard({ loc }: { loc: Located }) {
         title="Skills you need to learn"
         topics={loc.question.topics}
         linkSkill={(skill) => challengeSkillLesson(loc, skill)}
+        from={{ id: loc.question.id, review }}
       />
 
       <button className="lesson-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
@@ -98,7 +99,12 @@ function Hints({ loc, progress }: { loc: Located; progress: Progress }) {
   )
 }
 
-export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc: Located; progress: Progress; onOpenCurriculum: () => void }) {
+export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }: {
+  loc: Located
+  progress: Progress
+  review: boolean
+  onOpenCurriculum: () => void
+}) {
   const q = loc.question
   const [tab, setTab] = useState<'problem' | 'solution'>('problem')
   const solved = !!progress.solved[q.id]
@@ -159,7 +165,10 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
 
         {tab === 'problem' ? (
           <>
-            <LessonCard loc={loc} />
+            {review && (
+              <p className="review-notice"><a href="#/review">Review queue</a> · Practice in a separate draft.</p>
+            )}
+            <LessonCard loc={loc} review={review} />
             <section className="challenge" aria-labelledby="challenge-title">
               <h2 id="challenge-title">Your challenge</h2>
               <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
