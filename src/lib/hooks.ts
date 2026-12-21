@@ -1,11 +1,28 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import type { LessonAddress } from '../types'
 
-export type Route = { name: 'home' } | { name: 'question'; id: string } | { name: 'track'; id: string }
+export type Route =
+  | { name: 'home' }
+  | { name: 'question'; id: string }
+  | { name: 'track'; id: string; lesson?: LessonAddress }
+
+export function lessonHref({ trackId, moduleId, lessonId }: LessonAddress) {
+  return '#/track/' + [trackId, moduleId, lessonId].map(encodeURIComponent).join('/')
+}
 
 function parse(hash: string): Route {
-  const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
-  if (parts[0] === 'q' && parts[1]) return { name: 'question', id: decodeURIComponent(parts[1]) }
-  if (parts[0] === 'track' && parts[1]) return { name: 'track', id: decodeURIComponent(parts[1]) }
+  let parts: string[]
+  try {
+    parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
+  } catch {
+    return { name: 'home' }
+  }
+  const [page, id, moduleId, lessonId] = parts
+  if (page === 'q' && id) return { name: 'question', id }
+  if (page === 'track' && id) {
+    const lesson = moduleId && lessonId ? { trackId: id, moduleId, lessonId } : undefined
+    return { name: 'track', id, lesson }
+  }
   return { name: 'home' }
 }
 

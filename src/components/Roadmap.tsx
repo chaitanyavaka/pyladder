@@ -1,24 +1,42 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { curriculum, frontier, isUnlocked, locate, missingRequirements, moduleSolved, trackQuestions, trackSolvedCount } from '../lib/curriculum'
 import { markdown } from '../lib/format'
 import { go } from '../lib/hooks'
 import type { Progress } from '../lib/progress'
-import type { Track } from '../types'
+import type { LessonAddress, Track } from '../types'
 import { Check, ChevronDown, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
 import { LearningTopics, TryIt } from './LessonTools'
 
-export default function Roadmap({ track, progress }: { track: Track; progress: Progress }) {
+interface RoadmapProps {
+  track: Track
+  progress: Progress
+  lesson?: LessonAddress
+}
+
+export default function Roadmap({ track, progress, lesson }: RoadmapProps) {
   const total = trackQuestions(track.id).length
   const solved = trackSolvedCount(track, progress)
   const pct = total ? Math.round((solved / total) * 100) : 0
   const here = frontier(track.id, progress)
   const missing = missingRequirements(track, progress)
-  const [openLesson, setOpenLesson] = useState<string | null>(null)
+  const linkedLesson = lesson ? lesson.moduleId + '/' + lesson.lessonId : null
+  const [openLesson, setOpenLesson] = useState(linkedLesson)
+  const linkedTitle = useRef<HTMLButtonElement>(null)
   const lessonCount = track.modules.reduce((count, module) => count + module.lessons.length, 0)
 
   useEffect(() => {
     document.title = `${track.title} roadmap · PyLadder`
   }, [track.title])
+
+  useEffect(() => {
+    const title = linkedTitle.current
+    if (!title) return
+    const frame = requestAnimationFrame(() => {
+      title.focus({ preventScroll: true })
+      title.scrollIntoView({ block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [linkedLesson])
 
   return (
     <main className="roadmap" data-track={track.id}>
@@ -115,7 +133,12 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                     return (
                       <li key={l.id} className="rm-lesson">
                         <div className="rm-lesson-row">
-                          <button className="rm-lesson-title" onClick={() => setOpenLesson(open ? null : key)} aria-expanded={open}>
+                          <button
+                            className="rm-lesson-title"
+                            ref={key === linkedLesson ? linkedTitle : undefined}
+                            onClick={() => setOpenLesson(open ? null : key)}
+                            aria-expanded={open}
+                          >
                             <span className="rm-topic-n">{li + 1}</span>
                             <span>{l.title}<small>{qs.length} practice questions</small></span>
                             <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} />

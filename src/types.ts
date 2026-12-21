@@ -37,6 +37,12 @@ export interface Question {
   topic: string
 }
 
+export interface LessonAddress {
+  trackId: string
+  moduleId: string
+  lessonId: string
+}
+
 export interface Lesson {
   id: string
   title: string

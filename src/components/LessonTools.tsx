@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
+import { lessonHref } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
+import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
 
@@ -9,10 +11,23 @@ const skillGroups: { key: keyof Topics; label: string; icon: JSX.Element }[] = [
   { key: 'math', label: 'Math and formulas', icon: <Sigma size={14} /> },
 ]
 
-export function LearningTopics({ topics, title = 'What to learn' }: { topics: Topics; title?: string }) {
+interface LearningTopicsProps {
+  topics: Topics
+  title?: string
+  linkSkill?: (skill: string) => StudyLesson
+}
+
+export function LearningTopics({ topics, title = 'What to learn', linkSkill }: LearningTopicsProps) {
+  const listed = new Set<string>()
   const groups = skillGroups.flatMap((group) => {
-    const items = [...new Set(topics[group.key] ?? [])]
-    return items.length ? [{ ...group, items }] : []
+    const start = listed.size + 1
+    const items = (topics[group.key] ?? []).filter((item) => {
+      const key = skillKey(item)
+      if (listed.has(key)) return false
+      listed.add(key)
+      return true
+    })
+    return items.length ? [{ ...group, start, items }] : []
   })
 
   if (!groups.length) return null
@@ -20,12 +35,28 @@ export function LearningTopics({ topics, title = 'What to learn' }: { topics: To
   return (
     <section className="learning-topics" aria-label={title}>
       <h4>{title}</h4>
-      {groups.map(({ key, label, icon, items }) => (
+      {linkSkill && <p className="learning-help">Select a skill to open its lesson on the roadmap.</p>}
+      {groups.map(({ key, label, icon, start, items }) => (
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
-          <ul>
-            {items.map((item) => <li key={item}>{item}</li>)}
-          </ul>
+          <ol start={start}>
+            {items.map((item) => {
+              const lesson = linkSkill?.(item)
+              return (
+                <li key={item}>
+                  {lesson ? (
+                    <a
+                      href={lessonHref(lesson)}
+                      aria-label={item + ', lesson: ' + lesson.title}
+                      title={lesson.trackTitle + ' · ' + lesson.title}
+                    >
+                      {item}
+                    </a>
+                  ) : item}
+                </li>
+              )
+            })}
+          </ol>
         </div>
       ))}
     </section>

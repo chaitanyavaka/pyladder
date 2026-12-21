@@ -4,7 +4,7 @@ import Roadmap from './components/Roadmap'
 import TopBar from './components/TopBar'
 import Workspace from './components/Workspace'
 import { curriculum, locate } from './lib/curriculum'
-import { go, useRoute, useTheme } from './lib/hooks'
+import { go, lessonHref, useRoute, useTheme } from './lib/hooks'
 import { useProgress } from './lib/progress'
 
 export default function App() {
@@ -22,8 +22,10 @@ export default function App() {
 
   let page
   if (route.name === 'question' && loc) page = <Workspace key={loc.track.id} loc={loc} progress={p} theme={theme} />
-  else if (route.name === 'track' && track) page = <Roadmap key={track.id} track={track} progress={p} />
-  else if (route.name === 'home') page = <Home progress={p} tracks={curriculum.tracks} />
+  else if (route.name === 'track' && track) {
+    const key = route.lesson ? lessonHref(route.lesson) : track.id
+    page = <Roadmap key={key} track={track} progress={p} lesson={route.lesson} />
+  } else if (route.name === 'home') page = <Home progress={p} tracks={curriculum.tracks} />
   else
     page = (
       <div className="empty-state">

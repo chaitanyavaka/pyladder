@@ -906,10 +906,23 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
   color: var(--text);
 }
 .learning-group h5 svg { flex: none; color: var(--accent-text); }
-.learning-group ul { margin: 0; padding-left: 20px; color: var(--text-2); }
+.learning-group ol { margin: 0; padding-inline-start: 2em; color: var(--text-2); }
 .learning-group li { padding: 1px 0; overflow-wrap: anywhere; }
 .learning-group li::marker { color: var(--accent-text); }
-.challenge .learning-topics { margin: 14px 0 0; }
+.learning-help { margin: 0 0 5px; color: var(--text-2); font-size: 13px; }
+.learning-group a {
+  display: inline-block;
+  padding-block: 4px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.learning-group a:hover { color: var(--text); }
+.rm-lesson-title { scroll-margin-top: 64px; }
+
+@media (max-width: 720px) {
+  .learning-group a { padding-block: 10px; }
+}
 .rm-learn .learning-topics { margin: 0 0 10px; padding: 0; border: 0; }
 .rm-focus { margin: 5px 0 1px 31px; color: var(--text-2); font-size: 12.5px; overflow-wrap: anywhere; }
 .rm-focus strong { margin-right: 5px; color: var(--accent-text); }

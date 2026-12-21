@@ -3,21 +3,11 @@ import { nextInTrack, prevInTrack } from '../lib/curriculum'
 import { difficultyLabel, markdown } from '../lib/format'
 import { formatSample } from '../lib/testPresentation'
 import { go } from '../lib/hooks'
+import { challengeSkillLesson } from '../lib/studySkills'
 import { progress as store, type Progress } from '../lib/progress'
-import type { Located, Topics } from '../types'
+import type { Located } from '../types'
 import { Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
 import { LearningTopics, TryIt } from './LessonTools'
-
-function additionalSkills(lesson: Topics, question: Topics): Topics {
-  const skills: Topics = {}
-  for (const key of ['syntax', 'math', 'concepts'] as const) {
-    const normalize = (item: string) => item.trim().toLowerCase()
-    const alreadyListed = new Set((lesson[key] ?? []).map(normalize))
-    const items = (question[key] ?? []).filter((item) => !alreadyListed.has(normalize(item)))
-    if (items.length) skills[key] = items
-  }
-  return skills
-}
 
 function LessonCard({ loc }: { loc: Located }) {
   const { lesson, module } = loc
@@ -34,7 +24,11 @@ function LessonCard({ loc }: { loc: Located }) {
         <span className="lesson-position">Practice {loc.indexInLesson + 1} of {loc.lessonSize}</span>
       </header>
 
-      <LearningTopics topics={lesson.topics} />
+      <LearningTopics
+        title="Skills you need to learn"
+        topics={loc.question.topics}
+        linkSkill={(skill) => challengeSkillLesson(loc, skill)}
+      />
 
       <button className="lesson-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} /> {open ? 'Hide lesson and example' : 'Open lesson and Try it'}
@@ -169,7 +163,6 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
             <section className="challenge" aria-labelledby="challenge-title">
               <h2 id="challenge-title">Your challenge</h2>
               <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
-              <LearningTopics title="Skills for this challenge" topics={additionalSkills(loc.lesson.topics, q.topics)} />
             </section>
             <aside className="submission-guide" aria-label="What to submit">
               <strong>What to submit</strong>
