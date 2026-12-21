@@ -31,11 +31,11 @@ lessons:
   learn: For a container, the shorter side limits height. For a triple sum, fix one value and search
     the sorted remainder for a pair. Skip repeat choices when results must be unique.
   example: |
-    heights = [2, 5, 4]
-    left, right = 0, 2
-    print(min(heights[left], heights[right]) * (right - left))
-    left += 1
-    print(min(heights[left], heights[right]) * (right - left))
+    left, right = 0, 4
+    limits = [3, 1, 4, 2, 6]
+    print("First endpoint widths:", right - left)
+    print("Compare endpoint heights:", limits[left], limits[right])
+    print("Width after moving either pointer once:", right - left - 1)
   concepts:
   - Limiting height
   - Reducing three values to a pair

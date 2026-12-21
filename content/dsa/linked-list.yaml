@@ -18,11 +18,14 @@ lessons:
     class Node:
         def __init__(self, value, next_node=None):
             self.value, self.next = value, next_node
-    first = Node(3, Node(6))
-    second = first.next
-    first.next = None
-    second.next = first
-    print(second.value, second.next.value)
+
+    tail = Node("fern")
+    head = Node("pine", tail)
+    head.next = Node("ash", tail)
+    current = head
+    while current is not None:
+        print(current.value)
+        current = current.next
   concepts:
   - Node references
   - Reversing links
@@ -32,14 +35,12 @@ lessons:
   learn: Two references can move at different rates or maintain a fixed gap. In a cycle, a fast pointer
     will eventually catch a slower one.
   example: |
-    links = [1, 2, 3, 1]
+    links = [1, 2, 3, 4, None]
     slow = fast = 0
-    while True:
+    for step in range(2):
         slow = links[slow]
         fast = links[links[fast]]
-        if slow == fast:
-            print("Meeting at", slow)
-            break
+        print("Positions after round", step + 1, ":", slow, fast)
   concepts:
   - Cycle detection
   - Pointer gaps

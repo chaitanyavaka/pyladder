@@ -18,9 +18,10 @@ lessons:
     types before acting.
   example: |
     import json
-    reply = json.loads('{"tool":"lookup","arguments":{"key":"oak"}}')
-    args = reply.get("arguments")
-    print(reply.get("tool") == "lookup" and isinstance(args, dict) and isinstance(args.get("key"), str))
+    record = json.loads('{"station": "North", "open": true}')
+    print("Keys:", sorted(record))
+    print("Missing field:", record.get("capacity", "unknown"))
+    print("Boolean field?", isinstance(record["open"], bool))
   concepts:
   - Templates
   - JSON parsing
@@ -30,14 +31,12 @@ lessons:
   learn: Use a budget to decide which messages fit. Score outputs consistently and cache repeats
     using keys that identify the full request.
   example: |
-    remaining = 20
-    kept = []
-    for message in reversed(["Hello", "Show the dashboard", "Filter by month"]):
-        if len(message) > remaining:
-            break
-        kept.append(message)
-        remaining -= len(message)
-    print(list(reversed(kept)))
+    messages = ["north entrance", "east exit", "service road"]
+    print("Sizes:", [len(message) for message in messages])
+    print("Newest two:", messages[-2:])
+    cache = {("route", "en"): "Use the bridge"}
+    print("Cached English reply:", cache.get(("route", "en")))
+    print("Spanish cache hit?", ("route", "es") in cache)
   concepts:
   - Context budgets
   - Response scoring

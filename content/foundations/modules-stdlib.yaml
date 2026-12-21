@@ -40,12 +40,10 @@ lessons:
       date as a parameter instead.
     example: |
       from datetime import date, timedelta
-
-      start = date.fromisoformat("2024-02-27")
-      print(start + timedelta(days=3))        # leap year!
-      print((date(2024, 12, 25) - start).days)
-      print(start.strftime("%A %d %B %Y"), start.weekday())
-      print(start.isoformat(), start.year, start.month)
+      day = date.fromisoformat("2024-02-29")
+      print("Weekly reminder falls on:", day + timedelta(weeks=1))
+      print("Previous weekday:", (day - timedelta(days=1)).strftime("%A"))
+      print("Date as year and month:", day.strftime("%Y-%m"))
     syntax: ["from datetime import date, timedelta", "date.fromisoformat('YYYY-MM-DD')", "date2 - date1 → timedelta", "timedelta(days=n)", ".strftime(format)", ".isoformat()", ".weekday()"]
     math: ["leap years", "counting days between dates"]
     concepts: ["dates are objects, not strings", "pass 'today' in as a parameter to keep code testable"]
@@ -87,18 +85,19 @@ lessons:
       function remembers previous results, turning slow recursion fast. Pitfall: itertools
       functions return lazy iterators; wrap them in `list(...)` to see or reuse the values.
     example: |
-      from itertools import combinations, permutations, accumulate, product
+      from itertools import combinations, product, accumulate
       from functools import reduce, lru_cache
 
-      print(list(combinations("ABC", 2)))
-      print(len(list(permutations("ABC"))), list(product([0, 1], repeat=2)))
-      print(list(accumulate([3, 1, 4, 1, 5])), list(accumulate([3, 1, 4, 1, 5], max)))
-      print(reduce(lambda a, b: a * b, [1, 2, 3, 4]))
+      print("Three-person committees:", list(combinations("ABCD", 3)))
+      print("Model and color combinations:", list(product(["mini", "max"], ["sky", "rose"])))
+      print("Path from consecutive displacements:", list(accumulate([4, -3, 2], initial=0)))
+      print("Join with a slash:", reduce(lambda a, b: a + "/" + b, ["docs", "home"]))
 
       @lru_cache(maxsize=None)
-      def fib(n):
-          return n if n < 2 else fib(n - 1) + fib(n - 2)
-      print(fib(80))
+      def label(number):
+          return f"item-{number}"
+
+      print(label(4), label(4), label.cache_info().hits)
     syntax: ["itertools.combinations(items, r)", "itertools.permutations", "itertools.product", "itertools.accumulate(items, func)", "functools.reduce(func, items)", "@functools.lru_cache"]
     math: ["n choose 2 = n(n−1)/2 pairs", "running totals / prefix sums"]
     concepts: ["lazy iterators", "memoisation: cache results of pure functions"]

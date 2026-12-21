@@ -15,10 +15,11 @@ lessons:
   learn: A set holds unique keys. A dictionary can record frequencies, and a second pass through
     the input keeps ties in input order.
   example: |
-    counts = {}
-    for word in ["fern", "ivy", "fern"]:
-        counts[word] = counts.get(word, 0) + 1
-    print(counts, len(counts))
+    visitors = {"outdoors": 4, "indoors": 6}
+    print("Known category?", "outdoors" in visitors)
+    print("Default for a missing category:", visitors.get("upstairs", 0))
+    visitors["outdoors"] = visitors.get("outdoors", 0) + 1
+    print(visitors)
   concepts:
   - Set membership
   - Frequency tables
@@ -28,11 +29,12 @@ lessons:
   learn: Use set operations to compare membership. Use a dictionary of lists to group values under
     a shared key.
   example: |
-    groups = {}
-    for word in ["ivy", "iris", "fern"]:
-        groups.setdefault(word[0], []).append(word)
-    print(groups)
-    print({"ivy", "elm"} & {"ivy", "fern"})
+    records = [("cedar", "north"), ("oak", "west"), ("fern", "north")]
+    rooms = {}
+    for plant, direction in records:
+        rooms.setdefault(direction, []).append(plant)
+    print("Plants by direction:", rooms)
+    print("Known directions on the map:", rooms.keys() & {"north", "south"})
   concepts:
   - Intersection and difference
   - Grouping

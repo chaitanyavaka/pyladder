@@ -21,12 +21,12 @@ lessons:
       each new item left until it fits: it is very fast on nearly sorted data.
       Pitfall: use `>` (not `>=`) when deciding to swap, or equal items change order.
     example: |
-      nums = [5, 2, 4, 1]
-      for end in range(len(nums) - 1, 0, -1):
-          for i in range(end):
-              if nums[i] > nums[i + 1]:
-                  nums[i], nums[i + 1] = nums[i + 1], nums[i]
-          print("after pass:", nums)
+      numbers = [5, 2, 4, 1]
+      i = 0
+      if numbers[i] > numbers[i + 1]:
+          numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]
+      print("After one comparison and possible swap:", numbers)
+      print("Smallest item in the remaining suffix:", min(numbers[1:]))
     syntax: ["nested loops over indices", "a[i], a[j] = a[j], a[i]", "range(n - 1, 0, -1)"]
     math: ["O(n^2) comparisons", "each adjacent swap fixes exactly one inversion"]
     concepts: ["sorted prefix / sorted suffix invariant", "best case vs worst case input"]
@@ -61,15 +61,11 @@ lessons:
       Partitioning is useful on its own too: the three-way version sorts values like
       0/1/2 in one pass.
     example: |
-      nums = [7, 2, 9, 4, 5]
-      pivot = nums[-1]
-      write = 0
-      for i in range(len(nums) - 1):
-          if nums[i] < pivot:
-              nums[write], nums[i] = nums[i], nums[write]
-              write += 1
-      nums[write], nums[-1] = nums[-1], nums[write]
-      print(nums, "pivot", pivot, "lands at index", write)
+      numbers = [7, 2, 9, 4, 5]
+      pivot = 5
+      for value in numbers:
+          relation = "before" if value < pivot else "equal" if value == pivot else "after"
+          print(value, relation, pivot)
     syntax: ["swapping in place", "recursive helper with lo and hi bounds"]
     math: ["average O(n log n), worst case O(n^2)"]
     concepts: ["pivot", "partition invariant: [< pivot | >= pivot | unseen]", "three-way partition (Dutch national flag)"]
@@ -103,14 +99,9 @@ lessons:
       order. When the rule compares two items directly ("which goes first, a or b?"),
       write a comparison function and wrap it with `functools.cmp_to_key`.
     example: |
-      from functools import cmp_to_key
-      people = [("ana", 31), ("bo", 25), ("cy", 31)]
-      print(sorted(people, key=lambda p: (-p[1], p[0])))
-      print(sorted(["pear", "fig", "apple"], key=len))
-
-      def shorter_first(a, b):
-          return len(a) - len(b)
-      print(sorted(["ccc", "a", "bb"], key=cmp_to_key(shorter_first)))
+      records = [("elm", 3), ("oak", 1), ("ash", 3), ("fir", 2)]
+      print("Order by second field, keeping ties in input order:", sorted(records, key=lambda row: row[1]))
+      print("Keys that sort by two fields:", [(count, tree) for tree, count in records])
     syntax: ["sorted(items, key=lambda x: ...)", "tuple keys (a, -b)", "reverse=True", "functools.cmp_to_key"]
     concepts: ["stability", "sort by several criteria at once", "comparator returns negative / zero / positive"]
 

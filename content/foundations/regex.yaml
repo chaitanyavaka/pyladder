@@ -8,8 +8,9 @@ lessons:
     for validation and findall for repeated extraction.
   example: |
     import re
-    print(bool(re.fullmatch(r"[A-Z]{2}-[0-9]{2}", "BX-07")))
-    print(re.findall(r"#([a-z]+)", "#fern near #moss"))
+    label = "map.csv"
+    print("CSV label?", bool(re.fullmatch(r"[a-z]+\.csv", label)))
+    print("Captured note names:", re.findall(r"#([a-z]+)", "#fern near #moss"))
   concepts:
   - Character classes
   - Quantifiers

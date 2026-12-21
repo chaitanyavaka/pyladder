@@ -25,11 +25,11 @@ lessons:
       far too peaked as `d` grows.
     example: |
       import numpy as np
-      q = np.array([1.0, 0.0])
-      K = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])
-      scores = K @ q / np.sqrt(2)
-      w = np.exp(scores - scores.max())
-      print((w / w.sum()).round(3))
+      key_bank = np.array([[1, 0], [0, 1], [1, 1]])
+      query = np.array([-1, 2])
+      print("One matching score per key:", key_bank @ query)
+      basis_values = np.array([[10, 0], [0, 10]])
+      print("Mix two values using given weights:", np.array([0.25, 0.75]) @ basis_values)
     syntax: ["K @ q", "Q @ K.T / np.sqrt(d)", "stable softmax with max(axis=-1, keepdims=True)", "weights @ V"]
     math: ["dot product as similarity", "softmax", "weighted average"]
     concepts: ["queries, keys, values", "attention weights sum to 1 per query", "self-attention projections"]
@@ -45,11 +45,12 @@ lessons:
       leaves rows that no longer sum to 1.
     example: |
       import numpy as np
-      blocked = np.triu(np.ones((3, 3), dtype=bool), k=1)
-      print(blocked.astype(int))
-      scores = np.zeros((3, 3))
-      scores[blocked] = -np.inf
-      print(np.exp(scores))
+      scores = np.array([1., 2., 3., 4.])
+      allowed = np.array([True, False, True, False])
+      print("Allowed entries:", scores[allowed])
+      masked = np.where(allowed, scores, -np.inf)
+      print("Masked scores:", masked)
+      print("Masked entries after exponentiation:", np.exp(masked))
     syntax: ["np.triu(np.ones((n, n), dtype=bool), k=1)", "scores[mask] = -np.inf", "np.where(mask, -np.inf, scores)", "a | b on boolean arrays"]
     math: ["exp(-inf) = 0"]
     concepts: ["no peeking at future tokens", "padding tokens", "mask before softmax"]
@@ -66,10 +67,10 @@ lessons:
       scrambles tokens and features.
     example: |
       import numpy as np
-      X = np.arange(12).reshape(2, 6)       # 2 tokens, d_model = 6
-      heads = X.reshape(2, 3, 2).transpose(1, 0, 2)
-      print(heads.shape)
-      print(heads[0])                        # head 0: features 0-1 of each token
+      features = np.arange(12).reshape(3, 4)
+      print("Feature groups as separate views:", np.split(features, 2, axis=1))
+      print("Token-major shape:", features.shape)
+      print("Feature-major shape:", features.T.shape)
     syntax: ["X.reshape(n, h, d_head)", ".transpose(1, 0, 2)", "batched matmul A @ B on 3-D arrays", "B.transpose(0, 2, 1)"]
     math: ["d_head = d_model / h"]
     concepts: ["heads attend to different patterns", "split → attend → merge → project"]
@@ -125,9 +126,11 @@ lessons:
       several query heads share one KV head. Pitfall: forgetting the factor 2 for
       keys *and* values.
     example: |
-      layers, kv_heads, head_dim, seq, batch, nbytes = 32, 8, 128, 8192, 1, 2
-      total = 2 * layers * kv_heads * head_dim * seq * batch * nbytes
-      print(total, "bytes =", total / 2**30, "GiB")
+      import numpy as np
+      tile = np.zeros((4, 8), dtype=np.float32)
+      print("Entries:", tile.size, "bytes per entry:", tile.itemsize)
+      print("Bytes in one tile:", tile.nbytes)
+      print("Append a row:", np.concatenate([tile, np.ones((1, 8))]).shape)
     syntax: ["list.append", "np.array(list_of_vectors)", "np.repeat(K, n_rep, axis=0)", "class with __init__ / __len__"]
     math: ["memory = product of dimensions × bytes", "1 GiB = 2^30 bytes"]
     concepts: ["incremental decoding", "trading memory for compute", "grouped-query attention"]

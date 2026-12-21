@@ -7,10 +7,14 @@ lessons:
   learn: A tool registry maps names to functions. Validate a requested name and its arguments before
     dispatch. A step limit gives a deterministic stopping point for local tool workflows.
   example: |
-    tools = {"double": lambda value: value * 2, "square": lambda value: value ** 2}
-    for name in ["double", "square", "unknown"]:
-        tool = tools.get(name)
-        print(tool(4) if tool else "unsupported")
+    def loud(text):
+        return text.upper()
+
+    styles = {"headline": loud, "note": str.lower}
+    print(styles["headline"]("station closed"))
+    print("Has a caption handler?", "caption" in styles)
+    for step in ["draft", "review", "publish"][:2]:
+        print("Allowed step:", step)
   concepts:
   - Tool registries
   - Argument validation

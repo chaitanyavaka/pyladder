@@ -17,8 +17,11 @@ lessons:
   learn: A dense layer computes weighted sums and adds biases. ReLU sets negative values to zero
     before the next layer.
   example: |
-    score = sum(x * w for x, w in zip([2, -3], [0.5, 2])) + 1
-    print(score, max(0, score))
+    features = [5, 2]
+    weights = [0.4, -0.6]
+    print("Individual weighted contributions:", [x * w for x, w in zip(features, weights)])
+    for value in [-2, 0, 3]:
+        print("Before and after ReLU:", value, max(0, value))
   concepts:
   - Weighted sums
   - Bias
@@ -28,10 +31,13 @@ lessons:
   learn: A gradient measures how loss changes with a parameter. Apply the chain rule through intermediate
     operations. Compare nearby loss values to check a derivative.
   example: |
-    def loss(weight):
-        return (2 * weight - 5) ** 2
-    weight, step = 1, 0.0001
-    print(round((loss(weight + step) - loss(weight - step)) / (2 * step), 4))
+    def curve(x):
+        return x ** 3
+
+    point = 2
+    for step in [0.5, 0.1, 0.01]:
+        rise = curve(point + step) - curve(point)
+        print("Rise over run:", round(rise / step, 4))
   concepts:
   - Loss gradients
   - Chain rule

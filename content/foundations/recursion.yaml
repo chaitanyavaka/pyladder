@@ -20,17 +20,14 @@ lessons:
       reaches the base case, Python stops with `RecursionError: maximum recursion depth
       exceeded`.
     example: |
-      def countdown(n):
-          if n == 0:            # base case
-              return ["liftoff"]
-          return [n] + countdown(n - 1)   # recursive case
+      def print_labels(n):
+          if n == 0:
+              return
+          print("Label", n)
+          print_labels(n - 1)
+          print("Finished", n)
 
-      print(countdown(3))
-
-      def factorial(n):
-          return 1 if n == 0 else n * factorial(n - 1)
-
-      print(factorial(5))
+      print_labels(3)
     syntax: ["a function calling itself", "if base_case: return answer"]
     math: ["recurrence relations: n! = n × (n − 1)!", "1 + 2 + ... + n = n + (1 + ... + (n − 1))"]
     concepts: ["every recursion needs a base case", "each call must move toward the base case", "the call stack and RecursionError"]
@@ -49,10 +46,8 @@ lessons:
               return 1
           return 1 + digit_count(n // 10)
 
-      def gcd(a, b):
-          return a if b == 0 else gcd(b, a % b)
-
-      print(digit_count(90210), gcd(48, 18))
+      print("Decimal digits:", digit_count(90210))
+      print("One division step:", divmod(90210, 10))
     syntax: ["n // 10 and n % 10", "returning a value built from the recursive result"]
     math: ["Euclid's algorithm gcd(a, b) = gcd(b, a % b)", "binary: n = 2 × (n // 2) + n % 2"]
     concepts: ["shrinking a number toward a base case"]
@@ -66,15 +61,13 @@ lessons:
       and recurse **only** into the ones that are lists (`isinstance(x, list)`). Pitfall:
       slicing copies the list every call, which is fine for learning but slow for huge inputs.
     example: |
-      def length(items):
+      def count_blanks(items):
           if not items:
               return 0
-          return 1 + length(items[1:])
+          first, rest = items[0], items[1:]
+          return int(first == "") + count_blanks(rest)
 
-      def reverse(s):
-          return "" if s == "" else reverse(s[1:]) + s[0]
-
-      print(length([4, 5, 6]), reverse("abc"))
+      print(count_blanks(["oak", "", "", "elm"]))
     syntax: ["s[0], s[1:], s[1:-1], s[-1]", "isinstance(x, list)"]
     concepts: ["the empty sequence as a base case", "recursing into nested structures"]
 
@@ -132,13 +125,14 @@ lessons:
       is "no choices left", which returns one finished answer (often an empty one). Pitfall:
       the number of answers grows very fast (2ⁿ), so keep n small.
     example: |
-      def subsets(items):
-          if not items:
-              return [[]]
-          rest = subsets(items[1:])
-          return rest + [[items[0]] + s for s in rest]
+      def paths(length):
+          if length == 0:
+              return [""]
+          shorter = paths(length - 1)
+          return [direction + route for direction in "NE" for route in shorter]
 
-      print(subsets([1, 2, 3]))
+      for route in paths(2):
+          print(route)
     syntax: ["list comprehension over the recursive result", "for each choice: recurse, then combine"]
     math: ["2ⁿ subsets / binary strings", "C(n, k) ways to choose k of n items"]
     concepts: ["one choice per level", "the empty answer as base case"]

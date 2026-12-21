@@ -20,10 +20,11 @@ lessons:
       add a step for jumps: `s[::2]` takes every second character and `s[::-1]` reverses.
       Pitfall: `s[len(s)]` is an `IndexError`, but slices never fail: `"abc"[1:100]` is `"bc"`.
     example: |
-      s = "Python"
-      print(len(s), s[0], s[-1])
-      print(s[0:3], s[3:], s[-2:])
-      print(s[::2], s[::-1])
+      route = "NORTH-EAST"
+      print("First place name:", route[:5])
+      print("Second place name:", route[-4:])
+      print("Every third character:", route[::3])
+      print("Reversed suffix:", route[-4:][::-1])
     syntax: ["len(s)", "s[i], s[-1]", "s[start:stop:step]", "s[::-1]"]
     math: ["the middle index of a string is len(s) // 2"]
     concepts: ["indexes start at 0", "the stop index is excluded", "negative indexes count from the end"]
@@ -56,15 +57,13 @@ lessons:
       Pitfall: comparisons are case-sensitive, so `"A" == "a"` is `False`; call
       `.lower()` first when case should not matter.
     example: |
-      text = "Banana"
-      count = 0
-      for ch in text.lower():
-          if ch == "a":
-              count += 1
-      print("a appears", count, "times")
-      for i in range(len(text)):
-          if text[i] == "n":
-              print("n at index", i)
+      text = "pine,oak,ash"
+      commas = 0
+      for position, char in enumerate(text):
+          if char == ",":
+              print("A separator at", position)
+              commas += 1
+      print("Number of separators:", commas)
     syntax: ["for ch in s:", "for i in range(len(s)):", "ch in \"aeiou\""]
     concepts: ["counting with an accumulator", "tracking the best value so far", "case-insensitive by lowering first"]
   - id: build-strings

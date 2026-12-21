@@ -43,11 +43,11 @@ lessons:
       instead of dividing by zero.
     example: |
       import numpy as np
-      x = np.array([10.0, 20.0, 30.0, 1000.0])
-      print((x - x.mean()) / x.std())
-      print((x - x.min()) / (x.max() - x.min()))
-      q1, q3 = np.percentile(x, [25, 75])
-      print((x - np.median(x)) / (q3 - q1))
+      x = np.array([2.0, 5.0, 7.0, 20.0])
+      print("Original values:", x)
+      print("Offset from mean:", x - x.mean())
+      print("Full span:", np.ptp(x))
+      print("Quartiles:", np.percentile(x, [25, 50, 75]))
     syntax: ["(x - x.mean()) / x.std()", "(x - x.min()) / (x.max() - x.min())", "np.zeros_like / np.full_like"]
     math: ["z-score z = (x - μ)/σ", "min-max (x - min)/(max - min)", "robust scaling (x - median)/IQR"]
     concepts: ["feature scaling", "outliers distort mean, std, min and max", "constant features"]
@@ -64,11 +64,10 @@ lessons:
       fallacy.
     example: |
       from itertools import product
-      rolls = list(product(range(1, 7), repeat=2))
-      sevens = [r for r in rolls if sum(r) == 7]
-      print(len(sevens), "/", len(rolls), "=", len(sevens) / len(rolls))
-      prior, sens, fpr = 0.01, 0.9, 0.05
-      print(sens * prior / (sens * prior + fpr * (1 - prior)))
+      outcomes = list(product(["sun", "rain"], [False, True]))
+      for weather, windy in outcomes:
+          print(weather, "windy" if windy else "calm")
+      print("Outcomes with rain:", sum(weather == "rain" for weather, _ in outcomes))
     syntax: ["itertools.product(range(1, 7), repeat=2)", "sum of a column of a 2-D list", "guarding division by zero"]
     math: ["P(A) = favourable / total", "P(A | B) = P(A ∩ B) / P(B)", "Bayes: P(H|E) = P(E|H)P(H) / P(E)", "law of total probability"]
     concepts: ["sample space", "conditioning shrinks the sample space", "base-rate fallacy"]
@@ -85,11 +84,11 @@ lessons:
       logit first (softmax does not change when you shift every logit equally).
     example: |
       import numpy as np
-      z = np.array([-2.0, 0.0, 2.0])
-      print(1 / (1 + np.exp(-z)))
-      logits = np.array([1000.0, 1001.0, 1002.0])
-      e = np.exp(logits - logits.max())
-      print(e / e.sum())
+      scores = np.array([800., 801., 803.])
+      shifted = scores - scores.max()
+      print("Shifted scores:", shifted)
+      print("Same gaps?", np.array_equal(np.diff(scores), np.diff(shifted)))
+      print("Exponentials after shifting:", np.exp(shifted))
     syntax: ["np.exp", "x - x.max()", "e / e.sum()", "logits / T"]
     math: ["sigmoid σ(z) = 1/(1+e^(-z))", "softmax(z)ᵢ = e^(zᵢ)/Σe^(zⱼ)", "softmax(z + c) = softmax(z)", "temperature scaling z/T"]
     concepts: ["logits vs probabilities", "numerical stability (overflow)", "sampling temperature"]
@@ -107,12 +106,9 @@ lessons:
       `[ε, 1 - ε]`.
     example: |
       import numpy as np
-      p = np.array([0.5, 0.25, 0.25])
-      print(-np.sum(p * np.log2(p)))
-      q = np.array([0.8, 0.1, 0.1])
-      print(-np.sum(p * np.log(q)))
-      y, prob = 1, 0.9
-      print(-(y * np.log(prob) + (1 - y) * np.log(1 - prob)))
+      probabilities = np.array([0.5, 0.25, 0.125])
+      print("Bits of surprise for single outcomes:", -np.log2(probabilities))
+      print("Same outcomes measured with natural logs:", -np.log(probabilities))
     syntax: ["np.log / np.log2", "np.clip(p, eps, 1 - eps)", "mask = p > 0"]
     math: ["entropy H(p) = -Σ pᵢ log pᵢ", "cross-entropy H(p, q) = -Σ pᵢ log qᵢ", "binary cross-entropy", "log₂ for bits"]
     concepts: ["entropy as average surprise", "cross-entropy as a training loss", "0 · log 0 is taken as 0"]

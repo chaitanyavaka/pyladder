@@ -21,25 +21,18 @@ lessons:
       looks names up in the order **L**ocal, **E**nclosing, **G**lobal, **B**uilt-in.
       Pitfall: overusing `global` makes code hard to test; prefer returning values.
     example: |
-      level = 1
+      room = "gallery"
 
-      def read_level():
-          return level            # reading a global is fine
+      def tour():
+          room = "workshop"
 
-      def bump():
-          global level
-          level += 1
+          def sign():
+              return f"Welcome to the {room}"
 
-      def outer():
-          n = 0
-          def inner():
-              nonlocal n
-              n += 10
-          inner()
-          return n
+          print(sign())
 
-      bump()
-      print(read_level(), outer())
+      tour()
+      print("Outside tour:", room)
     syntax: ["global name", "nonlocal name", "def inner(): inside another def"]
     concepts: ["LEGB lookup order", "assignment makes a name local", "UnboundLocalError"]
 
@@ -54,17 +47,15 @@ lessons:
       not when it is created, so lambdas made in a loop all see the loop variable's final
       value unless you capture it with a default `lambda x, i=i: ...`.
     example: |
-      def make_multiplier(n):
-          def multiply(x):
-              return x * n
-          return multiply
+      def make_label(prefix):
+          def label(text):
+              return f"{prefix}: {text}"
+          return label
 
-      triple = make_multiplier(3)
-      print(triple(5), make_multiplier(10)(2))
-
-      late = [lambda: i for i in range(3)]
-      fixed = [lambda i=i: i for i in range(3)]
-      print([f() for f in late], [f() for f in fixed])
+      warning = make_label("Warning")
+      note = make_label("Note")
+      print(warning("Wet floor"))
+      print(note("Exit on the right"))
     syntax: ["return inner", "nonlocal inside the inner function", "lambda x, i=i: ..."]
     concepts: ["closures remember enclosing variables", "each factory call has its own state", "late binding in loops"]
 
@@ -77,14 +68,12 @@ lessons:
       `f` three times. To call a function stored in a variable, just add parentheses:
       `f(x)`. Pitfall: pass the function itself (`apply(len)`), not its result (`apply(len())`).
     example: |
-      def apply_twice(f, x):
-          return f(f(x))
+      def show_before_and_after(change, value):
+          print("Before:", value)
+          print("After:", change(value))
 
-      def shout(s):
-          return s.upper() + "!"
-
-      print(apply_twice(shout, "hi"))
-      print(apply_twice(lambda n: n * n, 3))
+      show_before_and_after(str.upper, "cedar")
+      show_before_and_after(abs, -6)
     syntax: ["def f(func, ...): ... func(x)", "functions in lists", "for f in funcs: x = f(x)"]
     concepts: ["functions are first-class values", "separating behaviour from control flow"]
 
@@ -97,14 +86,16 @@ lessons:
       list raises an error. `partial(f, arg, key=value)` returns a new function with some
       arguments already filled in, e.g. `partial(int, base=2)` parses binary strings.
     example: |
-      from functools import reduce, partial
+      from functools import partial, reduce
 
-      nums = [2, 3, 4]
-      print(reduce(lambda acc, x: acc * x, nums, 1))
-      print(reduce(lambda acc, x: acc + x, [], 0))
+      labels = ["north", "east", "west"]
+      print(reduce(lambda a, b: a + " / " + b, labels))
 
-      parse_binary = partial(int, base=2)
-      print(parse_binary("1011"))
+      def label(name, prefix):
+          return f"{prefix}-{name}"
+
+      city_label = partial(label, prefix="city")
+      print(city_label("Oslo"))
     syntax: ["from functools import reduce, partial", "reduce(func, items, initial)", "partial(func, *args, **kwargs)"]
     math: ["folding: ((start ∘ a) ∘ b) ∘ c", "digits to number: acc × 10 + d"]
     concepts: ["the accumulator carries the running result", "partial pre-fills arguments"]
@@ -118,14 +109,16 @@ lessons:
       `ops.get(name)` to handle unknown names gracefully. Command interpreters, calculators,
       and event systems (like button click handlers) are all built this way.
     example: |
-      ops = {
-          "+": lambda a, b: a + b,
-          "*": lambda a, b: a * b,
-          "max": max,
-      }
-      for name in ["+", "*", "max", "?"]:
-          f = ops.get(name)
-          print(name, f(3, 4) if f else "unknown")
+      def whisper(text):
+          return text.lower()
+
+      def banner(text):
+          return "[" + text.upper() + "]"
+
+      styles = {"quiet": whisper, "loud": banner}
+      for choice in ["quiet", "loud", "unknown"]:
+          style = styles.get(choice, str)
+          print(style("Gate open"))
     syntax: ["{name: function}", "table[name](args)", "table.get(name) for unknown names"]
     concepts: ["dispatch tables replace if/elif chains", "registering handlers by name"]
 

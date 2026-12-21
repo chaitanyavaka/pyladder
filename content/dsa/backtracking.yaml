@@ -15,16 +15,14 @@ lessons:
   learn: Choose a candidate, explore the next level and undo the choice. Save a copy of the path
     as each answer is found.
   example: |
-    def visit(index, path):
-        if index == len(items):
-            print(path.copy())
-            return
-        visit(index + 1, path)
-        path.append(items[index])
-        visit(index + 1, path)
-        path.pop()
-    items = ["a", "b"]
-    visit(0, [])
+    route = ["base"]
+    for first_stop in ["lake", "ridge"]:
+        route.append(first_stop)
+        route.append("lookout")
+        print("Route:", route.copy())
+        route.pop()
+        route.pop()
+        print("Restored:", route)
   concepts:
   - Decision trees
   - Base cases

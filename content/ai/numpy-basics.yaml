@@ -22,11 +22,11 @@ lessons:
       stops *before* `stop` while `np.linspace` includes it.
     example: |
       import numpy as np
-      a = np.array([[1, 2, 3], [4, 5, 6]])
-      print(a.ndim, a.shape, a.size, a.dtype)
-      print(np.arange(0, 10, 3))
-      print(np.linspace(0, 1, 5))
-      print(np.zeros((2, 3)))
+      readings = np.array([[8, 9], [5, 7], [2, 4]])
+      print("Rows and columns:", readings.shape)
+      print("One column:", readings[:, 0])
+      print("Start included, stop excluded:", np.arange(2, 9, 2))
+      print("Both endpoints included:", np.linspace(-1, 1, 3))
     syntax: ["import numpy as np", "np.array(list)", "np.arange(start, stop, step)", "np.linspace(a, b, num)", "np.zeros / np.ones / np.full", ".ndim / .shape / .size / .dtype", "arr.reshape(rows, cols)"]
     math: ["vectors (1-D) and matrices (2-D)"]
     concepts: ["an array has ONE dtype for every element", "row-major (C) order", "arange excludes stop, linspace includes it"]
@@ -41,10 +41,12 @@ lessons:
       wrongly because `&` binds tighter than `>`.
     example: |
       import numpy as np
-      m = np.arange(1, 13).reshape(3, 4)
-      print(m[0, 1], m[-1, -1])
-      print(m[1:, ::2])
-      print(m[(m > 3) & (m % 2 == 0)])
+      board = np.arange(20).reshape(4, 5)
+      print("One entry:", board[1, -1])
+      print("Alternate columns from row 2:", board[2, ::2])
+      mask = board > 12
+      print("Boolean mask for high values:\n", mask.astype(int))
+      print("Example of applying a row mask:", board[0][board[0] % 2 == 1])
     syntax: ["arr[i, j]", "arr[r0:r1, c0:c1]", "step slicing arr[::2]", "arr[mask]", "(m1) & (m2), |, ~"]
     concepts: ["slices that run past the end are shorter, never an error", "masks select elements, the result is 1-D"]
   - id: np-aggregation
@@ -58,10 +60,10 @@ lessons:
       axes; remember "axis=k is the axis that disappears".
     example: |
       import numpy as np
-      scores = np.array([[1, 9, 3], [7, 2, 5]])
-      print(scores.sum(), scores.sum(axis=0), scores.sum(axis=1))
-      print(scores.argmax(axis=1))
-      print(np.cumsum([3, -1, 4]))
+      readings = np.array([[5, 8, 7], [3, 9, 6]])
+      print("Minimum per sensor:", readings.min(axis=0))
+      print("Maximum per timestamp:", readings.max(axis=1))
+      print("Index of smallest value in one row:", readings[0].argmin())
     syntax: ["arr.sum(axis=...)", "arr.mean / max / min", "np.argmax(arr, axis=1)", "np.cumsum", "int(np_value)"]
     math: ["sum, mean, maximum", "running (cumulative) totals"]
     concepts: ["axis=0 gives one value per column, axis=1 one per row", "argmax returns an index, max returns a value"]
@@ -77,11 +79,11 @@ lessons:
       silently becomes `(3, 3)`.
     example: |
       import numpy as np
-      a = np.array([1, 2, 3])
-      print(a * 10 + 1)
-      print(a[:, None] * a[None, :])
-      M = np.array([[1.0, 3.0], [2.0, 2.0]])
-      print(M / M.sum(axis=1, keepdims=True))
+      row_offsets = np.array([0, 10, 20])[:, None]
+      col_offsets = np.array([1, 2])[None, :]
+      print("Operand shapes:", row_offsets.shape, col_offsets.shape)
+      print("Broadcast sum:\n", row_offsets + col_offsets)
+      print("Broadcast division:", row_offsets / np.array([2, 5]))
     syntax: ["element-wise + - * / **", "a[:, None] and a[None, :]", "keepdims=True", "np.where(cond, a, b)", "np.clip(a, lo, hi)"]
     math: ["element-wise operations", "outer product"]
     concepts: ["broadcasting rules: compare shapes right to left, 1 stretches", "vectorized code replaces Python loops"]
@@ -97,11 +99,12 @@ lessons:
       number of elements, so `12` values cannot become shape `(5, 3)`.
     example: |
       import numpy as np
-      a = np.arange(6)
-      print(a.reshape(2, -1))
-      print(np.column_stack([a[:3], np.ones(3)]))
-      img = np.zeros((4, 5, 3))
-      print(np.transpose(img, (2, 0, 1)).shape)
+      sequence = np.arange(12)
+      board = sequence.reshape(3, 4)
+      print(board)
+      print("Swap the two axes:\n", board.T)
+      print("Join two short rows:", np.vstack([board[0], board[2]]))
+      print("Flattened shape:", board.ravel().shape)
     syntax: ["arr.reshape(-1, k)", "np.column_stack / np.hstack / np.vstack", "arr.T", "np.transpose(arr, (2, 0, 1))"]
     concepts: ["reshape keeps the element count", "channels-last vs channels-first images", "mini-batches"]
 

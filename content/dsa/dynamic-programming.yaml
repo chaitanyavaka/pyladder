@@ -21,15 +21,12 @@ lessons:
       makes it O(n).
       **Pitfall:** get the base cases right (`dp[0]`, `dp[1]`) before anything else.
     example: |
-      from functools import cache
-
-      @cache
-      def ways(n):  # ways to climb n stairs with 1- or 2-steps
-          if n <= 1:
-              return 1
-          return ways(n - 1) + ways(n - 2)
-
-      print([ways(i) for i in range(1, 9)])
+      # Each term uses the previous two terms, with twice the weight on the newer one.
+      older, newer = 2, 3
+      for season in range(3):
+          following = older + 2 * newer
+          print("Season", season, "uses", older, "and", newer, "to get", following)
+          older, newer = newer, following
     syntax: ["dp = [0] * (n + 1)", "@functools.cache", "a, b = b, a + b"]
     math: ["recurrence relations", "Fibonacci numbers", "plain recursion can be O(2^n)"]
     concepts: ["state: what does dp[i] mean?", "base cases", "top-down memoization vs bottom-up tabulation", "keeping only the last two values (O(1) memory)"]
@@ -44,11 +41,10 @@ lessons:
       **Pitfall:** a circular row (first and last are neighbours) is just two
       straight rows: one without the first item and one without the last.
     example: |
-      values = [2, 7, 9, 3, 1]
-      skip_prev, best = 0, 0          # best up to i-2, best up to i-1
-      for v in values:
-          skip_prev, best = best, max(best, skip_prev + v)
-      print("best without neighbours:", best)
+      inclusive, exclusive = 8, 6
+      offer = 5
+      print("Take this offer after skipping the previous:", exclusive + offer)
+      print("Skip it and keep the best previous state:", max(inclusive, exclusive))
     syntax: ["prev, curr = curr, max(curr, prev + x)", "slicing a[1:] and a[:-1]"]
     math: ["max over two choices"]
     concepts: ["take-or-skip decision per position", "reducing a new problem to a known one (circle -> two rows, values -> buckets)"]
@@ -62,14 +58,12 @@ lessons:
       **Pitfall:** to count *combinations* (order does not matter) loop over coins
       in the **outer** loop; looping over amounts outside counts every *ordering*.
     example: |
-      coins, amount = [1, 2, 5], 11
-      INF = float("inf")
-      fewest = [0] + [INF] * amount
-      for a in range(1, amount + 1):
-          for c in coins:
-              if c <= a:
-                  fewest[a] = min(fewest[a], fewest[a - c] + 1)
-      print("fewest coins for", amount, "=", fewest[amount])
+      capacity = 9
+      options = [2, 4, 7]
+      print("Smaller states reachable by removing one allowed piece:")
+      for size in options:
+          if size <= capacity:
+              print(capacity, "-", size, "=", capacity - size)
     syntax: ["[0] + [float('inf')] * amount", "nested loops: for c in coins / for a in range(c, amount + 1)"]
     math: ["combinations vs permutations (order matters or not)", "perfect squares 1, 4, 9, 16, ..."]
     concepts: ["state = remaining amount", "float('inf') for 'impossible so far'", "loop order decides what you count"]
@@ -104,11 +98,12 @@ lessons:
       **Pitfall:** off-by-one errors: `dp` has `len(s) + 1` entries, and `s[j:i]`
       is the piece that ends just before position `i`.
     example: |
-      s, words = "catdog", {"cat", "dog", "ca"}
-      ok = [True] + [False] * len(s)
-      for i in range(1, len(s) + 1):
-          ok[i] = any(ok[j] and s[j:i] in words for j in range(i))
-      print(ok)
+      text = "ferntrail"
+      known = {"fern", "trail", "tree"}
+      cut = 4
+      prefix, suffix = text[:cut], text[cut:]
+      print("One possible split:", prefix, suffix)
+      print("Which parts are known?", prefix in known, suffix in known)
     syntax: ["dp = [True] + [False] * len(s)", "s[j:i] slices", "any(...) with a generator", "set for O(1) word lookup"]
     math: ["counting splits by adding up ways"]
     concepts: ["prefix state dp[i] = first i characters", "the empty prefix as base case", "valid last piece + valid rest"]

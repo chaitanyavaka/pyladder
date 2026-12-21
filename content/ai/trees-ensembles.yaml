@@ -7,10 +7,11 @@ lessons:
   learn: A decision stump uses a threshold and one prediction on each side. Gini impurity measures
     label mixing. A voting ensemble can combine binary predictions with a majority rule.
   example: |
-    scores = [1, 5, 8]
-    print([int(value >= 5) for value in scores])
-    model_votes = [1, 0, 1]
-    print(int(sum(model_votes) > len(model_votes) / 2))
+    labels_left = [0, 0, 0]
+    labels_right = [0, 1, 1]
+    for labels in [labels_left, labels_right]:
+        print("Positive fraction:", sum(labels) / len(labels))
+    print("Votes for one example by three models:", [1, 0, 1])
   concepts:
   - Decision stumps
   - Gini impurity

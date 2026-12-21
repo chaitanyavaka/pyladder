@@ -20,13 +20,12 @@ lessons:
       is O(1). Pitfall: hidden loops count too: `x in some_list`, `sum()`, slicing and
       `sorted()` are not free.
     example: |
-      n = 6
-      steps = 0
-      for i in range(n):
-          for j in range(i + 1, n):
-              steps += 1
-      print("nested loop ran", steps, "times")
-      print("formula says", n * (n - 1) // 2)
+      for n in [3, 5, 8]:
+          cells = 0
+          for row in range(n):
+              for column in range(n):
+                  cells += 1
+          print(n, "by", n, "visits", cells, "cells")
     syntax: ["nested for loops", "// integer division"]
     math: ["Big-O: O(1), O(log n), O(n), O(n log n), O(n^2)", "arithmetic series 1 + 2 + ... + n = n(n + 1)/2", "log2(n) = number of halvings to reach 1"]
     concepts: ["count how often the innermost line runs", "drop constants and smaller terms", "hidden costs of built-ins like in, sum and slicing"]
@@ -59,19 +58,11 @@ lessons:
       many primes at once, the **sieve of Eratosthenes** crosses out multiples.
       Pitfall: 0 and 1 are **not** prime.
     example: |
-      def smallest_divisor(n):
-          d = 2
-          while d * d <= n:
-              if n % d == 0:
-                  return d
-              d += 1
-          return n
-
-      print(smallest_divisor(91), smallest_divisor(97))
-      a, b = 84, 36
-      while b:
-          a, b = b, a % b
-      print("gcd(84, 36) =", a)
+      from math import gcd
+      for divisor in [2, 3, 4, 5]:
+          print("Does", divisor, "divide 30?", 30 % divisor == 0)
+      print("One Euclidean step:", (18, 30 % 18))
+      print("Library GCD for comparison:", gcd(30, 18))
     syntax: ["while d * d <= n:", "a, b = b, a % b", "[True] * n"]
     math: ["divisor pairs d and n / d", "Euclid's algorithm", "gcd(a, b) * lcm(a, b) = a * b", "fundamental theorem of arithmetic (unique prime factorisation)"]
     concepts: ["stop at the square root", "sieve: precompute primes for a whole range"]
@@ -85,9 +76,10 @@ lessons:
       read `e` in binary, square the base each step and multiply it in when the bit is 1.
       Python's built-in `pow(a, e, m)` does exactly this.
     example: |
-      print(-1 % 7, 10 % 7)
-      print((123456789 * 987654321) % 1000 == ((123456789 % 1000) * (987654321 % 1000)) % 1000)
-      print(pow(2, 100, 1000000007))
+      print("Wrap an index backward:", -1 % 5)
+      print("Remainder after multiplying:", (23 * 41) % 9)
+      print("Reducing the factors first:", ((23 % 9) * (41 % 9)) % 9)
+      print("Ordinary powers grow quickly:", 3 ** 8)
     syntax: ["x % m", "pow(a, e, m)", "e & 1 and e >>= 1"]
     math: ["(a * b) % m == ((a % m) * (b % m)) % m", "Python % is never negative for positive m", "Fermat's little theorem: a^(p-1) % p == 1 for prime p"]
     concepts: ["wrap-around indexing", "exponentiation by squaring is O(log e)"]
@@ -100,12 +92,10 @@ lessons:
       each running total appeared and you can count subarrays with a given sum in one pass.
       Pitfall: off-by-one errors; make the prefix list **one longer** than the input.
     example: |
-      nums = [3, 1, 4, 1, 5]
-      prefix = [0]
-      for x in nums:
-          prefix.append(prefix[-1] + x)
-      print(prefix)
-      print("sum of nums[1..3] =", prefix[4] - prefix[1])
+      from itertools import accumulate
+      daily_changes = [3, -1, 4, -2]
+      print("Running balance with zero as initial state:", list(accumulate(daily_changes, initial=0)))
+      print("What changed between balances 2 and 6?", 6 - 2)
     syntax: ["prefix.append(prefix[-1] + x)", "dict.get(key, 0)"]
     math: ["sum(l..r) = prefix[r + 1] - prefix[l]"]
     concepts: ["precompute once, answer many queries in O(1)", "running total + hash map of seen totals"]

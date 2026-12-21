@@ -44,10 +44,10 @@ lessons:
       swallow several shorter ones that come after it.
     example: |
       bookings = sorted([(12, 14), (8, 10), (9, 11)])
-      furthest_end = -1
-      for start, end in bookings:
-          print((start, end), "conflict" if start < furthest_end else "clear")
-          furthest_end = max(furthest_end, end)
+      first, second = bookings[:2]
+      print("Sorted by start time:", bookings)
+      print("Do the first two share a time?", second[0] < first[1])
+      print("Earlier and later ending times:", min(first[1], second[1]), max(first[1], second[1]))
     syntax: ["intervals.sort(key=lambda iv: iv[0])", "result[-1][1] = max(result[-1][1], end)", "for start, end in intervals"]
     math: ["[a, b] and [c, d] overlap when a < d and c < b"]
     concepts: ["sort by start, then compare with the last kept interval", "touching vs overlapping"]
@@ -63,14 +63,10 @@ lessons:
       **Pitfall:** sorting by start instead of end gives wrong answers for
       "keep as many as possible" problems.
     example: |
-      meetings = [[1, 4], [2, 3], [3, 6], [5, 7]]
-      meetings.sort(key=lambda m: m[1])  # earliest finish first
-      kept, last_end = [], float("-inf")
-      for start, end in meetings:
-          if start >= last_end:
-              kept.append([start, end])
-              last_end = end
-      print(kept)
+      bookings = [(1, 4), (2, 3), (3, 6)]
+      print("Earliest finish first:", sorted(bookings, key=lambda pair: pair[1]))
+      events = [(start, 1) for start, _ in bookings] + [(end, -1) for _, end in bookings]
+      print("Event order with endings before starts at a tie:", sorted(events))
     syntax: ["sort(key=lambda iv: iv[1])", "float('-inf') as 'nothing yet'", "heapq or sorted event lists"]
     math: ["the most intervals you can keep = n - fewest removals"]
     concepts: ["earliest-finish-first greedy", "sweep line over sorted events", "maximum overlap = rooms needed"]

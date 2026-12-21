@@ -22,13 +22,11 @@ lessons:
       **Pitfall:** `[[0] * cols] * rows` makes every row the **same list**; use a
       comprehension `[[0] * cols for _ in range(rows)]`.
     example: |
-      rows, cols = 3, 4
-      paths = [[1] * cols for _ in range(rows)]
-      for r in range(1, rows):
-          for c in range(1, cols):
-              paths[r][c] = paths[r - 1][c] + paths[r][c - 1]
-      for row in paths:
-          print(row)
+      costs = [[2, 5, 1], [4, 3, 6]]
+      r, c = 1, 1
+      print("Incoming neighbors:", costs[r - 1][c], costs[r][c - 1])
+      print("Current cell cost:", costs[r][c])
+      print("A rock can be marked separately:", [[False, True], [False, False]])
     syntax: ["[[0] * cols for _ in range(rows)]", "grid[r][c]", "len(grid), len(grid[0])"]
     math: ["paths in an r x c grid = C(r + c - 2, r - 1)"]
     concepts: ["cell = from above + from the left", "first row and first column as base cases", "blocked cells contribute 0"]
@@ -66,12 +64,12 @@ lessons:
       **Pitfall:** looping capacities upward silently turns 0/1 into "unlimited
       copies".
     example: |
-      nums, target = [3, 34, 4, 12, 5, 2], 9
-      can = [True] + [False] * target      # can[s]: some subset sums to s
-      for x in nums:
-          for s in range(target, x - 1, -1):
-              can[s] = can[s] or can[s - x]
-      print("sum", target, "reachable:", can[target])
+      reachable = {0, 2, 5}
+      weight = 3
+      print("States before considering one item:", sorted(reachable))
+      new_states = {total + weight for total in reachable}
+      print("New states if the item is taken once:", sorted(new_states))
+      print("All states after one update:", sorted(reachable | new_states))
     syntax: ["range(target, x - 1, -1)", "zip(weights, values)", "can[s] = can[s] or can[s - x]"]
     math: ["sum(nums) must be even to split into two equal halves", "P - N = target and P + N = total gives P = (total + target) / 2"]
     concepts: ["take-or-skip per item, each item once", "1-D rolling row updated right to left", "boolean DP vs counting DP vs max-value DP"]
@@ -88,18 +86,12 @@ lessons:
       item handled in the range, not the first; that is what makes the two sides
       independent.
     example: |
-      from functools import cache
-
-      dims = [10, 30, 5, 60]           # matrices 10x30, 30x5, 5x60
-
-      @cache
-      def cost(i, j):                  # multiply matrices i..j
-          if i == j:
-              return 0
-          return min(cost(i, k) + cost(k + 1, j) + dims[i] * dims[k + 1] * dims[j + 1]
-                     for k in range(i, j))
-
-      print("cheapest order costs", cost(0, len(dims) - 2))
+      items = ["a", "b", "c", "d"]
+      left, right = 0, 3
+      for split in range(left, right):
+          first = items[left:split + 1]
+          second = items[split + 1:right + 1]
+          print("Candidate split:", first, second)
     syntax: ["for length in range(2, n + 1): for i in range(n - length + 1)", "@functools.cache def solve(i, j)", "min(... for k in range(i, j))"]
     math: ["multiplying a p x q by a q x r matrix costs p * q * r", "O(n^3) for n^2 ranges x n split points"]
     concepts: ["state = a contiguous range", "try every split point", "solve short ranges first", "padding the ends with sentinels"]

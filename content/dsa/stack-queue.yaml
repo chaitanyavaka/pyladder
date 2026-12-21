@@ -15,11 +15,13 @@ lessons:
   learn: A stack removes the newest item first. A queue removes the oldest. Transferring between
     stacks reverses the ordering.
   example: |
-    incoming = ["first", "second", "third"]
-    outgoing = []
-    while incoming:
-        outgoing.append(incoming.pop())
-    print(outgoing.pop())
+    from collections import deque
+    plates = ["green", "blue", "red"]
+    line = deque(plates)
+    print("Stack removes the newest:", plates.pop())
+    print("Queue removes the oldest:", line.popleft())
+    line.append("yellow")
+    print("What still waits in line:", list(line))
   concepts:
   - LIFO
   - FIFO
@@ -29,12 +31,12 @@ lessons:
   learn: Push operands for postfix calculations. For next-greater problems, store unresolved indexes
     and pop them when a new value provides their answer.
   example: |
-    values = [4, 2, 5]
-    waiting = []
-    for i, value in enumerate(values):
-        while waiting and values[waiting[-1]] < value:
-            print(waiting.pop(), i)
-        waiting.append(i)
+    stack = [9, 4]
+    right = stack.pop()
+    left = stack.pop()
+    print("First and second operands for subtraction:", left, right)
+    stack.append(left - right)
+    print("Stack after one operation:", stack)
   concepts:
   - Postfix evaluation
   - Monotonic stacks

@@ -75,19 +75,14 @@ lessons:
       which is perfect for "searched everything and found nothing". Pitfall: code after
       `continue` in the same pass never runs.
     example: |
-      for n in range(1, 10):
-          if n % 3 == 0:
+      for package in ["map", "", "pen", "END", "lamp"]:
+          if not package:
               continue
-          if n > 7:
+          if package == "END":
               break
-          print(n, end=" ")
-      print()
-      for d in range(2, 5):
-          if 7 % d == 0:
-              print("found a divisor")
-              break
+          print("Packed:", package)
       else:
-          print("no divisor between 2 and 4")
+          print("Reached the end of the list naturally")
     syntax: ["break", "continue", "while True:", "for ... else:"]
     math: ["prime test: check divisors up to √n"]
     concepts: ["sentinel value to stop reading input", "stop early once the answer is known"]
@@ -101,12 +96,10 @@ lessons:
       spaces, how many stars) before writing code. Pitfall: use different variable names
       (`i`, `j`) for the two loops.
     example: |
-      for i in range(1, 4):
-          for j in range(1, 4):
-              print(i * j, end="\t")
-          print()
-      for i in range(1, 4):
-          print(" " * (3 - i) + "*" * i)
+      for shelf in ["A", "B"]:
+          for slot in range(1, 4):
+              print(f"{shelf}{slot}", end=" ")
+          print()  # A new line after each complete shelf.
     syntax: ["for i ...: for j ...:", "print() to end a row", "\" \" * k and \"*\" * k"]
     math: ["row i has 2i - 1 stars in a pyramid", "an n × n grid has n² cells"]
     concepts: ["outer loop = rows, inner loop = columns", "find the pattern per row first"]

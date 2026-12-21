@@ -15,11 +15,11 @@ lessons:
   learn: Use a set to test membership and a dictionary to record counts or positions. For a target
     sum, look up the difference between the target and the current item.
   example: |
-    seen = set()
-    for number in [7, 3, 8]:
-        if 11 - number in seen:
-            print(11 - number, number)
-        seen.add(number)
+    prices = {"tea": 4, "cake": 7, "juice": 5}
+    budget = 10
+    print("Known item?", "tea" in prices)
+    print("Budget after tea:", budget - prices["tea"])
+    print("Unique prices:", sorted(set(prices.values())))
   concepts:
   - Membership
   - Complements
@@ -29,10 +29,13 @@ lessons:
   learn: Group equivalent items by a canonical key. To compute products excluding the current item,
     combine a summary of the values on each side. For runs, start at values with no predecessor.
   example: |
-    groups = {}
-    for word in ["rail", "liar", "fern"]:
-        groups.setdefault("".join(sorted(word)), []).append(word)
-    print(list(groups.values()))
+    records = [("green", "ash"), ("brown", "oak"), ("green", "fir")]
+    by_color = {}
+    for color, tree in records:
+        by_color.setdefault(color, []).append(tree)
+    print(by_color)
+    numbers = [2, 3, 4]
+    print("Products of the first two and last two:", numbers[0] * numbers[1], numbers[1] * numbers[2])
   concepts:
   - Canonical keys
   - Prefix and suffix products

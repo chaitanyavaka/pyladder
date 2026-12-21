@@ -27,12 +27,12 @@ lessons:
   learn: Slices let you rotate a list. For ordered output, keep track of which items have been added
     or compare the next candidates from both inputs.
   example: |
-    values = [8, 3, 3, 5]
-    unique = []
-    for n in values:
-        if n not in unique:
-            unique.append(n)
-    print(unique[-1:] + unique[:-1])
+    colors = ["cyan", "gold", "lime", "navy"]
+    print("Split into two pieces:", colors[:2], colors[2:])
+    print("Combine first and last:", colors[:1] + colors[-1:])
+    copy = colors[:]
+    copy.append("teal")
+    print("Original size and copy size:", len(colors), len(copy))
   concepts:
   - Stable deduplication
   - Slicing

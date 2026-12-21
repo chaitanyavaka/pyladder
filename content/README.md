@@ -13,6 +13,8 @@ the **starter** code (it must fail at least one test), and writes
 
 ## Module file
 
+Use each Try it example to demonstrate a technique on a separate task or a single intermediate step. Review it against every challenge in the topic. Avoid the challenge inputs, expected output, and any snippet that becomes a complete solution with only renamed variables or changed constants.
+
 A module is split into **lessons** (its topics). Each lesson has a short
 explanation, a runnable example, and the topics to master; every
 lesson needs **at least 2 questions** (3 is better), easiest first. Learners

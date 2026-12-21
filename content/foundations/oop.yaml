@@ -21,18 +21,18 @@ lessons:
       `Dog.speak(rex)`. Common pitfall: forgetting `self.` — a plain `name = name` inside
       `__init__` only creates a local variable that vanishes when `__init__` ends.
     example: |
-      class Dog:
-          def __init__(self, name, age=1):
-              self.name = name
-              self.age = age
+      class Lamp:
+          def __init__(self, room, powered=False):
+              self.room = room
+              self.powered = powered
 
-          def speak(self):
-              return f"{self.name} says woof"
+          def switch_on(self):
+              self.powered = True
 
-      rex = Dog("Rex", 3)
-      print(rex.name, rex.age)
-      print(rex.speak())
-      print(Dog("Bo").age)
+      desk = Lamp("study")
+      print(desk.room, desk.powered)
+      desk.switch_on()
+      print(desk.powered)
     syntax: ["class Name:", "def __init__(self, ...):", "self.attribute = value", "def method(self, ...):", "obj.method(...)"]
     concepts: ["a class is a blueprint, an object is one instance", "self is the object the method was called on", "each object keeps its own attribute values"]
   - id: object-state
@@ -100,27 +100,19 @@ lessons:
       Pitfall: if a subclass defines `__init__` and forgets `super().__init__`, the parent's
       attributes are never set.
     example: |
-      class Animal:
-          def __init__(self, name):
-              self.name = name
+      class Message:
+          def __init__(self, text):
+              self.text = text
 
-          def speak(self):
-              return "..."
+          def render(self):
+              return self.text
 
-          def intro(self):
-              return f"{self.name}: {self.speak()}"
+      class Banner(Message):
+          def render(self):
+              return "*** " + super().render().upper() + " ***"
 
-      class Cat(Animal):
-          def speak(self):
-              return "meow"
-
-      class Kitten(Cat):
-          def speak(self):
-              return super().speak() + " (tiny)"
-
-      for a in [Animal("Rock"), Cat("Tom"), Kitten("Bit")]:
-          print(a.intro())
-      print(isinstance(Kitten("x"), Animal))
+      print(Message("Open").render())
+      print(Banner("Open").render())
     syntax: ["class Child(Parent):", "super().__init__(...)", "super().method(...)", "isinstance(obj, Class)"]
     concepts: ["inheritance is an is-a relationship", "overriding a method", "polymorphism: one call, many behaviours"]
   - id: class-attributes
@@ -133,19 +125,17 @@ lessons:
       of updating the shared one (write `ClassName.count += 1`), and a mutable class attribute
       like `tags = []` is shared by all objects — create lists in `__init__` instead.
     example: |
-      class Player:
-          max_health = 100      # shared by all players
-          created = 0
+      class Exhibit:
+          venue = "Science Hall"
 
           def __init__(self, name):
-              Player.created += 1
-              self.name = name  # one per player
-              self.health = Player.max_health
+              self.name = name
 
-      a = Player("Ann"); b = Player("Ben")
-      print(Player.created, a.health)
-      Player.max_health = 120
-      print(Player("Cy").health, a.health)
+      first = Exhibit("Optics")
+      second = Exhibit("Mechanics")
+      Exhibit.venue = "North Hall"
+      print(first.name, first.venue)
+      print(second.name, second.venue)
     syntax: ["attributes in the class body", "ClassName.attribute", "@classmethod with cls"]
     concepts: ["class attributes are shared", "instance attributes belong to one object", "never use a mutable class attribute for per-object data"]
   - id: properties

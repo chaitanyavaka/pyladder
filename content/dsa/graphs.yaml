@@ -21,12 +21,11 @@ lessons:
       Starting a fresh DFS from every unvisited node finds the **connected components**.
       Pitfall: `[[]] * n` makes n references to *one* list; use `[[] for _ in range(n)]`.
     example: |
-      links = [("studio", "hall"), ("hall", "store"), ("hall", "garden")]
-      rooms = {}
-      for a, b in links:
-          rooms.setdefault(a, []).append(b)
-          rooms.setdefault(b, []).append(a)
-      print("Neighbors of the hall:", rooms["hall"])
+      rooms = {"studio": ["hall"], "hall": ["studio", "store"], "store": ["hall"]}
+      room = "hall"
+      print("Degree of the hall:", len(rooms[room]))
+      print("Immediate departures:", rooms[room])
+      print("The starting room is already visited:", {room})
     syntax: ["[[] for _ in range(n)]", "for u, v in edges:", "stack = [start]; stack.pop()", "visited set or [False] * n"]
     math: ["vertices V and edges E", "directed vs undirected edges", "DFS is O(V + E)"]
     concepts: ["adjacency list", "depth-first search", "connected components", "mark visited when you push"]
@@ -62,16 +61,12 @@ lessons:
       O(n) per pop; use `deque.popleft()`.
     example: |
       from collections import deque
-      adj = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}
-      dist = {0: 0}
-      queue = deque([0])
-      while queue:
-          node = queue.popleft()
-          for nxt in adj[node]:
-              if nxt not in dist:
-                  dist[nxt] = dist[node] + 1
-                  queue.append(nxt)
-      print(dist)
+      neighbors = {"lobby": ["stairs", "lift"], "stairs": ["roof"], "lift": ["roof"]}
+      queue = deque([("lobby", 0)])
+      room, steps = queue.popleft()
+      for other in neighbors[room]:
+          queue.append((other, steps + 1))
+      print("Frontier after visiting the lobby:", list(queue))
     syntax: ["from collections import deque", "queue.append(x) / queue.popleft()", "dist = [-1] * n"]
     math: ["BFS layers: distance d is processed before distance d + 1", "O(V + E)"]
     concepts: ["shortest path in an unweighted graph", "multi-source BFS", "-1 for unreachable"]

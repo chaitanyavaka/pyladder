@@ -8,17 +8,17 @@ lessons:
     a with block. Put cleanup in finally so it also happens on errors.
   example: |
     from contextlib import contextmanager
+
     @contextmanager
-    def activity(log):
-        log.append("start")
+    def heading(title):
+        print("=== " + title + " ===")
         try:
-            yield
+            yield title.upper()
         finally:
-            log.append("finish")
-    log = []
-    with activity(log):
-        log.append("working")
-    print(log)
+            print("================")
+
+    with heading("garden") as label:
+        print("Section label:", label)
   concepts:
   - Function wrappers
   - with blocks

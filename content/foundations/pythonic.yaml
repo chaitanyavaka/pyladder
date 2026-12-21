@@ -15,9 +15,12 @@ lessons:
   learn: Use enumerate for indexes and zip for related items. Star unpacking gathers the remaining
     values. Use any and all to combine predicates.
   example: |
-    for rank, (name, score) in enumerate(zip(["Ana", "Kai"], [9, 7]), 1):
-        print(rank, name, score)
-    print(all(n >= 7 for n in [9, 7]))
+    colors = ["mint", "gold", "navy"]
+    print("Indexed colors:", list(enumerate(colors, start=1)))
+    symbols = ["M", "G", "N"]
+    print("Paired symbols and colors:", list(zip(symbols, colors)))
+    first, *rest = colors
+    print("First and remaining:", first, rest)
   concepts:
   - Indexed iteration
   - Unpacking
@@ -28,11 +31,13 @@ lessons:
     key.
   example: |
     from collections import Counter, defaultdict
-    words = ["ant", "ape", "ant"]
-    groups = defaultdict(list)
-    for word in words:
-        groups[word[0]].append(word)
-    print(Counter(words), dict(groups))
+    status = Counter(["open", "closed", "open"])
+    print("Count for closed:", status["closed"])
+    print("Count for an unseen status:", status["paused"])
+    routes = defaultdict(list)
+    routes["north"].append("library")
+    routes["north"].append("park")
+    print("North route:", routes["north"])
   concepts:
   - Counter
   - defaultdict
@@ -42,15 +47,21 @@ lessons:
   learn: Generators suspend at yield. Decorators wrap functions. Context managers pair setup with
     cleanup, including exits caused by exceptions.
   example: |
-    from contextlib import contextmanager
-    @contextmanager
-    def session():
-        try:
-            yield (n * n for n in range(3))
-        finally:
-            print("Closed")
-    with session() as values:
-        print(list(values))
+    def labels():
+        yield "queued"
+        yield "processing"
+        yield "done"
+
+    stages = labels()
+    print("First stage:", next(stages))
+    print("Rest of the stream:", list(stages))
+
+    def bracket(fn):
+        def wrapped(text):
+            return "[" + fn(text) + "]"
+        return wrapped
+
+    print(bracket(str.upper)("notice"))
   concepts:
   - Generators
   - Decorators

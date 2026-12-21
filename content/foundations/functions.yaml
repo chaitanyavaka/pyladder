@@ -68,16 +68,11 @@ lessons:
       passed by keyword (`def total(*prices, discount=0)`). Pitfall: inside the function the
       names have no stars: `args` is a tuple, `kwargs` is a dict.
     example: |
-      def describe(*args, **kwargs):
-          print("positional:", args)
-          print("keyword:", kwargs)
+      def announce(*items, prefix="Packed", **metadata):
+          print(prefix, items)
+          print("Extra fields:", sorted(metadata))
 
-      describe(1, 2, color="red")
-
-      def total(*prices, discount=0):
-          return sum(prices) * (1 - discount / 100)
-
-      print(total(10, 20, 30, discount=10))
+      announce("map", "bottle", prefix="Checked", room=3)
     syntax: ["def f(*args):", "def f(**kwargs):", "keyword-only parameters after *args", "for key, value in kwargs.items():"]
     concepts: ["*args is a tuple, **kwargs is a dict", "keyword arguments keep the order they were passed in"]
 
@@ -90,14 +85,12 @@ lessons:
       `(a // b, a % b)`. Pitfall: the number of names on the left must match the number of
       values returned.
     example: |
-      def min_max(nums):
-          return min(nums), max(nums)
+      def split_price(cents):
+          return cents // 100, cents % 100
 
-      low, high = min_max([4, 9, 1])
-      print(low, high)
-      print(min_max([7]))
-      minutes, seconds = divmod(135, 60)
-      print(minutes, seconds)
+      whole, fraction = split_price(375)
+      print("Whole units:", whole, "fractional units:", fraction)
+      print("Quotient and remainder for 19 divided by 4:", divmod(19, 4))
     syntax: ["return a, b", "x, y = f()", "divmod(a, b)"]
     math: ["a == (a // b) * b + a % b"]
     concepts: ["a returned tuple can be unpacked into separate names"]
@@ -112,11 +105,9 @@ lessons:
       `key=lambda p: (-p[1], p[0])` sorts by score descending, then name. Python's sort is
       **stable**, so items with equal keys keep their original order.
     example: |
-      words = ["kiwi", "fig", "banana", "apple"]
-      print(sorted(words, key=len))
-      print(sorted(words, key=lambda w: w[-1]))
-      scores = {"ana": 7, "bo": 9, "cy": 7}
-      print(sorted(scores, key=lambda name: (-scores[name], name)))
+      events = [("doors", 7), ("soundcheck", 5), ("cleanup", 10)]
+      print("Earlier events first:", sorted(events, key=lambda event: event[1]))
+      print("Sort by the number of letters in the event name:", sorted(events, key=lambda event: len(event[0])))
     syntax: ["lambda args: expression", "sorted(items, key=...)", "key returning a tuple", "reverse=True"]
     concepts: ["the key function is called once per item", "stable sort keeps ties in input order", "negate a number to sort it descending"]
 
@@ -129,11 +120,10 @@ lessons:
       return **lazy iterators**, so wrap them in `list()` to get a list. A comprehension
       often reads better, but you will meet map/filter everywhere in real code.
     example: |
-      nums = list(map(int, "3 -1 4".split()))
-      print(nums)
-      print(list(filter(lambda x: x > 0, nums)))
-      print(list(map(str.upper, ["a", "b"])))
-      print(map(abs, nums))   # a lazy map object, not a list
+      calls = [" open ", "", " close "]
+      trimmed = map(str.strip, calls)
+      print("First lazy result:", next(trimmed))
+      print("Remaining nonempty strings:", list(filter(bool, trimmed)))
     syntax: ["map(function, iterable)", "filter(function, iterable)", "list(map(...))", "passing a function without calling it: map(int, ...)"]
     concepts: ["map and filter return lazy iterators, not lists", "functions are values you can pass around"]
 

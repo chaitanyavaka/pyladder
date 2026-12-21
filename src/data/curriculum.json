@@ -293,7 +293,7 @@
          "names are case-sensitive"
         ]
        },
-       "example": "name = \"Ada\"\nlanguage = \"Python\"\nprint(f\"{name} writes {language}\")\na, b = \"left\", \"right\"\na, b = b, a\nprint(a, b)\n"
+       "example": "city = \"Oslo\"\ntemperature = 8\nprint(f\"{city} forecast: {temperature} degrees\")\nlabel, value = \"humidity\", 65\nprint(f\"{label} = {value}%\")\n"
       },
       {
        "id": "type-conversion",
@@ -312,7 +312,7 @@
          "type errors when mixing str and int"
         ]
        },
-       "example": "a = \"2\"\nb = \"3\"\nprint(a + b)            # text: 23\nprint(int(a) + int(b))  # numbers: 5\nprint(float(\"2.5\") * 2)\nprint(\"Score: \" + str(99))\n"
+       "example": "text = \"007\"\nvalue = int(text)\nprint(\"Original label:\", text, \"numeric value:\", value)\nprint(\"Decimal half:\", float(\"3.5\") / 2)\nprint(\"Label made with str:\", \"Station \" + str(value))\n"
       },
       {
        "id": "arithmetic",
@@ -336,7 +336,7 @@
          "// and % on negative numbers round toward minus infinity"
         ]
        },
-       "example": "print(17 / 5, 17 // 5, 17 % 5)\nprint(2 ** 10)\nprint(2 + 3 * 4, (2 + 3) * 4)\nn = 4729\nprint(n % 10, n // 10)   # last digit, the rest\n"
+       "example": "print(\"Full trays and extra pieces:\", 41 // 8, 41 % 8)\nprint(\"Fractional share:\", 41 / 8)\nprint(\"With and without grouping:\", (3 + 4) * 2, 3 + 4 * 2)\nprint(\"Square side length and area:\", 6, 6 ** 2)\n"
       },
       {
        "id": "booleans-compare",
@@ -379,7 +379,7 @@
          "formatting changes how a value is shown, not the value itself"
         ]
        },
-       "example": "pi = 3.14159\nprint(f\"{pi:.2f}\")\nprint(f\"{7:02d}:{5:02d}\")\nprint(f\"[{'left':<8}] [{'right':>8}]\")\nprint(f\"{1234567.891:,.2f}\")\n"
+       "example": "value = 12.718\nprint(f\"Measured: {value:.1f} m\")\nprint(f\"Badge ID: {9:04d}\")\nprint(f\"Total visitors: {123456:,}\")\nprint(f\"Summary: [{'open':^10}]\")\n"
       }
      ],
      "questions": [
@@ -1321,7 +1321,7 @@
          "flatten nesting with elif / and when possible"
         ]
        },
-       "example": "n = 3\nword = \"item\" if n == 1 else \"items\"\nprint(n, word)\nx, y = 2, -5\nif x > 0:\n    if y > 0:\n        print(\"top right\")\n    else:\n        print(\"bottom right\")\n"
+       "example": "logged_in, staff = True, False\nif logged_in:\n    if staff:\n        print(\"Staff dashboard\")\n    else:\n        print(\"Account dashboard\")\nfee = 4\nprint(\"Paid event\" if fee else \"Free event\")\n"
       }
      ],
      "questions": [
@@ -2108,7 +2108,7 @@
          "stop early once the answer is known"
         ]
        },
-       "example": "for n in range(1, 10):\n    if n % 3 == 0:\n        continue\n    if n > 7:\n        break\n    print(n, end=\" \")\nprint()\nfor d in range(2, 5):\n    if 7 % d == 0:\n        print(\"found a divisor\")\n        break\nelse:\n    print(\"no divisor between 2 and 4\")\n"
+       "example": "for package in [\"map\", \"\", \"pen\", \"END\", \"lamp\"]:\n    if not package:\n        continue\n    if package == \"END\":\n        break\n    print(\"Packed:\", package)\nelse:\n    print(\"Reached the end of the list naturally\")\n"
       },
       {
        "id": "nested-loops",
@@ -2129,7 +2129,7 @@
          "find the pattern per row first"
         ]
        },
-       "example": "for i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\"\\t\")\n    print()\nfor i in range(1, 4):\n    print(\" \" * (3 - i) + \"*\" * i)\n"
+       "example": "for shelf in [\"A\", \"B\"]:\n    for slot in range(1, 4):\n        print(f\"{shelf}{slot}\", end=\" \")\n    print()  # A new line after each complete shelf.\n"
       }
      ],
      "questions": [
@@ -2954,7 +2954,7 @@
          "negative indexes count from the end"
         ]
        },
-       "example": "s = \"Python\"\nprint(len(s), s[0], s[-1])\nprint(s[0:3], s[3:], s[-2:])\nprint(s[::2], s[::-1])\n"
+       "example": "route = \"NORTH-EAST\"\nprint(\"First place name:\", route[:5])\nprint(\"Second place name:\", route[-4:])\nprint(\"Every third character:\", route[::3])\nprint(\"Reversed suffix:\", route[-4:][::-1])\n"
       },
       {
        "id": "string-methods",
@@ -2992,7 +2992,7 @@
          "case-insensitive by lowering first"
         ]
        },
-       "example": "text = \"Banana\"\ncount = 0\nfor ch in text.lower():\n    if ch == \"a\":\n        count += 1\nprint(\"a appears\", count, \"times\")\nfor i in range(len(text)):\n    if text[i] == \"n\":\n        print(\"n at index\", i)\n"
+       "example": "text = \"pine,oak,ash\"\ncommas = 0\nfor position, char in enumerate(text):\n    if char == \",\":\n        print(\"A separator at\", position)\n        commas += 1\nprint(\"Number of separators:\", commas)\n"
       },
       {
        "id": "build-strings",
@@ -3917,7 +3917,7 @@
          "Merging sorted lists"
         ]
        },
-       "example": "values = [8, 3, 3, 5]\nunique = []\nfor n in values:\n    if n not in unique:\n        unique.append(n)\nprint(unique[-1:] + unique[:-1])\n"
+       "example": "colors = [\"cyan\", \"gold\", \"lime\", \"navy\"]\nprint(\"Split into two pieces:\", colors[:2], colors[2:])\nprint(\"Combine first and last:\", colors[:1] + colors[-1:])\ncopy = colors[:]\ncopy.append(\"teal\")\nprint(\"Original size and copy size:\", len(colors), len(copy))\n"
       }
      ],
      "questions": [
@@ -4297,7 +4297,7 @@
          "Input order"
         ]
        },
-       "example": "counts = {}\nfor word in [\"fern\", \"ivy\", \"fern\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts, len(counts))\n"
+       "example": "visitors = {\"outdoors\": 4, \"indoors\": 6}\nprint(\"Known category?\", \"outdoors\" in visitors)\nprint(\"Default for a missing category:\", visitors.get(\"upstairs\", 0))\nvisitors[\"outdoors\"] = visitors.get(\"outdoors\", 0) + 1\nprint(visitors)\n"
       },
       {
        "id": "compare-and-group-values",
@@ -4310,7 +4310,7 @@
          "Ranking frequencies"
         ]
        },
-       "example": "groups = {}\nfor word in [\"ivy\", \"iris\", \"fern\"]:\n    groups.setdefault(word[0], []).append(word)\nprint(groups)\nprint({\"ivy\", \"elm\"} & {\"ivy\", \"fern\"})\n"
+       "example": "records = [(\"cedar\", \"north\"), (\"oak\", \"west\"), (\"fern\", \"north\")]\nrooms = {}\nfor plant, direction in records:\n    rooms.setdefault(direction, []).append(plant)\nprint(\"Plants by direction:\", rooms)\nprint(\"Known directions on the map:\", rooms.keys() & {\"north\", \"south\"})\n"
       }
      ],
      "questions": [
@@ -4700,7 +4700,7 @@
          "an empty list is falsy"
         ]
        },
-       "example": "nums = [5, -2, 8, 0, -7, 3]\npositives = [x for x in nums if x > 0]\nprint(positives)\nprint([x * x for x in nums if x % 2 == 0])\nempty = [x for x in nums if x > 100]\nprint(empty, \"is empty\" if not empty else \"has items\")\n"
+       "example": "names = [\"oak\", \"\", \"aspen\", \"fir\"]\nprint(\"Keep nonempty entries:\", [name for name in names if name])\nprint(\"Keep entries with a matching first letter:\", [name for name in names if name.startswith(\"a\")])\n"
       },
       {
        "id": "comp-ifelse",
@@ -4736,7 +4736,7 @@
          "{} is an empty dict"
         ]
        },
-       "example": "words = [\"apple\", \"avocado\", \"banana\"]\nprint({w[0] for w in words})\nlengths = {w: len(w) for w in words}\nprint(lengths)\nprint({v: k for k, v in {\"a\": 1, \"b\": 2}.items()})\n"
+       "example": "seats = [(\"A\", 2), (\"B\", 4), (\"A\", 3)]\nprint(\"Distinct row labels:\", {row for row, _ in seats})\nprices = {\"map\": 10, \"pen\": 2}\nprint(\"Add a fixed fee to prices:\", {item: cost + 1 for item, cost in prices.items()})\n"
       },
       {
        "id": "nested-comp",
@@ -4757,7 +4757,7 @@
          "a comprehension inside a comprehension builds a 2D list"
         ]
        },
-       "example": "grid = [[1, 2], [3, 4], [5]]\nprint([x for row in grid for x in row])\ntable = [[r * c for c in range(1, 4)] for r in range(1, 4)]\nprint(table)\npairs = [(a, b) for a in \"xy\" for b in \"12\"]\nprint(pairs)\n"
+       "example": "rows, columns = [\"A\", \"B\"], [1, 2, 3]\nprint(\"Seat names:\", [f\"{row}{col}\" for row in rows for col in columns])\nprint(\"Seats organized by row:\", [[f\"{row}{col}\" for col in columns] for row in rows])\n"
       }
      ],
      "questions": [
@@ -5535,7 +5535,7 @@
          "keyword arguments keep the order they were passed in"
         ]
        },
-       "example": "def describe(*args, **kwargs):\n    print(\"positional:\", args)\n    print(\"keyword:\", kwargs)\n\ndescribe(1, 2, color=\"red\")\n\ndef total(*prices, discount=0):\n    return sum(prices) * (1 - discount / 100)\n\nprint(total(10, 20, 30, discount=10))\n"
+       "example": "def announce(*items, prefix=\"Packed\", **metadata):\n    print(prefix, items)\n    print(\"Extra fields:\", sorted(metadata))\n\nannounce(\"map\", \"bottle\", prefix=\"Checked\", room=3)\n"
       },
       {
        "id": "multiple-returns",
@@ -5554,7 +5554,7 @@
          "a returned tuple can be unpacked into separate names"
         ]
        },
-       "example": "def min_max(nums):\n    return min(nums), max(nums)\n\nlow, high = min_max([4, 9, 1])\nprint(low, high)\nprint(min_max([7]))\nminutes, seconds = divmod(135, 60)\nprint(minutes, seconds)\n"
+       "example": "def split_price(cents):\n    return cents // 100, cents % 100\n\nwhole, fraction = split_price(375)\nprint(\"Whole units:\", whole, \"fractional units:\", fraction)\nprint(\"Quotient and remainder for 19 divided by 4:\", divmod(19, 4))\n"
       },
       {
        "id": "lambda-sort",
@@ -5573,7 +5573,7 @@
          "negate a number to sort it descending"
         ]
        },
-       "example": "words = [\"kiwi\", \"fig\", \"banana\", \"apple\"]\nprint(sorted(words, key=len))\nprint(sorted(words, key=lambda w: w[-1]))\nscores = {\"ana\": 7, \"bo\": 9, \"cy\": 7}\nprint(sorted(scores, key=lambda name: (-scores[name], name)))\n"
+       "example": "events = [(\"doors\", 7), (\"soundcheck\", 5), (\"cleanup\", 10)]\nprint(\"Earlier events first:\", sorted(events, key=lambda event: event[1]))\nprint(\"Sort by the number of letters in the event name:\", sorted(events, key=lambda event: len(event[0])))\n"
       },
       {
        "id": "map-filter",
@@ -5591,7 +5591,7 @@
          "functions are values you can pass around"
         ]
        },
-       "example": "nums = list(map(int, \"3 -1 4\".split()))\nprint(nums)\nprint(list(filter(lambda x: x > 0, nums)))\nprint(list(map(str.upper, [\"a\", \"b\"])))\nprint(map(abs, nums))   # a lazy map object, not a list\n"
+       "example": "calls = [\" open \", \"\", \" close \"]\ntrimmed = map(str.strip, calls)\nprint(\"First lazy result:\", next(trimmed))\nprint(\"Remaining nonempty strings:\", list(filter(bool, trimmed)))\n"
       }
      ],
      "questions": [
@@ -6870,7 +6870,7 @@
          "UnboundLocalError"
         ]
        },
-       "example": "level = 1\n\ndef read_level():\n    return level            # reading a global is fine\n\ndef bump():\n    global level\n    level += 1\n\ndef outer():\n    n = 0\n    def inner():\n        nonlocal n\n        n += 10\n    inner()\n    return n\n\nbump()\nprint(read_level(), outer())\n"
+       "example": "room = \"gallery\"\n\ndef tour():\n    room = \"workshop\"\n\n    def sign():\n        return f\"Welcome to the {room}\"\n\n    print(sign())\n\ntour()\nprint(\"Outside tour:\", room)\n"
       },
       {
        "id": "closures",
@@ -6888,7 +6888,7 @@
          "late binding in loops"
         ]
        },
-       "example": "def make_multiplier(n):\n    def multiply(x):\n        return x * n\n    return multiply\n\ntriple = make_multiplier(3)\nprint(triple(5), make_multiplier(10)(2))\n\nlate = [lambda: i for i in range(3)]\nfixed = [lambda i=i: i for i in range(3)]\nprint([f() for f in late], [f() for f in fixed])\n"
+       "example": "def make_label(prefix):\n    def label(text):\n        return f\"{prefix}: {text}\"\n    return label\n\nwarning = make_label(\"Warning\")\nnote = make_label(\"Note\")\nprint(warning(\"Wet floor\"))\nprint(note(\"Exit on the right\"))\n"
       },
       {
        "id": "higher-order",
@@ -6905,7 +6905,7 @@
          "separating behaviour from control flow"
         ]
        },
-       "example": "def apply_twice(f, x):\n    return f(f(x))\n\ndef shout(s):\n    return s.upper() + \"!\"\n\nprint(apply_twice(shout, \"hi\"))\nprint(apply_twice(lambda n: n * n, 3))\n"
+       "example": "def show_before_and_after(change, value):\n    print(\"Before:\", value)\n    print(\"After:\", change(value))\n\nshow_before_and_after(str.upper, \"cedar\")\nshow_before_and_after(abs, -6)\n"
       },
       {
        "id": "functools-tools",
@@ -6926,7 +6926,7 @@
          "partial pre-fills arguments"
         ]
        },
-       "example": "from functools import reduce, partial\n\nnums = [2, 3, 4]\nprint(reduce(lambda acc, x: acc * x, nums, 1))\nprint(reduce(lambda acc, x: acc + x, [], 0))\n\nparse_binary = partial(int, base=2)\nprint(parse_binary(\"1011\"))\n"
+       "example": "from functools import partial, reduce\n\nlabels = [\"north\", \"east\", \"west\"]\nprint(reduce(lambda a, b: a + \" / \" + b, labels))\n\ndef label(name, prefix):\n    return f\"{prefix}-{name}\"\n\ncity_label = partial(label, prefix=\"city\")\nprint(city_label(\"Oslo\"))\n"
       },
       {
        "id": "dispatch-tables",
@@ -6943,7 +6943,7 @@
          "registering handlers by name"
         ]
        },
-       "example": "ops = {\n    \"+\": lambda a, b: a + b,\n    \"*\": lambda a, b: a * b,\n    \"max\": max,\n}\nfor name in [\"+\", \"*\", \"max\", \"?\"]:\n    f = ops.get(name)\n    print(name, f(3, 4) if f else \"unknown\")\n"
+       "example": "def whisper(text):\n    return text.lower()\n\ndef banner(text):\n    return \"[\" + text.upper() + \"]\"\n\nstyles = {\"quiet\": whisper, \"loud\": banner}\nfor choice in [\"quiet\", \"loud\", \"unknown\"]:\n    style = styles.get(choice, str)\n    print(style(\"Gate open\"))\n"
       }
      ],
      "questions": [
@@ -7791,7 +7791,7 @@
          "the call stack and RecursionError"
         ]
        },
-       "example": "def countdown(n):\n    if n == 0:            # base case\n        return [\"liftoff\"]\n    return [n] + countdown(n - 1)   # recursive case\n\nprint(countdown(3))\n\ndef factorial(n):\n    return 1 if n == 0 else n * factorial(n - 1)\n\nprint(factorial(5))\n"
+       "example": "def print_labels(n):\n    if n == 0:\n        return\n    print(\"Label\", n)\n    print_labels(n - 1)\n    print(\"Finished\", n)\n\nprint_labels(3)\n"
       },
       {
        "id": "rec-numbers",
@@ -7810,7 +7810,7 @@
          "shrinking a number toward a base case"
         ]
        },
-       "example": "def digit_count(n):\n    if n < 10:\n        return 1\n    return 1 + digit_count(n // 10)\n\ndef gcd(a, b):\n    return a if b == 0 else gcd(b, a % b)\n\nprint(digit_count(90210), gcd(48, 18))\n"
+       "example": "def digit_count(n):\n    if n < 10:\n        return 1\n    return 1 + digit_count(n // 10)\n\nprint(\"Decimal digits:\", digit_count(90210))\nprint(\"One division step:\", divmod(90210, 10))\n"
       },
       {
        "id": "rec-sequences",
@@ -7826,7 +7826,7 @@
          "recursing into nested structures"
         ]
        },
-       "example": "def length(items):\n    if not items:\n        return 0\n    return 1 + length(items[1:])\n\ndef reverse(s):\n    return \"\" if s == \"\" else reverse(s[1:]) + s[0]\n\nprint(length([4, 5, 6]), reverse(\"abc\"))\n"
+       "example": "def count_blanks(items):\n    if not items:\n        return 0\n    first, rest = items[0], items[1:]\n    return int(first == \"\") + count_blanks(rest)\n\nprint(count_blanks([\"oak\", \"\", \"\", \"elm\"]))\n"
       },
       {
        "id": "divide-conquer",
@@ -7890,7 +7890,7 @@
          "the empty answer as base case"
         ]
        },
-       "example": "def subsets(items):\n    if not items:\n        return [[]]\n    rest = subsets(items[1:])\n    return rest + [[items[0]] + s for s in rest]\n\nprint(subsets([1, 2, 3]))\n"
+       "example": "def paths(length):\n    if length == 0:\n        return [\"\"]\n    shorter = paths(length - 1)\n    return [direction + route for direction in \"NE\" for route in shorter]\n\nfor route in paths(2):\n    print(route)\n"
       }
      ],
      "questions": [
@@ -9250,7 +9250,7 @@
          "Recovery"
         ]
        },
-       "example": "for text in [\"7\", \"oops\", \"3\"]:\n    try:\n        print(int(text))\n    except ValueError:\n        print(\"Skipped\", text)\n"
+       "example": "for label in [\"12\", \"oops\"]:\n    try:\n        level = int(label)\n    except ValueError:\n        print(\"Unreadable label:\", label)\n    else:\n        print(\"Accepted label at level\", level)\n"
       },
       {
        "id": "trace-and-raise-exceptions",
@@ -9844,7 +9844,7 @@
          "pass 'today' in as a parameter to keep code testable"
         ]
        },
-       "example": "from datetime import date, timedelta\n\nstart = date.fromisoformat(\"2024-02-27\")\nprint(start + timedelta(days=3))        # leap year!\nprint((date(2024, 12, 25) - start).days)\nprint(start.strftime(\"%A %d %B %Y\"), start.weekday())\nprint(start.isoformat(), start.year, start.month)\n"
+       "example": "from datetime import date, timedelta\nday = date.fromisoformat(\"2024-02-29\")\nprint(\"Weekly reminder falls on:\", day + timedelta(weeks=1))\nprint(\"Previous weekday:\", (day - timedelta(days=1)).strftime(\"%A\"))\nprint(\"Date as year and month:\", day.strftime(\"%Y-%m\"))\n"
       },
       {
        "id": "collections",
@@ -9890,7 +9890,7 @@
          "memoisation: cache results of pure functions"
         ]
        },
-       "example": "from itertools import combinations, permutations, accumulate, product\nfrom functools import reduce, lru_cache\n\nprint(list(combinations(\"ABC\", 2)))\nprint(len(list(permutations(\"ABC\"))), list(product([0, 1], repeat=2)))\nprint(list(accumulate([3, 1, 4, 1, 5])), list(accumulate([3, 1, 4, 1, 5], max)))\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint(fib(80))\n"
+       "example": "from itertools import combinations, product, accumulate\nfrom functools import reduce, lru_cache\n\nprint(\"Three-person committees:\", list(combinations(\"ABCD\", 3)))\nprint(\"Model and color combinations:\", list(product([\"mini\", \"max\"], [\"sky\", \"rose\"])))\nprint(\"Path from consecutive displacements:\", list(accumulate([4, -3, 2], initial=0)))\nprint(\"Join with a slash:\", reduce(lambda a, b: a + \"/\" + b, [\"docs\", \"home\"]))\n\n@lru_cache(maxsize=None)\ndef label(number):\n    return f\"item-{number}\"\n\nprint(label(4), label(4), label.cache_info().hits)\n"
       },
       {
        "id": "string-statistics",
@@ -11569,7 +11569,7 @@
          "Capture groups"
         ]
        },
-       "example": "import re\nprint(bool(re.fullmatch(r\"[A-Z]{2}-[0-9]{2}\", \"BX-07\")))\nprint(re.findall(r\"#([a-z]+)\", \"#fern near #moss\"))\n"
+       "example": "import re\nlabel = \"map.csv\"\nprint(\"CSV label?\", bool(re.fullmatch(r\"[a-z]+\\.csv\", label)))\nprint(\"Captured note names:\", re.findall(r\"#([a-z]+)\", \"#fern near #moss\"))\n"
       }
      ],
      "questions": [
@@ -11712,7 +11712,7 @@
          "each object keeps its own attribute values"
         ]
        },
-       "example": "class Dog:\n    def __init__(self, name, age=1):\n        self.name = name\n        self.age = age\n\n    def speak(self):\n        return f\"{self.name} says woof\"\n\nrex = Dog(\"Rex\", 3)\nprint(rex.name, rex.age)\nprint(rex.speak())\nprint(Dog(\"Bo\").age)\n"
+       "example": "class Lamp:\n    def __init__(self, room, powered=False):\n        self.room = room\n        self.powered = powered\n\n    def switch_on(self):\n        self.powered = True\n\ndesk = Lamp(\"study\")\nprint(desk.room, desk.powered)\ndesk.switch_on()\nprint(desk.powered)\n"
       },
       {
        "id": "object-state",
@@ -11769,7 +11769,7 @@
          "polymorphism: one call, many behaviours"
         ]
        },
-       "example": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\n    def intro(self):\n        return f\"{self.name}: {self.speak()}\"\n\nclass Cat(Animal):\n    def speak(self):\n        return \"meow\"\n\nclass Kitten(Cat):\n    def speak(self):\n        return super().speak() + \" (tiny)\"\n\nfor a in [Animal(\"Rock\"), Cat(\"Tom\"), Kitten(\"Bit\")]:\n    print(a.intro())\nprint(isinstance(Kitten(\"x\"), Animal))\n"
+       "example": "class Message:\n    def __init__(self, text):\n        self.text = text\n\n    def render(self):\n        return self.text\n\nclass Banner(Message):\n    def render(self):\n        return \"*** \" + super().render().upper() + \" ***\"\n\nprint(Message(\"Open\").render())\nprint(Banner(\"Open\").render())\n"
       },
       {
        "id": "class-attributes",
@@ -11787,7 +11787,7 @@
          "never use a mutable class attribute for per-object data"
         ]
        },
-       "example": "class Player:\n    max_health = 100      # shared by all players\n    created = 0\n\n    def __init__(self, name):\n        Player.created += 1\n        self.name = name  # one per player\n        self.health = Player.max_health\n\na = Player(\"Ann\"); b = Player(\"Ben\")\nprint(Player.created, a.health)\nPlayer.max_health = 120\nprint(Player(\"Cy\").health, a.health)\n"
+       "example": "class Exhibit:\n    venue = \"Science Hall\"\n\n    def __init__(self, name):\n        self.name = name\n\nfirst = Exhibit(\"Optics\")\nsecond = Exhibit(\"Mechanics\")\nExhibit.venue = \"North Hall\"\nprint(first.name, first.venue)\nprint(second.name, second.venue)\n"
       },
       {
        "id": "properties",
@@ -12835,7 +12835,7 @@
          "Guaranteed cleanup"
         ]
        },
-       "example": "from contextlib import contextmanager\n@contextmanager\ndef activity(log):\n    log.append(\"start\")\n    try:\n        yield\n    finally:\n        log.append(\"finish\")\nlog = []\nwith activity(log):\n    log.append(\"working\")\nprint(log)\n"
+       "example": "from contextlib import contextmanager\n\n@contextmanager\ndef heading(title):\n    print(\"=== \" + title + \" ===\")\n    try:\n        yield title.upper()\n    finally:\n        print(\"================\")\n\nwith heading(\"garden\") as label:\n    print(\"Section label:\", label)\n"
       }
      ],
      "questions": [
@@ -12965,7 +12965,7 @@
          "Predicates"
         ]
        },
-       "example": "for rank, (name, score) in enumerate(zip([\"Ana\", \"Kai\"], [9, 7]), 1):\n    print(rank, name, score)\nprint(all(n >= 7 for n in [9, 7]))\n"
+       "example": "colors = [\"mint\", \"gold\", \"navy\"]\nprint(\"Indexed colors:\", list(enumerate(colors, start=1)))\nsymbols = [\"M\", \"G\", \"N\"]\nprint(\"Paired symbols and colors:\", list(zip(symbols, colors)))\nfirst, *rest = colors\nprint(\"First and remaining:\", first, rest)\n"
       },
       {
        "id": "counting-and-grouping-with-collections",
@@ -12978,7 +12978,7 @@
          "Grouping"
         ]
        },
-       "example": "from collections import Counter, defaultdict\nwords = [\"ant\", \"ape\", \"ant\"]\ngroups = defaultdict(list)\nfor word in words:\n    groups[word[0]].append(word)\nprint(Counter(words), dict(groups))\n"
+       "example": "from collections import Counter, defaultdict\nstatus = Counter([\"open\", \"closed\", \"open\"])\nprint(\"Count for closed:\", status[\"closed\"])\nprint(\"Count for an unseen status:\", status[\"paused\"])\nroutes = defaultdict(list)\nroutes[\"north\"].append(\"library\")\nroutes[\"north\"].append(\"park\")\nprint(\"North route:\", routes[\"north\"])\n"
       },
       {
        "id": "generators-and-reusable-wrappers",
@@ -12991,7 +12991,7 @@
          "Context managers"
         ]
        },
-       "example": "from contextlib import contextmanager\n@contextmanager\ndef session():\n    try:\n        yield (n * n for n in range(3))\n    finally:\n        print(\"Closed\")\nwith session() as values:\n    print(list(values))\n"
+       "example": "def labels():\n    yield \"queued\"\n    yield \"processing\"\n    yield \"done\"\n\nstages = labels()\nprint(\"First stage:\", next(stages))\nprint(\"Rest of the stream:\", list(stages))\n\ndef bracket(fn):\n    def wrapped(text):\n        return \"[\" + fn(text) + \"]\"\n    return wrapped\n\nprint(bracket(str.upper)(\"notice\"))\n"
       }
      ],
      "questions": [
@@ -13682,7 +13682,7 @@
          "hidden costs of built-ins like in, sum and slicing"
         ]
        },
-       "example": "n = 6\nsteps = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        steps += 1\nprint(\"nested loop ran\", steps, \"times\")\nprint(\"formula says\", n * (n - 1) // 2)\n"
+       "example": "for n in [3, 5, 8]:\n    cells = 0\n    for row in range(n):\n        for column in range(n):\n            cells += 1\n    print(n, \"by\", n, \"visits\", cells, \"cells\")\n"
       },
       {
        "id": "digits-bases",
@@ -13726,7 +13726,7 @@
          "sieve: precompute primes for a whole range"
         ]
        },
-       "example": "def smallest_divisor(n):\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return d\n        d += 1\n    return n\n\nprint(smallest_divisor(91), smallest_divisor(97))\na, b = 84, 36\nwhile b:\n    a, b = b, a % b\nprint(\"gcd(84, 36) =\", a)\n"
+       "example": "from math import gcd\nfor divisor in [2, 3, 4, 5]:\n    print(\"Does\", divisor, \"divide 30?\", 30 % divisor == 0)\nprint(\"One Euclidean step:\", (18, 30 % 18))\nprint(\"Library GCD for comparison:\", gcd(30, 18))\n"
       },
       {
        "id": "modular-power",
@@ -13748,7 +13748,7 @@
          "exponentiation by squaring is O(log e)"
         ]
        },
-       "example": "print(-1 % 7, 10 % 7)\nprint((123456789 * 987654321) % 1000 == ((123456789 % 1000) * (987654321 % 1000)) % 1000)\nprint(pow(2, 100, 1000000007))\n"
+       "example": "print(\"Wrap an index backward:\", -1 % 5)\nprint(\"Remainder after multiplying:\", (23 * 41) % 9)\nprint(\"Reducing the factors first:\", ((23 % 9) * (41 % 9)) % 9)\nprint(\"Ordinary powers grow quickly:\", 3 ** 8)\n"
       },
       {
        "id": "prefix-sums",
@@ -13767,7 +13767,7 @@
          "running total + hash map of seen totals"
         ]
        },
-       "example": "nums = [3, 1, 4, 1, 5]\nprefix = [0]\nfor x in nums:\n    prefix.append(prefix[-1] + x)\nprint(prefix)\nprint(\"sum of nums[1..3] =\", prefix[4] - prefix[1])\n"
+       "example": "from itertools import accumulate\ndaily_changes = [3, -1, 4, -2]\nprint(\"Running balance with zero as initial state:\", list(accumulate(daily_changes, initial=0)))\nprint(\"What changed between balances 2 and 6?\", 6 - 2)\n"
       }
      ],
      "questions": [
@@ -15197,7 +15197,7 @@
          "best case vs worst case input"
         ]
        },
-       "example": "nums = [5, 2, 4, 1]\nfor end in range(len(nums) - 1, 0, -1):\n    for i in range(end):\n        if nums[i] > nums[i + 1]:\n            nums[i], nums[i + 1] = nums[i + 1], nums[i]\n    print(\"after pass:\", nums)\n"
+       "example": "numbers = [5, 2, 4, 1]\ni = 0\nif numbers[i] > numbers[i + 1]:\n    numbers[i], numbers[i + 1] = numbers[i + 1], numbers[i]\nprint(\"After one comparison and possible swap:\", numbers)\nprint(\"Smallest item in the remaining suffix:\", min(numbers[1:]))\n"
       },
       {
        "id": "merge-sort",
@@ -15239,7 +15239,7 @@
          "three-way partition (Dutch national flag)"
         ]
        },
-       "example": "nums = [7, 2, 9, 4, 5]\npivot = nums[-1]\nwrite = 0\nfor i in range(len(nums) - 1):\n    if nums[i] < pivot:\n        nums[write], nums[i] = nums[i], nums[write]\n        write += 1\nnums[write], nums[-1] = nums[-1], nums[write]\nprint(nums, \"pivot\", pivot, \"lands at index\", write)\n"
+       "example": "numbers = [7, 2, 9, 4, 5]\npivot = 5\nfor value in numbers:\n    relation = \"before\" if value < pivot else \"equal\" if value == pivot else \"after\"\n    print(value, relation, pivot)\n"
       },
       {
        "id": "counting-sort",
@@ -15278,7 +15278,7 @@
          "comparator returns negative / zero / positive"
         ]
        },
-       "example": "from functools import cmp_to_key\npeople = [(\"ana\", 31), (\"bo\", 25), (\"cy\", 31)]\nprint(sorted(people, key=lambda p: (-p[1], p[0])))\nprint(sorted([\"pear\", \"fig\", \"apple\"], key=len))\n\ndef shorter_first(a, b):\n    return len(a) - len(b)\nprint(sorted([\"ccc\", \"a\", \"bb\"], key=cmp_to_key(shorter_first)))\n"
+       "example": "records = [(\"elm\", 3), (\"oak\", 1), (\"ash\", 3), (\"fir\", 2)]\nprint(\"Order by second field, keeping ties in input order:\", sorted(records, key=lambda row: row[1]))\nprint(\"Keys that sort by two fields:\", [(count, tree) for tree, count in records])\n"
       }
      ],
      "questions": [
@@ -16892,7 +16892,7 @@
          "Frequency tables"
         ]
        },
-       "example": "seen = set()\nfor number in [7, 3, 8]:\n    if 11 - number in seen:\n        print(11 - number, number)\n    seen.add(number)\n"
+       "example": "prices = {\"tea\": 4, \"cake\": 7, \"juice\": 5}\nbudget = 10\nprint(\"Known item?\", \"tea\" in prices)\nprint(\"Budget after tea:\", budget - prices[\"tea\"])\nprint(\"Unique prices:\", sorted(set(prices.values())))\n"
       },
       {
        "id": "grouping-and-range-summaries",
@@ -16905,7 +16905,7 @@
          "Consecutive runs"
         ]
        },
-       "example": "groups = {}\nfor word in [\"rail\", \"liar\", \"fern\"]:\n    groups.setdefault(\"\".join(sorted(word)), []).append(word)\nprint(list(groups.values()))\n"
+       "example": "records = [(\"green\", \"ash\"), (\"brown\", \"oak\"), (\"green\", \"fir\")]\nby_color = {}\nfor color, tree in records:\n    by_color.setdefault(color, []).append(tree)\nprint(by_color)\nnumbers = [2, 3, 4]\nprint(\"Products of the first two and last two:\", numbers[0] * numbers[1], numbers[1] * numbers[2])\n"
       }
      ],
      "questions": [
@@ -17727,7 +17727,7 @@
          "Duplicate skipping"
         ]
        },
-       "example": "heights = [2, 5, 4]\nleft, right = 0, 2\nprint(min(heights[left], heights[right]) * (right - left))\nleft += 1\nprint(min(heights[left], heights[right]) * (right - left))\n"
+       "example": "left, right = 0, 4\nlimits = [3, 1, 4, 2, 6]\nprint(\"First endpoint widths:\", right - left)\nprint(\"Compare endpoint heights:\", limits[left], limits[right])\nprint(\"Width after moving either pointer once:\", right - left - 1)\n"
       }
      ],
      "questions": [
@@ -18296,7 +18296,7 @@
          "Running minimum"
         ]
        },
-       "example": "data = [5, 1, 4, 8]\nwindow = sum(data[:2])\nfor right in range(2, len(data)):\n    window += data[right] - data[right - 2]\n    print(window)\n"
+       "example": "readings = [10, 13, 9, 15]\nold_total = sum(readings[:2])\nentering, leaving = readings[2], readings[0]\nprint(\"Old average:\", old_total / 2)\nprint(\"Average after one update:\", (old_total - leaving + entering) / 2)\n"
       },
       {
        "id": "resize-windows",
@@ -18309,7 +18309,7 @@
          "Last seen index"
         ]
        },
-       "example": "text = \"abca\"\nleft = 0\nlast = {}\nfor right, char in enumerate(text):\n    left = max(left, last.get(char, -1) + 1)\n    last[char] = right\n    print(text[left:right + 1])\n"
+       "example": "from collections import Counter\nwindow = Counter(\"aabc\")\nprint(\"Initial counts:\", window)\nwindow[\"a\"] -= 1  # The leftmost a leaves.\nwindow[\"d\"] += 1  # A new value enters on the right.\nprint(\"Updated counts:\", window)\n"
       }
      ],
      "questions": [
@@ -18811,7 +18811,7 @@
          "Stack invariants"
         ]
        },
-       "example": "incoming = [\"first\", \"second\", \"third\"]\noutgoing = []\nwhile incoming:\n    outgoing.append(incoming.pop())\nprint(outgoing.pop())\n"
+       "example": "from collections import deque\nplates = [\"green\", \"blue\", \"red\"]\nline = deque(plates)\nprint(\"Stack removes the newest:\", plates.pop())\nprint(\"Queue removes the oldest:\", line.popleft())\nline.append(\"yellow\")\nprint(\"What still waits in line:\", list(line))\n"
       },
       {
        "id": "stack-evaluation-and-ordering",
@@ -18824,7 +18824,7 @@
          "Unresolved indexes"
         ]
        },
-       "example": "values = [4, 2, 5]\nwaiting = []\nfor i, value in enumerate(values):\n    while waiting and values[waiting[-1]] < value:\n        print(waiting.pop(), i)\n    waiting.append(i)\n"
+       "example": "stack = [9, 4]\nright = stack.pop()\nleft = stack.pop()\nprint(\"First and second operands for subtraction:\", left, right)\nstack.append(left - right)\nprint(\"Stack after one operation:\", stack)\n"
       }
      ],
      "questions": [
@@ -20061,7 +20061,7 @@
          "Merging chains"
         ]
        },
-       "example": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value, self.next = value, next_node\nfirst = Node(3, Node(6))\nsecond = first.next\nfirst.next = None\nsecond.next = first\nprint(second.value, second.next.value)\n"
+       "example": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value, self.next = value, next_node\n\ntail = Node(\"fern\")\nhead = Node(\"pine\", tail)\nhead.next = Node(\"ash\", tail)\ncurrent = head\nwhile current is not None:\n    print(current.value)\n    current = current.next\n"
       },
       {
        "id": "advance-pointers-at-different-speeds",
@@ -20074,7 +20074,7 @@
          "End-of-list checks"
         ]
        },
-       "example": "links = [1, 2, 3, 1]\nslow = fast = 0\nwhile True:\n    slow = links[slow]\n    fast = links[links[fast]]\n    if slow == fast:\n        print(\"Meeting at\", slow)\n        break\n"
+       "example": "links = [1, 2, 3, 4, None]\nslow = fast = 0\nfor step in range(2):\n    slow = links[slow]\n    fast = links[links[fast]]\n    print(\"Positions after round\", step + 1, \":\", slow, fast)\n"
       }
      ],
      "questions": [
@@ -20399,7 +20399,7 @@
          "State restoration"
         ]
        },
-       "example": "def visit(index, path):\n    if index == len(items):\n        print(path.copy())\n        return\n    visit(index + 1, path)\n    path.append(items[index])\n    visit(index + 1, path)\n    path.pop()\nitems = [\"a\", \"b\"]\nvisit(0, [])\n"
+       "example": "route = [\"base\"]\nfor first_stop in [\"lake\", \"ridge\"]:\n    route.append(first_stop)\n    route.append(\"lookout\")\n    print(\"Route:\", route.copy())\n    route.pop()\n    route.pop()\n    print(\"Restored:\", route)\n"
       },
       {
        "id": "prune-invalid-choices",
@@ -21298,7 +21298,7 @@
          "Base cases"
         ]
        },
-       "example": "def height(tree):\n    if tree is None:\n        return 0\n    value, left, right = tree\n    return 1 + max(height(left), height(right))\nprint(height((4, (2, None, None), None)))\n"
+       "example": "def leaf_total(tree):\n    if tree is None:\n        return 0\n    value, left, right = tree\n    if left is None and right is None:\n        return value\n    return leaf_total(left) + leaf_total(right)\n\nprint(\"Sum of leaf values:\", leaf_total((8, (4, None, None), (6, None, None))))\n"
       },
       {
        "id": "carry-bounds-and-path-totals",
@@ -21723,7 +21723,7 @@
          "Terminal markers"
         ]
        },
-       "example": "root = {}\nfor word in [\"art\", \"artist\"]:\n    node = root\n    for char in word:\n        node = node.setdefault(char, {})\n    node[\"\"] = True\nprint(root[\"a\"][\"r\"][\"t\"][\"\"])\nprint(\"i\" in root[\"a\"][\"r\"][\"t\"])\n"
+       "example": "root = {\"s\": {\"u\": {\"n\": {\"\": True, \"d\": {}}}}}\nbranch = root[\"s\"][\"u\"]\nprint(\"Next letters after su:\", sorted(branch))\nprint(\"Terminal at su?\", \"\" in branch)\nprint(\"Terminal at sun?\", \"\" in branch[\"n\"])\n"
       }
      ],
      "questions": [
@@ -21929,7 +21929,7 @@
          "streams: answer after every new item"
         ]
        },
-       "example": "import heapq\nnums = [7, 2, 9, 4, 1, 8]\nk = 3\nh = []\nfor x in nums:\n    heapq.heappush(h, x)\n    if len(h) > k:\n        heapq.heappop(h)\nprint(sorted(h), \"3rd largest:\", h[0])\nprint(heapq.nlargest(3, nums), heapq.nsmallest(2, nums))\n"
+       "example": "from heapq import heapify, heappushpop\n# Keep a fixed-size shortlist of readings.\nshortlist = [12, 18, 15]\nheapify(shortlist)\nprint(\"Discarded after considering 10:\", heappushpop(shortlist, 10))\nprint(\"Discarded after considering 20:\", heappushpop(shortlist, 20))\nprint(\"Heap order:\", shortlist)\n"
       },
       {
        "id": "heap-k-way",
@@ -21985,7 +21985,7 @@
          "cool-down queues"
         ]
        },
-       "example": "import heapq\nfrom collections import Counter\ncounts = Counter(\"aaabc\")\nh = [(-c, ch) for ch, c in counts.items()]\nheapq.heapify(h)\nwhile h:\n    c, ch = heapq.heappop(h)\n    print(\"use\", ch, \"remaining\", -c - 1)\n    if c + 1 < 0:\n        heapq.heappush(h, (c + 1, ch))\n"
+       "example": "from heapq import heappush, heappop\nready = []\nheappush(ready, (5, \"inspect\"))\nheappush(ready, (2, \"unlock\"))\nheappush(ready, (2, \"check\"))\nprint(\"First item, with a label tie-break:\", heappop(ready))\nnow = 4\nprint(\"Next item is available?\", ready[0][0] <= now)\n"
       }
      ],
      "questions": [
@@ -23510,7 +23510,7 @@
          "mark visited when you push"
         ]
        },
-       "example": "links = [(\"studio\", \"hall\"), (\"hall\", \"store\"), (\"hall\", \"garden\")]\nrooms = {}\nfor a, b in links:\n    rooms.setdefault(a, []).append(b)\n    rooms.setdefault(b, []).append(a)\nprint(\"Neighbors of the hall:\", rooms[\"hall\"])\n"
+       "example": "rooms = {\"studio\": [\"hall\"], \"hall\": [\"studio\", \"store\"], \"store\": [\"hall\"]}\nroom = \"hall\"\nprint(\"Degree of the hall:\", len(rooms[room]))\nprint(\"Immediate departures:\", rooms[room])\nprint(\"The starting room is already visited:\", {room})\n"
       },
       {
        "id": "graph-grids",
@@ -23553,7 +23553,7 @@
          "-1 for unreachable"
         ]
        },
-       "example": "from collections import deque\nadj = {0: [1, 2], 1: [3], 2: [3], 3: [4], 4: []}\ndist = {0: 0}\nqueue = deque([0])\nwhile queue:\n    node = queue.popleft()\n    for nxt in adj[node]:\n        if nxt not in dist:\n            dist[nxt] = dist[node] + 1\n            queue.append(nxt)\nprint(dist)\n"
+       "example": "from collections import deque\nneighbors = {\"lobby\": [\"stairs\", \"lift\"], \"stairs\": [\"roof\"], \"lift\": [\"roof\"]}\nqueue = deque([(\"lobby\", 0)])\nroom, steps = queue.popleft()\nfor other in neighbors[room]:\n    queue.append((other, steps + 1))\nprint(\"Frontier after visiting the lobby:\", list(queue))\n"
       },
       {
        "id": "graph-topo",
@@ -25971,7 +25971,7 @@
          "touching vs overlapping"
         ]
        },
-       "example": "bookings = sorted([(12, 14), (8, 10), (9, 11)])\nfurthest_end = -1\nfor start, end in bookings:\n    print((start, end), \"conflict\" if start < furthest_end else \"clear\")\n    furthest_end = max(furthest_end, end)\n"
+       "example": "bookings = sorted([(12, 14), (8, 10), (9, 11)])\nfirst, second = bookings[:2]\nprint(\"Sorted by start time:\", bookings)\nprint(\"Do the first two share a time?\", second[0] < first[1])\nprint(\"Earlier and later ending times:\", min(first[1], second[1]), max(first[1], second[1]))\n"
       },
       {
        "id": "greedy-scheduling",
@@ -25992,7 +25992,7 @@
          "maximum overlap = rooms needed"
         ]
        },
-       "example": "meetings = [[1, 4], [2, 3], [3, 6], [5, 7]]\nmeetings.sort(key=lambda m: m[1])  # earliest finish first\nkept, last_end = [], float(\"-inf\")\nfor start, end in meetings:\n    if start >= last_end:\n        kept.append([start, end])\n        last_end = end\nprint(kept)\n"
+       "example": "bookings = [(1, 4), (2, 3), (3, 6)]\nprint(\"Earliest finish first:\", sorted(bookings, key=lambda pair: pair[1]))\nevents = [(start, 1) for start, _ in bookings] + [(end, -1) for _, end in bookings]\nprint(\"Event order with endings before starts at a tie:\", sorted(events))\n"
       },
       {
        "id": "greedy-reach",
@@ -27645,7 +27645,7 @@
          "keeping only the last two values (O(1) memory)"
         ]
        },
-       "example": "from functools import cache\n\n@cache\ndef ways(n):  # ways to climb n stairs with 1- or 2-steps\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)\n\nprint([ways(i) for i in range(1, 9)])\n"
+       "example": "# Each term uses the previous two terms, with twice the weight on the newer one.\nolder, newer = 2, 3\nfor season in range(3):\n    following = older + 2 * newer\n    print(\"Season\", season, \"uses\", older, \"and\", newer, \"to get\", following)\n    older, newer = newer, following\n"
       },
       {
        "id": "dp-choices",
@@ -27664,7 +27664,7 @@
          "reducing a new problem to a known one (circle -> two rows, values -> buckets)"
         ]
        },
-       "example": "values = [2, 7, 9, 3, 1]\nskip_prev, best = 0, 0          # best up to i-2, best up to i-1\nfor v in values:\n    skip_prev, best = best, max(best, skip_prev + v)\nprint(\"best without neighbours:\", best)\n"
+       "example": "inclusive, exclusive = 8, 6\noffer = 5\nprint(\"Take this offer after skipping the previous:\", exclusive + offer)\nprint(\"Skip it and keep the best previous state:\", max(inclusive, exclusive))\n"
       },
       {
        "id": "dp-unbounded",
@@ -27685,7 +27685,7 @@
          "loop order decides what you count"
         ]
        },
-       "example": "coins, amount = [1, 2, 5], 11\nINF = float(\"inf\")\nfewest = [0] + [INF] * amount\nfor a in range(1, amount + 1):\n    for c in coins:\n        if c <= a:\n            fewest[a] = min(fewest[a], fewest[a - c] + 1)\nprint(\"fewest coins for\", amount, \"=\", fewest[amount])\n"
+       "example": "capacity = 9\noptions = [2, 4, 7]\nprint(\"Smaller states reachable by removing one allowed piece:\")\nfor size in options:\n    if size <= capacity:\n        print(capacity, \"-\", size, \"=\", capacity - size)\n"
       },
       {
        "id": "dp-subsequence",
@@ -27728,7 +27728,7 @@
          "valid last piece + valid rest"
         ]
        },
-       "example": "s, words = \"catdog\", {\"cat\", \"dog\", \"ca\"}\nok = [True] + [False] * len(s)\nfor i in range(1, len(s) + 1):\n    ok[i] = any(ok[j] and s[j:i] in words for j in range(i))\nprint(ok)\n"
+       "example": "text = \"ferntrail\"\nknown = {\"fern\", \"trail\", \"tree\"}\ncut = 4\nprefix, suffix = text[:cut], text[cut:]\nprint(\"One possible split:\", prefix, suffix)\nprint(\"Which parts are known?\", prefix in known, suffix in known)\n"
       }
      ],
      "questions": [
@@ -29239,7 +29239,7 @@
          "blocked cells contribute 0"
         ]
        },
-       "example": "rows, cols = 3, 4\npaths = [[1] * cols for _ in range(rows)]\nfor r in range(1, rows):\n    for c in range(1, cols):\n        paths[r][c] = paths[r - 1][c] + paths[r][c - 1]\nfor row in paths:\n    print(row)\n"
+       "example": "costs = [[2, 5, 1], [4, 3, 6]]\nr, c = 1, 1\nprint(\"Incoming neighbors:\", costs[r - 1][c], costs[r][c - 1])\nprint(\"Current cell cost:\", costs[r][c])\nprint(\"A rock can be marked separately:\", [[False, True], [False, False]])\n"
       },
       {
        "id": "dp2-lcs",
@@ -29281,7 +29281,7 @@
          "boolean DP vs counting DP vs max-value DP"
         ]
        },
-       "example": "nums, target = [3, 34, 4, 12, 5, 2], 9\ncan = [True] + [False] * target      # can[s]: some subset sums to s\nfor x in nums:\n    for s in range(target, x - 1, -1):\n        can[s] = can[s] or can[s - x]\nprint(\"sum\", target, \"reachable:\", can[target])\n"
+       "example": "reachable = {0, 2, 5}\nweight = 3\nprint(\"States before considering one item:\", sorted(reachable))\nnew_states = {total + weight for total in reachable}\nprint(\"New states if the item is taken once:\", sorted(new_states))\nprint(\"All states after one update:\", sorted(reachable | new_states))\n"
       },
       {
        "id": "dp2-interval",
@@ -29304,7 +29304,7 @@
          "padding the ends with sentinels"
         ]
        },
-       "example": "from functools import cache\n\ndims = [10, 30, 5, 60]           # matrices 10x30, 30x5, 5x60\n\n@cache\ndef cost(i, j):                  # multiply matrices i..j\n    if i == j:\n        return 0\n    return min(cost(i, k) + cost(k + 1, j) + dims[i] * dims[k + 1] * dims[j + 1]\n               for k in range(i, j))\n\nprint(\"cheapest order costs\", cost(0, len(dims) - 2))\n"
+       "example": "items = [\"a\", \"b\", \"c\", \"d\"]\nleft, right = 0, 3\nfor split in range(left, right):\n    first = items[left:split + 1]\n    second = items[split + 1:right + 1]\n    print(\"Candidate split:\", first, second)\n"
       },
       {
        "id": "dp2-strings",
@@ -30920,7 +30920,7 @@
          "XOR parity"
         ]
        },
-       "example": "mask = 0\nmask |= 1 << 3\nmask |= 1 << 1\nprint(bin(mask))\nmask ^= 1 << 3\nprint(bool(mask & (1 << 1)), bin(mask))\n"
+       "example": "status = 0b10100\nposition = 2\nbit = 1 << position\nprint(\"Status:\", bin(status), \"selected bit:\", bin(bit))\nprint(\"Is the flag set?\", bool(status & bit))\nprint(\"XOR identical bit patterns:\", bin(0b101 ^ 0b101))\n"
       }
      ],
      "questions": [
@@ -31033,7 +31033,7 @@
          "Bounds checks"
         ]
        },
-       "example": "height, width = 2, 3\nrow, column = 1, 2\nprint(\"Rotated position:\", (column, height - 1 - row))\nprint([(r, c) for r, c in [(row - 1, column), (row, column + 1)] if 0 <= r < height and 0 <= c < width])\n"
+       "example": "height, width = 2, 3\nrow, column = 1, 0\nprint(\"Reflection across columns:\", (row, width - 1 - column))\nprint(\"Transpose swaps coordinates:\", (column, row))\nprint(\"A position below the last row is valid?\", 0 <= row + 1 < height)\n"
       }
      ],
      "questions": [
@@ -31235,7 +31235,7 @@
          "arange excludes stop, linspace includes it"
         ]
        },
-       "example": "import numpy as np\na = np.array([[1, 2, 3], [4, 5, 6]])\nprint(a.ndim, a.shape, a.size, a.dtype)\nprint(np.arange(0, 10, 3))\nprint(np.linspace(0, 1, 5))\nprint(np.zeros((2, 3)))\n"
+       "example": "import numpy as np\nreadings = np.array([[8, 9], [5, 7], [2, 4]])\nprint(\"Rows and columns:\", readings.shape)\nprint(\"One column:\", readings[:, 0])\nprint(\"Start included, stop excluded:\", np.arange(2, 9, 2))\nprint(\"Both endpoints included:\", np.linspace(-1, 1, 3))\n"
       },
       {
        "id": "np-indexing",
@@ -31254,7 +31254,7 @@
          "masks select elements, the result is 1-D"
         ]
        },
-       "example": "import numpy as np\nm = np.arange(1, 13).reshape(3, 4)\nprint(m[0, 1], m[-1, -1])\nprint(m[1:, ::2])\nprint(m[(m > 3) & (m % 2 == 0)])\n"
+       "example": "import numpy as np\nboard = np.arange(20).reshape(4, 5)\nprint(\"One entry:\", board[1, -1])\nprint(\"Alternate columns from row 2:\", board[2, ::2])\nmask = board > 12\nprint(\"Boolean mask for high values:\\n\", mask.astype(int))\nprint(\"Example of applying a row mask:\", board[0][board[0] % 2 == 1])\n"
       },
       {
        "id": "np-aggregation",
@@ -31277,7 +31277,7 @@
          "argmax returns an index, max returns a value"
         ]
        },
-       "example": "import numpy as np\nscores = np.array([[1, 9, 3], [7, 2, 5]])\nprint(scores.sum(), scores.sum(axis=0), scores.sum(axis=1))\nprint(scores.argmax(axis=1))\nprint(np.cumsum([3, -1, 4]))\n"
+       "example": "import numpy as np\nreadings = np.array([[5, 8, 7], [3, 9, 6]])\nprint(\"Minimum per sensor:\", readings.min(axis=0))\nprint(\"Maximum per timestamp:\", readings.max(axis=1))\nprint(\"Index of smallest value in one row:\", readings[0].argmin())\n"
       },
       {
        "id": "np-broadcasting",
@@ -31300,7 +31300,7 @@
          "vectorized code replaces Python loops"
         ]
        },
-       "example": "import numpy as np\na = np.array([1, 2, 3])\nprint(a * 10 + 1)\nprint(a[:, None] * a[None, :])\nM = np.array([[1.0, 3.0], [2.0, 2.0]])\nprint(M / M.sum(axis=1, keepdims=True))\n"
+       "example": "import numpy as np\nrow_offsets = np.array([0, 10, 20])[:, None]\ncol_offsets = np.array([1, 2])[None, :]\nprint(\"Operand shapes:\", row_offsets.shape, col_offsets.shape)\nprint(\"Broadcast sum:\\n\", row_offsets + col_offsets)\nprint(\"Broadcast division:\", row_offsets / np.array([2, 5]))\n"
       },
       {
        "id": "np-reshape",
@@ -31319,7 +31319,7 @@
          "mini-batches"
         ]
        },
-       "example": "import numpy as np\na = np.arange(6)\nprint(a.reshape(2, -1))\nprint(np.column_stack([a[:3], np.ones(3)]))\nimg = np.zeros((4, 5, 3))\nprint(np.transpose(img, (2, 0, 1)).shape)\n"
+       "example": "import numpy as np\nsequence = np.arange(12)\nboard = sequence.reshape(3, 4)\nprint(board)\nprint(\"Swap the two axes:\\n\", board.T)\nprint(\"Join two short rows:\", np.vstack([board[0], board[2]]))\nprint(\"Flattened shape:\", board.ravel().shape)\n"
       }
      ],
      "questions": [
@@ -33786,7 +33786,7 @@
          "element-wise product vs dot product"
         ]
        },
-       "example": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, -5, 6])\nprint(a + b, 2 * a)\nprint(a * b, a @ b)\n"
+       "example": "import numpy as np\neast = np.array([1, 0])\nnorth = np.array([0, 1])\nwind = np.array([3, -2])\nprint(\"Directional readings:\", wind @ east, wind @ north)\nprint(\"Elementwise products with north:\", wind * north)\n"
       },
       {
        "id": "la-norms",
@@ -33809,7 +33809,7 @@
          "the zero vector edge case"
         ]
        },
-       "example": "import numpy as np\nv = np.array([3.0, -4.0])\nprint(np.linalg.norm(v), np.abs(v).sum(), np.abs(v).max())\nprint(v / np.linalg.norm(v))\na, b = np.array([1.0, 1.0]), np.array([2.0, 2.0])\nprint(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n"
+       "example": "import numpy as np\npoints = np.array([[2., 1.], [0., 5.], [3., 3.]])\nprint(\"Per-point distances from origin:\", np.linalg.norm(points, axis=1))\nprint(\"Absolute components:\\n\", np.abs(points))\nprint(\"Dot products with the horizontal axis:\", points @ np.array([1., 0.]))\n"
       },
       {
        "id": "la-matmul",
@@ -33832,7 +33832,7 @@
          "Gram matrix X Xᵀ holds all pairwise dot products"
         ]
        },
-       "example": "import numpy as np\nX = np.array([[1, 2], [3, 4], [5, 6]])\nW = np.array([[1, 0, -1], [0, 1, 1]])\nprint((X @ W).shape)\nprint(X @ W)\nprint(X.T.shape, (X @ X.T).shape)\n"
+       "example": "import numpy as np\ntable = np.array([[1, 3], [2, 4], [5, 0]])\nprint(\"Input shape:\", table.shape)\nprint(\"Transpose changes the orientation:\", table.T.shape)\nselector = np.array([0, 1])\nprint(\"Select one column with a dot product:\", table @ selector)\nprint(\"One row dot product:\", table[0] @ table[1])\n"
       },
       {
        "id": "la-systems",
@@ -33857,7 +33857,7 @@
          "floating-point tolerance"
         ]
        },
-       "example": "import numpy as np\nA = np.array([[2.0, 1.0], [1.0, 3.0]])\nprint(np.linalg.det(A))\nprint(np.linalg.inv(A) @ A)\nprint(np.linalg.solve(A, np.array([3.0, 5.0])))\n"
+       "example": "import numpy as np\na = np.array([[2., 1.], [1., 3.]])\nguess = np.array([1., 2.])\ntarget = np.array([5., 8.])\nprint(\"What the guess produces:\", a @ guess)\nprint(\"Residual:\", target - a @ guess)\nprint(\"Determinant after swapping rows:\", np.linalg.det(a[::-1]))\n"
       },
       {
        "id": "la-projections",
@@ -33880,7 +33880,7 @@
          "Gram-Schmidt process"
         ]
        },
-       "example": "import numpy as np\na, b = np.array([2.0, 3.0]), np.array([1.0, 0.0])\nproj = (a @ b) / (b @ b) * b\nprint(proj, a - proj, (a - proj) @ b)\nu = np.array([1.0, 1.0])\nP = np.outer(u, u) / (u @ u)\nprint(P, np.allclose(P @ P, P))\n"
+       "example": "import numpy as np\naxis = np.array([1., 0.])\nsamples = np.array([[3., 4.], [-2., 5.]])\nprint(\"Horizontal component sizes:\", samples @ axis)\nprint(\"Outer product shape:\", np.outer(axis, axis).shape)\nprint(\"Dot product of coordinate axes:\", axis @ np.array([0., 1.]))\n"
       }
      ],
      "questions": [
@@ -36340,7 +36340,7 @@
          "constant features"
         ]
        },
-       "example": "import numpy as np\nx = np.array([10.0, 20.0, 30.0, 1000.0])\nprint((x - x.mean()) / x.std())\nprint((x - x.min()) / (x.max() - x.min()))\nq1, q3 = np.percentile(x, [25, 75])\nprint((x - np.median(x)) / (q3 - q1))\n"
+       "example": "import numpy as np\nx = np.array([2.0, 5.0, 7.0, 20.0])\nprint(\"Original values:\", x)\nprint(\"Offset from mean:\", x - x.mean())\nprint(\"Full span:\", np.ptp(x))\nprint(\"Quartiles:\", np.percentile(x, [25, 50, 75]))\n"
       },
       {
        "id": "st-probability",
@@ -36364,7 +36364,7 @@
          "base-rate fallacy"
         ]
        },
-       "example": "from itertools import product\nrolls = list(product(range(1, 7), repeat=2))\nsevens = [r for r in rolls if sum(r) == 7]\nprint(len(sevens), \"/\", len(rolls), \"=\", len(sevens) / len(rolls))\nprior, sens, fpr = 0.01, 0.9, 0.05\nprint(sens * prior / (sens * prior + fpr * (1 - prior)))\n"
+       "example": "from itertools import product\noutcomes = list(product([\"sun\", \"rain\"], [False, True]))\nfor weather, windy in outcomes:\n    print(weather, \"windy\" if windy else \"calm\")\nprint(\"Outcomes with rain:\", sum(weather == \"rain\" for weather, _ in outcomes))\n"
       },
       {
        "id": "st-activations",
@@ -36389,7 +36389,7 @@
          "sampling temperature"
         ]
        },
-       "example": "import numpy as np\nz = np.array([-2.0, 0.0, 2.0])\nprint(1 / (1 + np.exp(-z)))\nlogits = np.array([1000.0, 1001.0, 1002.0])\ne = np.exp(logits - logits.max())\nprint(e / e.sum())\n"
+       "example": "import numpy as np\nscores = np.array([800., 801., 803.])\nshifted = scores - scores.max()\nprint(\"Shifted scores:\", shifted)\nprint(\"Same gaps?\", np.array_equal(np.diff(scores), np.diff(shifted)))\nprint(\"Exponentials after shifting:\", np.exp(shifted))\n"
       },
       {
        "id": "st-entropy",
@@ -36413,7 +36413,7 @@
          "0 · log 0 is taken as 0"
         ]
        },
-       "example": "import numpy as np\np = np.array([0.5, 0.25, 0.25])\nprint(-np.sum(p * np.log2(p)))\nq = np.array([0.8, 0.1, 0.1])\nprint(-np.sum(p * np.log(q)))\ny, prob = 1, 0.9\nprint(-(y * np.log(prob) + (1 - y) * np.log(1 - prob)))\n"
+       "example": "import numpy as np\nprobabilities = np.array([0.5, 0.25, 0.125])\nprint(\"Bits of surprise for single outcomes:\", -np.log2(probabilities))\nprint(\"Same outcomes measured with natural logs:\", -np.log(probabilities))\n"
       }
      ],
      "questions": [
@@ -38179,7 +38179,7 @@
          "vectorized column arithmetic"
         ]
        },
-       "example": "import pandas as pd\ndf = pd.DataFrame([\n    {\"id\": 7, \"item\": \"pen\", \"price\": 1.5, \"qty\": 4},\n    {\"id\": 9, \"item\": \"book\", \"price\": 12.0, \"qty\": 1},\n])\nprint(df.shape, df.columns.tolist())\ndf[\"total\"] = df[\"price\"] * df[\"qty\"]\nprint(df)\nprint(df.set_index(\"id\").loc[9, \"item\"], df.iloc[0, 1])\n"
+       "example": "import pandas as pd\ntable = pd.DataFrame({\"zone\": [\"north\", \"west\"], \"min\": [7, 9], \"max\": [14, 17]})\nprint(\"Single column:\", table[\"zone\"].tolist())\nprint(\"First row with two columns:\\n\", table.loc[0, [\"min\", \"max\"]])\nprint(\"Temporary difference series:\", (table[\"max\"] - table[\"min\"]).tolist())\n"
       },
       {
        "id": "pd-filtering",
@@ -38199,7 +38199,7 @@
          "stable ordering of ties"
         ]
        },
-       "example": "import pandas as pd\ndf = pd.DataFrame({\"name\": [\"Ana\", \"Ben\", \"Cy\"], \"city\": [\"Oslo\", \"Rome\", \"Oslo\"], \"age\": [31, 25, 19]})\nprint(df[(df[\"city\"] == \"Oslo\") & (df[\"age\"] > 20)])\nprint(df[df[\"city\"].isin([\"Rome\", \"Paris\"])])\nprint(df.sort_values(by=[\"city\", \"age\"], ascending=[True, False]))\n"
+       "example": "import pandas as pd\ntable = pd.DataFrame({\"route\": [\"A\", \"B\", \"C\"], \"delay\": [4, 12, 7]})\nlong_delay = table[\"delay\"] > 5\nprint(\"Flags:\", long_delay.tolist())\nprint(\"One selected column:\\n\", table.loc[long_delay, \"route\"])\nprint(\"Delay order:\", table[\"delay\"].sort_values().tolist())\n"
       },
       {
        "id": "pd-groupby",
@@ -38222,7 +38222,7 @@
          "aggregate vs transform"
         ]
        },
-       "example": "import pandas as pd\ndf = pd.DataFrame({\"team\": [\"a\", \"a\", \"b\"], \"pts\": [10, 30, 5]})\nprint(df.groupby(\"team\")[\"pts\"].sum())\nprint(df[\"team\"].value_counts())\ndf[\"team_total\"] = df.groupby(\"team\")[\"pts\"].transform(\"sum\")\nprint(df)\n"
+       "example": "import pandas as pd\ntable = pd.DataFrame({\"route\": [\"A\", \"A\", \"B\"], \"delay\": [3, 9, 4]})\ngroups = table.groupby(\"route\")\nprint(\"Median delay:\\n\", groups[\"delay\"].median())\nprint(\"Broadcast each route's maximum back to its rows:\", groups[\"delay\"].transform(\"max\").tolist())\n"
       },
       {
        "id": "pd-missing",
@@ -38243,7 +38243,7 @@
          "order of cleaning steps"
         ]
        },
-       "example": "import pandas as pd\ndf = pd.DataFrame({\"t\": [3, 1, 2, 2], \"v\": [None, 5.0, None, None]})\nprint(df.isna().sum().to_dict())\ndf = df.drop_duplicates().sort_values(\"t\")\ndf[\"v\"] = df[\"v\"].ffill()\nprint(df)\n"
+       "example": "import pandas as pd\ndata = pd.Series([3., None, 5., 5.])\nprint(\"Missing positions:\", data.index[data.isna()].tolist())\nprint(\"Replace missing readings with a marker:\", data.fillna(-1).tolist())\nprint(\"Repeated reading flags:\", data.duplicated().tolist())\n"
       },
       {
        "id": "pd-combine",
@@ -38262,7 +38262,7 @@
          "long vs wide formats"
         ]
        },
-       "example": "import pandas as pd\na = pd.DataFrame({\"id\": [1, 2], \"name\": [\"Ana\", \"Ben\"]})\nb = pd.DataFrame({\"id\": [2, 3], \"name\": [\"Ben\", \"Cy\"]})\nboth = pd.concat([a, b]).drop_duplicates(\"id\").reset_index(drop=True)\nprint(both)\norders = pd.DataFrame({\"id\": [1, 1, 3], \"amount\": [5, 7, 2]})\nprint(pd.merge(both, orders, on=\"id\", how=\"left\"))\n"
+       "example": "import pandas as pd\nnorth = pd.Series({\"Monday\": 8, \"Tuesday\": 10})\nsouth = pd.Series({\"Tuesday\": 12, \"Wednesday\": 9})\nprint(\"Aligned by day:\\n\", pd.concat([north, south], axis=1, keys=[\"north\", \"south\"]))\nprint(\"Days they share:\", north.index.intersection(south.index).tolist())\n"
       }
      ],
      "questions": [
@@ -40777,7 +40777,7 @@
          "Precision and recall"
         ]
        },
-       "example": "errors = [p - a for p, a in zip([3, 2, 8], [2, 4, 8])]\nprint(sum(abs(e) for e in errors) / len(errors))\nprint(sum(e ** 2 for e in errors) / len(errors))\n"
+       "example": "actual = [8, 12, 15]\nforecast = [6, 14, 15]\nfor estimate, observed in zip(forecast, actual):\n    residual = estimate - observed\n    print(\"Signed error:\", residual, \"absolute:\", abs(residual), \"squared:\", residual ** 2)\n"
       },
       {
        "id": "fit-a-linear-model",
@@ -40790,7 +40790,7 @@
          "Least squares"
         ]
        },
-       "example": "x, y = 2, 5\nweight, bias = 1.0, 0.0\nerror = weight * x + bias - y\nweight -= 0.1 * 2 * error * x\nbias -= 0.1 * 2 * error\nprint(weight * x + bias)\n"
+       "example": "x, target = 3, 8\nbias = 1\nfor weight in [0, 1, 2, 3]:\n    predicted = weight * x + bias\n    print(\"Weight\", weight, \"squared error\", (predicted - target) ** 2)\n"
       },
       {
        "id": "learn-from-nearby-points",
@@ -40803,7 +40803,7 @@
          "Centroids"
         ]
        },
-       "example": "centers = [1, 7]\ngroups = {center: [] for center in centers}\nfor point in [1, 2, 7, 9]:\n    groups[min(centers, key=lambda c: abs(c - point))].append(point)\nprint([sum(g) / len(g) for g in groups.values()])\n"
+       "example": "probe = 8\nlandmarks = {\"dock\": 2, \"park\": 9, \"depot\": 13}\nfor name, location in landmarks.items():\n    print(name, \"is\", abs(probe - location), \"units away\")\nprint(\"Midpoint of the dock and park:\", (landmarks[\"dock\"] + landmarks[\"park\"]) / 2)\n"
       }
      ],
      "questions": [
@@ -42226,7 +42226,7 @@
          "Held-out folds"
         ]
        },
-       "example": "scores = [0.2, 0.7, 0.4, 0.9]\nfor threshold in [0.5, 0.8]:\n    print(threshold, [int(s >= threshold) for s in scores])\nprint([list(range(i, len(scores), 2)) for i in range(2)])\n"
+       "example": "scores = [0.15, 0.55, 0.7, 0.95]\nprint(\"Would review:\", scores[2] >= 0.6)\nprint(\"Fold assignment for record 7:\", 7 % 3)\nprint(\"Indexes selected by a slice with step 3:\", list(range(10))[2::3])\n"
       }
      ],
      "questions": [
@@ -42387,7 +42387,7 @@
          "Majority vote"
         ]
        },
-       "example": "scores = [1, 5, 8]\nprint([int(value >= 5) for value in scores])\nmodel_votes = [1, 0, 1]\nprint(int(sum(model_votes) > len(model_votes) / 2))\n"
+       "example": "labels_left = [0, 0, 0]\nlabels_right = [0, 1, 1]\nfor labels in [labels_left, labels_right]:\n    print(\"Positive fraction:\", sum(labels) / len(labels))\nprint(\"Votes for one example by three models:\", [1, 0, 1])\n"
       }
      ],
      "questions": [
@@ -42553,7 +42553,7 @@
          "Within-cluster variation"
         ]
        },
-       "example": "point = [3, 4]\ncenters = [[0, 0], [2, 3]]\ndistances = [sum((x - y) ** 2 for x, y in zip(point, c)) for c in centers]\nprint(distances, distances.index(min(distances)))\n"
+       "example": "point = [2, 5]\ncenter = [1, 3]\ngaps = [x - c for x, c in zip(point, center)]\nprint(\"Coordinate gaps:\", gaps)\nprint(\"Squared contributions:\", [gap ** 2 for gap in gaps])\nprint(\"Sum of contributions for this pair:\", sum(gap ** 2 for gap in gaps))\n"
       }
      ],
      "questions": [
@@ -42758,7 +42758,7 @@
          "ReLU"
         ]
        },
-       "example": "score = sum(x * w for x, w in zip([2, -3], [0.5, 2])) + 1\nprint(score, max(0, score))\n"
+       "example": "features = [5, 2]\nweights = [0.4, -0.6]\nprint(\"Individual weighted contributions:\", [x * w for x, w in zip(features, weights)])\nfor value in [-2, 0, 3]:\n    print(\"Before and after ReLU:\", value, max(0, value))\n"
       },
       {
        "id": "compute-and-check-gradients",
@@ -42771,7 +42771,7 @@
          "Finite differences"
         ]
        },
-       "example": "def loss(weight):\n    return (2 * weight - 5) ** 2\nweight, step = 1, 0.0001\nprint(round((loss(weight + step) - loss(weight - step)) / (2 * step), 4))\n"
+       "example": "def curve(x):\n    return x ** 3\n\npoint = 2\nfor step in [0.5, 0.1, 0.01]:\n    rise = curve(point + step) - curve(point)\n    print(\"Rise over run:\", round(rise / step, 4))\n"
       }
      ],
      "questions": [
@@ -43919,7 +43919,7 @@
          "local receptive field"
         ]
        },
-       "example": "import numpy as np\nimg = np.arange(16).reshape(4, 4)\nk = np.array([[1, 0], [0, -1]])\nout = [[int(np.sum(img[r:r+2, c:c+2] * k)) for c in range(0, 3, 1)] for r in range(3)]\nprint(out)\nprint(\"output size:\", (4 + 2 * 0 - 2) // 1 + 1)\n"
+       "example": "import numpy as np\nimage = np.arange(20).reshape(4, 5)\nwindow = image[1:3, 2:4]\nweights = np.array([[1, 0], [0, -1]])\nprint(\"One patch:\\n\", window)\nprint(\"Cell-by-cell products:\\n\", window * weights)\nprint(\"Padded shape:\", np.pad(image, 1).shape)\n"
       },
       {
        "id": "normalization",
@@ -43966,7 +43966,7 @@
          "warmup and decay"
         ]
        },
-       "example": "import math\nw, v = 1.0, 0.0\nfor g in [0.5, 0.5, 0.5]:\n    v = 0.9 * v + g\n    w = w - 0.1 * v\n    print(round(w, 4), round(v, 4))\nprint(\"cos(pi) =\", math.cos(math.pi))\n"
+       "example": "velocity = 2.0\ndecay = 0.8\nfor step in range(1, 5):\n    velocity *= decay\n    print(\"Old velocity's contribution at step\", step, \"=\", round(velocity, 3))\n"
       },
       {
        "id": "regularization-init",
@@ -43990,7 +43990,7 @@
          "weight decay shrinks weights"
         ]
        },
-       "example": "import numpy as np\nx = np.array([1.0, 2.0, 3.0, 4.0])\nmask = np.array([1, 0, 1, 1])\nprint(\"train:\", x * mask / (1 - 0.25))\nprint(\"He std for fan_in=256:\", np.sqrt(2 / 256))\n"
+       "example": "import numpy as np\nsignal = np.array([3.0, 6.0, 9.0])\nkeep = np.array([1, 0, 1])\nprint(\"Retained entries:\", signal * keep)\nprint(\"Their sum before any rescaling:\", (signal * keep).sum())\nprint(\"Multiplying by 0.9 repeatedly:\", 0.9 ** np.arange(5))\n"
       },
       {
        "id": "batching",
@@ -44013,7 +44013,7 @@
          "patience"
         ]
        },
-       "example": "items = [\"a\", \"b\", \"c\", \"d\", \"e\"]\norder = [4, 0, 3, 1, 2]\nfor start in range(0, len(order), 2):\n    print([items[i] for i in order[start:start + 2]])\n"
+       "example": "samples = [\"cedar\", \"oak\", \"fir\", \"ash\"]\norder = [2, 0, 3, 1]\nposition = 1\nprint(\"One consecutive group after reordering:\", [samples[i] for i in order[position:position + 2]])\nlosses = [2.5, 2.1, 2.2]\nprint(\"Lowest validation loss observed:\", min(losses))\n"
       }
      ],
      "questions": [
@@ -46890,7 +46890,7 @@
          "Vocabulary counts"
         ]
        },
-       "example": "from collections import Counter\nwords = \"Blue sky blue sea\".lower().split()\nprint(words)\nprint(Counter(words))\n"
+       "example": "from collections import Counter\nlabels = [\"oak\", \"fern\", \"oak\", \"pine\"]\nprint(\"Count of a known label:\", Counter(labels)[\"oak\"])\ntext = \"  North gate, EAST gate!  \"\nprint(\"Normalized text:\", text.strip().lower())\nprint(\"Separator tokens:\", text.strip().split(\",\"))\n"
       },
       {
        "id": "weight-tokens-and-choose-what-comes-next",
@@ -46903,7 +46903,7 @@
          "Top-k decoding"
         ]
        },
-       "example": "scores = {\"fern\": 0.5, \"moss\": 1.3, \"pine\": 0.8}\nranked = sorted(scores, key=scores.get, reverse=True)\nprint(\"Greedy:\", ranked[0])\nprint(\"Top two:\", ranked[:2])\n"
+       "example": "import math\nprint(\"Weight of a common term:\", round(math.log(8 / 4), 3))\nprint(\"Weight of a rare term:\", round(math.log(8 / 1), 3))\ntext = [\"a\", \"b\", \"a\", \"c\"]\nprint(\"Adjacent candidates:\", list(zip(text, text[1:])))\n"
       }
      ],
      "questions": [
@@ -47946,7 +47946,7 @@
          "self-attention projections"
         ]
        },
-       "example": "import numpy as np\nq = np.array([1.0, 0.0])\nK = np.array([[1.0, 0.0], [0.0, 1.0], [1.0, 1.0]])\nscores = K @ q / np.sqrt(2)\nw = np.exp(scores - scores.max())\nprint((w / w.sum()).round(3))\n"
+       "example": "import numpy as np\nkey_bank = np.array([[1, 0], [0, 1], [1, 1]])\nquery = np.array([-1, 2])\nprint(\"One matching score per key:\", key_bank @ query)\nbasis_values = np.array([[10, 0], [0, 10]])\nprint(\"Mix two values using given weights:\", np.array([0.25, 0.75]) @ basis_values)\n"
       },
       {
        "id": "masking",
@@ -47968,7 +47968,7 @@
          "mask before softmax"
         ]
        },
-       "example": "import numpy as np\nblocked = np.triu(np.ones((3, 3), dtype=bool), k=1)\nprint(blocked.astype(int))\nscores = np.zeros((3, 3))\nscores[blocked] = -np.inf\nprint(np.exp(scores))\n"
+       "example": "import numpy as np\nscores = np.array([1., 2., 3., 4.])\nallowed = np.array([True, False, True, False])\nprint(\"Allowed entries:\", scores[allowed])\nmasked = np.where(allowed, scores, -np.inf)\nprint(\"Masked scores:\", masked)\nprint(\"Masked entries after exponentiation:\", np.exp(masked))\n"
       },
       {
        "id": "multi-head",
@@ -47989,7 +47989,7 @@
          "split → attend → merge → project"
         ]
        },
-       "example": "import numpy as np\nX = np.arange(12).reshape(2, 6)       # 2 tokens, d_model = 6\nheads = X.reshape(2, 3, 2).transpose(1, 0, 2)\nprint(heads.shape)\nprint(heads[0])                        # head 0: features 0-1 of each token\n"
+       "example": "import numpy as np\nfeatures = np.arange(12).reshape(3, 4)\nprint(\"Feature groups as separate views:\", np.split(features, 2, axis=1))\nprint(\"Token-major shape:\", features.shape)\nprint(\"Feature-major shape:\", features.T.shape)\n"
       },
       {
        "id": "positions",
@@ -48057,7 +48057,7 @@
          "grouped-query attention"
         ]
        },
-       "example": "layers, kv_heads, head_dim, seq, batch, nbytes = 32, 8, 128, 8192, 1, 2\ntotal = 2 * layers * kv_heads * head_dim * seq * batch * nbytes\nprint(total, \"bytes =\", total / 2**30, \"GiB\")\n"
+       "example": "import numpy as np\ntile = np.zeros((4, 8), dtype=np.float32)\nprint(\"Entries:\", tile.size, \"bytes per entry:\", tile.itemsize)\nprint(\"Bytes in one tile:\", tile.nbytes)\nprint(\"Append a row:\", np.concatenate([tile, np.ones((1, 8))]).shape)\n"
       }
      ],
      "questions": [
@@ -52338,7 +52338,7 @@
          "sentence boundaries"
         ]
        },
-       "example": "text = \"RAG retrieves facts. Then the model answers. It cites sources.\"\nwords = text.split()\nsize, overlap = 4, 1\nstep = size - overlap\nfor start in range(0, len(words), step):\n    print(words[start:start + size])\n    if start + size >= len(words):\n        break\n"
+       "example": "words = \"oak maple pine alder spruce elm\".split()\nfirst_start = 1\nsize = 3\nprint(\"First slice:\", words[first_start:first_start + size])\nprint(\"Slide by one token:\", words[first_start + 1:first_start + 1 + size])\nprint(\"Overlap:\", words[first_start + 1:first_start + size])\n"
       },
       {
        "id": "keyword-search",
@@ -52363,7 +52363,7 @@
          "sparse retrieval"
         ]
        },
-       "example": "import math\nN, df = 4, 1\nidf = math.log((N - df + 0.5) / (df + 0.5) + 1)\nk1, b, tf, dl, avgdl = 1.5, 0.75, 2, 5, 5\nprint(round(idf, 4))\nprint(round(idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl)), 4))\n"
+       "example": "import math\ndocuments = [\"pine moss\", \"fern moss\", \"pine\"]\nquery = \"fern\"\nmatches = [query in document.split() for document in documents]\nprint(\"Which documents contain the term?\", matches)\nprint(\"Document frequency:\", sum(matches))\nprint(\"Log of inverse document frequency:\", round(math.log(len(documents) / sum(matches)), 3))\n"
       },
       {
        "id": "vector-search",
@@ -52438,7 +52438,7 @@
          "rank-aware metrics"
         ]
        },
-       "example": "import math\nretrieved = [\"a\", \"b\", \"c\"]\ngrades = {\"a\": 3, \"c\": 2}\ndcg = sum(grades.get(d, 0) / math.log2(i + 1) for i, d in enumerate(retrieved, 1))\nideal = sum(g / math.log2(i + 1) for i, g in enumerate(sorted(grades.values(), reverse=True), 1))\nprint(round(dcg / ideal, 4))\n"
+       "example": "import math\nhits = [\"guide\", \"notes\"]\nrelevant = {\"guide\", \"handbook\", \"index\"}\nprint(\"Relevant hits:\", set(hits) & relevant)\nfor rank in [1, 2, 3]:\n    print(\"Rank\", rank, \"discount\", round(1 / math.log2(rank + 1), 3))\n"
       },
       {
        "id": "grounded-prompt",
@@ -52458,7 +52458,7 @@
          "citation checking"
         ]
        },
-       "example": "import re\nchunks = [\"Paris is the capital of France.\", \"The Seine flows through Paris.\"]\nfor i, text in enumerate(chunks, start=1):\n    print(f\"[{i}] {text}\")\nanswer = \"Paris is the capital [1]. It has a river [2][5].\"\nprint(re.findall(r\"\\[(\\d+)\\]\", answer))\n"
+       "example": "import re\ntitle = \"Trail guide\"\nexcerpt = \"The loop starts by the footbridge.\"\nprint(f\"Source label: {title}\\nExcerpt: {excerpt}\")\ntext = \"Map ref [2] and note [7]\"\nprint(\"Captured digits:\", re.findall(r\"\\[([0-9]+)\\]\", text))\n"
       }
      ],
      "questions": [
@@ -54965,7 +54965,7 @@
          "Schema checks"
         ]
        },
-       "example": "import json\nreply = json.loads('{\"tool\":\"lookup\",\"arguments\":{\"key\":\"oak\"}}')\nargs = reply.get(\"arguments\")\nprint(reply.get(\"tool\") == \"lookup\" and isinstance(args, dict) and isinstance(args.get(\"key\"), str))\n"
+       "example": "import json\nrecord = json.loads('{\"station\": \"North\", \"open\": true}')\nprint(\"Keys:\", sorted(record))\nprint(\"Missing field:\", record.get(\"capacity\", \"unknown\"))\nprint(\"Boolean field?\", isinstance(record[\"open\"], bool))\n"
       },
       {
        "id": "manage-context-and-model-responses",
@@ -54978,7 +54978,7 @@
          "Cache keys"
         ]
        },
-       "example": "remaining = 20\nkept = []\nfor message in reversed([\"Hello\", \"Show the dashboard\", \"Filter by month\"]):\n    if len(message) > remaining:\n        break\n    kept.append(message)\n    remaining -= len(message)\nprint(list(reversed(kept)))\n"
+       "example": "messages = [\"north entrance\", \"east exit\", \"service road\"]\nprint(\"Sizes:\", [len(message) for message in messages])\nprint(\"Newest two:\", messages[-2:])\ncache = {(\"route\", \"en\"): \"Use the bridge\"}\nprint(\"Cached English reply:\", cache.get((\"route\", \"en\")))\nprint(\"Spanish cache hit?\", (\"route\", \"es\") in cache)\n"
       }
      ],
      "questions": [
@@ -55687,7 +55687,7 @@
          "Step budgets"
         ]
        },
-       "example": "tools = {\"double\": lambda value: value * 2, \"square\": lambda value: value ** 2}\nfor name in [\"double\", \"square\", \"unknown\"]:\n    tool = tools.get(name)\n    print(tool(4) if tool else \"unsupported\")\n"
+       "example": "def loud(text):\n    return text.upper()\n\nstyles = {\"headline\": loud, \"note\": str.lower}\nprint(styles[\"headline\"](\"station closed\"))\nprint(\"Has a caption handler?\", \"caption\" in styles)\nfor step in [\"draft\", \"review\", \"publish\"][:2]:\n    print(\"Allowed step:\", step)\n"
       }
      ],
      "questions": [

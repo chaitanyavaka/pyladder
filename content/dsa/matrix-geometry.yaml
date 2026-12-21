@@ -8,9 +8,10 @@ lessons:
     height - 1 - row). When visiting neighbors, check row and column bounds separately.
   example: |
     height, width = 2, 3
-    row, column = 1, 2
-    print("Rotated position:", (column, height - 1 - row))
-    print([(r, c) for r, c in [(row - 1, column), (row, column + 1)] if 0 <= r < height and 0 <= c < width])
+    row, column = 1, 0
+    print("Reflection across columns:", (row, width - 1 - column))
+    print("Transpose swaps coordinates:", (column, row))
+    print("A position below the last row is valid?", 0 <= row + 1 < height)
   concepts:
   - Coordinate mapping
   - Rectangular grids

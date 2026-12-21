@@ -15,12 +15,15 @@ lessons:
   learn: Depth-first recursion solves and combines subtrees. For level order, use a queue and process
     the nodes currently in it before moving to the next level.
   example: |
-    def height(tree):
+    def leaf_total(tree):
         if tree is None:
             return 0
         value, left, right = tree
-        return 1 + max(height(left), height(right))
-    print(height((4, (2, None, None), None)))
+        if left is None and right is None:
+            return value
+        return leaf_total(left) + leaf_total(right)
+
+    print("Sum of leaf values:", leaf_total((8, (4, None, None), (6, None, None))))
   concepts:
   - DFS
   - BFS

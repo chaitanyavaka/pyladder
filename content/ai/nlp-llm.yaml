@@ -17,9 +17,11 @@ lessons:
     item appears.
   example: |
     from collections import Counter
-    words = "Blue sky blue sea".lower().split()
-    print(words)
-    print(Counter(words))
+    labels = ["oak", "fern", "oak", "pine"]
+    print("Count of a known label:", Counter(labels)["oak"])
+    text = "  North gate, EAST gate!  "
+    print("Normalized text:", text.strip().lower())
+    print("Separator tokens:", text.strip().split(","))
   concepts:
   - Normalization
   - Tokens
@@ -29,10 +31,11 @@ lessons:
   learn: TF-IDF weights terms with document statistics. Subword training merges frequent token pairs.
     During decoding, score tokens and choose the best or limit the pool before sampling.
   example: |
-    scores = {"fern": 0.5, "moss": 1.3, "pine": 0.8}
-    ranked = sorted(scores, key=scores.get, reverse=True)
-    print("Greedy:", ranked[0])
-    print("Top two:", ranked[:2])
+    import math
+    print("Weight of a common term:", round(math.log(8 / 4), 3))
+    print("Weight of a rare term:", round(math.log(8 / 1), 3))
+    text = ["a", "b", "a", "c"]
+    print("Adjacent candidates:", list(zip(text, text[1:])))
   concepts:
   - TF-IDF
   - Pair merges

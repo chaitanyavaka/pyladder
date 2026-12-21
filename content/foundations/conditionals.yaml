@@ -79,15 +79,14 @@ lessons:
       `label = "even" if n % 2 == 0 else "odd"`. Pitfall: deal with special cases (zero,
       equal values, invalid input) before the general ones.
     example: |
-      n = 3
-      word = "item" if n == 1 else "items"
-      print(n, word)
-      x, y = 2, -5
-      if x > 0:
-          if y > 0:
-              print("top right")
+      logged_in, staff = True, False
+      if logged_in:
+          if staff:
+              print("Staff dashboard")
           else:
-              print("bottom right")
+              print("Account dashboard")
+      fee = 4
+      print("Paid event" if fee else "Free event")
     syntax: ["value_if_true if condition else value_if_false", "if inside if"]
     math: ["coordinate quadrants", "triangle inequality"]
     concepts: ["special cases first", "flatten nesting with elif / and when possible"]

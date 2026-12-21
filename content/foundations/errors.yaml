@@ -14,11 +14,13 @@ lessons:
   learn: Catch the specific exception you expect and handle it with a fallback or by skipping the
     bad item.
   example: |
-    for text in ["7", "oops", "3"]:
+    for label in ["12", "oops"]:
         try:
-            print(int(text))
+            level = int(label)
         except ValueError:
-            print("Skipped", text)
+            print("Unreadable label:", label)
+        else:
+            print("Accepted label at level", level)
   concepts:
   - ValueError
   - ZeroDivisionError

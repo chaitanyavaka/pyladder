@@ -15,11 +15,11 @@ lessons:
   learn: Add the entering value and subtract the departing one to update a fixed window. To track
     a buy and sell opportunity, keep the smallest earlier price.
   example: |
-    data = [5, 1, 4, 8]
-    window = sum(data[:2])
-    for right in range(2, len(data)):
-        window += data[right] - data[right - 2]
-        print(window)
+    readings = [10, 13, 9, 15]
+    old_total = sum(readings[:2])
+    entering, leaving = readings[2], readings[0]
+    print("Old average:", old_total / 2)
+    print("Average after one update:", (old_total - leaving + entering) / 2)
   concepts:
   - Fixed windows
   - Running sums
@@ -29,13 +29,12 @@ lessons:
   learn: Extend the right edge and move the left edge while the window breaks a rule or can be shortened.
     Maintain counts or a total to check the rule efficiently.
   example: |
-    text = "abca"
-    left = 0
-    last = {}
-    for right, char in enumerate(text):
-        left = max(left, last.get(char, -1) + 1)
-        last[char] = right
-        print(text[left:right + 1])
+    from collections import Counter
+    window = Counter("aabc")
+    print("Initial counts:", window)
+    window["a"] -= 1  # The leftmost a leaves.
+    window["d"] += 1  # A new value enters on the right.
+    print("Updated counts:", window)
   concepts:
   - Variable windows
   - Frequency constraints

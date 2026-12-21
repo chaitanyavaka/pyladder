@@ -7,10 +7,12 @@ lessons:
   learn: Assign points by comparing squared Euclidean distances. Compare the size of within-cluster
     errors by summing each point's squared distance to its assigned center.
   example: |
-    point = [3, 4]
-    centers = [[0, 0], [2, 3]]
-    distances = [sum((x - y) ** 2 for x, y in zip(point, c)) for c in centers]
-    print(distances, distances.index(min(distances)))
+    point = [2, 5]
+    center = [1, 3]
+    gaps = [x - c for x, c in zip(point, center)]
+    print("Coordinate gaps:", gaps)
+    print("Squared contributions:", [gap ** 2 for gap in gaps])
+    print("Sum of contributions for this pair:", sum(gap ** 2 for gap in gaps))
   concepts:
   - Centroid assignment
   - Squared Euclidean distance

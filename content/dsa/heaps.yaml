@@ -42,16 +42,13 @@ lessons:
       Pitfall: for the k *smallest* you need the opposite heap (a max-heap, via
       negation), so the item you throw away is the biggest one.
     example: |
-      import heapq
-      nums = [7, 2, 9, 4, 1, 8]
-      k = 3
-      h = []
-      for x in nums:
-          heapq.heappush(h, x)
-          if len(h) > k:
-              heapq.heappop(h)
-      print(sorted(h), "3rd largest:", h[0])
-      print(heapq.nlargest(3, nums), heapq.nsmallest(2, nums))
+      from heapq import heapify, heappushpop
+      # Keep a fixed-size shortlist of readings.
+      shortlist = [12, 18, 15]
+      heapify(shortlist)
+      print("Discarded after considering 10:", heappushpop(shortlist, 10))
+      print("Discarded after considering 20:", heappushpop(shortlist, 20))
+      print("Heap order:", shortlist)
     syntax: ["if len(h) > k: heapq.heappop(h)", "heapq.nlargest / heapq.nsmallest", "tuples (priority, item) in a heap"]
     math: ["O(n log k) vs O(n log n)"]
     concepts: ["a size-k min-heap keeps the k largest", "the root of that heap is the k-th largest", "streams: answer after every new item"]
@@ -107,16 +104,14 @@ lessons:
       Pitfall: don't push an option back while it is still forbidden (for example
       the same letter twice in a row).
     example: |
-      import heapq
-      from collections import Counter
-      counts = Counter("aaabc")
-      h = [(-c, ch) for ch, c in counts.items()]
-      heapq.heapify(h)
-      while h:
-          c, ch = heapq.heappop(h)
-          print("use", ch, "remaining", -c - 1)
-          if c + 1 < 0:
-              heapq.heappush(h, (c + 1, ch))
+      from heapq import heappush, heappop
+      ready = []
+      heappush(ready, (5, "inspect"))
+      heappush(ready, (2, "unlock"))
+      heappush(ready, (2, "check"))
+      print("First item, with a label tie-break:", heappop(ready))
+      now = 4
+      print("Next item is available?", ready[0][0] <= now)
     syntax: ["collections.Counter", "heap of (-count, item)", "collections.deque as a waiting queue"]
     concepts: ["greedy choice: most frequent / most profitable first", "unlock options as resources grow", "cool-down queues"]
 

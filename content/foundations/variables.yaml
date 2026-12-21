@@ -21,12 +21,11 @@ lessons:
       Python can even assign two names at once: `a, b = b, a` swaps them in one step.
       Pitfall: variable names are case-sensitive, so `Name` and `name` are different.
     example: |
-      name = "Ada"
-      language = "Python"
-      print(f"{name} writes {language}")
-      a, b = "left", "right"
-      a, b = b, a
-      print(a, b)
+      city = "Oslo"
+      temperature = 8
+      print(f"{city} forecast: {temperature} degrees")
+      label, value = "humidity", 65
+      print(f"{label} = {value}%")
     syntax: ["name = value", "input() returns the typed line", "f\"text {variable}\"", "a, b = b, a"]
     concepts: ["a variable is a label for a value", "reassignment replaces the old value", "names are case-sensitive"]
   - id: type-conversion
@@ -39,12 +38,11 @@ lessons:
       into text so you can join it with `+`. Pitfall: `"Age: " + 30` is a `TypeError`;
       use `"Age: " + str(30)` or an f-string.
     example: |
-      a = "2"
-      b = "3"
-      print(a + b)            # text: 23
-      print(int(a) + int(b))  # numbers: 5
-      print(float("2.5") * 2)
-      print("Score: " + str(99))
+      text = "007"
+      value = int(text)
+      print("Original label:", text, "numeric value:", value)
+      print("Decimal half:", float("3.5") / 2)
+      print("Label made with str:", "Station " + str(value))
     syntax: ["int(text)", "float(text)", "str(number)", "int(input())"]
     concepts: ["text \"5\" is not the number 5", "+ joins strings but adds numbers", "type errors when mixing str and int"]
   - id: arithmetic
@@ -56,11 +54,10 @@ lessons:
       usual order of operations applies: `**` first, then `* / // %`, then `+ -`; use
       parentheses to be explicit. Pitfall: `//` rounds **down**, so `-7 // 2` is `-4`, not `-3`.
     example: |
-      print(17 / 5, 17 // 5, 17 % 5)
-      print(2 ** 10)
-      print(2 + 3 * 4, (2 + 3) * 4)
-      n = 4729
-      print(n % 10, n // 10)   # last digit, the rest
+      print("Full trays and extra pieces:", 41 // 8, 41 % 8)
+      print("Fractional share:", 41 / 8)
+      print("With and without grouping:", (3 + 4) * 2, 3 + 4 * 2)
+      print("Square side length and area:", 6, 6 ** 2)
     syntax: ["+ - * /", "// floor division", "% remainder", "** power", "( ) to group"]
     math: ["a = (a // b) × b + a % b", "operator precedence (PEMDAS)", "n % 10 is the last digit"]
     concepts: ["/ always gives a float", "// and % on negative numbers round toward minus infinity"]
@@ -93,11 +90,11 @@ lessons:
       right inside the braces, e.g. `{price * qty:.2f}`. Pitfall: `round(2.5)` is `2`
       (banker's rounding), so prefer format specs when printing money.
     example: |
-      pi = 3.14159
-      print(f"{pi:.2f}")
-      print(f"{7:02d}:{5:02d}")
-      print(f"[{'left':<8}] [{'right':>8}]")
-      print(f"{1234567.891:,.2f}")
+      value = 12.718
+      print(f"Measured: {value:.1f} m")
+      print(f"Badge ID: {9:04d}")
+      print(f"Total visitors: {123456:,}")
+      print(f"Summary: [{'open':^10}]")
     syntax: ["{x:.2f}", "{n:02d}", "{s:<10} and {s:>10}", "{x:,.2f} thousands separator"]
     math: ["rounding to a number of decimal places", "percentages: divide by 100"]
     concepts: ["formatting changes how a value is shown, not the value itself"]

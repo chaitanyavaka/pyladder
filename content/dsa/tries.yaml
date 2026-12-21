@@ -7,14 +7,11 @@ lessons:
   learn: A trie walks one edge per character. Store an end marker to distinguish a full word from
     a prefix. A terminal marker can coexist with child edges.
   example: |
-    root = {}
-    for word in ["art", "artist"]:
-        node = root
-        for char in word:
-            node = node.setdefault(char, {})
-        node[""] = True
-    print(root["a"]["r"]["t"][""])
-    print("i" in root["a"]["r"]["t"])
+    root = {"s": {"u": {"n": {"": True, "d": {}}}}}
+    branch = root["s"]["u"]
+    print("Next letters after su:", sorted(branch))
+    print("Terminal at su?", "" in branch)
+    print("Terminal at sun?", "" in branch["n"])
   concepts:
   - Character edges
   - Prefix traversal

@@ -16,9 +16,11 @@ lessons:
   learn: Average absolute or squared residuals for regression. For classification, count true positives,
     false positives and false negatives before computing precision and recall.
   example: |
-    errors = [p - a for p, a in zip([3, 2, 8], [2, 4, 8])]
-    print(sum(abs(e) for e in errors) / len(errors))
-    print(sum(e ** 2 for e in errors) / len(errors))
+    actual = [8, 12, 15]
+    forecast = [6, 14, 15]
+    for estimate, observed in zip(forecast, actual):
+        residual = estimate - observed
+        print("Signed error:", residual, "absolute:", abs(residual), "squared:", residual ** 2)
   concepts:
   - Residuals
   - Classification counts
@@ -28,12 +30,11 @@ lessons:
   learn: Predict with weights and a bias. Least squares minimizes squared residuals. Gradient descent
     steps in the direction opposite the gradient.
   example: |
-    x, y = 2, 5
-    weight, bias = 1.0, 0.0
-    error = weight * x + bias - y
-    weight -= 0.1 * 2 * error * x
-    bias -= 0.1 * 2 * error
-    print(weight * x + bias)
+    x, target = 3, 8
+    bias = 1
+    for weight in [0, 1, 2, 3]:
+        predicted = weight * x + bias
+        print("Weight", weight, "squared error", (predicted - target) ** 2)
   concepts:
   - Linear regression
   - Gradients
@@ -43,11 +44,11 @@ lessons:
   learn: Nearest neighbors vote by label. A k-means update assigns points to their closest center
     and moves each center to the mean of its group.
   example: |
-    centers = [1, 7]
-    groups = {center: [] for center in centers}
-    for point in [1, 2, 7, 9]:
-        groups[min(centers, key=lambda c: abs(c - point))].append(point)
-    print([sum(g) / len(g) for g in groups.values()])
+    probe = 8
+    landmarks = {"dock": 2, "park": 9, "depot": 13}
+    for name, location in landmarks.items():
+        print(name, "is", abs(probe - location), "units away")
+    print("Midpoint of the dock and park:", (landmarks["dock"] + landmarks["park"]) / 2)
   concepts:
   - Distances
   - Nearest neighbors
