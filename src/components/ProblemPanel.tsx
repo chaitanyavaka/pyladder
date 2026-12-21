@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { nextInTrack, prevInTrack } from '../lib/curriculum'
-import { difficultyLabel, markdown, pyRepr } from '../lib/format'
+import { difficultyLabel, markdown } from '../lib/format'
+import { formatSample } from '../lib/testPresentation'
 import { go } from '../lib/hooks'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located, Topics } from '../types'
@@ -60,30 +61,29 @@ function Examples({ loc }: { loc: Located }) {
   return (
     <section className="examples" aria-labelledby="sample-tests-title">
       <h2 id="sample-tests-title">Sample tests</h2>
-      {visible.map((t, i) => (
-        <div className="example" key={i}>
-          <h3>Sample {i + 1}{t.label && q.mode !== 'assert' ? ` · ${t.label}` : ''}</h3>
-          {q.mode === 'stdout' && (
+      {visible.map((test, index) => {
+        const sample = formatSample(q, test)
+        const title = test.label && q.mode !== 'assert' ? ' · ' + test.label : ''
+        return (
+          <div className="example" key={index}>
+            <h3>Sample {index + 1}{title}</h3>
             <div className="io">
-              <div><span className="io-label">Standard input</span><pre>{t.input || '(no input)'}</pre></div>
-              <div><span className="io-label">Expected output</span><pre>{t.output || '(no output)'}</pre></div>
+              {q.mode === 'assert' && test.label && <p className="assert-label">{test.label}</p>}
+              <div>
+                <span className="io-label">{sample.inputLabel}</span>
+                <pre>{sample.input}</pre>
+              </div>
+              {'expected' in sample && (
+                <div>
+                  <span className="io-label">{sample.expectedLabel}</span>
+                  <pre>{sample.expected}</pre>
+                </div>
+              )}
             </div>
-          )}
-          {q.mode === 'function' && (
-            <div className="io">
-              <div><span className="io-label">Function call</span><pre>{`${q.function}(${(t.args ?? []).map(pyRepr).join(', ')})`}</pre></div>
-              <div><span className="io-label">Expected return value</span><pre>{pyRepr(t.expected)}</pre></div>
-            </div>
-          )}
-          {q.mode === 'assert' && (
-            <div className="io">
-              {t.label && <p className="assert-label">{t.label}</p>}
-              <div><span className="io-label">Expected behavior checked by Python</span><pre>{t.code}</pre></div>
-            </div>
-          )}
-          {t.explain && <p className="explain">{t.explain}</p>}
-        </div>
-      ))}
+            {test.explain && <p className="explain">{test.explain}</p>}
+          </div>
+        )
+      })}
     </section>
   )
 }
@@ -118,10 +118,11 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
   const next = nextInTrack(loc)
   const hiddenCount = q.tests.filter((t) => t.hidden).length
   const hasInput = q.tests.some((t) => !!t.input)
-  const submission = q.mode === 'stdout'
-    ? hasInput ? 'Read from standard input and print only the requested output.' : 'No input is provided. Print the requested output.'
-    : q.mode === 'function' ? `Keep the name ${q.function} and return the requested value.`
-    : 'Implement the names shown in the starter code. The sample checks call your code directly.'
+  const submission = {
+    stdout: hasInput ? 'Read from standard input and print only the requested output.' : 'No input is provided. Print the requested output.',
+    function: `Keep the name ${q.function} and return the requested value.`,
+    assert: 'Implement the names shown in the starter code. The sample checks call your code directly.',
+  }[q.mode]
 
   return (
     <div className="pane problem-pane">

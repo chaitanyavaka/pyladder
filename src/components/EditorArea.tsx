@@ -3,16 +3,17 @@ import confetti from 'canvas-confetti'
 import { useEffect, useRef, useState } from 'react'
 import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { XP, moduleSolved, nextInTrack } from '../lib/curriculum'
-import { pyRepr } from '../lib/format'
+import { formatSample } from '../lib/testPresentation'
 import { go, type Theme } from '../lib/hooks'
 import { progress, savedCode } from '../lib/progress'
 import { runner } from '../lib/runner'
+import TestCaseDetails from './TestCaseDetails'
 import type { Located, RunReport, TestCase } from '../types'
 import { Bolt, Check, ChevronRight, Lock, Minus, Play, Plus, Reset, Send, Sparkle, Spinner, Stop, Terminal, Trophy, X } from './Icons'
 
-type Kind = 'run' | 'submit'
+type TestAction = 'run' | 'submit'
 interface Outcome {
-  kind: Kind
+  kind: TestAction
   tests: TestCase[]
   report: RunReport
   ms: number
@@ -53,19 +54,19 @@ const defineThemes: BeforeMount = (monaco) => {
   })
 }
 
-function verdict(o: Outcome) {
-  const r = o.report
-  if (r.timedOut) return { tone: 'bad', title: 'Time Limit Exceeded', sub: 'Your code ran too long. Look for a loop that never ends, or an input() waiting for data that the test does not give.' }
-  if (r.crashed) return { tone: 'bad', title: 'Stopped', sub: r.crashed }
-  if (r.syntaxError) return { tone: 'bad', title: 'Syntax Error', sub: 'Python could not read your code. Check the line shown below.' }
-  const passed = r.results.filter((x) => x.passed).length
-  const total = r.results.length
+function verdict(outcome: Outcome) {
+  const report = outcome.report
+  if (report.timedOut) return { tone: 'bad', title: 'Time Limit Exceeded', sub: 'Your code ran too long. Look for a loop that never ends, or an input() waiting for data that the test does not give.' }
+  if (report.crashed) return { tone: 'bad', title: 'Stopped', sub: report.crashed }
+  if (report.syntaxError) return { tone: 'bad', title: 'Syntax Error', sub: 'Python could not read your code. Check the line shown below.' }
+  const passed = report.results.filter((x) => x.passed).length
+  const total = report.results.length
   if (passed === total) {
-    return o.kind === 'submit'
-      ? { tone: 'good', title: 'Accepted', sub: `All ${total} tests passed in ${o.ms} ms.` }
+    return outcome.kind === 'submit'
+      ? { tone: 'good', title: 'Accepted', sub: `All ${total} tests passed in ${outcome.ms} ms.` }
       : { tone: 'good', title: 'Examples passed', sub: `${passed}/${total} example tests passed. Submit to record your progress.` }
   }
-  const firstBad = r.results.find((x) => !x.passed)
+  const firstBad = report.results.find((x) => !x.passed)
   return {
     tone: 'bad',
     title: firstBad?.error ? 'Runtime Error' : 'Wrong Answer',
@@ -73,18 +74,11 @@ function verdict(o: Outcome) {
   }
 }
 
-function inputView(t: TestCase, loc: Located) {
-  const q = loc.question
-  if (q.mode === 'stdout') return t.input ? t.input : '(no input)'
-  if (q.mode === 'function') return `${q.function}(${(t.args ?? []).map(pyRepr).join(', ')})`
-  return t.code ?? ''
-}
-
 export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme: Theme; narrow: boolean }) {
   const q = loc.question
   const [code, setCode] = useState(() => savedCode.get(q.id) ?? q.starter)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
-  const [busy, setBusy] = useState<Kind | 'play' | null>(null)
+  const [busy, setBusy] = useState<TestAction | 'play' | null>(null)
   const [tab, setTab] = useState<'cases' | 'result' | 'play'>('cases')
   const [caseIdx, setCaseIdx] = useState(0)
   const [fontSize, setFontSize] = useState(() => Number(localStorage.getItem('pyladder:font') || 14))
@@ -105,7 +99,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
     localStorage.setItem('pyladder:font', String(fontSize))
   }, [fontSize])
 
-  async function run(kind: Kind) {
+  async function run(kind: TestAction) {
     if (busy) return
     setBusy(kind)
     setTab('result')
@@ -149,9 +143,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
   }
 
   const runRef = useRef(run)
-  const submitRef = useRef(() => run('submit'))
   runRef.current = run
-  submitRef.current = () => run('submit')
 
   const onMount: OnMount = (editor, monaco) => {
     editor.addAction({
@@ -164,7 +156,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
       id: 'pyladder-submit',
       label: 'Submit',
       keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter],
-      run: () => void submitRef.current(),
+      run: () => void runRef.current('submit'),
     })
     if (window.innerWidth > 900) editor.focus()
   }
@@ -257,18 +249,21 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
                       ? ` also runs ${hiddenCount} hidden ${hiddenCount === 1 ? 'test' : 'tests'}.`
                       : ' records progress when your output passes.'}
                   </p>
-                  {visible.map((t, i) => (
-                    <div className="case-static" key={i}>
-                      <span className="io-label">Sample {i + 1}{t.label ? ` · ${t.label}` : ''}</span>
-                      <pre>{inputView(t, loc)}</pre>
-                      {q.mode !== 'assert' && (
-                        <>
-                          <span className="io-label">Expected</span>
-                          <pre>{q.mode === 'stdout' ? t.output : pyRepr(t.expected)}</pre>
-                        </>
-                      )}
-                    </div>
-                  ))}
+                  {visible.map((test, index) => {
+                    const sample = formatSample(q, test)
+                    return (
+                      <div className="case-static" key={index}>
+                        <span className="io-label">Sample {index + 1}{test.label ? ' · ' + test.label : ''}</span>
+                        <pre>{sample.input}</pre>
+                        {'expected' in sample && (
+                          <>
+                            <span className="io-label">Expected</span>
+                            <pre>{sample.expected}</pre>
+                          </>
+                        )}
+                      </div>
+                    )
+                  })}
                 </div>
               )}
 
@@ -330,46 +325,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
                             })}
                           </div>
                           {selected && selectedTest && (
-                            selectedTest.hidden ? (
-                              <div className="case-detail">
-                                <p className="muted">
-                                  {selected.passed
-                                    ? 'This hidden test passed.'
-                                    : 'This hidden test failed. Its input is kept secret, like in a real judge. Think about edge cases: empty input, zero, negative numbers, one item, duplicates, very large values.'}
-                                </p>
-                                {selected.error && !selected.passed && <pre className="err">{selected.error.split('\n').slice(-1)[0]}</pre>}
-                              </div>
-                            ) : (
-                              <div className="case-detail">
-                                <span className="io-label">{q.mode === 'assert' ? 'Check' : 'Input'}</span>
-                                <pre>{q.mode === 'stdout' ? (selected.input || '(no input)') : selected.input}</pre>
-                                {selected.error ? (
-                                  <>
-                                    <span className="io-label err-label">Error</span>
-                                    <pre className="err">{selected.error}</pre>
-                                  </>
-                                ) : q.mode !== 'assert' ? (
-                                  <div className="compare">
-                                    <div>
-                                      <span className="io-label">Your output</span>
-                                      <pre className={selected.passed ? 'ok' : 'bad'}>{selected.got === '' ? '(nothing printed)' : selected.got}</pre>
-                                    </div>
-                                    <div>
-                                      <span className="io-label">Expected</span>
-                                      <pre>{selected.expected}</pre>
-                                    </div>
-                                  </div>
-                                ) : (
-                                  <pre className="ok">Check passed</pre>
-                                )}
-                                {selected.stdout && (
-                                  <>
-                                    <span className="io-label">Printed</span>
-                                    <pre>{selected.stdout}</pre>
-                                  </>
-                                )}
-                              </div>
-                            )
+                            <TestCaseDetails mode={q.mode} result={selected} hidden={!!selectedTest.hidden} />
                           )}
                         </>
                       )}

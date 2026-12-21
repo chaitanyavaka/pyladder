@@ -1,57 +1,83 @@
-/* Runs Python (Pyodide) off the main thread so the page never freezes.
- * The page kills and restarts this worker if code runs too long.
- * Loaded as a module worker: new Worker(url, { type: 'module' }). */
+/* Pyodide is loaded with a dynamic import in a module worker. */
 const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
-
-let pyodide = null
+const AUTOLOAD_PACKAGES = new Set([
+  'numpy',
+  'pandas',
+  'scipy',
+  'matplotlib',
+  'regex',
+  'sympy',
+  'networkx',
+])
 const loadedPackages = new Set()
 
-const ready = (async () => {
-  const { loadPyodide } = await import(PYODIDE_URL + 'pyodide.mjs')
-  pyodide = await loadPyodide({ indexURL: PYODIDE_URL })
-  const harness = await (await fetch(new URL('harness.py', self.location.href))).text()
-  pyodide.FS.writeFile('/home/pyodide/harness.py', harness)
-  pyodide.runPython('import sys; sys.path.insert(0, "/home/pyodide"); import harness')
-  const version = pyodide.runPython('import sys; sys.version.split()[0]')
-  self.postMessage({ type: 'ready', python: version })
-})().catch((err) => {
-  self.postMessage({ type: 'load-error', error: String(err && err.message ? err.message : err) })
-})
-
-async function ensurePackages(packages, id) {
-  const missing = (packages || []).filter((p) => !loadedPackages.has(p))
-  if (!missing.length) return
-  self.postMessage({ type: 'status', id, text: `Loading ${missing.join(', ')}…` })
-  await pyodide.loadPackage(missing)
-  missing.forEach((p) => loadedPackages.add(p))
+function errorMessage(error) {
+  return error instanceof Error ? error.message : String(error)
 }
 
-self.onmessage = async (event) => {
-  const msg = event.data
-  await ready
-  if (!pyodide) return
-  try {
-    // Also load packages the learner imports themselves (e.g. numpy).
-    let imports = []
-    try {
-      imports = pyodide.pyimport('pyodide.code').find_imports(msg.code).toJs()
-    } catch {
-      imports = [] // syntax errors are reported by the harness
-    }
-    const known = ['numpy', 'pandas', 'scipy', 'matplotlib', 'regex', 'sympy', 'networkx']
-    const wanted = new Set([...(msg.packages || []), ...imports.filter((m) => known.includes(m))])
-    await ensurePackages([...wanted], msg.id)
+async function startPython() {
+  const { loadPyodide } = await import(PYODIDE_URL + 'pyodide.mjs')
+  const python = await loadPyodide({ indexURL: PYODIDE_URL })
 
-    self.postMessage({ type: 'started', id: msg.id })
-    const harness = pyodide.pyimport('harness')
-    let out
-    if (msg.kind === 'tests') {
-      out = harness.run_job(JSON.stringify(msg.job))
+  const response = await fetch(new URL('harness.py', self.location.href))
+  if (!response.ok) throw new Error('Could not load the test harness (HTTP ' + response.status + ').')
+
+  python.FS.writeFile('/home/pyodide/harness.py', await response.text())
+  python.runPython('import sys; sys.path.insert(0, "/home/pyodide")')
+  const harness = python.pyimport('harness')
+  const importFinder = python.pyimport('pyodide.code')
+  const version = python.runPython('import sys; sys.version.split()[0]')
+
+  self.postMessage({ type: 'ready', python: version })
+  return { python, harness, importFinder }
+}
+
+const runtimePromise = startPython().catch((error) => {
+  self.postMessage({ type: 'load-error', error: errorMessage(error) })
+  return null
+})
+
+function findPackages(importFinder, code) {
+  let imports
+  try {
+    imports = importFinder.find_imports(code)
+    return imports.toJs().filter((name) => AUTOLOAD_PACKAGES.has(name))
+  } catch {
+    // The harness reports syntax errors with line numbers.
+    return []
+  } finally {
+    imports?.destroy()
+  }
+}
+
+async function ensurePackages(python, packages, id) {
+  const missingPackages = [...packages].filter((name) => !loadedPackages.has(name))
+  if (!missingPackages.length) return
+
+  self.postMessage({ type: 'status', id, text: 'Loading ' + missingPackages.join(', ') + '…' })
+  await python.loadPackage(missingPackages)
+  missingPackages.forEach((name) => loadedPackages.add(name))
+}
+
+self.onmessage = async ({ data: request }) => {
+  const runtime = await runtimePromise
+  if (!runtime) return
+
+  const { id, kind, code, packages } = request
+  const { python, harness, importFinder } = runtime
+
+  try {
+    await ensurePackages(python, new Set([...packages, ...findPackages(importFinder, code)]), id)
+    self.postMessage({ type: 'started', id })
+
+    if (kind === 'tests') {
+      const result = JSON.parse(harness.run_job(JSON.stringify(request.job)))
+      self.postMessage({ type: 'test-result', id, result })
     } else {
-      out = harness.run_playground(msg.code, msg.stdin || '')
+      const result = JSON.parse(harness.run_playground(code, request.stdin))
+      self.postMessage({ type: 'playground-result', id, result })
     }
-    self.postMessage({ type: 'result', id: msg.id, result: JSON.parse(out) })
-  } catch (err) {
-    self.postMessage({ type: 'error', id: msg.id, error: String(err && err.message ? err.message : err) })
+  } catch (error) {
+    self.postMessage({ type: 'error', id, error: errorMessage(error) })
   }
 }

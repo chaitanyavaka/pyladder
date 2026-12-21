@@ -46,6 +46,11 @@ class Problems:
         self.warnings.append(f"  ! {where}: {msg}")
 
 
+    def errors_to_warnings(self, start, prefix=""):
+        self.warnings.extend(f"  ! {prefix}{error.strip()}" for error in self.errors[start:])
+        del self.errors[start:]
+
+
 def check_topics(topics, where, p):
     if topics is None:
         return {}
@@ -237,94 +242,119 @@ def validate_question(q, where, p, seen_ids):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true", help="validate only")
-    ap.add_argument("--only", help="track or track/module to validate")
-    ap.add_argument("--write", action="store_true", help="write JSON even with --only")
-    ap.add_argument("--lenient", action="store_true", help="allow modules without lessons (during migration)")
-    ap.add_argument("--skip-broken", action="store_true", help="drop broken questions/modules instead of failing")
-    args = ap.parse_args()
+def load_module(path, where, problems, skip_broken):
+    report = problems.warn if skip_broken else problems.error
+    if not path.is_file():
+        report(where, "module YAML file is missing")
+        return None
+    try:
+        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        report(where, f"YAML error: {str(error)[:120]}")
+        return None
+    if not isinstance(document, dict):
+        report(where, "module YAML must contain a mapping")
+        return None
+    return document
+
+
+def build_module(track_id, module_id, args, problems, seen_ids):
+    where = f"{track_id}/{module_id}"
+    path = CONTENT / track_id / f"{module_id}.yaml"
+    document = load_module(path, where, problems, args.skip_broken)
+    if document is None:
+        return None
+
+    if document.get("id") != module_id:
+        problems.error(where, f"module id must be '{module_id}' (matches file name)")
+    for key in ("title", "summary", "questions"):
+        if not document.get(key):
+            problems.error(where, f"missing '{key}'")
+
+    questions = []
+    for index, question in enumerate(document.get("questions") or [], 1):
+        where_question = f"{where} #{index} {question.get('id', '?')}"
+        error_count = len(problems.errors)
+        built = validate_question(question, where_question, problems, seen_ids)
+        if args.skip_broken and len(problems.errors) > error_count:
+            problems.errors_to_warnings(error_count, "DROPPED ")
+        elif built:
+            questions.append(built)
+
+    error_count = len(problems.errors)
+    lessons, questions = build_lessons(document, questions, where, problems, strict=not args.lenient)
+    if args.skip_broken:
+        problems.errors_to_warnings(error_count)
+    if not questions:
+        return None
+
+    print(f"  ok {where}: {len(lessons)} topics, {len(questions)} questions")
+    return {
+        "id": module_id,
+        "title": document.get("title", module_id),
+        "summary": (document.get("summary") or "").strip(),
+        "topics": check_topics(document.get("topics"), where, problems),
+        "lessons": lessons,
+        "questions": questions,
+    }
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check", action="store_true", help="validate only")
+    parser.add_argument("--only", help="track or track/module to validate")
+    parser.add_argument("--write", action="store_true", help="write JSON even with --only")
+    parser.add_argument("--lenient", action="store_true", help="allow modules without lessons")
+    parser.add_argument("--skip-broken", action="store_true", help="skip invalid questions and unreadable modules")
+    args = parser.parse_args()
     if args.only and not args.write:
         args.check = True
+    return args
 
-    tracks_doc = yaml.safe_load((CONTENT / "tracks.yaml").read_text(encoding="utf-8"))
-    p = Problems()
+
+def main():
+    args = parse_args()
+    selected_track, _, selected_module = (args.only or "").partition("/")
+    source = (CONTENT / "tracks.yaml").read_text(encoding="utf-8")
+    manifest = yaml.safe_load(source)
+    problems = Problems()
     seen_ids = {}
-    tracks_out = []
-    total = 0
+    tracks = []
 
-    for track in tracks_doc["tracks"]:
-        tid = track["id"]
-        if args.only and args.only.split("/")[0] != tid:
+    for track in manifest["tracks"]:
+        track_id = track["id"]
+        if selected_track and selected_track != track_id:
             continue
-        modules_out = []
-        for mid in track["modules"]:
-            if args.only and "/" in args.only and args.only.split("/")[1] != mid:
+
+        modules = []
+        for module_id in track["modules"]:
+            if selected_module and selected_module != module_id:
                 continue
-            path = CONTENT / tid / f"{mid}.yaml"
-            if not path.exists():
-                (p.warn if args.skip_broken else p.error)(f"{tid}/{mid}", "module YAML file is missing")
-                continue
-            where_m = f"{tid}/{mid}"
-            try:
-                doc = yaml.safe_load(path.read_text(encoding="utf-8"))
-            except yaml.YAMLError as exc:
-                (p.warn if args.skip_broken else p.error)(where_m, f"YAML error, module skipped: {str(exc)[:120]}")
-                continue
-            if doc.get("id") != mid:
-                p.error(where_m, f"module id must be '{mid}' (matches file name)")
-            for key in ("title", "summary", "questions"):
-                if not doc.get(key):
-                    p.error(where_m, f"missing '{key}'")
-            questions = []
-            for i, q in enumerate(doc.get("questions") or []):
-                where_q = f"{where_m} #{i + 1} {q.get('id', '?')}"
-                before = len(p.errors)
-                built = validate_question(q, where_q, p, seen_ids)
-                if args.skip_broken and len(p.errors) > before:
-                    p.warnings += ["  ! DROPPED " + e.strip() for e in p.errors[before:]]
-                    del p.errors[before:]
-                    built = None
-                if built:
-                    questions.append(built)
-            before = len(p.errors)
-            lessons, questions = build_lessons(doc, questions, where_m, p, strict=not args.lenient)
-            if args.skip_broken and len(p.errors) > before:
-                p.warnings += ["  ! " + e.strip() for e in p.errors[before:]]
-                del p.errors[before:]
-            if not questions:
-                continue
-            total += len(questions)
-            modules_out.append({
-                "id": mid,
-                "title": doc.get("title", mid),
-                "summary": (doc.get("summary") or "").strip(),
-                "topics": check_topics(doc.get("topics"), where_m, p),
-                "lessons": lessons,
-                "questions": questions,
-            })
-            print(f"  ok {where_m}: {len(lessons)} topics, {len(questions)} questions")
-        tracks_out.append({
-            "id": tid,
+            module = build_module(track_id, module_id, args, problems, seen_ids)
+            if module:
+                modules.append(module)
+
+        tracks.append({
+            "id": track_id,
             "title": track["title"],
             "tagline": track.get("tagline", ""),
             "requires": track.get("requires", []),
-            "modules": modules_out,
+            "modules": modules,
         })
 
-    for w in p.warnings:
-        print(w)
-    if p.errors:
-        print(f"\n{len(p.errors)} error(s):")
-        for e in p.errors:
-            print(e)
+    for warning in problems.warnings:
+        print(warning)
+    if problems.errors:
+        print(f"\n{len(problems.errors)} error(s):")
+        for error in problems.errors:
+            print(error)
         sys.exit(1)
 
-    print(f"\nAll {total} questions valid.")
+    question_count = sum(len(module["questions"]) for track in tracks for module in track["modules"])
+    print(f"\nAll {question_count} questions valid.")
     if not args.check:
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps({"tracks": tracks_out}, ensure_ascii=False, indent=1), encoding="utf-8", newline='\r\n')
+        OUT.write_text(json.dumps({"tracks": tracks}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\r\n")
         print(f"Wrote {OUT.relative_to(ROOT)}")
 
 

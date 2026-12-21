@@ -1,38 +1,64 @@
 import data from '../data/curriculum.json'
-import type { Curriculum, Located, Track } from '../types'
+import type { Curriculum, Located, Module, Track } from '../types'
 import type { Progress } from './progress'
 
-export const curriculum = data as unknown as Curriculum
+const generatedCurriculum = data as unknown as Curriculum
 
-/** Every question of every track, in climbing order, with its place. */
-const located: Located[] = []
-const byId = new Map<string, Located>()
-const trackLists = new Map<string, Located[]>()
-
-for (const track of curriculum.tracks) {
-  const list: Located[] = []
-  track.modules.forEach((module, moduleIndex) => {
-    if (!module.lessons?.length) module.lessons = [{ id: 'all', title: module.title, learn: module.summary, topics: module.topics }]
-    module.questions.forEach((question, indexInModule) => {
-      let lessonIndex = module.lessons.findIndex((l) => l.id === question.topic)
-      if (lessonIndex < 0) lessonIndex = 0
-      const lesson = module.lessons[lessonIndex]
-      const inLesson = module.questions.filter((q) => (q.topic ?? module.lessons[0].id) === lesson.id)
-      const loc: Located = {
-        track, module, lesson, question, index: list.length, moduleIndex, indexInModule,
-        lessonIndex, indexInLesson: inLesson.indexOf(question), lessonSize: inLesson.length,
-      }
-      list.push(loc)
-      located.push(loc)
-      byId.set(question.id, loc)
-    })
-  })
-  trackLists.set(track.id, list)
+function normalizeModule(module: Module): Module {
+  if (module.lessons?.length) return module
+  // Keep loading older curriculum files created before topics were introduced.
+  const lesson = { id: 'all', title: module.title, learn: module.summary, topics: module.topics }
+  return { ...module, lessons: [lesson] }
 }
 
-export const locate = (id: string) => byId.get(id)
-export const trackQuestions = (trackId: string) => trackLists.get(trackId) ?? []
-export const totalQuestions = located.length
+export const curriculum: Curriculum = {
+  tracks: generatedCurriculum.tracks.map((track) => ({
+    ...track,
+    modules: track.modules.map(normalizeModule),
+  })),
+}
+
+function locateModuleQuestions(track: Track, module: Module, moduleIndex: number, firstIndex: number): Located[] {
+  const lessonIndices = new Map(module.lessons.map((lesson, index) => [lesson.id, index]))
+  const positions = module.questions.map((question) => lessonIndices.get(question.topic) ?? 0)
+  const lessonSizes = Array<number>(module.lessons.length).fill(0)
+  const nextInLesson = Array<number>(module.lessons.length).fill(0)
+
+  for (const lessonIndex of positions) lessonSizes[lessonIndex]++
+
+  return module.questions.map((question, indexInModule) => {
+    const lessonIndex = positions[indexInModule]
+    return {
+      track,
+      module,
+      lesson: module.lessons[lessonIndex],
+      question,
+      index: firstIndex + indexInModule,
+      moduleIndex,
+      indexInModule,
+      lessonIndex,
+      indexInLesson: nextInLesson[lessonIndex]++,
+      lessonSize: lessonSizes[lessonIndex],
+    }
+  })
+}
+
+const questionsById = new Map<string, Located>()
+const questionsByTrack = new Map<string, Located[]>()
+const tracksById = new Map(curriculum.tracks.map((track) => [track.id, track]))
+
+for (const track of curriculum.tracks) {
+  const questions: Located[] = []
+  track.modules.forEach((module, moduleIndex) => {
+    questions.push(...locateModuleQuestions(track, module, moduleIndex, questions.length))
+  })
+  questionsByTrack.set(track.id, questions)
+  for (const location of questions) questionsById.set(location.question.id, location)
+}
+
+export const locate = (id: string) => questionsById.get(id)
+export const trackQuestions = (trackId: string) => questionsByTrack.get(trackId) ?? []
+export const totalQuestions = questionsById.size
 
 export function trackSolvedCount(track: Track, p: Progress) {
   return trackQuestions(track.id).filter((l) => p.solved[l.question.id]).length
@@ -47,8 +73,8 @@ export function isTrackComplete(trackId: string, p: Progress) {
 export function missingRequirements(track: Track, p: Progress): Track[] {
   return track.requires
     .filter((id) => !isTrackComplete(id, p))
-    .map((id) => curriculum.tracks.find((t) => t.id === id)!)
-    .filter(Boolean)
+    .map((id) => tracksById.get(id))
+    .filter((requirement): requirement is Track => requirement !== undefined)
 }
 
 /** A question opens only when every question before it in its track is solved. */
@@ -78,7 +104,7 @@ export function prevInTrack(loc: Located): Located | undefined {
 export const XP: Record<string, number> = { beginner: 10, easy: 20, medium: 35, hard: 50 }
 
 export function xpOf(p: Progress) {
-  return Object.keys(p.solved).reduce((sum, id) => sum + (XP[byId.get(id)?.question.difficulty ?? 'easy'] ?? 0), 0)
+  return Object.keys(p.solved).reduce((sum, id) => sum + (XP[questionsById.get(id)?.question.difficulty ?? 'easy'] ?? 0), 0)
 }
 
 /** Level n needs 100 * n * (n + 1) / 2 XP: 100, 300, 600, ... */
