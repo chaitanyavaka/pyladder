@@ -161,8 +161,8 @@ questions:
       def char_chunks(text, size):
           return [text[i:i + size] for i in range(0, len(text), size)]
     hints:
-      - "The chunk start positions are 0, size, 2·size, ...: range(0, len(text), size)."
-      - "Slicing past the end of a string is safe: it just stops at the end."
+      - "Mark the start and end of one character chunk before generalizing."
+      - "Check how slicing behaves when fewer characters remain than the requested size."
     tests:
       - args: ["abcdefgh", 3]
         expected: ["abc", "def", "gh"]
@@ -221,8 +221,8 @@ questions:
               start += step
           return chunks
     hints:
-      - "The start positions are 0, step, 2·step, ... with step = chunk_size - overlap."
-      - "After adding a chunk, stop if start + chunk_size >= len(words); otherwise you would add a chunk that only repeats the tail."
+      - "Distinguish how many tokens a window contains from how far its start advances."
+      - "Trace the last nonempty window and check whether another would only repeat the tail."
     tests:
       - args: ["a b c d e f g", 3, 1]
         expected: ["a b c", "c d e", "e f g"]
@@ -295,9 +295,8 @@ questions:
               chunks.append(" ".join(current))
           return chunks
     hints:
-      - "The lookbehind (?<=[.!?]) splits on the whitespace after the punctuation and keeps the punctuation."
-      - "Before adding a sentence, check whether it fits; if the current chunk is non-empty and it does not, flush the chunk first."
-      - "Don't forget the chunk that is still open when the loop ends."
+      - "Decide what punctuation needs to stay with a sentence after splitting."
+      - "Trace a sentence that would overflow a partly filled chunk and check the final pending chunk."
     tests:
       - args: ["RAG finds facts. The model reads them. Then it answers the question!", 7]
         expected: ["RAG finds facts. The model reads them.", "Then it answers the question!"]
@@ -353,9 +352,8 @@ questions:
                   index.setdefault(token, []).append(i)
           return index
     hints:
-      - "Loop with enumerate so you know each document's index."
-      - "Use set(tokens) so a repeated word adds the document only once."
-      - "Documents are visited in order, so each list is already sorted."
+      - "A posting answers which documents contain a term, rather than how often it occurs."
+      - "Try a term repeated within one document and present in a second one."
     tests:
       - args: [["The cat sat", "the dog sat down"]]
         expected: {"cat": [0], "the": [0, 1], "sat": [0, 1], "down": [1], "dog": [1]}
@@ -414,9 +412,8 @@ questions:
               result &= index.get(token, set())
           return sorted(result)
     hints:
-      - "Build the index with sets of document ids instead of lists."
-      - "Start from the first query token's set and intersect (&=) with each next one."
-      - "index.get(token, set()) makes an unknown word give an empty result."
+      - "Keep only documents satisfying every term constraint."
+      - "Trace a term that is absent from the index to check the outcome of the whole query."
     tests:
       - args: [["python for data", "data science in python", "cooking pasta"], "Python data"]
         expected: [0, 1]
@@ -494,9 +491,8 @@ questions:
               scores.append(score)
           return scores
     hints:
-      - "Precompute a Counter per document, each document's length and avgdl."
-      - "df(t) is how many of those Counters contain t."
-      - "Use set(query tokens): a word repeated in the query is counted once."
+      - "Separate term statistics for one document from statistics across all documents."
+      - "Check whether repeated query terms should contribute separately under the task's rules."
     tests:
       - args: [["the cat sat on the mat", "the dog sat", "cats and dogs"], "cat"]
         expected: [0.800677, 0.0, 0.0]
@@ -557,9 +553,8 @@ questions:
           B = np.array(B, dtype=float)
           return unit_rows(A) @ unit_rows(B).T
     hints:
-      - "keepdims=True keeps the norms as an n×1 column so they divide each row."
-      - "np.divide(..., where=norms > 0) leaves zero rows as zeros instead of producing nan."
-      - "After normalising both matrices, return An @ Bn.T."
+      - "Identify what the rows and columns of the result represent."
+      - "Check how zero-length rows should be handled before comparing normalized vectors."
     tests:
       - args: [[[1, 0], [0, 2]], [[3, 0], [1, 1], [0, -1]]]
         expected: [[1.0, 0.707107, 0.0], [0.0, 0.707107, -1.0]]
@@ -618,9 +613,8 @@ questions:
           order = np.argsort(-scores, kind="stable")
           return order[:k].tolist()
     hints:
-      - "C @ q gives every dot product at once; np.linalg.norm(C, axis=1) gives every chunk's length."
-      - "np.argsort sorts ascending, so sort -scores. kind=\"stable\" keeps smaller indices first on ties."
-      - "Slicing [:k] past the end is fine: it just returns everything."
+      - "Score each candidate before applying the ranking and truncation rules."
+      - "Check a tied score and a request for more results than there are candidates."
     tests:
       - args: [[1, 0], [[0, 1], [1, 1], [2, 0], [-1, 0]], 2]
         expected: [2, 1]
@@ -684,9 +678,8 @@ questions:
               result.append([int(i), float(scores[i])])
           return result
     hints:
-      - "Reuse the cosine scoring from the previous question."
-      - "Walk the indices in best-first order and stop at the first score below min_score: everything after it is lower."
-      - "Convert with int(i) and float(score) to get plain Python numbers."
+      - "Separate the minimum eligible score from the maximum number you can return."
+      - "Trace a score at the threshold and check whether it belongs in the result."
     tests:
       - args: [[1, 0], [[1, 1], [0, 1], [2, 0], [1, -1]], 3, 0.5]
         expected: [[2, 1.0], [0, 0.707107], [3, 0.707107]]
@@ -739,8 +732,8 @@ questions:
                   scores[doc] = scores.get(doc, 0.0) + 1 / (k + rank)
           return sorted(scores, key=lambda d: (-scores[d], d))
     hints:
-      - "enumerate(ranking, start=1) gives (rank, doc) pairs with ranks starting at 1."
-      - "Accumulate into a dict, then sort its keys by (-score, id)."
+      - "A document may contribute to more than one ranking or be present in only one."
+      - "Track rank positions separately from identifiers and check the requested tie order after accumulation."
     tests:
       - args: [[["d1", "d2", "d3"], ["d3", "d1", "d4"]]]
         expected: ["d1", "d3", "d2", "d4"]
@@ -802,9 +795,8 @@ questions:
           ranked = sorted(candidates, key=lambda c: (-coverage(c), -c["score"], c["id"]))
           return [c["id"] for c in ranked[:top_n]]
     hints:
-      - "Tokenize the query once into a set; tokenize each candidate's text into a set too."
-      - "Coverage = len(query_set & text_set) / len(query_set)."
-      - "A tuple key (-coverage, -score, id) sorts by all three rules at once."
+      - "Compare query term coverage with the original candidate score as different ranking signals."
+      - "Use a coverage tie to check which fallback criterion applies first."
     tests:
       - args: ["refund policy days", [{"id": "c1", "text": "Our refund policy lasts 30 days.", "score": 0.61}, {"id": "c2", "text": "Shipping takes 5 days.", "score": 0.82}, {"id": "c3", "text": "Refunds are free.", "score": 0.9}], 2]
         expected: ["c1", "c2"]
@@ -878,9 +870,8 @@ questions:
               remaining.remove(best)
           return selected
     hints:
-      - "Precompute relevance (each doc vs the query) and the doc-vs-doc similarity matrix once."
-      - "max(..., default=0.0) handles the first pick when nothing is selected."
-      - "Scan the remaining indices in increasing order and only replace the best on a strictly larger score: ties keep the smaller index."
+      - "Separate relevance to the query from redundancy with earlier selections."
+      - "Trace the first selection, when there are no previously selected documents."
     tests:
       - args: [[1, 0], [[1, 0.1], [1, 0.12], [0.6, 0.8]], 2, 0.3]
         expected: [0, 2]
@@ -932,8 +923,8 @@ questions:
           recall = hits / len(relevant) if relevant else 0.0
           return [precision, recall]
     hints:
-      - "Only the first k results count: retrieved[:k]."
-      - "The number of hits is the size of the intersection with the relevant set."
+      - "Limit attention to the requested prefix and identify the relevant hits there."
+      - "Precision and recall ask different questions about the same hits. Identify each denominator."
     tests:
       - args: [["d3", "d1", "d7", "d2"], ["d1", "d2", "d9"], 3]
         expected: [0.333333, 0.333333]
@@ -987,8 +978,8 @@ questions:
                       break
           return total / len(results)
     hints:
-      - "For each query, find the first position whose id is relevant."
-      - "enumerate(..., start=1) gives ranks starting at 1; stop at the first hit."
+      - "For one query, identify which relevant result determines its score."
+      - "Check what a query with no relevant result contributes to the mean."
     tests:
       - args: [[["a", "b", "c"], ["x", "y", "z"]], [["b"], ["z", "y"]]]
         expected: 0.5
@@ -1046,9 +1037,8 @@ questions:
               return 0.0
           return actual / ideal
     hints:
-      - "Write a helper dcg(list_of_gains) and use it twice."
-      - "Actual gains: grades.get(doc, 0) for the first k retrieved ids. Ideal gains: all grades sorted descending, first k."
-      - "Check for an ideal DCG of 0 before dividing."
+      - "Compare the actual ordering with an ideal ordering under the same cutoff."
+      - "Before taking the ratio, check what happens when the available relevance grades are all zero."
     tests:
       - args: [["a", "b", "c"], {"a": 3, "c": 2}, 3]
         expected: 0.938557
@@ -1099,8 +1089,8 @@ questions:
               result.append(numbers[source])
           return result
     hints:
-      - "Keep a dict from source name to its number."
-      - "A new source gets number len(dict) + 1."
+      - "Decide what identifies a source when its name appears again."
+      - "Trace a duplicate followed by a new source and check which number advances."
     tests:
       - args: [[{"source": "faq.md"}, {"source": "policy.pdf"}, {"source": "faq.md"}, {"source": "blog.html"}]]
         expected: [1, 2, 1, 3]
@@ -1172,9 +1162,8 @@ questions:
           lines.append(f"Question: {question}")
           return "\n".join(lines)
     hints:
-      - "Build a list of lines, then return \"\\n\".join(lines)."
-      - "Use continue (not break) when a chunk does not fit."
-      - "The blank lines are empty strings in the list."
+      - "Separate mandatory prompt lines from optional source material."
+      - "Trace a source that does not fit followed by a shorter one and check whether the latter is still considered."
     tests:
       - args: ["How long do refunds take?", [{"source": "policy.pdf", "text": "Refunds take 5 business days."}, {"source": "faq.md", "text": "Contact support for refunds."}], 20]
         expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n[1] (policy.pdf) Refunds take 5 business days.\n[2] (faq.md) Contact support for refunds.\n\nQuestion: How long do refunds take?"
@@ -1230,9 +1219,8 @@ questions:
           uncited = [s for s in sentences if not re.search(r"\[\d+\]", s)]
           return {"cited": cited, "invalid": invalid, "uncited": uncited}
     hints:
-      - "re.findall(r\"\\[(\\d+)\\]\", answer) returns the numbers as strings; convert with int."
-      - "Use a set to deduplicate, then split it into valid and invalid."
-      - "A sentence is uncited if re.search(r\"\\[\\d+\\]\", sentence) finds nothing."
+      - "Distinguish extracting a reference number from checking whether it is allowed."
+      - "Trace repeated citations and a sentence without a citation so you can verify both parts of the result."
     tests:
       - args: ["Refunds take 5 days [1]. They are free [2][4]. Contact us anytime!", 3]
         expected: {"cited": [1, 2], "invalid": [4], "uncited": ["Contact us anytime!"]}

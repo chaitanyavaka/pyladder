@@ -84,8 +84,8 @@ questions:
               return 0
           return 1 + max(max_depth(root.left), max_depth(root.right))
     hints:
-      - "What is the depth of an empty tree?"
-      - "A node's depth is 1 plus the bigger depth of its two children."
+      - "Decide the depth of an empty tree before handling any node."
+      - "Compare the contribution of a node with the results from its two children."
     setup: &tree_helpers |
       from collections import deque as _deque
 
@@ -196,8 +196,8 @@ questions:
               root.left, root.right = invert_tree(root.right), invert_tree(root.left)
           return root
     hints:
-      - "Swap the two children of the root, then do the same for each subtree."
-      - "Return `root` at the end (and `None` for an empty tree)."
+      - "Focus first on what a mirror does to the two child links at one node."
+      - "Decide how the same local operation applies to any nonempty subtree."
     setup: *tree_helpers
     tests:
       - label: "[4, 2, 7, 1, 3, 6, 9] -> [4, 7, 2, 9, 6, 3, 1]"
@@ -266,8 +266,8 @@ questions:
                   and is_same_tree(p.left, q.left)
                   and is_same_tree(p.right, q.right))
     hints:
-      - "If both are `None` they match. If only one is `None` they do not."
-      - "Otherwise the values must match and both pairs of subtrees must match."
+      - "Check both structure and values when comparing nodes."
+      - "Trace two trees with the same values but a missing child on opposite sides."
     setup: *tree_helpers
     tests:
       - label: "[1, 2, 3] vs [1, 2, 3] -> True"
@@ -351,8 +351,8 @@ questions:
               levels.append(level)
           return levels
     hints:
-      - "Put the root in a deque. While it is not empty, the nodes in it right now are exactly one level."
-      - "Pop `len(queue)` nodes, record their values, and push their children for the next level."
+      - "Use a traversal that handles all current-depth nodes before their children."
+      - "Before processing one level, identify how many items are already waiting for that level."
     setup: *tree_helpers
     tests:
       - label: "[3, 9, 20, None, None, 15, 7] -> [[3], [9, 20], [15, 7]]"
@@ -429,8 +429,8 @@ questions:
           return (is_valid_bst(root.left, low, root.val)
                   and is_valid_bst(root.right, root.val, high))
     hints:
-      - "Every node must lie in an open interval `(low, high)`. The root's interval is `(-inf, inf)`."
-      - "Going left, the current value becomes the new `high`; going right, it becomes the new `low`."
+      - "A node may violate a restriction set by an ancestor even if it satisfies its parent."
+      - "Track which allowed interval each child inherits, including its endpoint rules."
     setup: *tree_helpers
     tests:
       - label: "[2, 1, 3] -> True"
@@ -506,8 +506,8 @@ questions:
                   return node
           return None
     hints:
-      - "Start at the root. Compare both `p.val` and `q.val` with the current value."
-      - "Both smaller: go left. Both larger: go right. Otherwise the paths split here, so this node is the answer."
+      - "If both keys are on the same side of a node, consider what that tells you about the ancestor."
+      - "Check the case where the node itself matches one of the target keys."
     setup: *tree_helpers
     tests:
       - label: "tree [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 8 -> 6"
@@ -597,9 +597,8 @@ questions:
           gain(root)
           return best
     hints:
-      - "Write `gain(node)`: the best sum of a path that starts at `node` and goes down one side."
-      - "A negative child gain is useless: use `max(0, gain(child))`."
-      - "The best path that bends at `node` is `node.val + left_gain + right_gain`. Track the maximum of that over all nodes."
+      - "Distinguish a path that can continue through the parent from a complete path through the node."
+      - "A negative branch may make a path worse. Also test a tree where all values are negative."
     setup: *tree_helpers
     tests:
       - label: "[1, 2, 3] -> 6 (2 -> 1 -> 3)"

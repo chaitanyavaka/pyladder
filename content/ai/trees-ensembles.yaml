@@ -44,7 +44,8 @@ questions:
                 score += len(group) * 2 * p * (1 - p)
         return score / len(labels)
   hints:
-  - Multiply each nonempty group's impurity by its size before averaging.
+    - "Assign each record to a side before estimating how mixed its labels are."
+    - "Check whether a very small group should have the same influence as a large group."
   tests:
   - args:
     - - 1
@@ -100,7 +101,8 @@ questions:
     def ensemble_vote(predictions):
         return [int(sum(votes) * 2 > len(votes)) for votes in zip(*predictions)]
   hints:
-  - Transpose the predictions to gather the votes for each example.
+    - "Choose whether the vote is over examples or over predictions for one example."
+    - "Try an even number of models that disagree evenly and check the specified tie behavior."
   tests:
   - args:
     - - - 1

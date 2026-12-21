@@ -75,8 +75,8 @@ questions:
                   stack.append(ch)
           return not stack
     hints:
-      - "Push every opening bracket on a stack."
-      - "On a closing bracket, the top of the stack must be its matching opener. At the end, the stack must be empty."
+      - "A closing bracket needs the most recent unmatched opening bracket."
+      - "Check both an unexpected closing bracket and openings left over at the end."
     tests:
       - args: ["()[]{}"]
         expected: true
@@ -153,8 +153,8 @@ questions:
           def get_min(self):
               return self.items[-1][1]
     hints:
-      - "Push pairs `(value, minimum so far)` instead of plain values."
-      - "The minimum so far for a new item is `min(x, previous top's minimum)`."
+      - "A pop can remove the current minimum and expose an older one."
+      - "Ask what extra information each level of the stack can retain to answer in constant time."
     tests:
       - label: "push -2, 0, -3 -> min is -3; pop -> top is 0, min is -2"
         code: |
@@ -257,8 +257,8 @@ questions:
           def empty(self):
               return not self.inbox and not self.outbox
     hints:
-      - "Push onto an `inbox` stack. Take from an `outbox` stack."
-      - "Only when `outbox` is empty, pour everything from `inbox` into it. That reverses the order, so the oldest item ends up on top."
+      - "A stack reverses the order in which you take items out."
+      - "Decide when to transfer items so an older front item stays ahead of later pushes."
     tests:
       - label: "push 1, 2 -> peek 1, pop 1, empty is False"
         code: |
@@ -345,9 +345,8 @@ questions:
                   stack.append(int(tok))
           return stack[-1]
     hints:
-      - "Numbers go on the stack. An operator pops two numbers, combines them and pushes the result."
-      - "Careful with order: the first pop is the right operand `b`, the second is the left operand `a`."
-      - "`int(a / b)` truncates toward zero."
+      - "Separate numeric tokens from operator tokens."
+      - "Try subtraction to check the order of the two operands removed from the stack."
     tests:
       - args: [["2", "1", "+", "3", "*"]]
         expected: 9
@@ -403,8 +402,8 @@ questions:
               stack.append(i)
           return wait
     hints:
-      - "Keep a stack of days that are still waiting for a warmer day."
-      - "When today is warmer than the day on top of the stack, that day's wait is `today - that_day`. Pop and repeat."
+      - "Keep days whose warmer successor is unknown."
+      - "When a warmer value appears, ask what information gives the distance to each resolved day."
     tests:
       - args: [[73, 74, 75, 71, 69, 72, 76, 73]]
         expected: [1, 1, 4, 2, 1, 1, 0, 0]
@@ -460,9 +459,8 @@ questions:
               stack.append((start, h))
           return best
     hints:
-      - "Keep a stack of bars with increasing heights, each with the index where its rectangle could start."
-      - "When the new bar is shorter, pop taller bars: each one's rectangle ends here, with width `i - start`."
-      - "The new bar can extend back to the start of the last bar you popped. Add a final 0-height bar to empty the stack."
+      - "For one bar height, determine where a shorter bar blocks further expansion."
+      - "Test a final increasing run and make sure its candidates are considered even without a shorter last bar."
     tests:
       - args: [[2, 1, 5, 6, 2, 3]]
         expected: 10

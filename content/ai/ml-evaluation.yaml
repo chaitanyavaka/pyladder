@@ -39,7 +39,8 @@ questions:
                 counts[3 if label else 2] += 1
         return counts
   hints:
-  - Check which of the four cells receives each prediction.
+    - "First decide what prediction each score makes at the threshold."
+    - "Track predicted and actual labels separately to identify the appropriate count."
   tests:
   - args:
     - - 0.8
@@ -93,7 +94,8 @@ questions:
     def held_out_folds(n, k):
         return [list(range(fold, n, k)) for fold in range(k)]
   hints:
-  - The index of the first item in fold i is i. Continue with step k.
+    - "Trace a small sequence of indexes and see when their fold numbers repeat."
+    - "Check what the result should contain when there are more folds than indexes."
   tests:
   - args:
     - 7

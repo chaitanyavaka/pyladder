@@ -152,8 +152,8 @@ questions:
           circumference = 2 * math.pi * radius
           return [round(area, 2), round(circumference, 2)]
     hints:
-      - "Put `import math` at the top of your code, then use math.pi."
-      - "Round each value with round(value, 2)."
+      - "Identify which measurements depend on the radius once and which depend on its square."
+      - "Use the same source for pi in both calculations and check the required rounding at the end."
     tests:
       - args: [1]
         expected: [3.14, 6.28]
@@ -199,8 +199,8 @@ questions:
       def pages_needed(items, per_page, per_box):
           return [ceil(items / per_page), floor(items / per_box)]
     hints:
-      - "Pages round UP: 21 items at 10 per page needs 3 pages."
-      - "Boxes round DOWN: only completely filled boxes count."
+      - "A partially filled page still counts as a page."
+      - "Compare an exact fit with an input just beyond an exact fit."
     tests:
       - args: [21, 10, 6]
         expected: [3, 3]
@@ -251,9 +251,8 @@ questions:
           g = math.gcd(num, den)
           return [num // g, den // g]
     hints:
-      - "Use // so the answer stays an int: 6 / 3 is 2.0, but 6 // 3 is 2."
-      - "If den is negative, flip the sign of both numbers first."
-      - "math.gcd(0, d) is d, so 0/d becomes 0/1 on its own."
+      - "Find a number that divides both terms without a remainder."
+      - "Check where a negative sign should appear after normalization."
     tests:
       - args: [6, 8]
         expected: [3, 4]
@@ -302,8 +301,8 @@ questions:
               return False
           return math.isclose(x ** 2 + y ** 2, z ** 2)
     hints:
-      - "Sort the sides first so the longest is last."
-      - "0.3² + 0.4² is 0.25000000000000006, not 0.25, which is why == fails."
+      - "Identify which side would be opposite the right angle."
+      - "If the values are floating point, consider whether rounding can affect an exact equality check."
     tests:
       - args: [3, 4, 5]
         expected: true
@@ -349,8 +348,8 @@ questions:
       def days_between(start, end):
           return (date.fromisoformat(end) - date.fromisoformat(start)).days
     hints:
-      - "date.fromisoformat(\"2024-03-01\") turns the text into a date object."
-      - "Subtracting dates gives a timedelta; its .days attribute is the answer."
+      - "Convert both date strings before comparing or subtracting them."
+      - "Check what information a date difference contains and whether order matters for this problem."
     tests:
       - args: ["2024-01-01", "2024-01-31"]
         expected: 30
@@ -403,9 +402,8 @@ questions:
               d += timedelta(days=1)
           return d.strftime("%a %d %b %Y")
     hints:
-      - "Add timedelta(days=loan_days) to the borrow date."
-      - "d.weekday() == 6 means Sunday; add one more day in that case."
-      - "Format with d.strftime(\"%a %d %b %Y\")."
+      - "Separate the starting calendar date from the duration added to it."
+      - "Try an interval that crosses a month boundary to check calendar handling."
     tests:
       - args: ["2024-03-01", 14]
         expected: "Fri 15 Mar 2024"
@@ -457,8 +455,8 @@ questions:
               age -= 1
           return age
     hints:
-      - "Start with on.year - birth.year, then subtract 1 if the birthday hasn't come yet this year."
-      - "Compare (month, day) tuples: (3, 14) < (6, 1) is True."
+      - "A raw difference in years can be too large before a birthday."
+      - "Compare month and day together to see whether the birthday has occurred."
     tests:
       - args: ["2000-06-15", "2024-06-14"]
         expected: 23
@@ -509,8 +507,8 @@ questions:
       def merge_inventory(a, b, sold):
           return dict(Counter(a) + Counter(b) - Counter(sold))
     hints:
-      - "Counter([\"pen\", \"pen\", \"cup\"]) is {'pen': 2, 'cup': 1}."
-      - "Counter subtraction already removes items that reach 0."
+      - "A key can occur in one inventory or in both."
+      - "Check that a quantity in only one source survives the merge."
     tests:
       - args: [["pen", "pen", "cup"], ["cup", "ink"], ["pen"]]
         expected: {"pen": 1, "cup": 2, "ink": 1}
@@ -556,9 +554,8 @@ questions:
               groups[grade].append(name)
           return {grade: sorted(names) for grade, names in groups.items()}
     hints:
-      - "With a normal dict, groups[grade].append fails the first time a grade appears."
-      - "defaultdict(list) creates an empty list for new keys automatically."
-      - "Sort each list before returning."
+      - "Choose a bucket for each record using its grade."
+      - "Test multiple students in one bucket and check their required ordering."
     tests:
       - args: [[["Zoe", "A"], ["Ann", "B"], ["Max", "A"]]]
         expected: {"A": ["Max", "Zoe"], "B": ["Ann"]}
@@ -615,8 +612,8 @@ questions:
               result.append(round(total / len(window), 2))
           return result
     hints:
-      - "deque(maxlen=k) keeps only the newest k items."
-      - "For speed, keep a running total: subtract the item about to fall out before appending."
+      - "The latest window should exclude readings that have just aged out."
+      - "Trace the transition from a partly filled window to a full one."
     tests:
       - args: [[1, 2, 3, 4, 5], 3]
         expected: [1.0, 1.5, 2.0, 3.0, 4.0]
@@ -662,8 +659,8 @@ questions:
               seen.move_to_end(page)
           return list(reversed(seen))[:k]
     hints:
-      - "Store each page as a key; after storing, move_to_end(page) puts it at the newest end."
-      - "Reverse the keys to get most-recent-first, then take the first k."
+      - "Decide whether a repeat visit adds a new entry or changes its position."
+      - "Check which entry would be evicted when capacity is exceeded after a repeat."
     tests:
       - args: [["home", "news", "home", "shop"], 2]
         expected: ["shop", "home"]
@@ -708,8 +705,8 @@ questions:
       def team_pairs(names):
           return [list(pair) for pair in combinations(names, 2)]
     hints:
-      - "combinations(names, 2) yields tuples like ('Ann', 'Bo')."
-      - "Convert each tuple to a list in a comprehension."
+      - "Are two names in opposite orders one pair or two different pairs?"
+      - "Count the required choices in a tiny team before choosing an itertools operation."
     tests:
       - args: [["Ann", "Bo", "Cy"]]
         expected: [["Ann", "Bo"], ["Ann", "Cy"], ["Bo", "Cy"]]
@@ -755,8 +752,8 @@ questions:
           product = reduce(lambda a, b: a * b, nums, 1)
           return [totals, records, product]
     hints:
-      - "accumulate takes an optional function: accumulate(nums, max)."
-      - "reduce(f, items, 1) starts from 1, which also handles an empty list."
+      - "The running total and the largest individual value seen so far describe different things."
+      - "Trace a short list whose running sum grows even while its record high stays fixed."
     tests:
       - args: [[3, 1, 4, 1, 5]]
         expected: [[3, 4, 8, 9, 14], [3, 3, 4, 4, 5], 60]
@@ -818,9 +815,8 @@ questions:
 
           return paths(rows - 1, cols - 1)
     hints:
-      - "Count paths into cell (r, c) as the paths into the cell above plus the cell to the left."
-      - "Turn blocked into a set of tuples, and return 0 for blocked or out-of-grid cells."
-      - "Decorate the inner helper with @lru_cache(maxsize=None) so each cell is computed once."
+      - "Find a grid state whose answer depends only on its position and fixed obstacles."
+      - "Identify states with no valid path before considering which results can be cached."
     tests:
       - args: [3, 3, []]
         expected: 6
@@ -869,8 +865,8 @@ questions:
           used = set(text.lower())
           return "".join(ch for ch in string.ascii_lowercase if ch not in used)
     hints:
-      - "Lower-case the text and turn it into a set for fast lookups."
-      - "Loop over string.ascii_lowercase and keep letters that are not in the set."
+      - "Decide which alphabet you are checking rather than counting all distinct characters."
+      - "Try mixed-case text with punctuation before comparing against the required letters."
     tests:
       - args: ["The quick brown fox jumps over the lazy dog"]
         expected: ""
@@ -915,8 +911,8 @@ questions:
       def clean_words(text):
           return text.lower().translate(TABLE).split()
     hints:
-      - "The third argument of str.maketrans lists characters to delete."
-      - "Chain the steps: text.lower().translate(table).split()."
+      - "Separate punctuation removal from the count of cleaned tokens."
+      - "Test two tokens that become identical after cleaning."
     tests:
       - args: ["Hello, world! Hello?"]
         expected: ["hello", "world", "hello"]
@@ -976,8 +972,8 @@ questions:
               "stdev": round(statistics.pstdev(scores), 2),
           }
     hints:
-      - "Handle the empty list first and return {\"count\": 0}."
-      - "statistics.pstdev([2, 4, 4, 4, 5, 5, 7, 9]) is 2.0."
+      - "List the statistics that need at least one observation."
+      - "Check whether the spread requested is for the population or a sample."
     tests:
       - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
         expected: {"count": 8, "mean": 5.0, "median": 4.5, "mode": 4, "stdev": 2.0}

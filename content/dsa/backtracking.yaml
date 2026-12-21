@@ -87,9 +87,8 @@ questions:
           go(0)
           return result
     hints:
-      - "Write a helper `go(i)` that decides about `nums[i]`."
-      - "Branch twice: once with `nums[i]` appended to `path`, once without. Pop after the first branch to undo."
-      - "When `i == len(nums)`, save a copy of `path`."
+      - "For each input item, how many choices exist before moving to the next position?"
+      - "When recording a completed choice, check whether later edits could modify it."
     tests:
       - args: [[1, 2, 3]]
         expected: [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]
@@ -152,8 +151,8 @@ questions:
           go()
           return result
     hints:
-      - "Keep the current partial ordering in `path` and mark which numbers are already used."
-      - "For each unused number: mark it, append it, recurse, then pop it and unmark it."
+      - "Decide which candidates remain available for each output position."
+      - "After exploring one candidate, restore the state so the next branch starts fairly."
     tests:
       - args: [[1, 2, 3]]
         expected: [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
@@ -210,8 +209,8 @@ questions:
           go("", 0, 0)
           return result
     hints:
-      - "Track how many `(` and `)` the current string has."
-      - "Add `(` if `opened < n`. Add `)` if `closed < opened`. Save the string when its length is `2 * n`."
+      - "A prefix needs rules for both opening and closing symbols."
+      - "Check which closing choices can never become valid regardless of the remaining symbols."
     tests:
       - args: [3]
         expected: ["((()))", "(()())", "(())()", "()(())", "()()()"]
@@ -275,9 +274,8 @@ questions:
           go(0, target)
           return result
     hints:
-      - "Recurse with `(start index, remaining target)`. Loop over candidates from `start` onward."
-      - "Recurse with the same index `i` (not `i + 1`) because a number can be reused."
-      - "Sort the candidates first, then `break` as soon as a candidate is bigger than what remains."
+      - "Track how far the current choice is from the target."
+      - "Think about how to avoid generating the same combination in different orders."
     tests:
       - args: [[2, 3, 6, 7], 7]
         expected: [[2, 2, 3], [7]]
@@ -337,9 +335,8 @@ questions:
 
           return place(0)
     hints:
-      - "Exactly one queen goes in every row, so recurse row by row and try every column."
-      - "A square `(row, col)` is attacked if its column, its `row - col` or its `row + col` is already used."
-      - "Add to the three sets before recursing and remove after: that is the backtracking step."
+      - "Place one queen in a row at a time and identify what earlier placements can attack."
+      - "Try labeling cells by column and by two diagonal identifiers."
     tests:
       - args: [4]
         expected: 2

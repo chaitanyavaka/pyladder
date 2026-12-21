@@ -131,8 +131,8 @@ questions:
       print(word[-1])
       print(word[::-1])
     hints:
-      - "Negative indexes count from the end: s[-1] is the last character."
-      - "A slice with step -1, s[::-1], walks the string backwards."
+      - "Separate the requested length, individual positions and the reversed view."
+      - "For end-relative positions and reverse order, look at negative indexes and slice steps."
     tests:
       - input: "python"
         output: "6\np\nn\nnohtyp"
@@ -175,9 +175,8 @@ questions:
       print(word[::2])
       print(word[1:-1])
     hints:
-      - "word[:3] is the same as word[0:3]; the stop index 3 is not included."
-      - "Negative numbers count from the end: word[-3:] is the last three."
-      - "A third number in a slice is the step: word[::2]."
+      - "Mark the start and excluded stop of each slice on a short string."
+      - "For positions measured from the end, try negative indexes and check the step separately."
     tests:
       - input: "keyboard"
         output: "key\nard\nkyor\neyboar"
@@ -218,8 +217,8 @@ questions:
       else:
           print(word[mid - 1:mid + 1])
     hints:
-      - "Indexes must be whole numbers, so use // not /."
-      - "For 'python' (length 6), mid = 3 and the middle two are at indexes 2 and 3: word[2:4]."
+      - "An odd length has a single middle position. How many are there for even length?"
+      - "Use integer indexes and mark the two middle positions on a six-character example."
     tests:
       - input: "pencil"
         output: "nc"
@@ -260,8 +259,8 @@ questions:
               count += 1
       print(count)
     hints:
-      - "Loop over the characters one at a time."
-      - "Lowercase the text first so 'A' and 'a' are treated the same."
+      - "Decide which characters should count before scanning the text."
+      - "Normalize case once so capital and lowercase vowels follow the same rule."
     tests:
       - input: "Hello World"
         output: "3"
@@ -315,9 +314,8 @@ questions:
           print("Positions:" + positions)
       print(f"Count: {count}")
     hints:
-      - "Loop over i in range(len(text)) and compare text[i] with the target."
-      - "Collect the matches in a string: positions += \" \" + str(i)."
-      - "If count is still 0 after the loop, print none."
+      - "Keep the index as well as the character while scanning."
+      - "Check the no-match case before formatting the collected positions."
     tests:
       - input: "banana bread\na"
         output: "Positions: 1 3 5 10\nCount: 4"
@@ -361,8 +359,8 @@ questions:
               result += word[i].lower()
       print(result)
     hints:
-      - "Loop over the indexes so you know whether each position is even or odd."
-      - "Add word[i].upper() or word[i].lower() to result."
+      - "The output case depends on a character's position, even when the character repeats."
+      - "Trace the first two indexes and decide whether they fall into the odd or even branch."
     tests:
       - input: "python"
         output: "PyThOn"
@@ -400,8 +398,8 @@ questions:
       words = sentence.split()
       print(" ".join(words[::-1]))
     hints:
-      - "sentence[::-1] reverses the letters too. Work with a list of words instead."
-      - "sentence.split() gives the words; [::-1] reverses a list just like a string; join puts them back."
+      - "Decide whether letters within each word should change."
+      - "Work with word tokens and check how you plan to put spaces back between them."
     tests:
       - input: "the sky is blue"
         output: "blue is sky the"
@@ -445,8 +443,8 @@ questions:
       else:
           print("NO")
     hints:
-      - "Build a new string that keeps only letters and digits, all lowercase."
-      - "Then compare that string with its reverse."
+      - "Identify which characters and distinctions count in the comparison."
+      - "After normalization, check a short string from both ends toward the middle."
     tests:
       - input: "Never odd or even"
         output: "YES"
@@ -497,8 +495,8 @@ questions:
       print(text.lower())
       print(text.replace(" ", "_"))
     hints:
-      - "text.strip() does not change text; it returns a new string. Write text = text.strip()."
-      - "replace(\" \", \"_\") swaps every space for an underscore."
+      - "String methods return new strings. Trace which value each later step receives."
+      - "Test a value with both leading and internal spaces so you can tell those cases apart."
     tests:
       - input: "   Hello World   "
         output: "[Hello World]\nHELLO WORLD\nhello world\nHello_World"
@@ -546,8 +544,8 @@ questions:
       print("First index:", text.find(pattern))
       print("Starts with it:", text.startswith(pattern))
     hints:
-      - "Each line is one method call: count, find, startswith."
-      - "find gives the index of the first match, or -1 when there is none."
+      - "Distinguish counting all matches from locating the first one."
+      - "Check what the search operation should report when the requested pattern is absent."
     tests:
       - input: "the cat sat on the mat\nat"
         output: "Found: True\nCount: 3\nFirst index: 5\nStarts with it: False"
@@ -594,8 +592,8 @@ questions:
           fixed += w[0].upper() + w[1:].lower() + " "
       print(fixed.strip())
     hints:
-      - "text.split() (with no argument) breaks the text into words and throws away all the extra spaces."
-      - "For one word: word[0].upper() + word[1:].lower()."
+      - "Separate whitespace cleanup from the case change within each word."
+      - "Try one word with mixed case and think about its first character separately from the suffix."
     tests:
       - input: "  the   zen OF   python "
         output: "The Zen Of Python"
@@ -638,8 +636,8 @@ questions:
       print(best)
       print(len(best))
     hints:
-      - "Keep the best word so far and replace it only when you find a strictly longer one."
-      - "Using >= instead of > would keep the last tie instead of the first."
+      - "Track the best candidate seen at the current point in the scan."
+      - "Try two equally long words and check which comparison preserves the earlier one."
     tests:
       - input: "I love writing Python code"
         output: "writing\n7"
@@ -681,8 +679,8 @@ questions:
           print(ch, ord(ch))
       print("Next after last:", chr(ord(word[-1]) + 1))
     hints:
-      - "ord(\"a\") is 97."
-      - "chr(ord(ch) + 1) is the character right after ch."
+      - "Ask whether you need to move from a character to a number or the reverse."
+      - "Test a single-character conversion before combining it with any arithmetic."
     tests:
       - input: "Hi"
         output: "H 72\ni 105\nNext after last: j"
@@ -750,8 +748,8 @@ questions:
       print(f"Spaces: {spaces}")
       print(f"Other: {other}")
     hints:
-      - "Use if / elif / else so each character lands in exactly one of letters, digits, spaces or other."
-      - "Uppercase letters are also letters: check isupper() inside the isalpha() branch."
+      - "Decide which main category each character can enter."
+      - "Check uppercase tracking separately because it can overlap with one of the main categories."
     tests:
       - input: "Hello World 2026!"
         output: "Letters: 10\nUppercase: 2\nDigits: 4\nSpaces: 2\nOther: 1"
@@ -832,9 +830,8 @@ questions:
       if problems == 0:
           print("Strong")
     hints:
-      - "Start four flags at False and switch them to True while scanning the characters."
-      - "After the loop, check each rule with its own if (not elif) so several problems can be printed."
-      - "Count the problems; print Strong only when the count is 0."
+      - "Keep a separate result for each requirement as you inspect the text."
+      - "Test an input that fails two requirements at once to check that both issues can be reported."
     tests:
       - input: "Secur3Pass"
         output: "Strong"
@@ -890,8 +887,8 @@ questions:
               result += ch
       print(result)
     hints:
-      - "ord(ch) - ord('a') turns 'a'..'z' into 0..25."
-      - "Add k, take % 26, then add ord('a') back and use chr()."
+      - "Work with positions in the alphabet and identify which characters should be preserved."
+      - "Trace a shift near the end of the alphabet to check the wraparound."
     tests:
       - input: "Hello, World!\n3"
         output: "Khoor, Zruog!"
@@ -939,9 +936,8 @@ questions:
       result += s[-1] + str(count)
       print(result)
     hints:
-      - "Walk through the string keeping a counter for the current run."
-      - "When the character changes, write the previous character and its count, then reset the counter."
-      - "After the loop ends, the last run has not been written yet."
+      - "Track the current consecutive run rather than the total frequency of the character."
+      - "After reading the last character, check whether the last run has been written."
     tests:
       - input: "aaabccdddd"
         output: "a3b1c2d4"

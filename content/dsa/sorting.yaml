@@ -144,8 +144,8 @@ questions:
                       swapped = True
           return [nums, swaps]
     hints:
-      - "One pass: for every `i` from 0 to `len(nums) - 2`, compare `nums[i]` and `nums[i + 1]`."
-      - "Repeat passes while the previous pass swapped something."
+      - "Trace a single pass over neighboring pairs."
+      - "Check what a complete pass with no swaps tells you about the list."
     tests:
       - args: [[3, 1, 2]]
         expected: [[1, 2, 3], 2]
@@ -206,8 +206,8 @@ questions:
                   swaps += 1
           return [nums, swaps]
     hints:
-      - "Use `<` (not `<=`) when looking for a new minimum, so you keep the leftmost one."
-      - "After the inner loop, swap `nums[i]` with `nums[smallest]` only if `smallest != i`."
+      - "Decide what must be fixed at the start of each pass."
+      - "Try equal minima in the remaining portion to check which one is selected."
     tests:
       - args: [[3, 1, 2]]
         expected: [[1, 2, 3], 2]
@@ -269,9 +269,8 @@ questions:
               snapshots.append(nums[:])
           return snapshots
     hints:
-      - "Save `key = nums[i]`, then move `j` left from `i - 1`, copying `nums[j]` to `nums[j + 1]` while it is bigger than `key`."
-      - "Put `key` at `nums[j + 1]` when the loop stops."
-      - "Appending `nums` itself stores the same list many times. Append `nums[:]`."
+      - "The part already processed is sorted before the next insertion."
+      - "Check that a recorded snapshot stays unchanged after subsequent insertions."
     tests:
       - args: [[3, 1, 2]]
         expected: [[1, 3, 2], [1, 2, 3]]
@@ -328,8 +327,8 @@ questions:
           out.extend(b[j:])
           return out
     hints:
-      - "Compare `a[i]` with `b[j]`, append the smaller one and move that pointer."
-      - "When one list runs out, the rest of the other list is already sorted: add it all."
+      - "Compare the first unconsumed item of each sorted input."
+      - "When one source ends, check whether any remaining comparisons are necessary."
     tests:
       - args: [[1, 3, 5], [2, 4, 6]]
         expected: [1, 2, 3, 4, 5, 6]
@@ -404,8 +403,8 @@ questions:
           mid = len(nums) // 2
           return merge(merge_sort(nums[:mid]), merge_sort(nums[mid:]))
     hints:
-      - "`left = merge_sort(nums[:mid])` and `right = merge_sort(nums[mid:])`."
-      - "Return `merge(left, right)`."
+      - "Identify a list size that is already sorted and needs no more recursion."
+      - "Compare what splitting produces with what the merge operation expects to receive."
     tests:
       - args: [[5, 2, 4, 6, 1, 3]]
         expected: [1, 2, 3, 4, 5, 6]
@@ -480,9 +479,8 @@ questions:
 
           return sort_count(nums)[1]
     hints:
-      - "Total inversions = inversions inside the left half + inside the right half + pairs split across the halves."
-      - "In the merge, when `right[j] < left[i]`, add `len(left) - i`: all remaining left items are bigger."
-      - "Use `<=` when taking from left so equal values are not counted."
+      - "An inversion can occur in one half or across the split."
+      - "During a merge, ask how many unconsumed left items a strictly smaller right item precedes."
     tests:
       - args: [[2, 4, 1, 3, 5]]
         expected: 3
@@ -540,9 +538,8 @@ questions:
           nums[write], nums[hi] = nums[hi], nums[write]
           return write
     hints:
-      - "`write` marks where the next small item should go."
-      - "When `nums[i] < pivot`, swap it to `write` and move `write` forward."
-      - "Finally swap the pivot (at `hi`) into position `write` and return `write`."
+      - "Describe what belongs on each side of your moving boundary during the scan."
+      - "Trace the pivot separately and check where it can be moved after the scan finishes."
     setup: |
       def check(nums, lo, hi):
           before = list(nums)
@@ -624,9 +621,8 @@ questions:
                   nums[mid], nums[high] = nums[high], nums[mid]
                   high -= 1
     hints:
-      - "0: swap with `low`, then move both `low` and `mid` forward."
-      - "1: just move `mid` forward."
-      - "2: swap with `high` and move `high` back, but keep `mid`: the item you swapped in is not checked yet."
+      - "Partition the array mentally into settled groups and an unexamined region."
+      - "After swapping with the far boundary, check whether the newly arrived item was already examined."
     tests:
       - label: "[2, 0, 2, 1, 1, 0] -> [0, 0, 1, 1, 2, 2]"
         code: |
@@ -714,8 +710,8 @@ questions:
 
           qs(0, len(nums) - 1)
     hints:
-      - "`p = partition(nums, lo, hi)` puts one item in its final place."
-      - "Then call `qs(lo, p - 1)` and `qs(p + 1, hi)`."
+      - "After a partition, identify the position that no longer needs sorting."
+      - "Write the two remaining ranges with careful attention to their inclusive boundaries."
     tests:
       - label: "[3, 6, 1, 8, 2, 9, 4] gets sorted"
         code: |
@@ -784,8 +780,8 @@ questions:
               out.extend([value] * c)
           return out
     hints:
-      - "`counts[s] += 1` for every score."
-      - "Then for each value from 0 to `max_value`, add it `counts[value]` times."
+      - "If the score range is small, decide what each count slot represents."
+      - "Reconstruct output by visiting score slots in order instead of comparing individual scores."
     tests:
       - args: [[3, 1, 4, 1, 5], 5]
         expected: [1, 1, 3, 4, 5]
@@ -841,8 +837,8 @@ questions:
               out.extend([value] * counts[value])
           return out
     hints:
-      - "Walk through `order` and emit each value as many times as it was counted, removing it from the counts."
-      - "Whatever is left in the counts goes last, in ascending order of value."
+      - "Separate values named in the priority order from values that are not named."
+      - "Keep frequency information so repeated values can be emitted without another full scan."
     tests:
       - args: [[5, 3, 8, 3, 1, 5, 9, 0], [5, 1, 3]]
         expected: [5, 5, 1, 3, 3, 0, 8, 9]
@@ -901,8 +897,8 @@ questions:
                   return h
           return 0
     hints:
-      - "`buckets[min(c, n)] += 1` for each paper."
-      - "Going from `h = n` down to 0, keep a running total of papers with at least `h` citations; the first `h` where the total is `>= h` is the answer."
+      - "For a candidate h, count how many papers meet or exceed it."
+      - "Check why citations higher than the number of papers can share a bucket."
     tests:
       - args: [[3, 0, 6, 1, 5]]
         expected: 3
@@ -952,8 +948,8 @@ questions:
           ranked = sorted(records, key=lambda r: -r[1])
           return [name for name, grade in ranked]
     hints:
-      - "Sort by the grade only; do not add the name to the key, or ties would be reordered alphabetically."
-      - "`key=lambda r: -r[1]` sorts from high to low."
+      - "Determine which field is allowed to affect the sort key."
+      - "Try equal grades with names in reverse alphabetical input order to test stability."
     tests:
       - args: [[["ana", 90], ["ben", 85], ["cy", 90]]]
         expected: ["ana", "cy", "ben"]
@@ -998,8 +994,8 @@ questions:
           count = Counter(nums)
           return sorted(nums, key=lambda x: (-count[x], x))
     hints:
-      - "Count every value first with `Counter`."
-      - "A key of `(-count[x], x)` sorts by count descending, then value ascending."
+      - "Identify the statistic that gives every copy of a value the same primary rank."
+      - "Compare two values whose frequency is tied and check the secondary direction."
     tests:
       - args: [[4, 6, 2, 6, 4, 4, 6]]
         expected: [4, 4, 4, 6, 6, 6, 2]
@@ -1060,9 +1056,8 @@ questions:
           result = "".join(parts)
           return "0" if result[0] == "0" else result
     hints:
-      - "Work with strings: `parts = [str(x) for x in nums]`."
-      - "The comparator returns `-1` (a first) when `a + b > b + a`."
-      - "If the biggest piece is `\"0\"`, every piece is zero: return `\"0\"`."
+      - "Try placing two candidate strings in both possible orders."
+      - "Trace input consisting only of zeros so the output format still follows the requirement."
     tests:
       - args: [[10, 2]]
         expected: "210"

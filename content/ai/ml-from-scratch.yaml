@@ -90,8 +90,8 @@ questions:
           mae = np.mean(np.abs(err))
           return [float(mse), float(mae), float(np.sqrt(mse))]
     hints:
-      - "Compute the error array once: err = y_true - y_pred (as arrays)."
-      - "MSE = np.mean(err ** 2), MAE = np.mean(np.abs(err))."
+      - "Compute one residual at a time and keep the two error measures distinct."
+      - "Compare a positive and a negative residual of equal size to check they cannot cancel."
     tests:
       - args: [[3, 5, 2], [2, 5, 4]]
         expected: [1.666667, 1.0, 1.290994]
@@ -165,8 +165,8 @@ questions:
           f1 = ratio(2 * precision * recall, precision + recall)
           return [float(accuracy), float(precision), float(recall), float(f1)]
     hints:
-      - "Count each outcome with a mask, e.g. ((p == 1) & (t == 1)).sum()."
-      - "Write a tiny helper safe_div(a, b) that returns 0.0 when b is 0."
+      - "Identify what changes between precision's denominator and recall's denominator."
+      - "Trace a case with no predicted positives to check for undefined division."
     tests:
       - args: [[1, 0, 1, 1, 0, 0], [1, 1, 0, 1, 0, 0]]
         expected: [0.666667, 0.666667, 0.666667, 0.666667]
@@ -232,9 +232,8 @@ questions:
           grad_b = (2 / n) * residual.sum()
           return [w - lr * grad_w, float(b - lr * grad_b)]
     hints:
-      - "Compute the residual ŷ - y once; both gradients use it."
-      - "X.T @ residual has length d, one entry per weight."
-      - "Subtract lr times the gradient; do not add it."
+      - "Identify the residuals before aggregating their effects on each parameter."
+      - "Check that the weight gradient has one entry per feature and that the bias gradient is scalar."
     tests:
       - args: [[[1], [2]], [3, 5], [0], 0, 0.1]
         expected: [[1.3], 0.8]
@@ -300,8 +299,8 @@ questions:
               b = b - lr * grad_b
           return [w, float(b)]
     hints:
-      - "Wrap the update from the gd_step question in a for loop."
-      - "Compute grad_w and grad_b before changing w or b."
+      - "Separate one update from repeating it over several steps."
+      - "Both gradients should describe the same current model. Check the order of computation and mutation."
     tests:
       - args: [[[0], [1], [2], [3]], [1, 3, 5, 7], 0.1, 1]
         expected: [[1.7], 0.8]
@@ -359,8 +358,8 @@ questions:
           theta = np.linalg.lstsq(A, y, rcond=None)[0]
           return [theta[:-1], float(theta[-1])]
     hints:
-      - "np.column_stack([X, np.ones(len(X))]) appends a column of ones."
-      - "The last entry of θ is the bias; the rest are the weights."
+      - "Think about how a feature that is always one can represent an intercept."
+      - "Check which fitted coefficient corresponds to that added feature."
     tests:
       - args: [[[0], [1], [2], [3]], [1, 3, 5, 7]]
         expected: [[2.0], 1.0]
@@ -432,9 +431,8 @@ questions:
               predictions.append(min(label for label, c in votes.items() if c == best))
           return predictions
     hints:
-      - "X_train - x broadcasts the test point against every training row at once."
-      - "np.argsort(dist, kind=\"stable\") keeps earlier rows first when distances tie."
-      - "Count the k labels with Counter, then pick the smallest label among those with the top count."
+      - "Rank training examples by their distance to the query point."
+      - "Distance ties and voting ties may follow different rules. Test each separately."
     tests:
       - args: [[[0, 0], [1, 0], [5, 5], [6, 5]], [0, 0, 1, 1], [[0.5, 0.2], [5.5, 4.0]], 1]
         expected: [0, 1]
@@ -503,9 +501,8 @@ questions:
                   new_c[j] = members.mean(axis=0)
           return [labels.tolist(), new_c]
     hints:
-      - "Build an n×k distance matrix, then np.argmin(..., axis=1) gives the labels (argmin already picks the first of equal values)."
-      - "For each cluster j, X[labels == j] selects its points; take .mean(axis=0)."
-      - "Start new_centroids as a copy of the old ones so empty clusters keep their position."
+      - "Separate assigning points to old centers from computing the new centers."
+      - "Trace a center that receives no points and check whether its position should change."
     tests:
       - args: [[[0, 0], [0, 2], [10, 10], [12, 10]], [[1, 1], [9, 9]]]
         expected: [[0, 0, 1, 1], [[0.0, 1.0], [11.0, 10.0]]]

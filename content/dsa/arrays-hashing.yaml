@@ -70,8 +70,8 @@ questions:
               seen.add(x)
           return False
     hints:
-      - "Keep a set of the numbers you have already passed."
-      - "Shortcut version: compare `len(set(nums))` with `len(nums)`."
+      - "What fact about the earlier entries would be enough to flag the current value?"
+      - "Use a membership structure and check the current item before recording it."
     tests:
       - args: [[1, 2, 3, 1]]
         expected: true
@@ -127,8 +127,8 @@ questions:
               counts[ch] -= 1
           return True
     hints:
-      - "Different lengths can never be anagrams."
-      - "Count each letter of `s` in a dict, then subtract the letters of `t`."
+      - "Why can two texts contain the same distinct letters without being anagrams?"
+      - "Check multiplicities or compare an ordering that makes equal multisets look alike."
     tests:
       - args: ["listen", "silent"]
         expected: true
@@ -183,8 +183,8 @@ questions:
               index_of[x] = i
           return []
     hints:
-      - "For each number `x`, the partner you need is `target - x`."
-      - "Store each value's index in a dict *after* checking, so a number is never paired with itself."
+      - "Given the current number, which value would complete the target?"
+      - "Look for that value among earlier entries so one position cannot be used twice."
     tests:
       - args: [[2, 7, 11, 15], 9]
         expected: [0, 1]
@@ -235,8 +235,8 @@ questions:
               groups["".join(sorted(w))].append(w)
           return list(groups.values())
     hints:
-      - "All anagrams look the same after sorting their letters: 'eat', 'tea' and 'ate' all become 'aet'."
-      - "Use that sorted form as a dict key and append each word to its list."
+      - "What representation stays the same when the letters in a word are reordered?"
+      - "Use the representation as a group key while keeping the original words for the output."
     tests:
       - args: [["eat", "tea", "tan", "ate", "nat", "bat"]]
         expected: [["bat"], ["nat", "tan"], ["ate", "eat", "tea"]]
@@ -296,9 +296,8 @@ questions:
                       return result
           return result
     hints:
-      - "First count how often every value appears."
-      - "A value can appear at most `len(nums)` times, so a list of `len(nums) + 1` buckets indexed by frequency works."
-      - "Walk the buckets from the end, collecting values until you have `k`."
+      - "Separate counting from choosing the winners."
+      - "Trace a tie for the final position and check the ordering required by the task."
     tests:
       - args: [[1, 1, 1, 2, 2, 3], 2]
         expected: [1, 2]
@@ -354,8 +353,8 @@ questions:
               right *= nums[i]
           return answer
     hints:
-      - "answer[i] = (product of nums[0..i-1]) * (product of nums[i+1..n-1])."
-      - "Fill `answer` with the left products in a forward pass, then multiply in the right products in a backward pass."
+      - "Separate the contributing entries to the left and right of a position."
+      - "Test a list containing zero before relying on division by the current value."
     tests:
       - args: [[1, 2, 3, 4]]
         expected: [24, 12, 8, 6]
@@ -406,8 +405,8 @@ questions:
                   best = max(best, length)
           return best
     hints:
-      - "Put everything in a set so you can ask 'is x + 1 here?' in O(1)."
-      - "A number `x` starts a run only if `x - 1` is NOT in the set. Count upward only from those starts."
+      - "What property tells you that a value starts a run rather than sitting inside it?"
+      - "Start one scan per run and check whether repeated inputs change its length."
     tests:
       - args: [[100, 4, 200, 1, 3, 2]]
         expected: 4

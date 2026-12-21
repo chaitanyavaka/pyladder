@@ -147,8 +147,8 @@ questions:
       def dot(a, b):
           return np.dot(np.array(a), np.array(b))
     hints:
-      - "Multiply matching positions, then sum: (a * b).sum() with arrays."
-      - "np.dot(a, b) or np.array(a) @ np.array(b) does both steps at once."
+      - "Pair vector entries that occupy the same position."
+      - "After constructing their pairwise contributions, decide how to reduce them to one scalar."
     tests:
       - args: [[1, 2, 3], [4, 5, 6]]
         expected: 32
@@ -201,8 +201,8 @@ questions:
           w = np.array(weights, dtype=float)
           return w @ V
     hints:
-      - "Each vector must be multiplied by its own weight before adding."
-      - "A (k,) vector times a (k, d) matrix gives a (d,) vector: w @ V."
+      - "Match each coefficient to exactly one vector."
+      - "Sketch the array shapes to check that the result has the same length as an individual vector."
     tests:
       - args: [[[1, 0], [0, 1]], [3, 4]]
         expected: [3.0, 4.0]
@@ -254,8 +254,8 @@ questions:
               return [dot, "right"]
           return [dot, "acute" if dot > 0 else "obtuse"]
     hints:
-      - "Compute the dot product first; only its sign matters."
-      - "Check the 'almost zero' case before checking > 0."
+      - "The sign of a dot product conveys information about the angle."
+      - "Consider how to treat a tiny nonzero result caused by floating-point rounding."
     tests:
       - args: [[1, 2], [3, 1]]
         expected: [5.0, "acute"]
@@ -304,8 +304,8 @@ questions:
           v = np.array(v, dtype=float)
           return [float(np.abs(v).sum()), float(np.linalg.norm(v)), float(np.abs(v).max())]
     hints:
-      - "Take absolute values before summing or taking the max."
-      - "np.linalg.norm(v) computes the L2 norm."
+      - "Compare what each requested norm does with negative components."
+      - "Use a vector with unequal nonzero magnitudes to see why the three values can differ."
     tests:
       - args: [[3, -4]]
         expected: [7.0, 5.0, 4.0]
@@ -358,8 +358,8 @@ questions:
               return v
           return v / norm
     hints:
-      - "np.linalg.norm(v) gives the length."
-      - "Check for a norm of 0 before dividing."
+      - "A normalized nonzero vector should point in the same direction and have unit length."
+      - "What happens to your scaling operation if the input vector has zero length?"
     tests:
       - args: [[3, 4]]
         expected: [0.6, 0.8]
@@ -416,8 +416,8 @@ questions:
               return 0.0
           return float(np.dot(a, b) / (na * nb))
     hints:
-      - "Compute the dot product and both norms separately."
-      - "Return 0.0 early if either norm is 0."
+      - "Think about which quantities change when one vector is scaled by a positive factor."
+      - "Check whether the requested fallback applies when either input has no length."
     tests:
       - args: [[1, 2, 3], [2, 4, 6]]
         expected: 1.0
@@ -480,8 +480,8 @@ questions:
           Y = X @ W + b
           return [Y, list(Y.shape)]
     hints:
-      - "* is element-wise; @ is the matrix product."
-      - "The inner dimensions must match: X.shape[1] == W.shape[0]."
+      - "Track what the rows and columns represent before combining inputs and weights."
+      - "Sketch the shape of the bias contribution and how it applies over a batch."
     tests:
       - args: [[[1, 2]], [[1, 0, 1], [0, 1, 1]], [0, 0, 10]]
         expected: [[[1.0, 2.0, 13.0]], [1, 3]]
@@ -535,8 +535,8 @@ questions:
           D = np.array(D, dtype=float)
           return Q @ D.T
     hints:
-      - "Q is (m×d) and D is (n×d). Q @ D does not line up: d ≠ n in general."
-      - "Transpose D so it becomes (d×n): Q @ D.T is (m×n)."
+      - "Each output cell compares one query with one document."
+      - "Align the feature dimensions for the multiplication and check the expected row and column counts."
     tests:
       - args: [[[1, 0], [0, 1]], [[1, 2], [3, 4], [5, 6]]]
         expected: [[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]
@@ -592,8 +592,8 @@ questions:
           D = sq[:, None] + sq[None, :] - 2 * G
           return np.maximum(D, 0)
     hints:
-      - "The squared length of row i is on the diagonal: np.diag(G)."
-      - "sq[:, None] + sq[None, :] builds the n×n table of ‖xᵢ‖² + ‖xⱼ‖²."
+      - "The diagonal and off-diagonal entries of a Gram matrix have different interpretations."
+      - "Expand one squared distance between two vectors and locate each term in the Gram matrix."
     tests:
       - args: [[[0, 0], [3, 4]]]
         expected: [[0.0, 25.0], [25.0, 0.0]]
@@ -643,8 +643,8 @@ questions:
           p, q, r = np.array(p, dtype=float), np.array(q, dtype=float), np.array(r, dtype=float)
           return abs(float(np.linalg.det(np.array([q - p, r - p])))) / 2
     hints:
-      - "Build the 2×2 matrix whose rows are the edge vectors q - p and r - p."
-      - "The determinant can be negative (it depends on orientation): take abs, then halve."
+      - "Translate one vertex to the origin by forming differences between points."
+      - "Check why vertex order can change the determinant's sign without changing the area."
     tests:
       - args: [[0, 0], [4, 0], [0, 3]]
         expected: 6.0
@@ -696,8 +696,8 @@ questions:
               return None
           return np.linalg.inv(M)
     hints:
-      - "Check the determinant before inverting."
-      - "Rows that are multiples of each other make the determinant 0."
+      - "Find a quantity that detects singularity before requesting an inverse."
+      - "Test a pair of proportional rows to check your branch for the singular case."
     tests:
       - args: [[[2, 0], [0, 4]]]
         expected: [[0.5, 0.0], [0.0, 0.25]]
@@ -755,8 +755,8 @@ questions:
       def solve_system(A, b):
           return np.linalg.solve(np.array(A, dtype=float), np.array(b, dtype=float))
     hints:
-      - "Convert A and b to float arrays first."
-      - "np.linalg.solve(A, b) returns x directly."
+      - "Interpret the unknown vector as something that must satisfy the original equations."
+      - "Check a candidate by multiplying it by the coefficient matrix and comparing with the right-hand side."
     tests:
       - args: [[[2, 1], [1, 3]], [5, 10]]
         expected: [1.0, 3.0]
@@ -814,8 +814,8 @@ questions:
           projection = (np.dot(a, b) / np.dot(b, b)) * b
           return [projection, a - projection]
     hints:
-      - "The scale factor is a single number: np.dot(a, b) / np.dot(b, b)."
-      - "Multiply b by that number to get the projection, then subtract it from a."
+      - "Separate the component parallel to the direction from the leftover component."
+      - "The leftover should have zero dot product with the direction vector. Use that as a check."
     tests:
       - args: [[3, 4], [1, 0]]
         expected: [[3.0, 0.0], [0.0, 4.0]]
@@ -875,8 +875,8 @@ questions:
           P = np.outer(u, u) / (u @ u)
           return [P, X @ P.T]
     hints:
-      - "Do not forget to divide by uᵀu = u @ u, otherwise the length of u leaks in."
-      - "Each row x becomes P @ x; for a matrix of rows that is X @ P.T."
+      - "Think about what a projection does to vectors along the chosen direction and perpendicular to it."
+      - "A good check is whether applying the matrix twice changes the projected result."
     tests:
       - args: [[1, 0], [[3, 4], [-2, 5]]]
         expected: [[[1.0, 0.0], [0.0, 0.0]], [[3.0, 0.0], [-2.0, 0.0]]]
@@ -937,9 +937,8 @@ questions:
                   basis.append(w / length)
           return [e.tolist() for e in basis]
     hints:
-      - "Keep a list basis of unit vectors; start with an empty list."
-      - "Subtract (w @ e) * e for every e already in the basis, then check the remaining length."
-      - "Normalizing the very first vector is just v / ‖v‖ (if it is non-zero)."
+      - "For each new vector, consider which earlier directions it must have removed."
+      - "A dependent vector may have almost no length after those removals. Decide how to handle it."
     tests:
       - args: [[[3, 0], [1, 2]]]
         expected: [[1.0, 0.0], [0.0, 1.0]]

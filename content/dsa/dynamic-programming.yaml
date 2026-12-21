@@ -137,9 +137,8 @@ questions:
               one_back, two_back = one_back + two_back, one_back
           return one_back
     hints:
-      - "To stand on step `n`, your last move came from step `n - 1` or step `n - 2`."
-      - "So `ways(n) = ways(n - 1) + ways(n - 2)`, with `ways(1) = 1` and `ways(2) = 2`."
-      - "Loop upward keeping just the last two answers."
+      - "Draw possible final moves onto a small step."
+      - "Group the routes by their last move and check how each group relates to a previous step."
     tests:
       - args: [2]
         expected: 2
@@ -187,9 +186,8 @@ questions:
               two_back, one_back = one_back, min(one_back + cost[i - 1], two_back + cost[i - 2])
           return one_back
     hints:
-      - "Let `dp[i]` be the cheapest cost to *arrive* at position `i`. `dp[0] = dp[1] = 0`."
-      - "You arrive at `i` from `i - 1` (paying `cost[i - 1]`) or from `i - 2` (paying `cost[i - 2]`)."
-      - "The answer is `dp[len(cost)]`."
+      - "Decide whether a cost is paid when you leave a stair or when you land."
+      - "Use a short list to check starting positions and the cost of reaching the top beyond the list."
     tests:
       - args: [[10, 15, 20]]
         expected: 15
@@ -239,8 +237,8 @@ questions:
               dp[i] = sum(dp[i - s] for s in steps if s <= i)
           return dp[n]
     hints:
-      - "`dp[i]` = number of ways to stand exactly on stair `i`; `dp[0] = 1`."
-      - "To reach `i`, the last move had some size `s` from `steps`, so add `dp[i - s]` for every `s <= i`."
+      - "For a given landing stair, identify where each allowed move could have started."
+      - "Decide what reaching the starting stair means when no moves have been made."
     tests:
       - args: [4, [1, 2]]
         expected: 5
@@ -287,8 +285,8 @@ questions:
               prev, curr = curr, max(curr, prev + x)
           return curr
     hints:
-      - "Let `best(i)` be the most you can collect from the first `i` houses."
-      - "`best(i) = max(best(i - 1), best(i - 2) + nums[i - 1])`: skip this house, or take it."
+      - "At the current house, make separate cases for taking it and skipping it."
+      - "If it is taken, which earlier house must be excluded from the subproblem?"
     tests:
       - args: [[1, 2, 3, 1]]
         expected: 4
@@ -344,9 +342,8 @@ questions:
               return nums[0]
           return max(rob_line(nums[1:]), rob_line(nums[:-1]))
     hints:
-      - "The first and the last house can not both be taken."
-      - "So the answer is the better of: the straight-line answer without the first house, and without the last house."
-      - "Watch out for a single house."
+      - "Which two houses become neighbors only because the street is circular?"
+      - "Break the cycle by considering what happens when one of those houses is unavailable."
     tests:
       - args: [[2, 3, 2]]
         expected: 3
@@ -401,9 +398,8 @@ questions:
               prev, curr = curr, max(curr, prev + p)
           return curr
     hints:
-      - "Taking one copy of `x` already wipes out `x - 1` and `x + 1`, so take every copy of `x`."
-      - "Build `points[v]` = total of all copies of `v`."
-      - "Now you can not take two adjacent values: that is house robber on `points`."
+      - "Collecting a value affects all copies of its neighboring values."
+      - "Consider grouping equal numbers, and keep track of gaps between distinct values."
     tests:
       - args: [[3, 4, 2]]
         expected: 6
@@ -458,9 +454,8 @@ questions:
                       dp[a] = dp[a - c] + 1
           return dp[amount] if dp[amount] != INF else -1
     hints:
-      - "Let `dp[a]` be the fewest coins for amount `a`. `dp[0] = 0`; everything else starts as infinity."
-      - "For each amount `a` and coin `c <= a`: `dp[a] = min(dp[a], dp[a - c] + 1)`."
-      - "If `dp[amount]` is still infinity at the end, return -1."
+      - "Start with what you know about making amount zero."
+      - "If one coin is the last coin used, what smaller amount must already be possible?"
     tests:
       - args: [[1, 2, 5], 11]
         expected: 3
@@ -513,9 +508,8 @@ questions:
                   ways[a] += ways[a - c]
           return ways[amount]
     hints:
-      - "`ways[a]` = number of combinations for amount `a`, using the coins processed so far. Start with `ways[0] = 1`."
-      - "Add coins one at a time: `ways[a] += ways[a - c]` for every `a >= c`."
-      - "If you swap the two loops you count orderings instead (1+2 and 2+1 twice)."
+      - "Decide how to count combinations without counting different orders as different answers."
+      - "Trace an amount that can be formed using one coin of each of two denominations."
     tests:
       - args: [5, [1, 2, 5]]
         expected: 4
@@ -570,8 +564,8 @@ questions:
                   dp[i] = min(dp[i], dp[i - sq] + 1)
           return dp[n]
     hints:
-      - "`dp[i]` = fewest squares adding up to `i`, with `dp[0] = 0`."
-      - "For every square `sq <= i`: `dp[i] = min(dp[i], dp[i - sq] + 1)`."
+      - "List the square values that could contribute to a small target."
+      - "Work backward from the last square in a representation to identify the smaller problem."
     tests:
       - args: [12]
         expected: 3
@@ -626,9 +620,8 @@ questions:
               best = max(best, current)
           return best
     hints:
-      - "Let `current` be the best sum of a run that ends at the current element."
-      - "Either extend the previous run (`current + x`) or start fresh at `x`, whichever is bigger."
-      - "Keep the best `current` you ever saw. Do not start `best` at 0: all numbers may be negative."
+      - "Distinguish the best run ending here from the best run anywhere so far."
+      - "When the previous run makes a new value worse, consider where a replacement run can start."
     tests:
       - args: [[-2, 1, -3, 4, -1, 2, 1, -5, 4]]
         expected: 6
@@ -686,9 +679,8 @@ questions:
                   tails[i] = x
           return len(tails)
     hints:
-      - "O(n^2) idea: `dp[i] = 1 + max(dp[j] for j < i if nums[j] < nums[i])`, or 1 if there is no such `j`."
-      - "The answer is the largest `dp[i]` (and 0 for an empty list)."
-      - "Faster: keep `tails`, where `tails[k]` is the smallest tail of any increasing subsequence of length `k + 1`, and update it with `bisect_left`."
+      - "For a subsequence ending at one value, ask which earlier values could precede it."
+      - "Check a repeated value and make sure it cannot extend a strictly increasing sequence."
     tests:
       - args: [[10, 9, 2, 5, 3, 7, 101, 18]]
         expected: 4
@@ -741,9 +733,8 @@ questions:
               best = max(best, hi)
           return best
     hints:
-      - "Keep `hi` and `lo`: the largest and smallest product of a run ending at the current element."
-      - "The new `hi` is the max of `x`, `hi * x` and `lo * x` (a negative `x` turns the smallest into the largest). Same idea for `lo` with min."
-      - "Update both from the *old* values at the same time."
+      - "A negative factor reverses the ordering of products."
+      - "Work through a sequence with two negative numbers and identify the extra state you need to remember."
     tests:
       - args: [[2, 3, -2, 4]]
         expected: 6
@@ -800,9 +791,8 @@ questions:
                       break
           return ok[len(s)]
     hints:
-      - "`ok[i]` = can the first `i` characters be split? `ok[0] = True`."
-      - "`ok[i]` is True if for some `j < i`, `ok[j]` is True and `s[j:i]` is a word."
-      - "Put the words in a set so each lookup is fast."
+      - "Identify what a true entry for a prefix would guarantee."
+      - "Test a candidate final word only after deciding whether the prefix before it is valid."
     tests:
       - args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
         expected: true
@@ -855,8 +845,8 @@ questions:
                       ways[i] += ways[i - len(w)]
           return ways[len(s)]
     hints:
-      - "`ways[i]` = number of ways to split the first `i` characters; `ways[0] = 1`."
-      - "For every word `w` that ends exactly at position `i`, add `ways[i - len(w)]`."
+      - "Separate choosing the last word from counting all ways to form what precedes it."
+      - "Think about how many ways there are to form an empty prefix."
     tests:
       - args: ["catsanddogs", ["cat", "cats", "and", "sand", "dog", "dogs", "s"]]
         expected: 6
@@ -908,9 +898,8 @@ questions:
                   ways[i] += ways[i - 2]
           return ways[len(s)]
     hints:
-      - "`ways[i]` = number of decodings of the first `i` digits; `ways[0] = 1`."
-      - "If the last digit is not `0`, it can be a letter on its own: add `ways[i - 1]`."
-      - "If the last two digits form a number from 10 to 26, they can be one letter: add `ways[i - 2]`."
+      - "At the end of a prefix, a letter could consume one digit or two."
+      - "Check the role of zero separately in the one-digit and two-digit cases."
     tests:
       - args: ["12"]
         expected: 2

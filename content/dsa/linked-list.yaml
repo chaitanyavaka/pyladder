@@ -91,9 +91,8 @@ questions:
               cur = nxt
           return prev
     hints:
-      - "Walk the list with `prev` (starts as `None`) and `cur` (starts at `head`)."
-      - "At each node: remember `cur.next`, point `cur.next` back to `prev`, then step both forward."
-      - "When `cur` is `None`, `prev` is the new head."
+      - "Before changing a next link, consider which part of the chain you could lose access to."
+      - "Trace a three-node chain and check which node becomes its new head."
     setup: |
       def build(values):
           head = None
@@ -177,8 +176,8 @@ questions:
               fast = fast.next.next
           return slow
     hints:
-      - "Start both `slow` and `fast` at `head`."
-      - "Loop while `fast` and `fast.next` exist: slow moves 1, fast moves 2."
+      - "Compare two references that move by different numbers of links per round."
+      - "Trace odd and even lengths to check which middle should be returned."
     setup: |
       def build(values):
           head = None
@@ -266,9 +265,8 @@ questions:
           tail.next = a or b
           return dummy.next
     hints:
-      - "Create a dummy node and a `tail` pointer that starts at it."
-      - "While both lists have nodes, attach the smaller one to `tail` and advance that list."
-      - "When one list runs out, attach the rest of the other. Return `dummy.next`."
+      - "Compare the first live node of each chain before extending the output."
+      - "Use an initial anchor or handle the first attachment separately. Check what remains when one chain runs out."
     setup: |
       def build(values):
           head = None
@@ -363,8 +361,8 @@ questions:
                   return True
           return False
     hints:
-      - "Move `slow` one step and `fast` two steps at a time."
-      - "If `fast` hits `None`, there is no cycle. If `slow is fast` at some point, there is one."
+      - "What different behavior would faster and slower traversal have on a cyclic chain?"
+      - "Identify what happens to the faster traversal when the list is finite."
     setup: |
       def build_cycle(values, pos):
           """Build a list; the last node points back to index pos (-1 = no cycle)."""
@@ -446,9 +444,8 @@ questions:
           slow.next = slow.next.next
           return dummy.next
     hints:
-      - "Put a dummy node before `head`, and start both pointers there."
-      - "Move `fast` forward `n` times. Then move both until `fast.next` is `None`."
-      - "Now `slow.next` is the node to remove: `slow.next = slow.next.next`."
+      - "Try leaving a fixed gap between two references."
+      - "Check how removing the first node differs from removing one after a predecessor."
     setup: |
       def build(values):
           head = None

@@ -67,8 +67,8 @@ questions:
     solution: |
       print("Hello, World!")
     hints:
-      - "Text goes inside quotes: \"like this\"."
-      - "print(\"some text\") shows some text on the screen."
+      - "Which characters must appear exactly as shown, including punctuation and spaces?"
+      - "Use a quoted string as the value you send to print."
     tests:
       - output: "Hello, World!"
 
@@ -97,7 +97,8 @@ questions:
       print("is")
       print("fun")
     hints:
-      - "Each call to print() puts its text on a new line."
+      - "Count the lines in the expected output before writing any code."
+      - "Run two print calls on different pieces of text and notice where the cursor ends up."
     tests:
       - output: "Python\nis\nfun"
       - output: "Python\nis\nfun"
@@ -125,8 +126,8 @@ questions:
     solution: |
       print("She said \"Hi!\"\nName:\tAda\nC:\\Users")
     hints:
-      - "\\n inside a string starts a new line."
-      - "\\t is a tab, \\\" is a double quote, and \\\\ is one backslash."
+      - "Mark each place in the target where a line break, tab, quote or backslash must appear."
+      - "Pick one of those characters and test its escape sequence alone before building the full string."
     tests:
       - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
       - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
@@ -157,8 +158,8 @@ questions:
       print(2026, 12, 21, sep="-")
       print("a", "b", "c", sep="|", end="!!!\n")
     hints:
-      - "sep is what goes between the values."
-      - "end is what goes after the last value. Keep a \\n at the end of it."
+      - "Identify the text between values and the text after each group separately."
+      - "Change one print argument at a time and compare the line breaks in your output."
     tests:
       - output: "2026-12-21\na|b|c!!!"
       - output: "2026-12-21\na|b|c!!!"
@@ -192,8 +193,8 @@ questions:
       print(blank)
       print(edge)
     hints:
-      - "\"-\" * 6 repeats a string 6 times."
-      - "\"+\" + \"------\" + \"+\" joins strings together."
+      - "Compare the corner characters with the characters repeated across an edge."
+      - "Try string repetition for just an edge before joining it to the corners."
     tests:
       - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
       - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
@@ -221,8 +222,8 @@ questions:
       print("Path: \"D:\\Projects\\py\"")
       print("It's\tdone")
     hints:
-      - "Each backslash you want to see must be written as \\\\."
-      - "A single quote ' is fine inside a double-quoted string."
+      - "Identify the characters in the path that Python might treat as escapes."
+      - "Try printing a short path fragment and check that it contains a literal backslash."
     tests:
       - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"
       - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"

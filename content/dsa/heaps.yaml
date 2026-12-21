@@ -155,8 +155,8 @@ questions:
                   heapq.heappush(heap, -(y - x))
           return -heap[0] if heap else 0
     hints:
-      - "`heapq` is a min-heap. Store `-weight` so the heaviest stone comes out first."
-      - "Pop two, push back the difference if it is not zero, repeat while there are at least two stones."
+      - "The next operation always needs the two largest remaining values."
+      - "Decide what to put back when the two selected values are equal versus unequal."
     tests:
       - args: [[2, 7, 4, 1, 8, 1]]
         expected: 1
@@ -208,8 +208,8 @@ questions:
                   heapq.heappop(heap)
           return heap[0]
     hints:
-      - "Push every number into a min-heap."
-      - "Whenever the heap grows beyond `k` items, pop the smallest. At the end, `heap[0]` is the answer."
+      - "Ask how many of the largest values you need to retain to determine rank k."
+      - "If you maintain that many candidates, which of them could be removed when a better value arrives?"
     tests:
       - args: [[3, 2, 1, 5, 6, 4], 2]
         expected: 5
@@ -265,8 +265,8 @@ questions:
                   heapq.heappop(heap)
           return [[x, y] for _, x, y in heap]
     hints:
-      - "The squared distance is `x*x + y*y`."
-      - "Keep the k closest points in a max-heap (push `-distance`). When it grows past `k`, pop the farthest."
+      - "Compare squared distances to avoid a calculation that cannot change their ordering."
+      - "If your shortlist is full, identify which candidate is easiest to discard."
     tests:
       - args: [[[1, 3], [-2, 2]], 1]
         expected: [[-2, 2]]
@@ -324,8 +324,8 @@ questions:
                   heapq.heappush(heap, (lists[i][j + 1], i, j + 1))
           return merged
     hints:
-      - "Start the heap with the first item of every non-empty list, as `(value, which_list, position)`."
-      - "Pop the smallest, append it to the answer, then push the next item from the same list (if any)."
+      - "Each list can offer only its earliest unconsumed item at first."
+      - "After choosing an item, remember which list supplies its replacement."
     tests:
       - args: [[[1, 4, 5], [1, 3, 4], [2, 6]]]
         expected: [1, 1, 2, 3, 4, 4, 5, 6]
@@ -395,9 +395,8 @@ questions:
                   return -self.low[0]
               return (-self.low[0] + self.high[0]) / 2
     hints:
-      - "Keep the smaller half in a max-heap `low` (store negatives) and the larger half in a min-heap `high`."
-      - "To add: push into `low`, move `low`'s largest into `high`, then if `high` got bigger than `low`, move `high`'s smallest back."
-      - "Odd count: the median is the top of `low`. Even: average the two tops."
+      - "Split the observed values into a lower half and upper half."
+      - "Check what boundary values are needed for odd and even counts and how their sizes should differ."
     tests:
       - label: "add 1, 2 -> 1.5; add 3 -> 2"
         code: |
@@ -490,8 +489,8 @@ questions:
               heapq.heappush(heap, a + b)
           return total
     hints:
-      - "Copy the list and `heapq.heapify` it so you can always grab the shortest rope."
-      - "While more than one rope remains: pop two, add their sum to the cost, push the joined rope back."
+      - "A rope joined early may contribute to more than one later cost."
+      - "Compare a small example that joins two short ropes first with one that starts with a long rope."
     tests:
       - args: [[4, 3, 2, 6]]
         expected: 29
@@ -559,8 +558,8 @@ questions:
                   heapq.heappop(self.heap)
               return self.heap[0]
     hints:
-      - "Store `k` and a heap on `self`. Reuse `add` to load the starting numbers."
-      - "In `add`: push, and if the heap has more than `k` items pop the smallest. Return `self.heap[0]`."
+      - "Decide which state must survive between calls."
+      - "Keep a bounded set of candidates and check which extremum gives the reported rank."
     tests:
       - label: "k=3, nums=[4, 5, 8, 2]; add 3, 5, 10, 9, 4 -> 4, 5, 5, 8, 8"
         code: |
@@ -643,8 +642,8 @@ questions:
                   heapq.heappush(heap, (matrix[r][c + 1], r, c + 1))
           return heap[0][0]
     hints:
-      - "Put the first value of every row into a heap as `(value, row, col)`."
-      - "Pop `k - 1` times, each time pushing the next value from the same row. The heap's top is then the answer."
+      - "An ordered row can offer its next smallest unconsumed value."
+      - "Trace two rows and check which row should advance after one item is chosen."
     tests:
       - args: [[[1, 5, 9], [10, 11, 13], [12, 13, 15]], 8]
         expected: 13
@@ -706,9 +705,8 @@ questions:
                   heapq.heappush(heap, (a[i] + b[j + 1], i, j + 1))
           return out
     hints:
-      - "Row `i` is `a[i] + b[0], a[i] + b[1], ...` and it is already sorted."
-      - "Start the heap with `(a[i] + b[0], i, 0)` for each of the first `min(k, len(a))` rows."
-      - "Pop, record the sum, then push the next item `(a[i] + b[j + 1], i, j + 1)` from the same row."
+      - "Fix one index and check how pair sums change when the other index advances."
+      - "Store enough information with a candidate to identify its next neighbor without recreating earlier pairs."
     tests:
       - args: [[1, 7, 11], [2, 4, 6], 3]
         expected: [3, 5, 7]
@@ -775,9 +773,8 @@ questions:
                   result.append((-low[0] + high[0]) / 2)
           return result
     hints:
-      - "Push the new number into `low`, then move `low`'s largest into `high` (one `heappushpop` does both)."
-      - "If `high` now has more items than `low`, move `high`'s smallest back to `low`."
-      - "Odd count: the median is `-low[0]`. Even count: `(-low[0] + high[0]) / 2`."
+      - "Think about how to maintain a boundary between the smaller and larger halves as entries arrive."
+      - "After each new entry, check both the ordering across the boundary and the sizes of the halves."
     tests:
       - args: [[2, 1, 5, 7, 2, 0, 5]]
         expected: [2, 1.5, 2, 3.5, 2, 2.0, 2]
@@ -837,9 +834,8 @@ questions:
               held = (c + 1, ch) if c + 1 < 0 else None
           return "" if held else "".join(out)
     hints:
-      - "Count letters, then build a max-heap of `(-count, letter)`."
-      - "Pop the most frequent letter and place it. Keep it aside for one round, then push it back (if it still has copies left)."
-      - "If the heap runs out while a letter is still held aside, the task is impossible: return `\"\"`."
+      - "Choose a way to track remaining counts without immediately reusing the last letter."
+      - "Trace a case where copies of one letter remain but no different letter is available."
     setup: |
       from collections import Counter as _Counter
 
@@ -925,9 +921,8 @@ questions:
                   heapq.heappush(heap, cooling.popleft()[0])
           return time
     hints:
-      - "Only the counts matter, not the letters. Put `-count` for each letter in a heap."
-      - "Each time unit: if the heap is not empty, run the most frequent task and, if copies remain, park it in a queue with the time it becomes free (`time + n`)."
-      - "At the end of the unit, move a parked task back to the heap when its time has come. Stop when both are empty."
+      - "Distinguish a task that still has work left from a task ready to run now."
+      - "Decide how a delayed task becomes eligible again without losing its remaining count."
     tests:
       - args: [["A", "A", "A", "B", "B", "B"], 2]
         expected: 8
@@ -994,9 +989,8 @@ questions:
               w -= heapq.heappop(available)
           return w
     hints:
-      - "Sort the projects by the capital they need, and walk through them with a pointer `i`."
-      - "Each round, push the profit of every project with `capital <= w` into a max-heap."
-      - "Take the largest profit (if none is affordable, stop early). Repeat up to `k` times."
+      - "Separate projects you can afford now from projects that may become affordable later."
+      - "Among available projects, ask which choice increases the resources for future rounds most."
     tests:
       - args: [2, 0, [1, 2, 3], [0, 1, 1]]
         expected: 4

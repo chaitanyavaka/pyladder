@@ -81,8 +81,8 @@ questions:
                   right -= 1
           return True
     hints:
-      - "Start `left` at 0 and `right` at the last index."
-      - "If either pointer sits on a non-alphanumeric character, move just that pointer. Otherwise compare lowercase versions and move both."
+      - "Identify the characters that are allowed to affect the comparison."
+      - "Move inward from both sides and consider how to skip ignored characters without skipping a match."
     tests:
       - args: ["A man, a plan, a canal: Panama"]
         expected: true
@@ -136,8 +136,8 @@ questions:
                   right -= 1
           return []
     hints:
-      - "Put one pointer at the smallest value and one at the largest."
-      - "Sum too small? Move `left` right. Too big? Move `right` left."
+      - "For a sum that is too small, check which endpoint could make it larger."
+      - "Use sorted order to justify each move and check the required index convention."
     tests:
       - args: [[2, 7, 11, 15], 9]
         expected: [0, 1]
@@ -189,8 +189,8 @@ questions:
                   write += 1
           return write
     hints:
-      - "`write` points at the next free slot for a new distinct value."
-      - "Copy `nums[read]` to `nums[write]` only when it differs from the previous value."
+      - "Equal values are adjacent. Separate scanning from choosing a destination for retained values."
+      - "Check what the returned length means for the part of the list after it."
     tests:
       - label: "[1, 1, 2] -> k = 2, front is [1, 2]"
         code: |
@@ -268,8 +268,8 @@ questions:
                   right -= 1
           return best
     hints:
-      - "Begin with `left = 0`, `right = len - 1`: the widest possible container."
-      - "Moving the taller wall inwards can only make things worse (width shrinks, height is still capped by the shorter wall). So move the shorter one."
+      - "Compare what determines the width and what limits the height."
+      - "When you move the taller side inward, consider whether the shorter side's limit can improve."
     tests:
       - args: [[1, 8, 6, 2, 5, 4, 8, 3, 7]]
         expected: 49
@@ -342,8 +342,8 @@ questions:
                           left += 1
           return result
     hints:
-      - "Sort the list. For each index `i`, look for two numbers after it that sum to `-nums[i]`."
-      - "Skip `i` when `nums[i] == nums[i - 1]`, and after finding a triplet, move `left` past equal values. That removes duplicates."
+      - "Fix one value and reinterpret the remaining target as a pair problem."
+      - "Trace repeated values and decide where equivalent choices can be skipped safely."
     tests:
       - args: [[-1, 0, 1, 2, -1, -4]]
         expected: [[-1, -1, 2], [-1, 0, 1]]

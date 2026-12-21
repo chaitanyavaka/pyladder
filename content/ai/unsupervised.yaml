@@ -35,7 +35,8 @@ questions:
     def assign_centers(points, centers):
         return [min(range(len(centers)), key=lambda i: sum((x-y)**2 for x,y in zip(p, centers[i]))) for p in points]
   hints:
-  - Use the center index as the candidate and compare distances with a key function.
+    - "Find a way to compare distances from one observation to candidate centers."
+    - "Try two equally close centers and check how their input ordering matters."
   tests:
   - args:
     - - - 0
@@ -81,7 +82,8 @@ questions:
             error += sum((x-y)**2 for x,y in zip(point, centers[label]))
         return error
   hints:
-  - Match each point with its assigned center before summing coordinate errors.
+    - "Identify the assigned center for each point before measuring distance."
+    - "Check that each observation contributes once and that a point on its center contributes zero."
   tests:
   - args:
     - - - 0

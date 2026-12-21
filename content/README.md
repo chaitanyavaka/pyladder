@@ -15,6 +15,10 @@ the **starter** code (it must fail at least one test), and writes
 
 Use each Try it example to demonstrate a technique on a separate task or a single intermediate step. Review it against every challenge in the topic. Avoid the challenge inputs, expected output, and any snippet that becomes a complete solution with only renamed variables or changed constants.
 
+Write hints in reveal order. Start with a question or observation that helps
+the learner get started. Follow with a narrower check, trade-off, or edge case.
+Leave the final expression, code, and expected answer for the learner to work out.
+
 A module is split into **lessons** (its topics). Each lesson has a short
 explanation, a runnable example, and the topics to master; every
 lesson needs **at least 2 questions** (3 is better), easiest first. Learners
@@ -57,7 +61,7 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `topics` | no | `syntax` / `math` / `concepts` lists specific to this question |
 | `starter` | yes | code shown in the editor at first |
 | `solution` | yes | reference solution, shown after the learner solves it |
-| `hints` | yes | 1–3 hints, revealed one at a time |
+| `hints` | yes | Progressive hints, revealed one at a time |
 | `tests` | yes | at least 2; at least 1 visible; aim for 4–6 with edge cases hidden |
 | `function` | function mode | the function name to call |
 | `compare` | no | `exact` (default, floats compared with tolerance 1e-6), `unordered` (order of a returned list does not matter), `unordered_nested` (also order inside inner lists) |

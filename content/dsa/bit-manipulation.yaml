@@ -38,7 +38,8 @@ questions:
             mask |= 1 << position
         return mask
   hints:
-  - Use OR so setting the same bit twice has the same effect as setting it once.
+    - "A single active position is represented by a mask with one bit set."
+    - "Test a repeated position. It should not switch that bit off."
   tests:
   - args:
     - - 1
@@ -73,7 +74,8 @@ questions:
             mask ^= 1 << position
         return mask
   hints:
-  - Repeated XOR with the same mask cancels out.
+    - "Compare what toggling should do to a bit that starts as zero and one that starts as one."
+    - "Try toggling the same position twice and check the final state."
   tests:
   - args:
     - 10

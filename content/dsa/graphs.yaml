@@ -128,8 +128,8 @@ questions:
               neighbours.sort()
           return adj
     hints:
-      - "Create one empty list per node with a comprehension."
-      - "For each edge `[u, v]`, add `v` to `u`'s list AND `u` to `v`'s list. Sort each list at the end."
+      - "Decide what information should be stored for each node, including isolated nodes."
+      - "For an undirected edge, trace where both endpoints need to be recorded."
     tests:
       - args: [4, [[0, 1], [0, 2], [2, 3]]]
         expected: [[1, 2], [0], [0, 3], [2]]
@@ -188,8 +188,8 @@ questions:
                           stack.append(nxt)
           return components
     hints:
-      - "Build the adjacency list first."
-      - "Loop over all nodes. When you find one not visited yet, count a new component and visit everything reachable from it."
+      - "What does one traversal tell you about nodes reachable from a starting node?"
+      - "Decide when another traversal represents a new component."
     tests:
       - args: [5, [[0, 1], [1, 2], [3, 4]]]
         expected: 2
@@ -251,9 +251,8 @@ questions:
                               stack.append((nr, nc))
           return islands
     hints:
-      - "Scan every cell. When you see a `1`, you found a new island."
-      - "Immediately flood-fill from it, setting every connected `1` to `0` so it is not counted again."
-      - "Check grid bounds before looking at a neighbour."
+      - "Treat valid neighboring land cells as connected vertices."
+      - "Track which land was visited so it cannot start another island count."
     tests:
       - args: [[[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 1]]]
         expected: 3
@@ -324,9 +323,8 @@ questions:
                       queue.append((nr, nc, dist + 1))
           return -1
     hints:
-      - "Use a deque of `(row, col, steps)` starting with `(0, 0, 0)`."
-      - "Pop from the left; push every open, unvisited neighbour with `steps + 1`, and mark it visited right away."
-      - "Return the steps the moment you pop the bottom-right cell. If the queue empties first, return -1."
+      - "All moves cost one step. Choose a traversal that visits nearby cells first."
+      - "Check when a cell should be marked visited so competing routes cannot keep adding it."
     tests:
       - args: [[[0, 0, 0], [1, 1, 0], [0, 0, 0]]]
         expected: 4
@@ -396,9 +394,8 @@ questions:
                       queue.append(nxt)
           return done == n
     hints:
-      - "Draw an edge `b -> a` for each pair `[a, b]` and count each course's in-degree."
-      - "Start with every course whose in-degree is 0. Each time you take one, decrease the in-degree of the courses it unlocks."
-      - "Courses inside a cycle never reach in-degree 0, so you end up taking fewer than `n` courses."
+      - "Identify the direction of a dependency and what must happen before a blocked course is available."
+      - "Think about what it means if no course can proceed while some are still unprocessed."
     tests:
       - args: [2, [[1, 0]]]
         expected: true
@@ -462,8 +459,8 @@ questions:
                       stack.append(nxt)
           return False
     hints:
-      - "Build the adjacency list, adding each edge in both directions."
-      - "Pop nodes from a stack; return `True` as soon as you pop `destination`. Push unvisited neighbours."
+      - "Write down which nodes are neighbors before choosing where to search."
+      - "Stop when you can decide reachability and keep a visited set for cycles."
     tests:
       - args: [3, [[0, 1], [1, 2], [2, 0]], 0, 2]
         expected: true
@@ -529,9 +526,8 @@ questions:
                           return False
           return True
     hints:
-      - "Keep a colour per node: -1 (none yet), 0 or 1."
-      - "Give an uncoloured start node colour 0 and spread: each neighbour gets the opposite colour."
-      - "If a neighbour already has the *same* colour as the current node, return `False`. Repeat for every uncoloured node."
+      - "An edge requires its endpoints to be on opposite sides."
+      - "Check how you would recognize an inconsistency when you reach an already assigned node."
     tests:
       - args: [4, [[0, 1], [1, 2], [2, 3], [3, 0]]]
         expected: true
@@ -596,8 +592,8 @@ questions:
                       stack.append((nr, nc))
           return image
     hints:
-      - "Remember the original colour first. If it already equals `color`, return the image unchanged."
-      - "Paint the start cell, then use a stack: for each popped cell, paint and push neighbours that still have the original colour."
+      - "Identify the original color before inspecting its neighbors."
+      - "If the replacement equals the original color, consider whether recoloring can still serve as a visited marker."
     tests:
       - args: [[[1, 1, 1], [1, 1, 0], [1, 0, 1]], 1, 1, 2]
         expected: [[2, 2, 2], [2, 2, 0], [2, 0, 1]]
@@ -661,8 +657,8 @@ questions:
                   best = max(best, area)
           return best
     hints:
-      - "Same scan as counting islands, but each flood fill also counts the cells it pops."
-      - "Sink cells (set to 0) as you push them so no cell is counted twice."
+      - "Define what one traversal should count before comparing islands."
+      - "Decide when to mark a discovered cell so it cannot contribute twice."
     tests:
       - args: [[[0, 0, 1, 0, 0], [1, 1, 1, 0, 0], [0, 0, 0, 1, 1], [0, 1, 0, 1, 1]]]
         expected: 4
@@ -723,8 +719,8 @@ questions:
                       queue.append(nxt)
           return dist
     hints:
-      - "Set `dist[start] = 0` and put `start` in a deque."
-      - "Pop from the left; every neighbour with `dist == -1` gets `dist[node] + 1` and joins the queue."
+      - "The start has a known distance and a node may be unreachable."
+      - "When a new neighbor is first discovered, compare its distance with the current node's distance."
     tests:
       - args: [5, [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]], 0]
         expected: [0, 1, 1, 2, 3]
@@ -790,9 +786,8 @@ questions:
                       queue.append((nr, nc, m + 1))
           return minutes if fresh == 0 else -1
     hints:
-      - "Scan the grid once: queue every rotten orange with minute 0 and count the fresh ones."
-      - "BFS: each fresh neighbour becomes rotten at `minute + 1`; decrease the fresh count."
-      - "At the end, if any fresh orange is left return -1, otherwise the largest minute seen."
+      - "Decide whether all initially rotten cells should begin spreading at the same time."
+      - "Track how you will distinguish complete spread from fresh cells that never become reachable."
     tests:
       - args: [[[2, 1, 1], [1, 1, 0], [0, 1, 1]]]
         expected: 4
@@ -865,9 +860,8 @@ questions:
                           queue.append((nxt, length + 1))
           return 0
     hints:
-      - "Treat each word as a node. Two words are connected if they differ in exactly one letter."
-      - "Put `words` in a set. To find neighbours, replace each position with each of the 26 letters and check the set."
-      - "BFS from `begin` with `(word, length)` pairs starting at length 1; return the length when you pop `end`."
+      - "Find a way to recognize a valid one-letter move using the allowed words."
+      - "Consider a traversal that explores all transformations of one length before the next length."
     tests:
       - args: ["hit", "cog", ["hot", "dot", "dog", "lot", "log", "cog"]]
         expected: 5
@@ -934,9 +928,8 @@ questions:
                       stack.append((nxt, node))
           return False
     hints:
-      - "Push `(neighbour, current)` so each node knows its parent."
-      - "Skip the neighbour that is your parent. Any other neighbour that is already visited closes a cycle."
-      - "Start a new search from every unvisited node: the cycle may be in any component."
+      - "In an undirected search, the edge back to the immediately previous node is expected."
+      - "Ask what a visited neighbor other than that previous node implies."
     tests:
       - args: [4, [[0, 1], [1, 2], [2, 0], [2, 3]]]
         expected: true
@@ -1002,9 +995,8 @@ questions:
                       heapq.heappush(ready, nxt)
           return order if len(order) == n else []
     hints:
-      - "Same set-up as Kahn's algorithm: edges `b -> a` and in-degrees."
-      - "Keep the courses with in-degree 0 in a min-heap so you always take the smallest available one."
-      - "If the order ends up shorter than `n`, return `[]`."
+      - "Which nodes are available before any requirements have been removed?"
+      - "When several qualify, choose a structure that returns the required tie winner."
     tests:
       - args: [4, [[1, 0], [2, 0], [3, 1], [3, 2]]]
         expected: [0, 1, 2, 3]

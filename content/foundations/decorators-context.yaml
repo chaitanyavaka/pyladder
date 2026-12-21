@@ -50,7 +50,8 @@ questions:
             return sum(items)
         return total(values)
   hints:
-  - Capture cap in the wrapper's enclosing scope.
+    - "A decorator can run code around the wrapped function without changing its arguments."
+    - "Decide which value the wrapper needs to inspect after the underlying call returns."
   tests:
   - args:
     - - 4
@@ -101,7 +102,8 @@ questions:
             log.append("recovered")
         return log
   hints:
-  - Put close in the finally block and catch the raised error outside with.
+    - "Trace the enter, body and exit stages for both normal and exceptional paths."
+    - "Check where the exception must be handled for cleanup to appear before recovery in the log."
   tests:
   - args:
     - false

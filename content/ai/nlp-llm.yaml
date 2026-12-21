@@ -70,8 +70,8 @@ questions:
       def tokenize(text):
           return re.findall(r"[a-z0-9]+", text.lower())
     hints:
-      - "Lowercase first with text.lower()."
-      - "re.findall(r\"[a-z0-9]+\", s) returns every run of letters and digits."
+      - "Identify what kinds of characters belong inside one token."
+      - "Check how punctuation and mixed case affect a short sample."
     tests:
       - args: ["Hello, World! Hello AI."]
         expected: ["hello", "world", "hello", "ai"]
@@ -128,8 +128,8 @@ questions:
               vectors.append([counts[word] for word in vocab])
           return [vocab, vectors]
     hints:
-      - "Collect every token from every document into a set, then sort it."
-      - "Counter(tokens)[word] returns 0 for words that are not present."
+      - "Separate building a shared vocabulary from counting words in a document."
+      - "Check that absent terms still occupy the same column positions."
     tests:
       - args: [["the cat sat", "the cat saw the dog"]]
         expected: [["cat", "dog", "sat", "saw", "the"], [[1, 0, 1, 0, 1], [1, 1, 0, 1, 2]]]
@@ -192,8 +192,8 @@ questions:
               tokens.append(nxt)
           return tokens
     hints:
-      - "Loop at most max_new_tokens times; look up the options for tokens[-1]."
-      - "min(options, key=lambda t: (-options[t], t)) picks the highest probability, then the smallest token."
+      - "At each step, distinguish the current token from the set of candidates for the next one."
+      - "Check how the process should end when the current token has no continuation."
     tests:
       - args: [{"the": {"cat": 0.6, "dog": 0.4}, "cat": {"sat": 0.7, "<eos>": 0.3}, "sat": {"<eos>": 0.9, "down": 0.1}}, "the", 10]
         expected: ["the", "cat", "sat"]
@@ -265,8 +265,8 @@ questions:
           idf = np.log((1 + n_docs) / (1 + df)) + 1
           return [vocab, tf * idf]
     hints:
-      - "Build the tf matrix (docs × vocab) and the df vector (one count per vocab word) separately."
-      - "idf is a vector; tf * idf broadcasts it across every row."
+      - "Document frequency counts documents, whereas term frequency counts occurrences within one document."
+      - "Test a repeated token in one document and a token that occurs in every document."
     tests:
       - args: [["the cat", "the dog"]]
         expected: [["cat", "dog", "the"], [[0.702733, 0.0, 0.5], [0.0, 0.702733, 0.5]]]
@@ -345,9 +345,8 @@ questions:
               new_corpus.append(merged)
           return [[a, b], new_corpus]
     hints:
-      - "zip(word, word[1:]) yields every adjacent pair of a word."
-      - "min(pairs, key=lambda p: (-pairs[p], p)) gives the most frequent pair with the tie-break."
-      - "Merge with a while loop: when you merge, jump the index forward by 2."
+      - "Count neighboring pairs within each token sequence."
+      - "Check how overlapping occurrences should be handled after one merge is selected."
     tests:
       - args: [[["l", "o", "w"], ["l", "o", "w", "e", "r"], ["n", "e", "w"]]]
         expected: [["l", "o"], [["lo", "w"], ["lo", "w", "e", "r"], ["n", "e", "w"]]]
@@ -406,9 +405,8 @@ questions:
           e = np.exp(z - z.max())
           return e / e.sum()
     hints:
-      - "np.sort(z)[-k] is the k-th largest logit."
-      - "Set dropped logits to -np.inf; exp(-inf) is exactly 0 after the softmax."
-      - "Divide by the temperature before subtracting the max and exponentiating."
+      - "Separate changing score sharpness from deciding which candidates are allowed."
+      - "Check that discarded tokens stay out when the retained probabilities are normalized."
     tests:
       - args: [[2.0, 1.0, 0.0, -1.0], 1.0, 2]
         expected: [0.731059, 0.268941, 0.0, 0.0]

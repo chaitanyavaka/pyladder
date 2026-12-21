@@ -139,8 +139,8 @@ questions:
           df = pd.DataFrame(records)
           return [len(df), df.columns.tolist(), float(df["price"].mean())]
     hints:
-      - "df.shape is (rows, columns); len(df) is the number of rows."
-      - "df.columns is an Index; .tolist() turns it into a list."
+      - "Separate information about the table's shape from information about its values."
+      - "Check which parts of the result should preserve the original column order."
     tests:
       - args: [[{"item": "pen", "price": 2}, {"item": "pad", "price": 4}]]
         expected: [2, ["item", "price"], 3.0]
@@ -189,8 +189,8 @@ questions:
           df["with_tax"] = df["total"] * (1 + tax_rate)
           return df.to_dict("records")
     hints:
-      - "Assigning to df[\"total\"] creates the column."
-      - "Compute total first; with_tax is built from it."
+      - "Identify which source fields determine one row's derived value."
+      - "Verify that the original table or row fields are preserved as required."
     tests:
       - args: [[{"item": "pen", "price": 2.0, "qty": 3}], 0.1]
         expected: [{"item": "pen", "price": 2.0, "qty": 3, "total": 6.0, "with_tax": 6.6}]
@@ -235,8 +235,8 @@ questions:
           df = pd.DataFrame(records).set_index("id")
           return df.loc[ids, column].tolist()
     hints:
-      - "iloc uses positions 0, 1, 2...; the ids are labels, not positions."
-      - "After set_index(\"id\"), df.loc[ids, column] returns a Series in the order of ids."
+      - "Distinguish a lookup by label from selecting a row by position."
+      - "Trace a requested label that is absent before deciding how to construct the result."
     tests:
       - args: [[{"id": 10, "name": "Ana", "age": 30}, {"id": 20, "name": "Ben", "age": 25}], [20, 10], "name"]
         expected: ["Ben", "Ana"]
@@ -286,8 +286,8 @@ questions:
           passed = passed.sort_values(by=["score", "name"], ascending=[False, True])
           return passed["name"].tolist()
     hints:
-      - "Filter first: df[df[\"score\"] >= min_score]."
-      - "sort_values accepts a list of columns and a matching list for ascending."
+      - "Separate the rule for retaining a row from the rule for ordering retained rows."
+      - "Try tied sort values to verify the required secondary ordering."
     tests:
       - args: [[{"name": "Ana", "score": 72}, {"name": "Ben", "score": 91}, {"name": "Cy", "score": 45}, {"name": "Dee", "score": 72}], 70]
         expected: ["Ben", "Ana", "Dee"]
@@ -336,8 +336,8 @@ questions:
           mask = df["city"].isin(cities) & (df["age"] >= min_age)
           return df.loc[mask, "name"].tolist()
     hints:
-      - "Build two boolean Series and combine them with &."
-      - "Wrap the comparison in parentheses: (df[\"age\"] >= min_age)."
+      - "Check membership against the entire allowed collection for each row."
+      - "Test the result for an empty allowed collection."
     tests:
       - args: [[{"name": "Ana", "city": "Oslo", "age": 31}, {"name": "Ben", "city": "Rome", "age": 17}, {"name": "Cy", "city": "Lima", "age": 40}], ["Oslo", "Rome"], 18]
         expected: ["Ana"]
@@ -388,9 +388,8 @@ questions:
           hits = hits.sort_values(by=["year", "title"], ascending=[False, True])
           return hits["title"].tolist()
     hints:
-      - "Pass case=False so 'AI' matches 'ai'."
-      - "Words like 'c++' contain regex symbols: regex=False treats them literally."
-      - "Sort by two columns with two ascending flags."
+      - "Decide whether the search is literal or pattern-based and how it treats case."
+      - "Check what should happen for a blank or missing field."
     tests:
       - args: [[{"title": "Intro to AI", "year": 2019}, {"title": "Cooking", "year": 2021}, {"title": "Applied AI", "year": 2023}], "ai"]
         expected: ["Applied AI", "Intro to AI"]
@@ -442,8 +441,8 @@ questions:
           counts = counts.sort_values(by=["count", "label"], ascending=[False, True])
           return counts.head(k).values.tolist()
     hints:
-      - "value_counts() returns a Series indexed by label. reset_index() turns it into a 2-column DataFrame."
-      - "Sort by count descending and label ascending, then keep the first k rows with head(k)."
+      - "Decide which column determines the categories and what should qualify as an occurrence."
+      - "Check how tied counts should be ordered."
     tests:
       - args: [[{"id": 1, "label": "billing"}, {"id": 2, "label": "bug"}, {"id": 3, "label": "billing"}, {"id": 4, "label": "login"}, {"id": 5, "label": "bug"}, {"id": 6, "label": "billing"}], 2]
         expected: [["billing", 3], ["bug", 2]]
@@ -504,8 +503,8 @@ questions:
           )
           return summary.to_dict(orient="index")
     hints:
-      - "Use named aggregations: orders=(\"amount\", \"count\"), and the same for sum and mean."
-      - "summary.to_dict(orient=\"index\") gives {region: {column: value}}."
+      - "Each output group should represent all rows with the same key."
+      - "Separate the aggregation for one group from shaping the final result."
     tests:
       - args: [[{"region": "north", "amount": 100}, {"region": "south", "amount": 50}, {"region": "north", "amount": 300}]]
         expected: {"north": {"orders": 2, "total": 400, "average": 200.0}, "south": {"orders": 1, "total": 50, "average": 50.0}}
@@ -557,8 +556,8 @@ questions:
           share = (df["points"] / totals).where(totals != 0, 0.0)
           return [[p, float(s)] for p, s in zip(df["player"], share)]
     hints:
-      - "groupby(...).sum() gives one row per team; transform(\"sum\") gives one value per original row."
-      - "Divide, then replace the rows whose team total is 0 with 0.0 (Series.where keeps values where the condition is True)."
+      - "A group summary and a value aligned to each original row have different shapes."
+      - "Trace two members of one group and check which denominator both share."
     tests:
       - args: [[{"player": "a", "team": "x", "points": 30}, {"player": "b", "team": "y", "points": 5}, {"player": "c", "team": "x", "points": 10}]]
         expected: [["a", 0.75], ["b", 1.0], ["c", 0.25]]
@@ -608,8 +607,8 @@ questions:
           counts = df.isna().sum()
           return [{k: int(v) for k, v in counts.items()}, counts.idxmax()]
     hints:
-      - "df.isna().sum() adds up the True values in each column."
-      - "idxmax() returns the label of the largest value (the first one on ties)."
+      - "A missing cell needs to be detected before any filling takes place."
+      - "Separate counts by column from any overall count in the output."
     tests:
       - args: [[{"a": 1, "b": null}, {"a": null, "b": null}, {"a": 3, "b": 4}]]
         expected: [{"a": 1, "b": 2}, "b"]
@@ -669,8 +668,8 @@ questions:
           df = df.sort_values("id")
           return df[["id", "name", "score"]].values.tolist()
     hints:
-      - "Drop first: the mean must be computed after the rows without a name are gone."
-      - "df[\"score\"].mean() ignores NaN automatically."
+      - "Decide how the replacement is determined for each column."
+      - "Check what information is available when a column or relevant group lacks a usable value."
     tests:
       - args: [[{"id": 3, "name": "Cy", "score": 70}, {"id": 1, "name": "Ana", "score": 90}, {"id": 2, "name": null, "score": 10}, {"id": 4, "name": "Dee", "score": null}]]
         expected: [[1, "Ana", 90.0], [3, "Cy", 70.0], [4, "Dee", 80.0]]
@@ -726,8 +725,8 @@ questions:
           df = df.dropna()
           return [[int(t), float(v)] for t, v in zip(df["t"], df["value"])]
     hints:
-      - "Sort before filling, or you will copy values from the wrong time."
-      - "After ffill, only leading missing values remain; dropna removes them."
+      - "Determine which records should remain before filling gaps."
+      - "Check the ordering used for forward fill, including a missing value at the beginning."
     tests:
       - args: [[{"t": 2, "value": null}, {"t": 1, "value": 5}, {"t": 3, "value": 7}, {"t": 1, "value": 5}]]
         expected: [[1, 5.0], [2, 5.0], [3, 7.0]]
@@ -778,8 +777,8 @@ questions:
           both = both.sort_values("id")
           return [[int(i), e] for i, e in zip(both["id"], both["email"])]
     hints:
-      - "columns=[...] makes an empty list still produce the right columns."
-      - "drop_duplicates(subset=\"id\") keeps the first occurrence by default."
+      - "Decide whether the intended result stacks rows or adds columns beside them."
+      - "Check how indexes should look after combining the tables."
     tests:
       - args: [[{"id": 2, "email": "b@x.io"}, {"id": 1, "email": "a@x.io"}], [{"id": 2, "email": "new-b@x.io"}, {"id": 3, "email": "c@x.io"}]]
         expected: [[1, "a@x.io"], [2, "b@x.io"], [3, "c@x.io"]]
@@ -836,9 +835,8 @@ questions:
           merged = merged.sort_values(by=["amount", "name"], ascending=[False, True])
           return merged[["name", "amount"]].values.tolist()
     hints:
-      - "Sum the orders per customer_id first, so each customer has at most one row to join."
-      - "A left join from customers keeps people with no orders; their amount is NaN, so fillna(0)."
-      - "Passing columns=[...] to pd.DataFrame keeps the columns even when orders is empty."
+      - "Identify the shared join key and which input rows must survive without a match."
+      - "Trace a matched key and an unmatched key through the requested join."
     tests:
       - args: [[{"customer_id": 1, "name": "Ana"}, {"customer_id": 2, "name": "Ben"}, {"customer_id": 3, "name": "Cy"}], [{"customer_id": 2, "amount": 30}, {"customer_id": 1, "amount": 5}, {"customer_id": 2, "amount": 20}]]
         expected: [["Ben", 50.0], ["Ana", 5.0], ["Cy", 0.0]]
@@ -903,9 +901,8 @@ questions:
               "table": pivot.values.tolist(),
           }
     hints:
-      - "One pivot_table call does almost everything: index=\"month\", columns=\"product\", values=\"units\"."
-      - "aggfunc=\"sum\" adds up duplicates and fill_value=0 fills empty cells."
-      - "Read the labels with pivot.index.tolist() and pivot.columns.tolist(), the numbers with pivot.values.tolist()."
+      - "Map the input fields to the result's row labels, column labels and cell values."
+      - "Check how duplicate coordinates and missing combinations should be represented."
     tests:
       - args: [[{"month": "2026-02", "product": "pen", "units": 3}, {"month": "2026-01", "product": "pen", "units": 5}, {"month": "2026-01", "product": "ink", "units": 2}, {"month": "2026-02", "product": "pen", "units": 4}]]
         expected: {"months": ["2026-01", "2026-02"], "products": ["ink", "pen"], "table": [[2, 5], [0, 7]]}

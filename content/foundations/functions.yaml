@@ -154,8 +154,8 @@ questions:
               return b
           return c
     hints:
-      - "If a is at least as big as both others, return a."
-      - "Otherwise the answer is the bigger of b and c."
+      - "Pick one candidate and decide when it can be safely ruled out."
+      - "Check a tie for the largest value to test how you handle equality."
     tests:
       - args: [1, 5, 3]
         expected: 5
@@ -202,8 +202,8 @@ questions:
       def hypotenuse(a, b):
           return (a ** 2 + b ** 2) ** 0.5
     hints:
-      - "Square both sides, add them, then take the square root."
-      - "x ** 0.5 is the square root of x."
+      - "Identify the two known sides and the side you are computing."
+      - "Keep the calculation numeric throughout and check which operation undoes a square."
     tests:
       - args: [3, 4]
         expected: 5.0
@@ -241,8 +241,8 @@ questions:
       def digit_sum(n):
           return sum([int(d) for d in str(abs(n))])
     hints:
-      - "abs(n) removes the minus sign."
-      - "str(n) lets you loop over the digits as characters; int() turns each back into a number."
+      - "Find a way to read the last digit without changing its value."
+      - "Test zero and trace how the remaining number gets smaller on each iteration."
     tests:
       - args: [1234]
         expected: 10
@@ -280,8 +280,8 @@ questions:
       def greet(name, greeting="Hello"):
           return f"{greeting}, {name}!"
     hints:
-      - "Give the second parameter a default in the def line: greeting=\"Hello\"."
-      - "Return the string, don't print it."
+      - "Which argument can a caller omit without making the request ambiguous?"
+      - "Compare a call with that argument omitted and a call that sets it explicitly."
     tests:
       - args: ["Ada"]
         expected: "Hello, Ada!"
@@ -319,8 +319,8 @@ questions:
               return high
           return x
     hints:
-      - "Give low and high defaults in the def line."
-      - "Check the two out-of-range cases first, then return x."
+      - "Draw the range and consider an input below, inside and above it."
+      - "What should happen when the input is exactly one of the bounds?"
     tests:
       - args: [150]
         expected: 100
@@ -361,8 +361,8 @@ questions:
       def format_price(amount, currency="$", decimals=2):
           return f"{currency}{amount:.{decimals}f}"
     hints:
-      - "f\"{x:.2f}\" shows 2 decimals; the 2 can come from a variable: f\"{x:.{decimals}f}\"."
-      - "Add decimals=2 as a third parameter with a default."
+      - "Decide which operations affect the number and which affect the returned text."
+      - "Check a whole-number price to make sure formatting shows the required decimal places."
     tests:
       - label: "defaults give dollars with 2 decimals"
         code: |
@@ -407,8 +407,8 @@ questions:
           tags.append(tag)
           return tags
     hints:
-      - "Use None as the default, then create the list inside the function."
-      - "Compare with `is None`, not with ==."
+      - "Think about whether Python creates a new default object on every call."
+      - "Make two calls without an explicit list to check that their state stays independent."
     tests:
       - label: "appends to a list you pass in"
         code: |
@@ -452,8 +452,8 @@ questions:
               return 0.0
           return sum(nums) / len(nums)
     hints:
-      - "A star before the parameter name (*nums) packs all arguments into one tuple."
-      - "Check for the empty case before dividing."
+      - "Check what kind of object collects the positional arguments."
+      - "Decide what the function should do if there are no values before dividing by a count."
     tests:
       - args: [1, 2, 3, 4]
         expected: 2.5
@@ -496,8 +496,8 @@ questions:
           total = total * (1 + tax / 100)
           return round(total, 2)
     hints:
-      - "Put *prices first in the parameter list, then discount=0, tax=0."
-      - "Apply the discount before the tax."
+      - "Identify what belongs in the subtotal and what modifies it afterward."
+      - "Check the function signature for arguments the caller must name."
     tests:
       - label: "plain sum"
         code: |
@@ -539,8 +539,8 @@ questions:
               attr_text += f' {name}="{value}"'
           return f"<{tag}{attr_text}>{text}</{tag}>"
     hints:
-      - "Add **attrs to the parameter list; inside the function attrs is a normal dict."
-      - "Build the attribute string first, then put it right after the tag name."
+      - "Separate the tag name and content from any extra attributes."
+      - "Check the requested attribute order and how an empty attribute list changes the output."
     tests:
       - label: "a tag with no attributes"
         code: |
@@ -580,7 +580,8 @@ questions:
       def min_max(nums):
           return min(nums), max(nums)
     hints:
-      - "Separate the two values with a comma after return."
+      - "Identify the two summary values the function needs to report."
+      - "Check the shape of the return value for a one-item list."
     tests:
       - args: [[4, 9, 1, 7]]
         expected: [1, 9]
@@ -620,8 +621,8 @@ questions:
           minutes, secs = divmod(rest, 60)
           return hours, minutes, secs
     hints:
-      - "divmod(seconds, 3600) gives the hours and the leftover seconds."
-      - "Split the leftover again with divmod(rest, 60)."
+      - "Separate whole time units from the leftover duration at each stage."
+      - "Work through a value that falls exactly on a unit boundary."
     tests:
       - args: [3725]
         expected: [1, 2, 5]
@@ -662,7 +663,8 @@ questions:
           odds = [x for x in nums if x % 2 != 0]
           return evens, odds
     hints:
-      - "Build both lists, then return evens, odds."
+      - "Decide which output group receives each number."
+      - "Preserve the order inside each group and check an input that leaves one group empty."
     tests:
       - label: "a mixed list"
         code: |
@@ -702,8 +704,8 @@ questions:
       def sort_by_length(words):
           return sorted(words, key=len)
     hints:
-      - "sorted() accepts key=..., a function that says what to sort by."
-      - "len is already a function you can pass as the key."
+      - "Identify the property that determines ordering independently from the word itself."
+      - "Try a pair with equal lengths to check how ties should behave."
     tests:
       - args: [["banana", "fig", "apple", "kiwi"]]
         expected: ["fig", "kiwi", "apple", "banana"]
@@ -739,8 +741,8 @@ questions:
       def sort_by_last(words):
           return sorted(words, key=lambda w: w[-1].lower())
     hints:
-      - "w[-1] is the last character of w."
-      - "Lowercase it inside the key so case doesn't matter."
+      - "Ask which character a key function needs to extract from one word."
+      - "Check two words with the same last letter against the requested tie rule."
     tests:
       - args: [["cab", "bad", "ace"]]
         expected: ["cab", "bad", "ace"]
@@ -777,9 +779,8 @@ questions:
           ranked = sorted(scores, key=lambda name: (-scores[name], name))
           return ranked[:top]
     hints:
-      - "Iterating (or sorting) a dict gives you its keys, the names."
-      - "A key function can return a tuple; sorting compares the first item, then the second."
-      - "Negate the points so the biggest comes first while names still sort A→Z."
+      - "List the primary and secondary sort criteria with their directions."
+      - "Check a tie in points to make sure the secondary criterion still uses its own direction."
     tests:
       - args: [{"ana": 50, "bo": 80, "cy": 65, "di": 10}]
         expected: ["bo", "cy", "ana"]
@@ -818,8 +819,8 @@ questions:
       def parse_numbers(text):
           return list(map(int, text.split()))
     hints:
-      - "map(int, pieces) calls int on every piece."
-      - "Wrap the map object in list()."
+      - "Turn the text into pieces before deciding what to convert."
+      - "Check the collection type you return after applying the same conversion to each piece."
     tests:
       - args: ["3 1 4 1 5"]
         expected: [3, 1, 4, 1, 5]
@@ -856,8 +857,8 @@ questions:
           positives = filter(lambda x: x > 0, nums)
           return list(map(lambda x: x * x, positives))
     hints:
-      - "filter(lambda x: x > 0, nums) keeps only the positive numbers."
-      - "map applies a function to every item; wrap the result in list()."
+      - "Separate the eligibility check from the transformation."
+      - "Try a negative value whose square is positive to check which operation comes first."
     tests:
       - args: [[3, -1, 0, 2]]
         expected: [9, 4]
@@ -899,8 +900,8 @@ questions:
       def palindromes(words):
           return list(filter(is_pal, words))
     hints:
-      - "Lowercase the word once, then compare it with its reverse."
-      - "Pass is_pal to filter without parentheses."
+      - "Think about what one candidate needs to satisfy to pass a filter."
+      - "Check whether the task compares the original text or a normalized form."
     tests:
       - args: [["Level", "python", "noon", "Abc"]]
         expected: ["Level", "noon"]

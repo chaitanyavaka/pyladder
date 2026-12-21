@@ -120,8 +120,8 @@ questions:
       name = input()
       print(f"Hello, {name}!")
     hints:
-      - "input() gives you the line the user typed, as a string."
-      - "f\"Hello, {name}!\" puts the value of name inside the text."
+      - "Identify the part of the output that must change with each input."
+      - "Try inserting that changing value into an f-string and check the surrounding punctuation."
     tests:
       - input: "Ada"
         output: "Hello, Ada!"
@@ -166,8 +166,8 @@ questions:
       print(f"City: {city}")
       print(f"{name} lives in {city}.")
     hints:
-      - "Each input() call reads the next line, so the first one gets the name."
-      - "f\"{name} lives in {city}.\" can use two variables at once."
+      - "Which input line supplies each part of the sentence?"
+      - "Draft the sentence with two placeholders, then check it against both input lines."
     tests:
       - input: "Ada\nLondon"
         output: "Name: Ada\nCity: London\nAda lives in London."
@@ -213,8 +213,8 @@ questions:
       a, b = b, a
       print(f"After: a={a} b={b}")
     hints:
-      - "Writing a = b first throws away the old a. You need both old values at the same time."
-      - "Python can do it in one line: a, b = b, a."
+      - "Trace what happens to the old first value if you overwrite it immediately."
+      - "Use a temporary variable or evaluate both old values before assigning either replacement."
     tests:
       - input: "cat\ndog"
         output: "Before: a=cat b=dog\nAfter: a=dog b=cat"
@@ -257,8 +257,8 @@ questions:
       print(a + b)
       print(int(a) + int(b))
     hints:
-      - "The first line is already right: + joins two strings."
-      - "For the sum, turn each string into a number with int() first."
+      - "Compare what plus does to text values and to integers."
+      - "Preserve the original strings for display and work with converted copies for arithmetic."
     tests:
       - input: "12\n3"
         output: "123\n15"
@@ -296,8 +296,8 @@ questions:
       b = int(input())
       print(a + b)
     hints:
-      - "Adding two strings glues them together. You need numbers."
-      - "Wrap input() in int(...) to turn the text into an integer."
+      - "What type does input produce before any conversion?"
+      - "Check the type of each operand just before adding, using a small input such as 4 and 8."
     tests:
       - input: "3\n4"
         output: "7"
@@ -341,8 +341,8 @@ questions:
       print(f"Area: {w * h}")
       print(f"Perimeter: {2 * (w + h)}")
     hints:
-      - "Area multiplies the two sides."
-      - "Perimeter adds all four sides: 2 * (w + h). Without the parentheses, multiplication happens first."
+      - "Draw a rectangle and label which sides have the same length."
+      - "Counting squares inside and adding edge lengths are different operations. Check each on a long, narrow rectangle."
     tests:
       - input: "4\n3"
         output: "Area: 12\nPerimeter: 14"
@@ -385,8 +385,8 @@ questions:
       print(name + " is " + str(age) + " and will be " + str(age + 1) + " next year.")
       print("In 10 years " + name + " will be " + str(age + 10) + ".")
     hints:
-      - "To add 1 you need a number: age = int(input())."
-      - "To glue a number into text with +, wrap it in str(...)."
+      - "Separate the calculation from how the result should look on screen."
+      - "Check the type you need for adding a year and the type you need for concatenating text."
     tests:
       - input: "Mia\n7"
         output: "Mia is 7 and will be 8 next year.\nIn 10 years Mia will be 17."
@@ -443,8 +443,8 @@ questions:
       print(f"{a} % {b} = {a % b}")
       print(f"{a} ** {b} = {a ** b}")
     hints:
-      - "Each line is the same pattern: f\"{a} OP {b} = {a OP b}\"."
-      - "Python's own operators produce exactly the expected numbers; no rounding needed."
+      - "Identify what varies from line to line and what stays the same."
+      - "Compare true division and floor division on a pair that does not divide evenly."
     tests:
       - input: "7\n2"
         output: "7 + 2 = 9\n7 - 2 = 5\n7 * 2 = 14\n7 / 2 = 3.5\n7 // 2 = 3\n7 % 2 = 1\n7 ** 2 = 49"
@@ -495,8 +495,8 @@ questions:
       print("Left over:", n % k)
       print("Bags:", (n + 4) // 5)
     hints:
-      - "// gives the whole number of sweets per child, % gives what is left."
-      - "Bags is n / 5 rounded UP. Adding 4 before dividing with // rounds up."
+      - "Work out the full shares and leftovers on a small pile."
+      - "For the bag count, check both an exact multiple of the bag capacity and one sweet more."
     tests:
       - input: "23\n4"
         output: "Each child: 5\nLeft over: 3\nBags: 5"
@@ -548,8 +548,8 @@ questions:
       print("a < b:", a < b)
       print("a >= b:", a >= b)
     hints:
-      - "One = assigns; two == compares."
-      - "print(\"a < b:\", a < b) prints the label and then True or False."
+      - "Predict what type a comparison produces."
+      - "Test both equal and unequal inputs and check that the label stays the same."
     tests:
       - input: "3\n8"
         output: "a == b: False\na != b: True\na < b: True\na >= b: False"
@@ -594,8 +594,8 @@ questions:
       print("Multiple of 6:", n % 6 == 0)
       print("Between 1 and 100:", 1 <= n <= 100)
     hints:
-      - "n % 2 is a number (0 or 1). Compare it with 0 to get a boolean."
-      - "Python allows 1 <= n <= 100 in one expression."
+      - "A remainder is a number. What test turns it into a yes-or-no result?"
+      - "Check the endpoints of the allowed range separately from the divisibility tests."
     tests:
       - input: "12"
         output: "Even: True\nMultiple of 3: True\nMultiple of 6: True\nBetween 1 and 100: True"
@@ -652,8 +652,8 @@ questions:
       print("As numbers, first < second:", as_numbers)
       print("Same either way:", as_text == as_numbers)
     hints:
-      - "Store each comparison in a variable: as_text = a < b."
-      - "Two booleans can be compared with == too."
+      - "Try two values whose first digits suggest a different order from their numeric sizes."
+      - "Keep the original text for one comparison and convert it for the other."
     tests:
       - input: "10\n9"
         output: "As text, first < second: True\nAs numbers, first < second: False\nSame either way: False"
@@ -694,8 +694,8 @@ questions:
       f = c * 9 / 5 + 32
       print(f"{f:.2f}")
     hints:
-      - "The input may contain a decimal point, so use float() instead of int()."
-      - "f\"{x:.2f}\" prints x with exactly two digits after the point."
+      - "Check whether the input is allowed to have fractional values."
+      - "Do the conversion before applying the output format. Try a value that needs a trailing zero."
     tests:
       - input: "100"
         output: "212.00"
@@ -745,8 +745,8 @@ questions:
       print(f"Interest: {interest:.2f}")
       print(f"Total: {p + interest:.2f}")
     hints:
-      - "Compute the interest first and keep it in a variable."
-      - "You can do arithmetic inside an f-string: f\"{p + interest:.2f}\"."
+      - "Which amount is the interest alone, and which amount includes the principal?"
+      - "Keep full precision during the calculation and apply the decimal format only when printing."
     tests:
       - input: "1000\n5\n2"
         output: "Interest: 100.00\nTotal: 1100.00"
@@ -787,9 +787,8 @@ questions:
       seconds = s % 60
       print(f"{hours}:{minutes:02d}:{seconds:02d}")
     hints:
-      - "s // 3600 is the number of whole hours."
-      - "s % 3600 is what is left after removing the hours; divide that by 60 for minutes."
-      - "f\"{m:02d}\" prints 5 as 05."
+      - "Break the interval into full hours and a leftover duration."
+      - "Try a duration with fewer than ten leftover minutes to check the padding."
     tests:
       - input: "3725"
         output: "1:02:05"
@@ -838,8 +837,8 @@ questions:
       units = a % 10
       print(hundreds, tens, units)
     hints:
-      - "Python can swap in one line: a, b = b, a."
-      - "% 10 gives the last digit; // 10 removes the last digit."
+      - "Keep track of which value is being inspected before and after the swap."
+      - "Use quotient and remainder to reason about splitting off the final decimal digit."
     tests:
       - input: "7\n483"
         output: "483 7\n4 8 3"
@@ -891,9 +890,8 @@ questions:
       print(f"{'Item':<12}|{'Qty':>4}|{'Total':>12}")
       print(f"{name:<12}|{qty:>4}|{total:>12,.2f}")
     hints:
-      - "The header line in the starter is already correct; copy its widths."
-      - "Put the spec after a colon: {name:<12}, {qty:>4}."
-      - "Width, comma and decimals combine in one spec: {total:>12,.2f}."
+      - "Match each value to the corresponding column in the header."
+      - "Test each field's alignment on its own before joining the formatted fields."
     tests:
       - input: "Apple\n3\n0.5"
         output: "Item        | Qty|       Total\nApple       |   3|        1.50"

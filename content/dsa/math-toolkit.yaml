@@ -134,8 +134,8 @@ questions:
       def pair_steps(n):
           return n * (n - 1) // 2
     hints:
-      - "When i = 0 the inner loop runs n - 1 times, when i = 1 it runs n - 2 times, ... down to 0."
-      - "(n - 1) + (n - 2) + ... + 1 + 0 = n * (n - 1) / 2. Use // to keep an integer."
+      - "List how many inner iterations occur for successive outer positions."
+      - "Pair the first and last counts to look for a constant total without running the loop."
     tests:
       - args: [4]
         expected: 6
@@ -185,7 +185,8 @@ questions:
               steps += 1
           return steps
     hints:
-      - "Keep a counter, and increase it every time you halve `n`."
+      - "Decide whether the stopping input itself should count as a step."
+      - "Trace an odd number to confirm how each halving affects the next value."
     tests:
       - args: [8]
         expected: 3
@@ -232,8 +233,8 @@ questions:
       def range_total(a, b):
           return (a + b) * (b - a + 1) // 2
     hints:
-      - "How many numbers are in `a..b` inclusive? It is `b - a + 1`."
-      - "`(a + b) * (b - a + 1)` is always even, so `// 2` is exact."
+      - "Pair the lowest value with the highest and inspect the next inward pair."
+      - "Work out the number of terms and check what happens when one middle term is left."
     tests:
       - args: [1, 100]
         expected: 5050
@@ -283,8 +284,8 @@ questions:
               rev = rev * 10 + digit
           return rev == n
     hints:
-      - "Work on a copy of `n` so you can compare with the original at the end."
-      - "Each step: `digit = x % 10`, `x //= 10`, `rev = rev * 10 + digit`."
+      - "Think about how to preserve the original number for comparison."
+      - "Trace how the last decimal digit moves into a growing reverse value."
     tests:
       - args: [121]
         expected: true
@@ -345,8 +346,8 @@ questions:
               n = total
           return n == 1
     hints:
-      - "Write a small helper that returns the sum of squared digits using `% 10` and `// 10`."
-      - "Keep a set of numbers you have seen. If a number repeats, you are in a loop."
+      - "Separate one transformation of the digits from the repeated process."
+      - "A repeated intermediate number means the same future sequence will recur."
     tests:
       - args: [19]
         expected: true
@@ -408,9 +409,8 @@ questions:
               out.append(DIGITS[d])
           return sign + "".join(reversed(out))
     hints:
-      - "`n % b` is the last digit in base `b`; `n // b` drops that digit."
-      - "You collect digits from right to left, so reverse them at the end."
-      - "Handle the sign first, then work with `abs(n)`."
+      - "Connect quotient and remainder to the next digit and the remaining work."
+      - "Write down digits in the order you discover them and compare that with display order."
     tests:
       - args: [10, 2]
         expected: "1010"
@@ -467,8 +467,8 @@ questions:
               d += 1
           return True
     hints:
-      - "Return `False` straight away for `n < 2`."
-      - "Loop `while d * d <= n` instead of up to `n`."
+      - "Rule out values below the first prime before trying divisors."
+      - "If a divisor is larger than the square root, consider where its partner must be."
     tests:
       - args: [97]
         expected: true
@@ -524,8 +524,8 @@ questions:
           g = x
           return [g, a // g * b]
     hints:
-      - "Repeat `a, b = b, a % b` until `b` becomes 0. What is left in `a` is the gcd."
-      - "Once you know the gcd, the lcm is `a * b // gcd`."
+      - "Try one Euclidean remainder step on a small pair."
+      - "Think about how the common factor relates the product of the two inputs to their least common multiple."
     tests:
       - args: [12, 18]
         expected: [6, 36]
@@ -586,9 +586,8 @@ questions:
               factors.append(n)
           return factors
     hints:
-      - "For each `d` starting at 2: while `n % d == 0`, record `d` and divide `n` by it."
-      - "Because you remove small factors first, `d` can only divide `n` when `d` is prime."
-      - "After the loop, if `n > 1` it is one last prime factor."
+      - "Track how the remaining value shrinks when a factor is removed."
+      - "Check a repeated factor and a leftover prime after the trial divisions end."
     tests:
       - args: [12]
         expected: [2, 2, 3]
@@ -645,9 +644,8 @@ questions:
               p += 1
           return sum(is_prime)
     hints:
-      - "Make a list `is_prime` of length `n`, all `True`, then set index 0 and 1 to `False`."
-      - "For every `p` with `p * p < n` that is still marked prime, mark `p*p, p*p+p, ...` as not prime."
-      - "`sum()` of a list of booleans counts the `True` values."
+      - "Decide what one position in the markings represents."
+      - "When a prime's multiples are processed, consider which smaller multiples have already been handled."
     tests:
       - args: [10]
         expected: 4
@@ -701,8 +699,8 @@ questions:
       def weekday_after(start, k):
           return DAYS[(DAYS.index(start) + k) % 7]
     hints:
-      - "Turn the day into a number 0..6 with `DAYS.index(start)`."
-      - "Add `k` and take `% 7`. In Python that is already in 0..6, even for negative values."
+      - "Represent the weekdays by positions in a repeating cycle."
+      - "Trace a negative offset and a whole-week offset to check the wraparound."
     tests:
       - args: ["Mon", 1]
         expected: "Tue"
@@ -758,8 +756,8 @@ questions:
               exp >>= 1
           return result
     hints:
-      - "Start with `result = 1 % mod` (that handles `mod == 1`)."
-      - "While `exp > 0`: if `exp` is odd, `result = result * base % mod`. Then `base = base * base % mod` and `exp //= 2`."
+      - "Ask how the exponent changes when you square the base."
+      - "Trace odd and even exponents separately and keep intermediate values in the requested remainder range."
     tests:
       - args: [2, 10, 1000]
         expected: 24
@@ -813,8 +811,8 @@ questions:
       def mod_inverse(a, p):
           return pow(a % p, p - 2, p)
     hints:
-      - "Multiply both sides of `a^(p-1) = 1 (mod p)` by... nothing! Just split it as `a * a^(p-2)`."
-      - "`pow(a, p - 2, p)` computes it in O(log p)."
+      - "Write down the condition that defines an inverse in the given modulus."
+      - "Look back at the lesson for an identity that applies when the modulus is prime."
     tests:
       - args: [3, 7]
         expected: 5
@@ -867,8 +865,8 @@ questions:
               prefix.append(prefix[-1] + x)
           return [prefix[r + 1] - prefix[l] for l, r in queries]
     hints:
-      - "Make `prefix` one longer than `nums`, starting with 0."
-      - "The sum from `l` to `r` inclusive is `prefix[r + 1] - prefix[l]`."
+      - "Keep a summary for each prefix of the array."
+      - "Compare the two prefixes whose difference isolates one requested range."
     tests:
       - args: [[1, 2, 3, 4, 5], [[0, 2], [1, 3], [4, 4]]]
         expected: [6, 9, 5]
@@ -921,8 +919,8 @@ questions:
               left += x
           return -1
     hints:
-      - "The right side is `total - left - nums[i]`."
-      - "Update `left += nums[i]` after checking index `i`."
+      - "Separate the totals on each side and exclude the current value from both."
+      - "Trace whether the current value belongs in the left total before or after testing that position."
     tests:
       - args: [[1, 7, 3, 6, 5, 6]]
         expected: 3
@@ -985,8 +983,8 @@ questions:
               counts[s] = counts.get(s, 0) + 1
           return total
     hints:
-      - "For every position, add `counts.get(s - k, 0)` to the answer."
-      - "Only then record the current prefix: `counts[s] = counts.get(s, 0) + 1`."
+      - "A subarray sum is a difference between two running totals."
+      - "At the current total, work out which earlier total would give the requested difference."
     tests:
       - args: [[1, 1, 1], 2]
         expected: 2

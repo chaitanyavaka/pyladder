@@ -41,7 +41,8 @@ questions:
             return None
         return tools[name](*args)
   hints:
-  - Check the name, argument count and exact type before calling the function.
+    - "Decide what must be true before the function is allowed to call a tool."
+    - "Test an unsupported name and a boolean in an integer slot to check different failure paths."
   tests:
   - args:
     - multiply
@@ -91,7 +92,8 @@ questions:
             output.append(start)
         return output
   hints:
-  - Slice the actions to respect the budget and stop the loop when a tool is unavailable.
+    - "Keep the current calculator value separate from the values you have recorded."
+    - "Trace an unknown action before the limit to see when the plan should stop."
   tests:
   - args:
     - 3

@@ -68,8 +68,8 @@ questions:
           except ZeroDivisionError:
               return None
     hints:
-      - "Put the risky division inside a try block."
-      - "In the except ZeroDivisionError block, return None."
+      - "Identify the operation that can fail and the specific kind of failure it produces."
+      - "Test a zero denominator without changing what happens for an ordinary division."
     tests:
       - args: [10, 4]
         expected: 2.5
@@ -111,7 +111,8 @@ questions:
           except ValueError:
               return default
     hints:
-      - "Wrap int(text) in try, and catch ValueError."
+      - "An unsuccessful conversion raises an exception instead of returning a special number."
+      - "Catch the conversion failure specifically and keep the fallback separate from a successful zero."
     tests:
       - args: ["42"]
         expected: 42
@@ -162,8 +163,8 @@ questions:
                   skipped += 1
           return [total, skipped]
     hints:
-      - "Put the try / except inside the for loop, around just the conversion."
-      - "When conversion fails, count it and let the loop move on."
+      - "Inspect each conversion on its own so one bad value does not stop the whole scan."
+      - "Decide when it is safe to update the total and count."
     tests:
       - args: [["1.5", "oops", "2", "", "-0.5"]]
         expected: [3.0, 2]
@@ -214,9 +215,8 @@ questions:
               log.append("done")
           return log
     hints:
-      - "You can write one except clause per exception type."
-      - "The else block sees variables created in try, and only runs if nothing failed."
-      - "Put log.append(\"done\") in finally."
+      - "Trace which paths execute after a successful division and after a failed one."
+      - "Identify which cleanup action needs to run regardless of the path."
     tests:
       - args: [7, 2]
         expected: ["ok 3", "done"]
@@ -263,8 +263,8 @@ questions:
               return "minor"
           return "adult"
     hints:
-      - "Do the checks first, before computing the label."
-      - "isinstance(True, int) is True, so check for bool explicitly."
+      - "Work out the allowed values before deciding what to raise."
+      - "Test the boundary ages separately from a value just outside the range."
     tests:
       - label: "17 is a minor and 18 is an adult"
         code: |
@@ -342,8 +342,8 @@ questions:
               return default
           return current
     hints:
-      - "Walking the path is a simple loop: current = current[step]."
-      - "Which errors can that line raise? A missing key, a bad index, or indexing a number."
+      - "Walk a sample path one key at a time and identify what can be missing at each level."
+      - "Check the difference between reaching a stored value and failing partway down the path."
     tests:
       - args: [{"user": {"name": "Ada", "tags": ["admin", "dev"]}}, ["user", "tags", 1]]
         expected: "dev"
@@ -405,9 +405,8 @@ questions:
           except InsufficientFundsError as e:
               return str(e)
     hints:
-      - "A custom exception can be as short as: class InsufficientFundsError(Exception): pass"
-      - "Pass the message when raising: raise InsufficientFundsError(f\"need {x} more\")."
-      - "In try_withdraw, `except InsufficientFundsError as e:` gives you the error object; str(e) is its message."
+      - "Identify which failure the caller needs to distinguish from ordinary errors."
+      - "Define the exception type separately from the decision about when to raise it."
     tests:
       - label: "a normal withdrawal returns the new balance"
         code: |

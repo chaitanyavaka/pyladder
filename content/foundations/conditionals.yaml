@@ -116,8 +116,8 @@ questions:
           n = -n
       print(n)
     hints:
-      - "Only negative numbers need changing."
-      - "if n < 0: n = -n   (put the assignment on its own indented line)"
+      - "Which inputs should pass through without a change?"
+      - "Trace a negative value and zero through the branch to check both cases."
     tests:
       - input: "-5"
         output: "5"
@@ -155,8 +155,8 @@ questions:
           print("Fail")
       print(f"Score: {score}")
     hints:
-      - "\"40 or more\" is score >= 40, not score > 40."
-      - "The Score line is outside (not indented under) the if/else."
+      - "Check whether the threshold itself counts as a pass."
+      - "Identify which output belongs in both branches and which only belongs in one."
     tests:
       - input: "72"
         output: "Pass\nScore: 72"
@@ -196,8 +196,8 @@ questions:
       else:
           print("Odd")
     hints:
-      - "The remainder when dividing by 2 tells you everything."
-      - "if n % 2 == 0: ... else: ..."
+      - "Compare the remainders of two consecutive numbers when divided by two."
+      - "Use that distinction as the decision for one of the two output labels."
     tests:
       - input: "4"
         output: "Even"
@@ -244,8 +244,8 @@ questions:
       else:
           print(c)
     hints:
-      - "a is the largest if it is at least as big as both b and c."
-      - "If a is not the largest, you only need to compare b with c."
+      - "Pick a candidate and ask what must be true about it relative to the others."
+      - "Try an input where the greatest value occurs twice to check your comparisons."
     tests:
       - input: "3\n9\n5"
         output: "9"
@@ -291,8 +291,8 @@ questions:
       else:
           print("Zero")
     hints:
-      - "There are three possible answers, so you need three branches."
-      - "if ... elif ... else: the else catches the one case left over."
+      - "List the three possibilities around zero."
+      - "After ruling out two possibilities, decide what the final branch must represent."
     tests:
       - input: "15"
         output: "Positive"
@@ -349,8 +349,8 @@ questions:
       else:
           print("F")
     hints:
-      - "Handle the Invalid case before anything else."
-      - "Because elif stops at the first match, checking score >= 90, then >= 80, ... is enough."
+      - "Place the invalid scores and valid score bands on a number line."
+      - "Try a boundary score and ask which branch gets it when several comparisons could be true."
     tests:
       - input: "85"
         output: "B"
@@ -410,8 +410,8 @@ questions:
       else:
           print("Senior: $7")
     hints:
-      - "Start with the invalid case, then go up through the age bands in order."
-      - "Once age < 0 has failed, elif age <= 2 only catches ages 0, 1 and 2."
+      - "Mark the age boundaries and check which endpoint belongs to each band."
+      - "Before writing a branch, list the ages that previous branches have already ruled out."
     tests:
       - input: "8"
         output: "Child: $5"
@@ -461,8 +461,8 @@ questions:
       else:
           print("Consonant")
     hints:
-      - "The starter always prints Vowel. Why? \"e\" on its own is a non-empty string, which counts as True."
-      - "Write the full comparison every time: ch == \"a\" or ch == \"e\" or ..."
+      - "Inspect what each side of the starter's or actually evaluates to."
+      - "Make every alternative a comparison, or check membership in a collection of vowels."
     tests:
       - input: "e"
         output: "Vowel"
@@ -514,8 +514,8 @@ questions:
       else:
           print("Stay home")
     hints:
-      - "raining and weekend are already booleans (True/False)."
-      - "Combine all three requirements with and; use not raining for the rain rule."
+      - "For each requirement, write down the situation that makes it true."
+      - "Compare a case where all requirements hold with one where just the rain rule fails."
     tests:
       - input: "22\nno\nyes"
         output: "Picnic!"
@@ -563,8 +563,8 @@ questions:
       else:
           print("Common")
     hints:
-      - "Write the rule as one condition: divisible by 400, OR (divisible by 4 AND not divisible by 100)."
-      - "1900 is not a leap year but 2000 is. Test both."
+      - "Separate the ordinary rule, the century exception and the exception to that exception."
+      - "Trace one ordinary multiple of four and two different century years through your conditions."
     tests:
       - input: "2024"
         output: "Leap"
@@ -618,8 +618,8 @@ questions:
       print(n, word)
       print(f"Status: {status}")
     hints:
-      - "word = \"apple\" if n == 1 else \"apples\""
-      - "Build the status the same way, with the condition n > 0."
+      - "Decide when the singular form is needed independently of the status."
+      - "Check what your two decisions produce for zero and for one."
     tests:
       - input: "1"
         output: "1 apple\nStatus: in stock"
@@ -672,8 +672,8 @@ questions:
       else:
           print("Q4")
     hints:
-      - "Check the origin first, then the axes. After that neither coordinate is 0."
-      - "Once you know x and y are non-zero, the signs alone decide the quadrant."
+      - "A point with a zero coordinate is on a boundary. Classify those cases first."
+      - "Draw arrows for positive x and positive y and map the remaining sign pairs to the drawing."
     tests:
       - input: "3\n-2"
         output: "Q4"
@@ -734,8 +734,8 @@ questions:
       else:
           print("Scalene")
     hints:
-      - "First decide if it is a triangle at all; all three inequality checks must hold."
-      - "a == b == c is a chained comparison that checks all three at once."
+      - "Check that the sides can form a triangle before comparing them for equality."
+      - "Try a case where two sides add up exactly to the third, then a valid case with two equal sides."
     tests:
       - input: "3\n4\n5"
         output: "Scalene"

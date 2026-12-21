@@ -121,8 +121,8 @@ questions:
       squares = [i * i for i in range(1, n + 1)]
       print(" ".join([str(s) for s in squares]))
     hints:
-      - "range(1, n + 1) gives 1, 2, ..., n."
-      - "join needs strings: \" \".join([str(s) for s in squares])."
+      - "Decide which numbers belong in the source range before transforming them."
+      - "A comprehension can produce numbers, but joining output requires text values."
     tests:
       - input: "4"
         output: "1 4 9 16"
@@ -156,8 +156,8 @@ questions:
       lengths = [len(w) for w in words]
       print(" ".join([str(n) for n in lengths]))
     hints:
-      - "input().split() gives the list of words."
-      - "len(w) is the length of one word; do it for every word with a comprehension."
+      - "Decide how to turn a sentence into the items you want to visit."
+      - "For one token, decide what new value takes its place in the result."
     tests:
       - input: "the quick brown fox"
         output: "3 5 5 3"
@@ -194,8 +194,8 @@ questions:
       fahrenheit = [c * 9 / 5 + 32 for c in celsius]
       print(" ".join([f"{f:.1f}" for f in fahrenheit]))
     hints:
-      - "First turn the text pieces into numbers with one comprehension."
-      - "Then format each result with f\"{value:.1f}\" inside another comprehension."
+      - "Treat parsing, conversion and display as separate transformations."
+      - "Check the required precision on a temperature whose output needs a trailing zero."
     tests:
       - input: "0 100 -40"
         output: "32.0 212.0 -40.0"
@@ -234,8 +234,8 @@ questions:
       else:
           print("none")
     hints:
-      - "Add `if x % 2 == 0` at the end of the comprehension."
-      - "An empty list is falsy, so `if evens:` tells you whether anything matched."
+      - "The filtering condition belongs where it can decide whether an item is included."
+      - "Try input with no matches and check the required output for an empty result."
     tests:
       - input: "1 2 3 4 5 6"
         output: "2 4 6"
@@ -272,8 +272,8 @@ questions:
       long_words = [w.upper() for w in words if len(w) >= k]
       print(" ".join(long_words) if long_words else "none")
     hints:
-      - "The expression at the front (w.upper()) is what goes into the list."
-      - "The if at the end decides which words are kept."
+      - "Work out which words pass the length requirement before changing their case."
+      - "In a comprehension, the leading expression describes what a kept word becomes."
     tests:
       - input: "4\nI love list comprehensions so much"
         output: "LOVE LIST COMPREHENSIONS MUCH"
@@ -312,8 +312,8 @@ questions:
       print(" ".join([str(d) for d in divisors]))
       print("prime" if len(divisors) == 2 else "not prime")
     hints:
-      - "Try every d from 1 to n and keep it when n % d == 0."
-      - "Count the divisors with len(): primes have exactly 2."
+      - "Test one candidate by looking at the remainder it leaves."
+      - "Check whether the number of matches is enough to decide the classification, including for one."
     tests:
       - input: "12"
         output: "1 2 3 4 6 12\nnot prime"
@@ -350,7 +350,8 @@ questions:
       labels = ["even" if x % 2 == 0 else "odd" for x in nums]
       print(" ".join(labels))
     hints:
-      - "The if/else goes BEFORE the for: [a if condition else b for x in nums]."
+      - "Every input needs a label, including values that fail the first condition."
+      - "Put the choice of output expression before the loop clause rather than filtering items out."
     tests:
       - input: "1 2 3"
         output: "odd even odd"
@@ -387,7 +388,8 @@ questions:
       fixed = [0 if x < 0 else 100 if x > 100 else x for x in scores]
       print(" ".join([str(x) for x in fixed]))
     hints:
-      - "A chained conditional reads: 0 if x < 0 else (100 if x > 100 else x)."
+      - "Draw the low, in-range and high regions for the input."
+      - "Trace one value in each region and check whether either boundary itself should change."
     tests:
       - input: "50 -5 120 100 0"
         output: "50 0 100 100 0"
@@ -428,8 +430,8 @@ questions:
                for i in range(1, n + 1)]
       print(" ".join(items))
     hints:
-      - "Check i % 15 == 0 first, otherwise 15 would become just Fizz."
-      - "The final else must be str(i) because join needs strings."
+      - "Which category would a value divisible by both divisors satisfy if you tested the single rules first?"
+      - "Make sure every branch produces text if you plan to join all the results."
     tests:
       - input: "5"
         output: "1 2 Fizz 4 Buzz"
@@ -466,8 +468,8 @@ questions:
       initials = {w[0].lower() for w in words}
       print(" ".join(sorted(initials)))
     hints:
-      - "Curly braces without a colon make a set comprehension."
-      - "Sets have no order; sorted() returns a sorted list."
+      - "Decide which part of each word becomes an item in the set."
+      - "A set handles duplicates. Think separately about the display order."
     tests:
       - input: "Apple avocado Banana cherry Cranberry"
         output: "a b c"
@@ -504,7 +506,8 @@ questions:
       for word in sorted(lengths):
           print(f"{word}: {lengths[word]}")
     hints:
-      - "A dict comprehension has a colon: {key: value for w in words}."
+      - "For one word, decide which value is the key and which describes the word."
+      - "A dictionary comprehension puts a colon between the two expressions."
     tests:
       - input: "Hi there hi"
         output: "hi: 2\nthere: 5"
@@ -547,8 +550,8 @@ questions:
       inverted = {v: k for k, v in d.items()}
       print(inverted)
     hints:
-      - "d.items() gives (key, value) pairs you can unpack: for k, v in d.items()."
-      - "Swap them in the output: {v: k for ...}."
+      - "Write down what happens to the key and value in one pair."
+      - "Use a two-entry example to check whether any destination keys can collide under the input guarantees."
     tests:
       - input: "2\none uno\ntwo dos"
         output: "{'uno': 'one', 'dos': 'two'}"
@@ -587,7 +590,8 @@ questions:
       flat = [x for row in rows for x in row]
       print(" ".join([str(x) for x in flat]))
     hints:
-      - "Read it like nested loops: for row in rows, then for x in row."
+      - "Trace the expected output of two rows of different lengths."
+      - "Read the comprehension in loop order, one clause for choosing a row and another for choosing an item."
     tests:
       - input: "2\n1 2 3\n4 5"
         output: "1 2 3 4 5"
@@ -628,8 +632,8 @@ questions:
           print(" ".join([str(x) for x in row]))
       print(sum([grid[i][i] for i in range(n)]))
     hints:
-      - "The inner comprehension builds one row; the outer one repeats it for every r."
-      - "Diagonal cells have the same row and column index: grid[i][i]."
+      - "Work out what one row looks like before constructing the whole grid."
+      - "Mark the diagonal on a small grid and compare the row index with the column index."
     tests:
       - input: "3"
         output: "1 2 3\n2 4 6\n3 6 9\n14"
@@ -666,8 +670,8 @@ questions:
       for row in t:
           print(" ".join([str(x) for x in row]))
     hints:
-      - "Row j of the answer is column j of the input: [m[i][j] for i in range(r)]."
-      - "Wrap that in another comprehension over j in range(c)."
+      - "Draw a two-by-three input and label where one off-diagonal entry moves."
+      - "The output's row count comes from the input's column count."
     tests:
       - input: "2 3\n1 2 3\n4 5 6"
         output: "1 4\n2 5\n3 6"
@@ -715,8 +719,8 @@ questions:
       else:
           print("none")
     hints:
-      - "Loop over positions, not values, so you can make j start after i."
-      - "for i in range(n) for j in range(i + 1, n) visits each pair exactly once."
+      - "Use positions instead of just values, so equal values can still represent distinct items."
+      - "Decide how to prevent choosing the same position twice or listing both orders of one pair."
     tests:
       - input: "1 2 3 4 5\n6"
         output: "1 5\n2 4"

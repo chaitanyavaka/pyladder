@@ -70,8 +70,8 @@ questions:
               best = max(best, window)
           return best
     hints:
-      - "Compute the sum of the first `k` numbers once."
-      - "Slide one step: add the number entering on the right, subtract the one leaving on the left."
+      - "Find what changes when a fixed-length window moves one place."
+      - "Reuse the earlier window sum and check that the starting window is included in the comparison."
     tests:
       - args: [[2, 1, 5, 1, 3, 2], 3]
         expected: 9
@@ -119,8 +119,8 @@ questions:
               best = max(best, p - lowest)
           return best
     hints:
-      - "If you sell today, the best day to have bought is the cheapest day before today."
-      - "Keep `lowest` and `best` as you walk through the prices."
+      - "When considering a sale today, what single fact about earlier days is useful?"
+      - "Test a sequence that only decreases to check whether it invents a profit."
     tests:
       - args: [[7, 1, 5, 3, 6, 4]]
         expected: 5
@@ -174,9 +174,8 @@ questions:
               best = max(best, right - left + 1)
           return best
     hints:
-      - "Grow the window one character at a time on the right."
-      - "If the new character is already inside the window, move `left` to just after its previous position."
-      - "Remember each character's last index in a dict."
+      - "When a repeated character enters, determine which earlier occurrence is causing the conflict."
+      - "The left boundary should not move backward if that earlier occurrence is already outside the window."
     tests:
       - args: ["abcabcbb"]
         expected: 3
@@ -233,8 +232,8 @@ questions:
                   left += 1
           return 0 if best == float("inf") else best
     hints:
-      - "Add `nums[right]` to a running total."
-      - "While the total is at least `target`, record the window length and remove `nums[left]`."
+      - "Know when the current window first meets the target."
+      - "While it still meets the target, test whether removing the leftmost value can improve the length."
     tests:
       - args: [7, [2, 3, 1, 2, 4, 3]]
         expected: 2
@@ -296,9 +295,8 @@ questions:
               best = max(best, right - left + 1)
           return best
     hints:
-      - "Keep letter counts for the current window."
-      - "If `window length - most common count > k`, the window needs too many changes: shrink it from the left."
-      - "It is fine to never decrease your 'most common count' variable; the answer only grows when it grows."
+      - "Count how many letters differ from the most common one inside a window."
+      - "Use that count to decide whether the window fits the replacement budget."
     tests:
       - args: ["ABAB", 2]
         expected: 4

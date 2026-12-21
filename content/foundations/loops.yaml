@@ -128,8 +128,8 @@ questions:
       for i in range(1, n + 1):
           print(i)
     hints:
-      - "range(n) gives 0, 1, ..., n-1. Where should it start and stop?"
-      - "range(1, n + 1) gives 1 to n."
+      - "Write down the first and last values you want to see."
+      - "The stop value in range is excluded. Check the case where only one number should print."
     tests:
       - input: "5"
         output: "1\n2\n3\n4\n5"
@@ -174,8 +174,8 @@ questions:
       print(f"Total: {total}")
       print(f"Average: {total / n:.2f}")
     hints:
-      - "Call input() once per loop iteration to read the next number."
-      - "Keep a running total that starts at 0 and grows with +=."
+      - "Find the information you can accumulate without keeping every input value."
+      - "Before computing an average, confirm how many values contributed to the total."
     tests:
       - input: "3\n4\n5\n9"
         output: "Total: 18\nAverage: 6.00"
@@ -209,7 +209,8 @@ questions:
       for i in range(1, 11):
           print(f"{n} x {i} = {n * i}")
     hints:
-      - "Loop i from 1 to 10 and print one line per i."
+      - "Which value stays fixed in each line, and which advances to the next row?"
+      - "Use the first and last rows to check that your loop covers the intended multipliers."
     tests:
       - input: "7"
         output: "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70"
@@ -246,8 +247,8 @@ questions:
           print(i)
       print("Liftoff!")
     hints:
-      - "range(start, stop, step) with step -1 counts down."
-      - "range(n, 0, -1) gives n, n-1, ..., 1 (0 is excluded)."
+      - "Separate the repeated numeric output from the message that comes after it."
+      - "Try a descending range of three numbers and verify its excluded endpoint."
     tests:
       - input: "3"
         output: "3\n2\n1\nLiftoff!"
@@ -294,8 +295,8 @@ questions:
           else:
               print(i)
     hints:
-      - "If you check % 3 first, 15 will print Fizz instead of FizzBuzz."
-      - "Test the both-divisible case before the single ones."
+      - "What happens when a number satisfies both divisibility tests?"
+      - "Trace one such number to check that an earlier branch does not claim it prematurely."
     tests:
       - input: "5"
         output: "1\n2\nFizz\n4\nBuzz"
@@ -334,8 +335,8 @@ questions:
           result *= i
       print(result)
     hints:
-      - "Starting a product at 0 makes everything 0. Start at 1."
-      - "Multiply result by each number from 2 to n."
+      - "What starting value leaves a multiplication unchanged?"
+      - "Trace a tiny factorial input through the loop and check that each required factor appears once."
     tests:
       - input: "5"
         output: "120"
@@ -391,9 +392,8 @@ questions:
       print(f"Count: {count}")
       print(f"Sum: {total}")
     hints:
-      - "Loop d over 1..n and test n % d == 0."
-      - "When d is a divisor: print it with end=\" \", add 1 to count and d to total."
-      - "Call print() once after the loop to finish the Divisors line."
+      - "Decide what remainder a divisor leaves."
+      - "Keep the work done for each divisor separate from the totals printed after the loop."
     tests:
       - input: "12"
         output: "Divisors: 1 2 3 4 6 12\nCount: 6\nSum: 28"
@@ -446,8 +446,8 @@ questions:
       print(f"Hours: {hours}")
       print(f"Population: {population}")
     hints:
-      - "Keep looping while the population is still below the target."
-      - "Inside the loop: double the population and add one hour."
+      - "Decide whether a population already at the target needs another step."
+      - "Every loop iteration should represent the same amount of elapsed time."
     tests:
       - input: "3\n20"
         output: "Hours: 3\nPopulation: 24"
@@ -508,9 +508,8 @@ questions:
       print(f"Steps: {steps}")
       print(f"Peak: {peak}")
     hints:
-      - "Inside the loop decide even or odd with n % 2 == 0."
-      - "Use n //= 2 so n stays a whole number."
-      - "After each step, if n > peak, update peak."
+      - "Keep the rule for choosing the next value separate from the values you are reporting."
+      - "After a transition, decide when that new value should affect the peak and step count."
     tests:
       - input: "6"
         output: "Steps: 8\nPeak: 16"
@@ -561,8 +560,8 @@ questions:
       print(digit_sum)
       print(reversed_n)
     hints:
-      - "Peel digits off the right end with % 10 and remove them with // 10."
-      - "To append a digit to the reversed number, multiply it by 10 and add the digit."
+      - "Work out how to remove one decimal digit without converting the number to text."
+      - "When appending a digit to a number, consider what happens to the existing place values."
     tests:
       - input: "1234"
         output: "10\n4321"
@@ -607,8 +606,8 @@ questions:
               continue
           print(i)
     hints:
-      - "Inside the loop, check whether i is a multiple of k first."
-      - "If it is, continue jumps straight to the next number, so print() is skipped."
+      - "Decide whether each value is eligible before sending it to print."
+      - "Trace a skipped value and the number immediately after it to make sure the loop continues."
     tests:
       - input: "10\n3"
         output: "1\n2\n4\n5\n7\n8\n10"
@@ -672,9 +671,8 @@ questions:
       else:
           print(f"Max: {largest}")
     hints:
-      - "Check for 0 right after reading, and break before counting it."
-      - "The first number is always the largest so far: update largest when count == 1 or x > largest."
-      - "Numbers can be negative, so starting largest at 0 would be wrong."
+      - "The stop signal is input data with a special role. Decide whether it belongs in any statistic."
+      - "Try an input made entirely of negative data to catch a misleading initial maximum."
     tests:
       - input: "5\n-2\n9\n0"
         output: "Count: 3\nSum: 12\nMax: 9"
@@ -727,9 +725,8 @@ questions:
       else:
           print("Not prime")
     hints:
-      - "0, 1 and negative numbers are never prime."
-      - "If n = a × b, one of a or b is at most √n, so stop when d * d > n."
-      - "As soon as you find one divisor, break out of the loop."
+      - "Start by ruling out integers that cannot be prime by definition."
+      - "If a number has two factors, consider how large the smaller factor can be."
     tests:
       - input: "29"
         output: "Prime"
@@ -778,8 +775,8 @@ questions:
               print(j, end=" ")
           print()
     hints:
-      - "The outer loop picks the row i; the inner loop prints 1 to i."
-      - "Inside, print(j, end=\" \") keeps numbers on one line; after the inner loop, print() moves to the next line."
+      - "Decide which loop controls the row and which controls the entries within it."
+      - "Test one row alone to work out when the newline should be printed."
     tests:
       - input: "3"
         output: "1\n1 2\n1 2 3"
@@ -820,8 +817,8 @@ questions:
               print(f"{i * j:4d}", end="")
           print()
     hints:
-      - "f\"{x:4d}\" pads x with spaces on the left to width 4."
-      - "Use end=\"\" so the padded cells sit right next to each other."
+      - "Each cell needs the same width, even when its value gets an extra digit."
+      - "Separate the formatting within one row from the newline at the end of that row."
     tests:
       - input: "3"
         output: "   1   2   3\n   2   4   6\n   3   6   9"
@@ -871,8 +868,8 @@ questions:
       for i in range(n, 0, -1):
           print(" " * (n - i) + "*" * (2 * i - 1))
     hints:
-      - "Write down, for each row number i, how many spaces and stars it has."
-      - "For the upside-down half, loop i from n down to 1 with range(n, 0, -1)."
+      - "Make a table of leading spaces and marks for a small input by hand."
+      - "Look at the widest row when deciding how the second half should start."
     tests:
       - input: "2"
         output: " *\n***\n***\n *"

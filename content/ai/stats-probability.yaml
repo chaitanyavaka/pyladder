@@ -158,8 +158,8 @@ questions:
               float(np.std(x, ddof=1)),
           ]
     hints:
-      - "np.mean, np.median and np.var each take the whole array."
-      - "np.std(x, ddof=1) divides by n - 1 instead of n."
+      - "Distinguish statistics that describe the center from those that describe spread."
+      - "Check which spread measure uses a sample correction and what that means for a small sample."
     tests:
       - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
         expected: [5.0, 4.5, 4.0, 2.138090]
@@ -214,8 +214,8 @@ questions:
           var = np.average((x - mean) ** 2, weights=w)
           return [float(mean), float(var)]
     hints:
-      - "Multiply each value by its weight, add up, then divide by the total weight."
-      - "The weighted variance is the weighted mean of the squared deviations."
+      - "Ask how a larger weight should affect the center."
+      - "When measuring spread, check that deviations are measured from the weighted center."
     tests:
       - args: [[80, 90], [3, 1]]
         expected: [82.5, 18.75]
@@ -273,8 +273,8 @@ questions:
           low, high = q1 - 1.5 * iqr, q3 + 1.5 * iqr
           return [float(q1), float(q3), x[(x < low) | (x > high)]]
     hints:
-      - "np.percentile returns both quartiles at once when you pass [25, 75]."
-      - "Build a mask with (x < low) | (x > high) and index with it."
+      - "Find both quartiles before deciding how wide the middle half of the data is."
+      - "Check whether a value exactly on a cutoff is considered outside it."
     tests:
       - args: [[1, 2, 3, 4, 5, 6, 7, 8, 100]]
         expected: [3.0, 7.0, [100.0]]
@@ -331,8 +331,8 @@ questions:
               return np.zeros_like(x)
           return (x - x.mean()) / sigma
     hints:
-      - "x.std() uses the population formula (ddof=0) by default."
-      - "Handle sigma == 0 before dividing."
+      - "Distinguish removing the center from rescaling the deviations."
+      - "Try identical observations to check what should happen when there is no spread."
     tests:
       - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
         expected: [-1.5, -0.5, -0.5, -0.5, 0.0, 0.0, 1.0, 2.0]
@@ -390,8 +390,8 @@ questions:
           unit = (x - lo) / (hi - lo)
           return new_min + unit * (new_max - new_min)
     hints:
-      - "Scale to [0, 1] first, then stretch and shift."
-      - "When max == min the formula divides by zero: handle it first with np.full_like."
+      - "Trace the mapping of the smallest and largest inputs to the intended endpoints."
+      - "Check the fallback when those two inputs coincide."
     tests:
       - args: [[0, 5, 10], 0, 1]
         expected: [0.0, 0.5, 1.0]
@@ -445,8 +445,8 @@ questions:
               return centered
           return centered / iqr
     hints:
-      - "Center with the median, not the mean."
-      - "Check iqr == 0 before dividing."
+      - "Use statistics that change less when one observation is extreme."
+      - "Try a dataset with no gap between its middle quartiles."
     tests:
       - args: [[1, 2, 3, 4, 5]]
         expected: [-1.0, -0.5, 0.0, 0.5, 1.0]
@@ -493,8 +493,8 @@ questions:
                       ways += 1
           return [ways, ways / 36]
     hints:
-      - "Loop a over 1..6 and b over 1..6 (range(1, 7))."
-      - "Count the pairs whose sum equals target."
+      - "Trace how many ordered outcomes correspond to one pair of different face values."
+      - "Count the outcomes of interest separately from the total sample space."
     tests:
       - args: [7]
         expected: [6, 0.166666666667]
@@ -545,8 +545,8 @@ questions:
           p_a_given_b = table[a][b] / col if col else 0.0
           return [p_a, p_a_given_b]
     hints:
-      - "P(A = a) uses the whole table; P(A = a | B = b) only uses column b."
-      - "The column total is sum(row[b] for row in table)."
+      - "Identify which cells remain possible after conditioning on the given event."
+      - "Compare that restricted total with the full total used for an unconditional probability."
     tests:
       - args: [[[30, 10], [20, 40]], 0, 0]
         expected: [0.4, 0.6]
@@ -604,8 +604,8 @@ questions:
               p = sensitivity * p / evidence
           return p
     hints:
-      - "Write one Bayes update: compute P(+) first, then P(sick | +)."
-      - "Repeat the update n times, feeding the result back in as the new prior."
+      - "A positive test may come from either affected or unaffected cases."
+      - "After one update, check which probability becomes the starting point for the next test."
     tests:
       - args: [0.01, 0.9, 0.05, 1]
         expected: 0.153846
@@ -664,8 +664,8 @@ questions:
           probs = 1 / (1 + np.exp(-z))
           return [probs, (probs >= 0.5).astype(int)]
     hints:
-      - "Mind the minus sign: e^(-z)."
-      - "A boolean array becomes 0/1 with .astype(int)."
+      - "Check which direction the output moves as its input goes from negative to positive."
+      - "Distinguish between computing a probability and converting a comparison into a label."
     tests:
       - args: [[0, 2, -2]]
         expected: [[0.5, 0.880797077978, 0.119202922022], [1, 1, 0]]
@@ -722,8 +722,8 @@ questions:
           e = np.exp(x - x.max())
           return e / e.sum()
     hints:
-      - "The starter works for small numbers. Try it with [1000, 1001]."
-      - "Subtract x.max() from every logit before calling np.exp."
+      - "Why can exponentiating large scores be a problem even when their differences are small?"
+      - "Look for a shared shift that preserves the probability ratios."
     tests:
       - args: [[1, 2, 3]]
         expected: [0.090031, 0.244728, 0.665241]
@@ -777,8 +777,8 @@ questions:
           e = np.exp(z - z.max())
           return e / e.sum()
     hints:
-      - "Divide by T first, then subtract the max of the result."
-      - "Shifting every logit by the same amount does not change softmax."
+      - "Compare what a higher or lower temperature does to gaps between scores."
+      - "Apply the stability check to the scores after the temperature change."
     tests:
       - args: [[1, 2, 3], 1]
         expected: [0.0900305731704, 0.244728471055, 0.665240955775]
@@ -836,8 +836,8 @@ questions:
           p = counts / len(text)
           return float(-np.sum(p * np.log2(p)))
     hints:
-      - "Counter(text) counts each character; divide the counts by len(text)."
-      - "Every p here is positive, so log2 is safe."
+      - "Turn counts into probabilities before reasoning about the surprise of each character."
+      - "Compare the entropy of a one-character alphabet with a two-character alphabet of equal frequencies."
     tests:
       - args: ["abab"]
         expected: 1.0
@@ -897,8 +897,8 @@ questions:
           cross = -np.sum(p[mask] * np.log(q[mask]))
           return [float(entropy), float(cross), float(cross - entropy)]
     hints:
-      - "Build mask = p > 0 and only sum over p[mask] and q[mask]."
-      - "KL is just cross-entropy minus entropy."
+      - "Distinguish which distribution supplies the weights and which supplies the log probabilities."
+      - "Check the contribution of a category with zero weight before taking any logarithms."
     tests:
       - args: [[0.5, 0.5], [0.5, 0.5]]
         expected: [0.693147, 0.693147, 0.0]
@@ -955,8 +955,8 @@ questions:
           p = np.clip(np.array(y_prob, dtype=float), eps, 1 - eps)
           return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
     hints:
-      - "Only one of the two terms is active for each example: y log p if y = 1, log(1 - p) if y = 0."
-      - "Clip before taking logs, and do not forget the minus sign."
+      - "For one example, identify which predicted probability corresponds to the observed label."
+      - "Check why exact endpoints can cause a problem before applying the logarithm."
     tests:
       - args: [[1, 0], [0.9, 0.1]]
         expected: 0.105360515658

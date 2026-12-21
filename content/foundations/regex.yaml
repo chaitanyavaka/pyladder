@@ -34,7 +34,8 @@ questions:
     def valid_label(text):
         return bool(re.fullmatch(r"[A-Z]{2}-[0-9]{3}", text))
   hints:
-  - Use fullmatch so extra characters are rejected.
+    - "Break the label into letter, separator and digit sections."
+    - "Distinguish matching the whole input from finding a matching substring."
   tests:
   - args:
     - RX-071
@@ -70,7 +71,8 @@ questions:
     def readings(text):
         return [int(value) for value in re.findall(r"ppm=([0-9]+)", text)]
   hints:
-  - Capture only the digits and convert each match.
+    - "Separate the fixed marker from the variable-length value immediately following it."
+    - "Test a pair of matches and a marker without a value before converting captures."
   tests:
   - args:
     - ppm=12, ppm=003

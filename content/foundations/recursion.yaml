@@ -163,8 +163,8 @@ questions:
               return 1
           return n * factorial(n - 1)
     hints:
-      - "What is the smallest n whose answer you know without any work?"
-      - "For bigger n, return n times the factorial of n - 1."
+      - "Find the input whose product can be returned without another call."
+      - "Relate a larger input to one smaller factorial, then check that each call gets closer to the base case."
     tests:
       - args: [5]
         expected: 120
@@ -201,8 +201,8 @@ questions:
               return 0
           return nums[0] + sum_list(nums[1:])
     hints:
-      - "The base case is the empty list."
-      - "nums[1:] is the list without its first element."
+      - "What sum should an empty list contribute?"
+      - "Split off one value and identify what smaller answer still needs computing."
     tests:
       - args: [[4, 1, 7]]
         expected: 12
@@ -242,8 +242,8 @@ questions:
               return False
           return is_palindrome(s[1:-1])
     hints:
-      - "Strings of length 0 or 1 are always palindromes."
-      - "If the ends match, the answer depends only on s[1:-1]."
+      - "Compare what the ends can tell you before doing more work."
+      - "Identify the shortest strings that need no further comparison."
     tests:
       - args: ["racecar"]
         expected: true
@@ -284,8 +284,8 @@ questions:
               return a
           return gcd(b, a % b)
     hints:
-      - "The base case is b == 0."
-      - "Otherwise return gcd(b, a % b)."
+      - "Notice how a remainder step shrinks the problem without changing the common divisors."
+      - "Identify the pair that needs no more remainder operations."
     tests:
       - args: [48, 18]
         expected: 6
@@ -337,9 +337,8 @@ questions:
               return half * half
           return base * power(base, exp - 1)
     hints:
-      - "Base case: anything to the power 0 is 1."
-      - "For an even exponent, compute power(base, exp // 2) once and multiply it by itself."
-      - "Calling power(base, exp // 2) twice would throw away the speed-up."
+      - "Relate an even exponent to a smaller power that can be computed once."
+      - "For an odd exponent, identify the extra factor the even case does not account for."
     tests:
       - args: [2, 10]
         expected: 1024
@@ -391,8 +390,8 @@ questions:
                   result.append(item)
           return result
     hints:
-      - "Loop over the items. A number can be appended directly."
-      - "If an item is a list, flatten it recursively and add all of its numbers."
+      - "Decide how to handle a single value differently from a list of more values."
+      - "Use a nested empty list to check what it contributes and how order is preserved."
     tests:
       - args: [[1, [2, [3, 4]], 5]]
         expected: [1, 2, 3, 4, 5]
@@ -436,8 +435,8 @@ questions:
           shorter = binary_strings(n - 1)
           return ["0" + s for s in shorter] + ["1" + s for s in shorter]
     hints:
-      - "Every string of length n is '0' or '1' followed by a string of length n - 1."
-      - "Put all the strings starting with 0 first, then all the strings starting with 1."
+      - "At each position, identify the complete set of choices."
+      - "Check that you emit a candidate only when the target length is reached."
     tests:
       - args: [2]
         expected: ["00", "01", "10", "11"]
@@ -483,9 +482,8 @@ questions:
           moves += hanoi(n - 1, spare, target, source)
           return moves
     hints:
-      - "To move n disks, first move the top n - 1 disks to the spare peg."
-      - "Then move the biggest disk straight to the target."
-      - "Finally move the n - 1 disks from the spare peg onto the target, using the source as the helper."
+      - "To move the largest disk, decide where all the smaller disks must be first."
+      - "Identify the spare peg in each of the two smaller moves."
     tests:
       - args: [2]
         expected: ["A->B", "A->C", "B->C"]
@@ -526,8 +524,8 @@ questions:
               return []
           return [n] + countdown(n - 1)
     hints:
-      - "What should countdown(0) return?"
-      - "countdown(n) is [n] followed by countdown(n - 1)."
+      - "Decide what should happen at the end of the countdown."
+      - "Trace whether output belongs before or after the smaller call."
     tests:
       - args: [3]
         expected: [3, 2, 1]
@@ -564,8 +562,8 @@ questions:
               return 0
           return n + sum_to(n - 1)
     hints:
-      - "Without a base case the starter recurses forever."
-      - "Use n <= 0 so negative numbers stop too."
+      - "Identify the smallest sum that needs no more work."
+      - "Trace what a call for one larger number can reuse from its predecessor."
     tests:
       - args: [4]
         expected: 10
@@ -604,8 +602,8 @@ questions:
               return n
           return n % 10 + digit_sum_rec(n // 10)
     hints:
-      - "A single digit (n < 10) is its own digit sum."
-      - "Otherwise add the last digit to the digit sum of n // 10."
+      - "Read one digit and separate it from the remaining number."
+      - "Check the stopping case for a single-digit input."
     tests:
       - args: [9045]
         expected: 18
@@ -646,8 +644,8 @@ questions:
               return str(n)
           return to_binary(n // 2) + str(n % 2)
     hints:
-      - "0 and 1 are already single binary digits."
-      - "Build the prefix recursively, then append str(n % 2)."
+      - "Use quotient and remainder to see one binary digit and the smaller problem."
+      - "Decide when the digit is placed relative to the recursive result."
     tests:
       - args: [10]
         expected: "1010"
@@ -687,7 +685,8 @@ questions:
               return ""
           return reverse(s[1:]) + s[0]
     hints:
-      - "The reverse of s is the reverse of the rest, followed by the first character."
+      - "Choose one end character to set aside while processing a shorter string."
+      - "Once the shorter string is reversed, decide which end receives the saved character."
     tests:
       - args: ["hello"]
         expected: "olleh"
@@ -728,8 +727,8 @@ questions:
           right = biggest(nums[mid:])
           return left if left > right else right
     hints:
-      - "A list of one number: that number is the biggest."
-      - "Otherwise recurse on both halves and compare the two answers."
+      - "What result can a one-element half produce without splitting further?"
+      - "After computing both half results, decide what information is needed to combine them."
     tests:
       - args: [[3, 9, 2, 7, 5]]
         expected: 9
@@ -776,8 +775,8 @@ questions:
               return n
           return fib(n - 1) + fib(n - 2)
     hints:
-      - "Check the base cases: fib(0) is 0, not 1."
-      - "Put @lru_cache(maxsize=None) on the line just above def fib."
+      - "Trace a small recursion tree and look for a repeated argument."
+      - "A cache helps only if recursive calls go through the cached entry point."
     tests:
       - args: [10]
         expected: 55
@@ -827,8 +826,8 @@ questions:
               return 1
           return ways(n - 1) + ways(n - 2) + ways(n - 3)
     hints:
-      - "If n is negative you overshot: 0 ways. If n is 0 you arrived: 1 way."
-      - "Add the three possibilities for the last move, and cache the function."
+      - "Describe a route by the size of its final move."
+      - "Distinguish a move that reaches the start exactly from one that would go past it."
     tests:
       - args: [4]
         expected: 7
@@ -875,8 +874,8 @@ questions:
               return 1
           return grid_paths(rows - 1, cols) + grid_paths(rows, cols - 1)
     hints:
-      - "The robot's first move is either down (rows − 1 left) or right (cols − 1 left)."
-      - "lru_cache works with several arguments too."
+      - "Choose a coordinate pair to identify each recursive subproblem."
+      - "Identify blocked and out-of-bounds positions before following their predecessors."
     tests:
       - args: [3, 3]
         expected: 6
@@ -921,8 +920,8 @@ questions:
           with_n = [combo + [n] for combo in choose(n - 1, k - 1)]
           return sorted(without_n + with_n)
     hints:
-      - "choose(n, 0) is one empty selection: [[]]."
-      - "Combine the 'without n' and 'with n' lists, then sort them (lists compare lexicographically)."
+      - "Make two branches for the current item, based on whether it belongs to the chosen group."
+      - "Check when too few items remain and when a selection is already complete."
     tests:
       - args: [4, 2]
         expected: [[1, 2], [1, 3], [1, 4], [2, 3], [2, 4], [3, 4]]
@@ -970,8 +969,8 @@ questions:
                       result.append(str(first) + ("+" + rest if rest else ""))
           return sorted(result)
     hints:
-      - "Choose the first term (1 or 2, if it fits), then get all compositions of what's left."
-      - "When the rest is the empty string, don't add a \"+\"."
+      - "Pick a first part and identify the smaller total left to form."
+      - "Check when a zero remainder represents one completed sequence rather than a failed branch."
     tests:
       - args: [3]
         expected: ["1+1+1", "1+2", "2+1"]

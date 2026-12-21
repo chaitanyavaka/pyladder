@@ -64,8 +64,8 @@ questions:
       print(len(unique))
       print(" ".join(sorted(unique)))
     hints:
-      - "Converting a list into a set removes the duplicates."
-      - "sorted() works on a set and gives back a sorted list."
+      - "Which collection records whether a word has already appeared?"
+      - "Check that the result counts distinct entries and accounts for the required case treatment."
     tests:
       - input: "the cat and The dog and THE bird"
         output: "5\nand bird cat dog the"
@@ -105,8 +105,8 @@ questions:
       for w, c in counts.items():
           print(w, c)
     hints:
-      - "counts.get(w, 0) returns 0 when w is not in the dict yet."
-      - "Looping over counts.items() gives you key and value together, in insertion order."
+      - "Decide what makes two tokens the same under the problem's rules."
+      - "Trace what happens to a dictionary entry on its first and second appearances."
     tests:
       - input: "to be or not to be"
         output: "to 2\nbe 2\nor 1\nnot 1"
@@ -152,8 +152,8 @@ questions:
               break
       print(answer)
     hints:
-      - "First pass: count every character in a dict."
-      - "Second pass: walk the string again and stop at the first character whose count is 1."
+      - "A character may look unique when you first see it. What information is missing at that point?"
+      - "Use the text's order when selecting among the characters with the right frequency."
     tests:
       - input: "swiss"
         output: "1"
@@ -202,8 +202,8 @@ questions:
       else:
           print("NO")
     hints:
-      - "Count the letters of each phrase into its own dict, skipping spaces."
-      - "Dicts compare equal with == when every key has the same value."
+      - "Matching sets alone lose information about repeated letters."
+      - "Compare a pair with the same distinct letters and different multiplicities."
     tests:
       - input: "Listen\nSilent"
         output: "YES"
@@ -255,8 +255,8 @@ questions:
           else:
               print("-")
     hints:
-      - "Python sets have operators: & for both, - for only-in-the-left, ^ for exactly one side."
-      - "An empty set is falsy, so `if group:` detects the empty case."
+      - "Draw two overlapping sets and label the shared and separate regions."
+      - "Check how the output should be ordered after the membership decisions are made."
     tests:
       - input: "1 2 3 4\n3 4 5"
         output: "3 4\n1 2\n1 2 5"
@@ -300,8 +300,8 @@ questions:
       for letter in sorted(groups):
           print(f"{letter}: {' '.join(sorted(groups[letter]))}")
     hints:
-      - "Use the first letter as the key; the value is a collection of words."
-      - "A set as the value takes care of duplicates; sort it when printing."
+      - "Decide which part of a word identifies its bucket."
+      - "Try a second word in the same bucket to check that the first one remains present."
     tests:
       - input: "banana apple blueberry avocado cherry apple"
         output: "a: apple avocado\nb: banana blueberry\nc: cherry"
@@ -347,9 +347,8 @@ questions:
       for neg_count, ch in ranked[:k]:
           print(ch, -neg_count)
     hints:
-      - "Count the letters into a dict first."
-      - "sorted() sorts tuples by their first item, then by the second to break ties."
-      - "Storing -count makes the biggest counts sort first while letters still sort A→Z."
+      - "Count the eligible letters before worrying about ranking."
+      - "Test a tie at the cutoff and check the requested secondary order."
     tests:
       - input: "Hello, World!\n2"
         output: "l 3\no 2"

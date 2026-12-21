@@ -149,9 +149,8 @@ questions:
                   row[c] += row[c - 1]
           return row[-1]
     hints:
-      - "Every cell in the first row and the first column can be reached in exactly one way."
-      - "Any other cell is entered from above or from the left: `paths[r][c] = paths[r - 1][c] + paths[r][c - 1]`."
-      - "You only ever need the previous row, so one list is enough."
+      - "Decide what one cell in a table should count."
+      - "List the cells that could precede a move into it, including when it is on an edge."
     tests:
       - args: [3, 7]
         expected: 28
@@ -208,9 +207,8 @@ questions:
                       row[c] += row[c - 1]
           return row[-1]
     hints:
-      - "Start with 1 way to stand on the start cell, then fill the grid row by row."
-      - "A rock cell gets 0. A free cell gets (from above) + (from the left)."
-      - "With one list `row`, `row[c]` still holds the value from above before you update it."
+      - "Work out which cells can contribute paths into a free cell."
+      - "Trace a rock on an outside edge and see how it changes the counts beyond it."
     tests:
       - args: [[[0, 0, 0], [0, 1, 0], [0, 0, 0]]]
         expected: 2
@@ -268,8 +266,8 @@ questions:
                   row[c] = grid[r][c] + min(row[c], left)
           return row[-1]
     hints:
-      - "`best[r][c] = grid[r][c] + min(best[r - 1][c], best[r][c - 1])`."
-      - "Cells in the first row can only come from the left, cells in the first column only from above. Using `float('inf')` for missing neighbours handles both."
+      - "Separate the cost of entering a cell from the cost already paid to reach a predecessor."
+      - "Test the first row and first column, where only one direction is available."
     tests:
       - args: [[[1, 3, 1], [1, 5, 1], [4, 2, 1]]]
         expected: 7
@@ -321,8 +319,8 @@ questions:
                       dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
           return dp[n][m]
     hints:
-      - "Compare the last characters of the two prefixes, `a[i - 1]` and `b[j - 1]`."
-      - "Equal: `dp[i][j] = dp[i - 1][j - 1] + 1`. Different: drop one character from either string, `max(dp[i - 1][j], dp[i][j - 1])`."
+      - "Describe a subproblem using one prefix of each string."
+      - "Compare the options when the last characters match with the options when they differ."
     tests:
       - args: ["abcde", "ace"]
         expected: 3
@@ -377,9 +375,8 @@ questions:
                       dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
           return n + m - 2 * dp[n][m]
     hints:
-      - "After the deletions both strings equal the same common subsequence."
-      - "To delete as little as possible, keep the *longest* common subsequence."
-      - "Every other character in `a` and in `b` must go: `len(a) + len(b) - 2 * lcs`."
+      - "After deletions, what must the two surviving strings have in common?"
+      - "Work out how keeping more shared characters affects the total number of deletions."
     tests:
       - args: ["sea", "eat"]
         expected: 2
@@ -439,9 +436,8 @@ questions:
               prev = curr
           return prev[m]
     hints:
-      - "`dp[i][0] = i` and `dp[0][j] = j`: you need that many deletions or insertions."
-      - "If `a[i - 1] == b[j - 1]`, no edit is needed: `dp[i][j] = dp[i - 1][j - 1]`."
-      - "Otherwise `dp[i][j] = 1 + min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])`."
+      - "Decide what the cost is when either prefix is empty."
+      - "For differing last characters, identify which earlier prefix pair corresponds to each permitted edit."
     tests:
       - args: ["horse", "ros"]
         expected: 3
@@ -492,9 +488,8 @@ questions:
                       can[s] = True
           return can[target]
     hints:
-      - "`can[s]` = some subset of the numbers seen so far sums to `s`. The empty subset gives `can[0] = True`."
-      - "For each number `x`, any reachable sum `s - x` makes `s` reachable."
-      - "Loop `s` downward so a number is not used twice in the same round."
+      - "Decide what it means for a sum to be reachable after processing some items."
+      - "Check whether reading a value you just updated could let you use one item more than once."
     tests:
       - args: [[3, 34, 4, 12, 5, 2], 9]
         expected: true
@@ -548,9 +543,8 @@ questions:
                   dp[c] = max(dp[c], dp[c - w] + v)
           return dp[capacity]
     hints:
-      - "Think item by item: for each item you either skip it or take it (if it fits)."
-      - "With a 1-D table: `dp[c] = max(dp[c], dp[c - w] + v)`."
-      - "Go from high capacity to low, otherwise the same item could be added twice."
+      - "For one item, compare the options of keeping it and leaving it."
+      - "If you reuse a one-dimensional table, trace which direction avoids reusing a just-added item."
     tests:
       - args: [[1, 3, 4, 5], [1, 4, 5, 7], 7]
         expected: 9
@@ -604,8 +598,8 @@ questions:
                       can[s] = True
           return can[half]
     hints:
-      - "If the total is odd, the answer is `False`."
-      - "Otherwise you only need one group that sums to `total // 2`: that is subset sum."
+      - "If the two groups have the same sum, what does that say about the total?"
+      - "Decide what target one group would need to reach and when that target is impossible."
     tests:
       - args: [[1, 5, 11, 5]]
         expected: true
@@ -662,9 +656,8 @@ questions:
                   ways[s] += ways[s - x]
           return ways[goal]
     hints:
-      - "Let `P` be the sum of the numbers with `+` and `N` the sum with `-`. Then `P - N = target` and `P + N = total`."
-      - "So you need the number of subsets whose sum is `(total + target) / 2` (if that is a whole, non-negative number)."
-      - "Count subsets with `ways[s] += ways[s - x]`, looping `s` downward. Starting from `ways[0] = 1` handles zeros correctly."
+      - "Try counting ways to reach a running sum after processing a prefix."
+      - "Trace a zero value and check whether its two sign choices affect the count."
     tests:
       - args: [[1, 1, 1, 1, 1], 3]
         expected: 5
@@ -725,9 +718,8 @@ questions:
                   )
           return cost[0][k - 1]
     hints:
-      - "Let `cost(i, j)` be the cheapest way to multiply matrices `i` through `j`. A single matrix costs 0."
-      - "The final multiplication joins `(i..m)` and `(m+1..j)` for some split `m`; that last step costs `dims[i] * dims[m + 1] * dims[j + 1]`."
-      - "Solve short chains before long ones (loop over length), or use `@cache` recursion."
+      - "A parenthesization has a last multiplication. What two chains does that operation join?"
+      - "Use the dimensions at the ends and at the split to work out the cost of that one operation."
     tests:
       - args: [[10, 30, 5, 60]]
         expected: 4500
@@ -784,9 +776,8 @@ questions:
 
           return best(0, len(marks) - 1)
     hints:
-      - "Sort the cuts and add `0` and `n` as the two ends: `marks`."
-      - "For the piece between `marks[i]` and `marks[j]`, whichever cut `k` you make first costs `marks[j] - marks[i]` and splits it into `(i, k)` and `(k, j)`."
-      - "`best(i, j) = (marks[j] - marks[i]) + min(best(i, k) + best(k, j))`, and 0 when there is no mark strictly between them."
+      - "What determines the cost of the first cut made inside a piece?"
+      - "After choosing that cut, identify the two smaller pieces you can reason about independently."
     tests:
       - args: [7, [1, 3, 4, 5]]
         expected: 16
@@ -845,9 +836,8 @@ questions:
                   )
           return best[0][n - 1]
     hints:
-      - "Add a `1` at both ends. Let `best[l][r]` be the most coins from popping every balloon strictly between walls `l` and `r`."
-      - "If `k` is the **last** balloon popped between `l` and `r`, its neighbours at that moment are exactly `vals[l]` and `vals[r]`."
-      - "`best[l][r] = max over k of best[l][k] + vals[l] * vals[k] * vals[r] + best[k][r]`; fill short gaps before long ones."
+      - "Think about which balloons are still present at the last pop in an interval."
+      - "If you choose the last balloon, ask which two neighboring values are known at that moment."
     tests:
       - args: [[3, 1, 5, 8]]
         expected: 167
@@ -902,8 +892,8 @@ questions:
                   hi += 1
           return count
     hints:
-      - "Pick a center (a character, or the gap between two characters) and grow outward while both ends match. Every step outward is one more palindrome."
-      - "There are `2n - 1` centers: `lo = center // 2`, `hi = (center + 1) // 2` covers both kinds."
+      - "A palindrome may have its center on a character or between characters."
+      - "Trace an expansion and decide exactly when you have discovered a new substring occurrence."
     tests:
       - args: ["abc"]
         expected: 3
@@ -957,9 +947,8 @@ questions:
                   best = s[lo + 1:hi]
           return best
     hints:
-      - "Expand from every center as long as the two ends match."
-      - "When the loop stops, the palindrome is `s[lo + 1:hi]`."
-      - "Centers are visited left to right; replacing `best` only when the new one is strictly longer keeps the leftmost answer on ties."
+      - "An outward expansion stops as soon as one pair fails to match."
+      - "Use a tie between two equal-length spans to check whether the earlier span stays selected."
     tests:
       - args: ["babad"]
         expected: "bab"
@@ -1017,9 +1006,8 @@ questions:
                       dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
           return dp[0][n - 1]
     hints:
-      - "`dp[i][j]` = longest palindromic subsequence inside `s[i..j]`; a single character gives 1."
-      - "If `s[i] == s[j]`, both ends can wrap the inside: `dp[i + 1][j - 1] + 2`. Otherwise drop one end: `max(dp[i + 1][j], dp[i][j - 1])`."
-      - "Because `dp[i]` reads `dp[i + 1]`, loop `i` from the end down to 0. (Equivalently: the LCS of `s` and `s[::-1]`.)"
+      - "You can skip a character, so distinguish a subsequence from a contiguous substring."
+      - "Compare the smaller intervals that matter when the endpoints match and when they differ."
     tests:
       - args: ["bbbab"]
         expected: 4

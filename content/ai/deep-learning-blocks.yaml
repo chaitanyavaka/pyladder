@@ -144,8 +144,8 @@ questions:
       def conv_output_size(n, k, p, s):
           return (n + 2 * p - k) // s + 1
     hints:
-      - "Padding adds p cells on both sides, so the padded side is n + 2p."
-      - "Use // for the floor division, then add 1."
+      - "Draw the padded input and mark the first valid placement of the kernel."
+      - "Count how many full strides can fit before the kernel would extend beyond the padded input."
     tests:
       - args: [5, 3, 0, 1]
         expected: 3
@@ -214,9 +214,8 @@ questions:
                   out[i, j] = np.sum(x[r:r + kh, c:c + kw] * k)
           return out
     hints:
-      - "np.pad(x, p) adds p zeros on all four sides of a 2-D array."
-      - "Output cell (i, j) looks at the patch starting at row i·stride, column j·stride."
-      - "np.sum(patch * k) is the dot product of patch and kernel."
+      - "Decide where the kernel's top-left corner lands for one output coordinate."
+      - "Compare the shape of that input patch with the kernel before combining their entries."
     tests:
       - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]], [[1, 0], [0, 1]], 1, 0]
         expected: [[6.0, 8.0], [12.0, 14.0]]
@@ -274,8 +273,8 @@ questions:
                   out[i, j] = window.max() if mode == "max" else window.mean()
           return out
     hints:
-      - "The loops are the same as in conv2d; only the per-window operation changes."
-      - "window.max() or window.mean() depending on mode."
+      - "Find the patch that belongs to one output position before applying the selected reduction."
+      - "Test an input where the maximum and average differ to check that the mode matters."
     tests:
       - args: [[[1, 3, 2, 4], [5, 6, 1, 0], [7, 2, 9, 8], [0, 1, 3, 4]], 2, 2, "max"]
         expected: [[6.0, 4.0], [7.0, 9.0]]
@@ -338,8 +337,8 @@ questions:
           x_hat = (X - mean) / np.sqrt(var + eps)
           return np.array(gamma) * x_hat + np.array(beta)
     hints:
-      - "axis=0 collapses the rows, giving one statistic per column."
-      - "np.var divides by n by default, which is what batch norm uses."
+      - "Identify which direction contains the observations for a single feature."
+      - "Check a constant feature to see why the denominator needs the supplied stabilizer."
     tests:
       - args: [[[1, 2], [3, 6]], [1, 1], [0, 0], 0.0]
         expected: [[-1.0, -1.0], [1.0, 1.0]]
@@ -395,8 +394,8 @@ questions:
           var = X.var(axis=1, keepdims=True)
           return np.array(gamma) * (X - mean) / np.sqrt(var + eps) + np.array(beta)
     hints:
-      - "Use axis=1 for row statistics."
-      - "Without keepdims=True the shapes (n,) and (n, d) do not broadcast the way you want."
+      - "Each example needs statistics across its own features."
+      - "Compare the shapes of the row statistics and input to check how they will broadcast."
     tests:
       - args: [[[1, 2, 3]], [1, 1, 1], [0, 0, 0], 0.0]
         expected: [[-1.224745, 0.0, 1.224745]]
@@ -447,8 +446,8 @@ questions:
           rms = np.sqrt((X ** 2).mean(axis=1, keepdims=True) + eps)
           return np.array(gamma) * X / rms
     hints:
-      - "Square, take the row mean with keepdims=True, add eps, take the square root."
-      - "Divide X by that column of RMS values, then multiply by gamma."
+      - "Distinguish a mean of squares from the square of a mean."
+      - "Trace one row and make sure its scale is applied only to that row."
     tests:
       - args: [[[3, 4]], [1, 1], 0.0]
         expected: [[0.848528, 1.131371]]
@@ -509,8 +508,8 @@ questions:
               w = w - lr * v
           return w
     hints:
-      - "Update v first, then use the new v to update w."
-      - "Convert each gradient with np.array(g, dtype=float)."
+      - "Decide which part of the previous update is retained for the next gradient."
+      - "Trace two gradients with different values to check that the weight uses the correct velocity."
     tests:
       - args: [[1.0], [[0.5], [0.5], [0.5]], 0.1, 0.9]
         expected: [0.7195]
@@ -580,8 +579,8 @@ questions:
               w = w - lr * m_hat / (np.sqrt(v_hat) + eps)
           return w
     hints:
-      - "Keep m and v outside the loop; t must start at 1."
-      - "After step 1, m_hat = g and v_hat = g², so the step is lr · g / |g|."
+      - "The two moving averages summarize different quantities. Label each before updating it."
+      - "Check the very first step, when the running averages are strongly affected by their initial values."
     tests:
       - args: [[1.0, 1.0], [[0.1, -100.0]], 0.01, 0.9, 0.999, 1.0e-8]
         expected: [0.99, 1.01]
@@ -638,8 +637,8 @@ questions:
           progress = (step - warmup_steps) / (total_steps - warmup_steps)
           return min_lr + 0.5 * (max_lr - min_lr) * (1 + math.cos(math.pi * progress))
     hints:
-      - "Check the warmup case first, then the 'finished' case."
-      - "At progress 0 the cosine part equals max_lr; at progress 1 it equals min_lr."
+      - "Separate the warmup region, decay region and completed schedule."
+      - "Test the transition points to check where the interpolation begins and ends."
     tests:
       - args: [0, 0.001, 0.0, 10, 100]
         expected: 0.0001
@@ -699,8 +698,8 @@ questions:
               return x
           return x * np.array(mask) / (1 - p)
     hints:
-      - "In evaluation mode dropout is the identity."
-      - "Divide by the keep probability 1 - p, not by p."
+      - "Decide whether the same mask operation should run at evaluation time."
+      - "Think about the scale of surviving activations compared with the fraction that survives."
     tests:
       - args: [[1.0, 2.0, 3.0, 4.0], [1, 0, 1, 1], 0.25, true]
         expected: [1.333333, 0.0, 4.0, 5.333333]
@@ -753,8 +752,8 @@ questions:
           he_std = math.sqrt(2 / fan_in)
           return [xavier_limit, xavier_std, he_std]
     hints:
-      - "Three one-line formulas with math.sqrt."
-      - "He depends only on fan_in."
+      - "Identify which fan sizes each rule depends on."
+      - "Change one fan size while holding the other fixed to see which outputs should change."
     tests:
       - args: [3, 3]
         expected: [1.0, 0.57735, 0.816497]
@@ -809,8 +808,8 @@ questions:
           new_grads = [np.array(g, dtype=float) + lam * W for W, g in zip(Ws, grads)]
           return [float(loss + penalty), new_grads]
     hints:
-      - "Sum the squares of every weight matrix, then multiply by lam / 2."
-      - "Each new gradient is grad + lam * W (same shape)."
+      - "Separate the penalty value from its effect on each gradient."
+      - "Trace one nonzero weight and check how its magnitude affects both results."
     tests:
       - args: [1.0, [[[1, 2], [3, 4]]], [[[0, 0], [0, 0]]], 0.1]
         expected: [2.5, [[[0.1, 0.2], [0.3, 0.4]]]]
@@ -859,8 +858,8 @@ questions:
               batches.append([items[i] for i in order[start:start + batch_size]])
           return batches
     hints:
-      - "range(0, len(order), batch_size) gives every batch's starting position."
-      - "Slicing past the end of a list is safe and gives the shorter last batch."
+      - "Distinguish positions in the supplied order from indexes into the data."
+      - "Trace a final batch that is shorter than the requested size."
     tests:
       - args: [["a", "b", "c", "d", "e"], [4, 0, 3, 1, 2], 2]
         expected: [["e", "a"], ["d", "b"], ["c"]]
@@ -919,8 +918,8 @@ questions:
                       return [best_epoch, epoch]
           return [best_epoch, len(val_losses) - 1]
     hints:
-      - "Start best at float('inf') so the first epoch always improves."
-      - "Return as soon as the bad-epoch counter reaches patience."
+      - "Track the best value separately from how long training has gone without improvement."
+      - "Check when an improvement resets the counter and when patience is declared exhausted."
     tests:
       - args: [[1.0, 0.8, 0.7, 0.72, 0.75, 0.9, 0.6], 3, 0.0]
         expected: [2, 5]
@@ -1000,9 +999,8 @@ questions:
               losses.append(float(np.mean((X @ w + b - y) ** 2)))
           return [w, b, losses]
     hints:
-      - "Two loops: epochs outside, batches inside."
-      - "Use m = len(Xb) (the actual batch size), so the smaller last batch is averaged correctly."
-      - "Compute the full-data loss after the inner loop finishes."
+      - "Separate the period for updating parameters from the period for reporting loss."
+      - "Trace the final partial batch and check which sample count applies to its gradient."
     tests:
       - args: [[[1], [2]], [2, 4], [0], 0, 0.1, 2, 1]
         expected: [[1.0], 0.6, [1.06]]

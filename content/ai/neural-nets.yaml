@@ -79,8 +79,8 @@ questions:
           x = np.array(x, dtype=float)
           return [np.maximum(0, x), (x > 0).astype(float)]
     hints:
-      - "np.maximum(0, x) compares element by element (np.max would return one number)."
-      - "A boolean mask converted with .astype(float) gives 1.0 and 0.0."
+      - "Decide what happens on each side of zero for each input independently."
+      - "Check the requested convention for the derivative exactly at zero."
     tests:
       - args: [[-2, 0, 3.5]]
         expected: [[0.0, 0.0, 3.5], [0.0, 0.0, 1.0]]
@@ -142,8 +142,8 @@ questions:
               return 1 / (1 + np.exp(-z))
           return z
     hints:
-      - "Compute z = X @ W + b first; b broadcasts across the rows."
-      - "Then apply the activation chosen by the string."
+      - "Track how many output features should be produced by one row of input."
+      - "Check when the requested activation is applied relative to the bias."
     tests:
       - args: [[[1, 2]], [[1, -1, 0], [2, 0, 1]], [0, 0, -3], "linear"]
         expected: [[5.0, -1.0, -1.0]]
@@ -202,8 +202,8 @@ questions:
           e = np.exp(logits - logits.max(axis=1, keepdims=True))
           return e / e.sum(axis=1, keepdims=True)
     hints:
-      - "Do it in three lines: hidden, logits, probabilities."
-      - "keepdims=True keeps the row maximum as an n×1 column so it broadcasts against n×C."
+      - "Draw the intermediate shape after each layer."
+      - "Check the probability sum for each example and make sure examples are not normalized together."
     tests:
       - args: [[[1, 1]], [[1, -1], [1, -1]], [0, 0], [[1, 0], [0, 1]], [0, 0]]
         expected: [[0.880797, 0.119203]]
@@ -275,9 +275,8 @@ questions:
           grad = (np.exp(log_probs) - onehot) / n
           return [float(loss), grad]
     hints:
-      - "log_probs[np.arange(n), labels] picks the correct-class entry from every row."
-      - "Build the one-hot matrix with np.zeros_like(z) and the same fancy indexing."
-      - "The probabilities are np.exp(log_probs); don't forget to divide the gradient by n."
+      - "Each row's label identifies a single correct class."
+      - "Separate the loss reduction from the per-class gradient and check the requested batch averaging."
     tests:
       - args: [[[0, 0]], [1]]
         expected: [0.693147, [[0.5, -0.5]]]
@@ -345,8 +344,8 @@ questions:
           dz = a - y
           return [float(loss), dz * x, float(dz)]
     hints:
-      - "Forward first: z, then a, then L."
-      - "The shared factor is dz = a - y. Multiply it by x for dw; it is db itself."
+      - "Trace the loss backward through the activation and then through the weighted input."
+      - "Check which gradient terms share an upstream factor and which also depend on a feature value."
     tests:
       - args: [[1, 2], 1, [0, 0], 0]
         expected: [0.693147, [-0.5, -1.0], -0.5]
@@ -408,9 +407,8 @@ questions:
               grad[idx] = (f_plus - f_minus) / (2 * eps)
           return grad
     hints:
-      - "Loop over every position with for idx in np.ndindex(x.shape): it works for any number of dimensions."
-      - "Save the original value, evaluate f at original + eps and original - eps, then put the original back."
-      - "Alternatively work on a copy: xp = x.copy(); xp[idx] += eps."
+      - "Perturb just one coordinate while holding all others fixed."
+      - "After estimating its slope, check that the next coordinate begins from the original point."
     setup: |
       import numpy as np
     tests:

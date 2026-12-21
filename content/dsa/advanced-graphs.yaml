@@ -52,7 +52,8 @@ questions:
                     heappush(ready, b)
         return order if len(order) == n else []
   hints:
-  - Use a min-heap for the currently available jobs.
+    - "Define what makes a job ready and how completing a job changes that state."
+    - "Test a tie between two ready jobs and a case where jobs remain but none are ready."
   tests:
   - args:
     - 4
@@ -117,7 +118,8 @@ questions:
                     heappush(heap, (candidate, next_node))
         return -1
   hints:
-  - When a route is cheaper, update its distance and push the new pair.
+    - "A route can reach the same node with different costs. What is worth remembering?"
+    - "When taking a cost from a priority queue, check whether it is still your best known cost."
   tests:
   - args:
     - 3

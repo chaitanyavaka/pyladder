@@ -44,7 +44,8 @@ questions:
         plan = Express() if kind == "express" else Standard()
         return plan.cost(units)
   hints:
-  - Define cost on both classes with the same signature.
+    - "Identify the calculation that both shipping classes share."
+    - "Check which class is responsible for the extra charge and where the caller can use the common method name."
   tests:
   - args:
     - express
@@ -92,7 +93,8 @@ questions:
     def receipt_total(prices, fee):
         return Receipt(FeePolicy(fee)).total(prices)
   hints:
-  - Pass the policy into the Receipt constructor.
+    - "Separate the job of adding prices from the job of applying a fee policy."
+    - "Think about what object the receipt needs to retain so it can call the policy later."
   tests:
   - args:
     - - 3

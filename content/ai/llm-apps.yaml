@@ -80,9 +80,8 @@ questions:
               return match.group(0)
           return PLACEHOLDER.sub(replace, template)
     hints:
-      - "The pattern \\{\\{\\s*([A-Za-z_]\\w*)\\s*\\}\\} captures the name; braces must be escaped."
-      - "re.sub can take a function instead of a replacement string; it receives each match."
-      - "Return match.group(0) (the whole original text) when the name is unknown."
+      - "Distinguish the full placeholder from the name inside it."
+      - "Trace a known name and an unknown name to check that only one should change."
     tests:
       - args: ["You are a {{role}}. Answer in {{ language }}.", {"role": "tutor", "language": "French"}]
         expected: "You are a tutor. Answer in French."
@@ -147,8 +146,8 @@ questions:
               i = text.find("{", i + 1)
           return None
     hints:
-      - "Loop over each index where text has a '{' (text.find(\"{\", start) finds the next one)."
-      - "Try raw_decode at that index; on JSONDecodeError move on to the next '{'."
+      - "Potential JSON objects begin at recognizable boundaries in the reply."
+      - "Check whether your parser can consume one object without requiring the remaining text to be JSON."
     tests:
       - args: ["Sure! Here you go:\n```json\n{\"name\": \"Ada\", \"skills\": [\"math\", \"code\"]}\n```\nHope this helps!"]
         expected: {"name": "Ada", "skills": ["math", "code"]}
@@ -233,9 +232,8 @@ questions:
                   errors.append(f"wrong type for {arg}: expected {schema[arg]['type']}")
           return errors
     hints:
-      - "Write a helper matches(value, type_name) and test it on True, 3 and 3.5."
-      - "isinstance(True, int) is True in Python, so check for bool first."
-      - "Two passes: one over the schema (missing), one over the arguments (unexpected / wrong type)."
+      - "Separate required keys, extra keys and values of the wrong type."
+      - "Check booleans explicitly, since Python can treat them as integers in a type test."
     tests:
       - args: [{"name": "get_weather", "arguments": {"city": "Paris", "days": 3}}, {"get_weather": {"city": {"type": "string", "required": true}, "days": {"type": "integer", "required": false}}}]
         expected: []
@@ -301,9 +299,8 @@ questions:
           tail.reverse()
           return kept_head + tail
     hints:
-      - "Split off the system message first and charge its tokens to the budget."
-      - "Loop over reversed(rest); break as soon as a message would push you over the budget."
-      - "You collected the tail newest-first, so reverse it before joining."
+      - "Charge any message that must be preserved before allocating space to the remaining history."
+      - "Decide which end of the history to examine first and how to restore the desired display order."
     tests:
       - args: [[{"role": "system", "content": "be brief"}, {"role": "user", "content": "hi there"}, {"role": "assistant", "content": "hello how can I help"}, {"role": "user", "content": "explain RAG"}], 9]
         expected: [{"role": "system", "content": "be brief"}, {"role": "assistant", "content": "hello how can I help"}, {"role": "user", "content": "explain RAG"}]
@@ -380,9 +377,8 @@ questions:
           recall = shared / len(ref)
           return [em, 2 * precision * recall / (precision + recall)]
     hints:
-      - "Write normalize(text) that returns the token list; reuse it for both strings."
-      - "Counter(pred) & Counter(ref) keeps the minimum count of each shared token."
-      - "Handle the empty cases before dividing."
+      - "Use the same normalization for both answers before comparing them."
+      - "Test a repeated token to check whether ordinary sets throw away information you need."
     tests:
       - args: ["The Eiffel Tower!", "eiffel tower"]
         expected: [1.0, 1.0]
@@ -476,9 +472,8 @@ questions:
           def __len__(self):
               return len(self._data)
     hints:
-      - "An OrderedDict remembers order; treat its end as 'most recent' and its start as 'least recent'."
-      - "Both get (on a hit) and put must call move_to_end(key)."
-      - "After inserting, if len > capacity, popitem(last=False) removes the oldest entry."
+      - "Identify which operations make a key recently used."
+      - "Check the eviction after an access changes the order, including an access that misses."
     tests:
       - label: "stores and returns values, counting hits and misses"
         code: |

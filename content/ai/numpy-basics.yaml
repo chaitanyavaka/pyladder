@@ -145,8 +145,8 @@ questions:
           arr = np.array(data)
           return [arr.ndim, list(arr.shape), arr.size]
     hints:
-      - "arr.ndim, arr.shape and arr.size are attributes, not methods (no parentheses)."
-      - "arr.shape is a tuple like (2, 3). Wrap it with list(...)."
+      - "Distinguish number of axes, extent along each axis and total number of entries."
+      - "Check which attributes need their native NumPy types converted for the requested result."
     tests:
       - args: [[[1, 2, 3], [4, 5, 6]]]
         expected: [2, [2, 3], 6]
@@ -194,8 +194,8 @@ questions:
       def number_grid(start, rows, cols):
           return np.arange(start, start + rows * cols).reshape(rows, cols)
     hints:
-      - "How many numbers do you need in total? rows * cols."
-      - "np.arange stops BEFORE its stop value, so use start + rows * cols as the stop."
+      - "Work out how many entries the final rectangle needs."
+      - "The stop value is excluded. Verify the sequence's length before reshaping."
     tests:
       - args: [1, 2, 3]
         expected: [[1, 2, 3], [4, 5, 6]]
@@ -246,8 +246,8 @@ questions:
           step = float(points[1] - points[0]) if num > 1 else 0.0
           return [points, step]
     hints:
-      - "np.linspace includes both ends; np.arange does not."
-      - "num points have num - 1 gaps between them."
+      - "Mark both endpoints and count the spaces between the requested points."
+      - "Check any case with only one point before computing a distance between points."
     tests:
       - args: [0, 1, 5]
         expected: [[0.0, 0.25, 0.5, 0.75, 1.0], 0.25]
@@ -301,8 +301,8 @@ questions:
           rows, cols = arr.shape
           return arr[k:rows - k, k:cols - k]
     hints:
-      - "Use the shape to compute the stop index: rows - k and cols - k."
-      - "-k does not work when k is 0, because -0 is just 0. rows - k always works."
+      - "Mark the first row and column to keep, then the first ones to exclude."
+      - "Try a border width of zero and check that it leaves the whole array."
     tests:
       - args: [[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]], 1]
         expected: [[6, 7], [10, 11]]
@@ -355,8 +355,8 @@ questions:
           mask = (arr >= low) & (arr <= high)
           return arr[mask]
     hints:
-      - "Build two masks: arr >= low and arr <= high."
-      - "Combine them with &, and put parentheses around each comparison."
+      - "Decide what makes a value eligible at both ends of the interval."
+      - "Build and inspect separate masks before combining them element by element."
     tests:
       - args: [[3.5, -1.0, 7.2, 10.5, 5.0], 0, 10]
         expected: [3.5, 7.2, 5.0]
@@ -408,8 +408,8 @@ questions:
           board[1::2, 1::2] = 1
           return board
     hints:
-      - "Even rows have 1s in even columns; odd rows have 1s in odd columns."
-      - "board[::2, ::2] = 1 handles the even-even cells in one statement."
+      - "Compare the row and column parity for cells that share a color."
+      - "Test both an odd and an even row rather than checking only the top row."
     tests:
       - args: [3, 3]
         expected: [[1, 0, 1], [0, 1, 0], [1, 0, 1]]
@@ -458,8 +458,8 @@ questions:
           M = np.array(M)
           return [M.sum(axis=1), M.mean(axis=0), M.sum()]
     hints:
-      - "The axis you pass is the one that disappears: axis=1 collapses the columns of each row."
-      - "M.sum() with no axis adds every element."
+      - "Identify which axis is reduced for a statistic computed separately for each row."
+      - "Use a rectangular array to check that the row and column result lengths differ as expected."
     tests:
       - args: [[[1, 2, 3], [4, 5, 6]]]
         expected: [[6, 15], [2.5, 3.5, 4.5], 21]
@@ -516,8 +516,8 @@ questions:
           counts = np.bincount(classes, minlength=S.shape[1])
           return [classes, counts]
     hints:
-      - "max gives the best score; argmax gives its position."
-      - "np.bincount(classes, minlength=number_of_columns) counts every class, even unused ones."
+      - "The best score is different from the index of the class that earned it."
+      - "Check how the result should represent a class that no row predicts."
     tests:
       - args: [[[0.1, 0.7, 0.2], [0.8, 0.1, 0.1], [0.3, 0.3, 0.4]]]
         expected: [[1, 0, 2], [1, 1, 1]]
@@ -571,8 +571,8 @@ questions:
           balances = np.cumsum(np.array(changes))
           return [balances, int(np.argmax(balances)), balances.min()]
     hints:
-      - "np.cumsum(changes) is the list of balances."
-      - "np.argmax already returns the first position of the maximum."
+      - "Trace successive balances rather than searching the individual changes."
+      - "Test a repeated maximum to check which occurrence should be reported."
     tests:
       - args: [[3, -1, 4, -10]]
         expected: [[3, 2, 6, -4], 2, -4]
@@ -621,8 +621,8 @@ questions:
           c = np.array(cols)
           return r[:, None] * c[None, :]
     hints:
-      - "r[:, None] turns shape (n,) into a column of shape (n, 1)."
-      - "A column times a row broadcasts into a full (n, m) table."
+      - "Treat the two inputs as a column and a row."
+      - "Write down the shape of the broadcast result and verify that it matches every requested pair."
     tests:
       - args: [[1, 2, 3], [1, 2, 3]]
         expected: [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
@@ -675,8 +675,8 @@ questions:
           X = np.array(X, dtype=float)
           return X - X.mean(axis=0)
     hints:
-      - "axis=0 gives one mean per column; axis=1 would give one per row."
-      - "X - X.mean(axis=0) works directly because the shapes broadcast."
+      - "Decide which samples contribute to the average of one feature."
+      - "After subtracting, inspect each feature's mean as a check."
     tests:
       - args: [[[1, 10], [3, 20], [5, 30]]]
         expected: [[-2.0, -10.0], [0.0, 0.0], [2.0, 10.0]]
@@ -731,8 +731,8 @@ questions:
           safe = np.where(totals == 0, 1, totals)
           return M / safe
     hints:
-      - "Use keepdims=True so the row sums have shape (n, 1)."
-      - "Replace zero totals by 1 before dividing: the row is all zeros anyway."
+      - "Work out what sum a normalized nonempty row should have."
+      - "Decide how to preserve an all-zero row without dividing by its total."
     tests:
       - args: [[[1, 3], [2, 2]]]
         expected: [[0.25, 0.75], [0.5, 0.5]]
@@ -788,9 +788,8 @@ questions:
           filled = np.where(missing, np.nanmean(arr), arr)
           return np.clip(filled, lo, hi)
     hints:
-      - "np.array([1, None], dtype=float) gives array([1., nan]). np.isnan finds those positions."
-      - "np.nanmean ignores nan values; arr.mean() would just return nan."
-      - "Fill first, then clip: the mean is computed from the unclipped present values."
+      - "Identify the missing entries separately from present values outside the allowed range."
+      - "Check whether the replacement statistic is based on the original or already clipped observations."
     tests:
       - args: [[1.0, null, 3.0, 20.0], 0, 10]
         expected: [1.0, 8.0, 3.0, 10.0]
@@ -842,8 +841,8 @@ questions:
           usable = len(arr) // batch_size * batch_size
           return arr[:usable].reshape(-1, batch_size)
     hints:
-      - "Only len(values) // batch_size full batches fit."
-      - "Slice away the leftovers first, then reshape with -1."
+      - "Count complete groups before reshaping the array."
+      - "Trace what happens to the leftover suffix when the length is not a multiple of the batch size."
     tests:
       - args: [[1, 2, 3, 4, 5, 6], 2]
         expected: [[1, 2], [3, 4], [5, 6]]
@@ -889,8 +888,8 @@ questions:
           X = np.array(X, dtype=float)
           return np.column_stack([X, np.ones(len(X))])
     hints:
-      - "np.ones(len(X)) has one 1 per row."
-      - "np.column_stack glues 1-D and 2-D arrays side by side as columns."
+      - "Determine how many rows the new constant column needs."
+      - "Check which side the new column belongs on and what shape the result should have."
     tests:
       - args: [[[2, 3], [4, 5]]]
         expected: [[2.0, 3.0, 1.0], [4.0, 5.0, 1.0]]
@@ -937,8 +936,8 @@ questions:
           chw = np.transpose(img, (2, 0, 1))
           return [chw, chw.mean(axis=(1, 2))]
     hints:
-      - "img.T reverses ALL axes, giving (C, W, H): close but wrong."
-      - "After transposing, each channel is chw[c]; mean over axes 1 and 2."
+      - "Label the axes by meaning before moving any of them."
+      - "Once channels are first, identify which axes should be reduced for a spatial average."
     tests:
       - args: [[[[1, 10], [2, 20]], [[3, 30], [4, 40]]]]
         expected: [[[[1.0, 2.0], [3.0, 4.0]], [[10.0, 20.0], [30.0, 40.0]]], [2.5, 25.0]]

@@ -174,8 +174,8 @@ questions:
           e = np.exp(scores - scores.max())
           return e / e.sum()
     hints:
-      - "K @ q gives one score per key; divide by np.sqrt(d) with d = len(q)."
-      - "Softmax: exponentiate (after subtracting the max) and divide by the sum."
+      - "Determine what one query is compared against and how many scores result."
+      - "Keep the score scaling separate from normalization and check that the final weights sum to one."
     tests:
       - args: [[1, 0], [[1, 0], [0, 1]]]
         expected: [0.669762, 0.330238]
@@ -234,8 +234,8 @@ questions:
           weights = e / e.sum(axis=1, keepdims=True)
           return weights @ V
     hints:
-      - "scores has shape n × m: one row per query."
-      - "keepdims=True keeps each row's max and sum as an n×1 column for broadcasting."
+      - "Sketch the score matrix with query rows and key columns."
+      - "Check which axis is normalized and how the weights combine with the values."
     tests:
       - args: [[[0, 0]], [[1, 0], [0, 1]], [[2, 4], [6, 8]]]
         expected: [[4.0, 6.0]]
@@ -294,8 +294,8 @@ questions:
           weights = e / e.sum(axis=1, keepdims=True)
           return weights @ V
     hints:
-      - "Project first: three matrix products."
-      - "Then it is exactly the attention from the previous question, with d = d_k."
+      - "Identify which three representations are derived from the same input."
+      - "Verify that the projected key and query dimensions match before computing scores."
     tests:
       - args: [[[1, 0], [0, 1]], [[0, 0], [0, 0]], [[1, 0], [0, 1]], [[1, 0], [0, 1]]]
         expected: [[0.5, 0.5], [0.5, 0.5]]
@@ -337,8 +337,8 @@ questions:
       def causal_mask(n):
           return np.triu(np.ones((n, n), dtype=bool), k=1)
     hints:
-      - "The blocked entries are strictly above the diagonal."
-      - "np.triu(..., k=1) keeps only the part above the main diagonal."
+      - "Draw query positions along rows and key positions along columns."
+      - "At one row, mark which keys are in the future and check whether the diagonal is permitted."
     tests:
       - args: [3]
         expected: [[false, true, true], [false, false, true], [false, false, false]]
@@ -405,9 +405,8 @@ questions:
           weights = e / e.sum(axis=1, keepdims=True)
           return [weights @ V, weights]
     hints:
-      - "Build one boolean 'blocked' matrix the same shape as scores."
-      - "(np.array(key_valid) == 0)[None, :] is a 1 × m row that broadcasts down every query row."
-      - "Combine with the causal mask using |, then np.where(blocked, -np.inf, scores)."
+      - "Separate masked key positions from the rule about future positions."
+      - "Draw the two masks for a small case and identify where either rule blocks attention."
     tests:
       - args: [[[0, 0]], [[1, 0], [0, 1], [5, 5]], [[1, 1], [3, 3], [100, 100]], [1, 1, 0], false]
         expected: [[[2.0, 2.0]], [[0.5, 0.5, 0.0]]]
@@ -482,9 +481,8 @@ questions:
           weights = e / e.sum(axis=1, keepdims=True)
           return [weights @ V, weights]
     hints:
-      - "scores = Q @ K.T / np.sqrt(d), where d = Q.shape[1]."
-      - "np.triu(..., k=1) marks the entries above the diagonal, which are the future positions."
-      - "The row-wise stable softmax is the same as in the 2-layer network question."
+      - "Track query, key and value shapes separately."
+      - "Try one row of scores and check how masking and safe normalization affect its weights."
     tests:
       - args: [[[1, 0]], [[1, 0], [0, 1]], [[10, 0], [0, 10]], false]
         expected: [[[6.697615, 3.302385]], [[0.669762, 0.330238]]]
@@ -541,8 +539,8 @@ questions:
           n, d_model = X.shape
           return X.reshape(n, h, d_model // h).transpose(1, 0, 2)
     hints:
-      - "First reshape to (n, h, d_head): each token's features cut into h pieces."
-      - "Then move the head axis to the front with .transpose(1, 0, 2)."
+      - "Divide each token's feature dimension into equal head-sized groups."
+      - "Track which axis should be first after the group dimension exists."
     tests:
       - args: [[[1, 2, 3, 4], [5, 6, 7, 8]], 2]
         expected: [[[1, 2], [5, 6]], [[3, 4], [7, 8]]]
@@ -589,7 +587,8 @@ questions:
           h, n, d_head = H.shape
           return H.transpose(1, 0, 2).reshape(n, h * d_head)
     hints:
-      - "Undo the steps of split_heads in reverse order: transpose first, then reshape."
+      - "Work out how to place all head features belonging to one token next to each other."
+      - "Check the restored token count and feature count before returning the result."
     tests:
       - args: [[[[1, 2], [5, 6]], [[3, 4], [7, 8]]]]
         expected: [[1, 2, 3, 4], [5, 6, 7, 8]]
@@ -658,9 +657,8 @@ questions:
           merged = heads.transpose(1, 0, 2).reshape(n, d_model)
           return merged @ np.array(Wo, dtype=float)
     hints:
-      - "Write a small split(M) helper; with 3-D arrays, @ multiplies each head's matrices separately."
-      - "Kh transposed per head is K.transpose(0, 2, 1); softmax over the last axis."
-      - "Merge with transpose(1, 0, 2).reshape(n, d_model), then multiply by Wo."
+      - "Label the batch or token, head, and feature dimensions at each rearrangement."
+      - "Make sure each head normalizes only across its own eligible keys before heads are combined."
     tests:
       - args: [[[1, 0], [0, 1]], [[0, 0], [0, 0]], [[0, 0], [0, 0]], [[1, 0], [0, 1]], [[1, 0], [0, 1]], 2]
         expected: [[0.5, 0.5], [0.5, 0.5]]
@@ -724,9 +722,8 @@ questions:
           pe[:, 1::2] = np.cos(angles)
           return pe
     hints:
-      - "Even columns use sin, odd columns use cos, and columns 2i and 2i+1 share the same angle."
-      - "pos (seq_len×1) divided by 10000 ** (np.arange(0, d_model, 2) / d_model) broadcasts to seq_len × d_model/2."
-      - "Assign with slices: pe[:, 0::2] and pe[:, 1::2]."
+      - "Group adjacent features into pairs sharing a frequency."
+      - "Check how the two entries of the first pair behave at position zero."
     tests:
       - args: [1, 4]
         expected: [[0.0, 1.0, 0.0, 1.0]]
@@ -790,9 +787,8 @@ questions:
           out[:, 1::2] = even * sin + odd * cos
           return out
     hints:
-      - "freqs = base ** (-np.arange(0, d, 2) / d) has one frequency per pair."
-      - "angles = positions (as a column) × freqs (as a row): shape n × d/2."
-      - "Compute both new halves from the OLD even and odd values before writing either."
+      - "Think of each feature pair as a point being rotated by its own angle."
+      - "Both rotated components depend on the original pair, so check that neither is overwritten early."
     tests:
       - args: [[[1, 0]], [0], 10000]
         expected: [[1.0, 0.0]]
@@ -858,8 +854,8 @@ questions:
       def rope_score(q, k, m, n, base=10000.0):
           return float(np.dot(rope_vector(q, m, base), rope_vector(k, n, base)))
     hints:
-      - "rope_vector is the previous question for a single row."
-      - "rope_score just rotates both vectors and takes the dot product."
+      - "Separate the angle for each position from the difference between positions."
+      - "Compare two position pairs with the same separation to check the expected dot product behavior."
     setup: |
       import numpy as np
     tests:
@@ -931,8 +927,8 @@ questions:
                   out[t] = out[t] * penalty
           return out
     hints:
-      - "Loop over set(previous_tokens) so repeats are penalized only once."
-      - "Check the sign: divide if positive, multiply otherwise."
+      - "Identify which score positions are eligible for a penalty."
+      - "Test a repeated token and one with a negative score to check the two independent rules."
     tests:
       - args: [[2.0, 1.0, -1.0, 0.5], [0, 2], 2.0]
         expected: [1.0, 1.0, -2.0, 0.5]
@@ -982,8 +978,8 @@ questions:
           kept = np.where(p >= min_p * p.max(), p, 0.0)
           return kept / kept.sum()
     hints:
-      - "threshold = min_p * p.max(); a token equal to the threshold is kept."
-      - "Divide by the sum of the kept probabilities."
+      - "Determine how the highest probability sets an eligibility cutoff."
+      - "Check the boundary case and what must happen to the retained probabilities afterward."
     tests:
       - args: [[0.5, 0.3, 0.15, 0.05], 0.5]
         expected: [0.625, 0.375, 0.0, 0.0]
@@ -1049,9 +1045,8 @@ questions:
                   break
           return kept / kept.sum()
     hints:
-      - "np.argsort(-probs, kind=\"stable\") gives indices from most to least likely, ties by index."
-      - "Copy probabilities into a zero array one by one until the running total reaches p."
-      - "Renormalize with kept / kept.sum()."
+      - "Choose the ordering used to accumulate probability mass."
+      - "Trace the token that first reaches the cutoff and check whether it belongs in the retained set."
     tests:
       - args: [[0.1, 0.5, 0.15, 0.25], 0.7]
         expected: [0.0, 0.666667, 0.0, 0.333333]
@@ -1101,7 +1096,8 @@ questions:
       def kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch, bytes_per_value):
           return 2 * layers * kv_heads * head_dim * seq_len * batch * bytes_per_value
     hints:
-      - "Multiply all six numbers, and remember there are two tensors: keys and values."
+      - "List what determines the number of elements in one stored tensor."
+      - "Distinguish bytes per element from the separate storage for keys and values."
     tests:
       - args: [1, 1, 4, 3, 1, 2]
         expected: 48
@@ -1152,8 +1148,8 @@ questions:
           K = np.array(K)
           return np.repeat(K, n_rep, axis=0)
     hints:
-      - "np.repeat repeats each element along an axis: [a, b] → [a, a, b, b]."
-      - "np.tile repeats the whole block: [a, b] → [a, b, a, b], which pairs query heads with the wrong KV heads."
+      - "Draw which consecutive query heads should share a key-value head."
+      - "Compare repeating individual entries with repeating an entire sequence of entries."
     tests:
       - args: [[[[1, 2]], [[3, 4]]], 2]
         expected: [[[1, 2]], [[1, 2]], [[3, 4]], [[3, 4]]]
@@ -1232,8 +1228,8 @@ questions:
               e = np.exp(scores - scores.max())
               return (e / e.sum()) @ V
     hints:
-      - "Store vectors in two Python lists; convert with np.array only inside attend."
-      - "attend is the single-query attention from the first lesson, followed by @ V."
+      - "Decide what state needs to be carried from one decoding step to the next."
+      - "Check how many key and value vectors can be attended to after appending one new pair."
     setup: |
       import numpy as np
 

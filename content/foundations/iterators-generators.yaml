@@ -38,7 +38,8 @@ questions:
             total += value
             yield total
   hints:
-  - Keep the accumulator in the generator's local state.
+    - "A generator resumes with its local variables intact after each yield."
+    - "Trace when the total should change relative to the value the caller next receives."
   tests:
   - code: assert list(running_tallies([4, -1, 3])) == [4, 3, 6]
   - code: assert list(running_tallies([])) == []
@@ -63,7 +64,8 @@ questions:
     def first_positive(values, limit):
         return list(islice((n for n in values if n > 0), limit))
   hints:
-  - Use islice to stop taking values when you reach the limit.
+    - "Decide which operation chooses eligible items and which limits their count."
+    - "Test a zero limit and a limit larger than the number of eligible items."
   tests:
   - args:
     - - 0

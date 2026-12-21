@@ -51,7 +51,8 @@ questions:
         finally:
             rmtree(folder)
   hints:
-  - Use strip() on each line after reading the file.
+    - "Decide whether a line containing only spaces counts as text."
+    - "Keep the directory cleanup separate from reading and counting the lines."
   tests:
   - args:
     - |
@@ -97,7 +98,8 @@ questions:
         finally:
             rmtree(folder)
   hints:
-  - Use json.dumps to serialize and json.loads to read the saved text.
+    - "Separate converting the dictionary to text from reconstructing it after reading."
+    - "Try the empty dictionary and check what the reloaded values should contribute."
   tests:
   - args:
     - pen: 2

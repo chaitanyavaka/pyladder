@@ -210,8 +210,8 @@ questions:
           def birthday(self):
               self.age += 1
     hints:
-      - "Save every argument on self inside __init__: self.name = name, and so on."
-      - "describe must return the f-string, not print it."
+      - "Decide which constructor arguments need to survive on each instance."
+      - "Test two pets and check that calling a method uses the correct instance's data."
     tests:
       - label: "Pet('Rex', 'dog', 3) stores its attributes"
         code: |
@@ -275,8 +275,8 @@ questions:
               self.x += dx
               self.y += dy
     hints:
-      - "Inside __init__, save each argument on self: self.x = x."
-      - "Inside a method, the other point's coordinates are other.x and other.y."
+      - "Identify what defines a point and what changes when it moves."
+      - "Check whether a method should mutate the current object or produce a separate result."
     tests:
       - label: "Point(3, 4) stores x and y"
         code: |
@@ -350,8 +350,8 @@ questions:
           def __len__(self):
               return sum(qty for _, qty in self.items.values())
     hints:
-      - "In add, check `if name in self.items` first and only bump the quantity in that case."
-      - "total and __len__ can both loop over self.items.values(), which yields [price, qty] pairs."
+      - "Think about which state should be unique to one cart."
+      - "Trace a repeated item and check when quantities should be combined."
     tests:
       - label: "adding items and the total"
         code: |
@@ -441,8 +441,8 @@ questions:
           def __len__(self):
               return len(self.items)
     hints:
-      - "The end of the list is the top of the stack: append and pop both work there."
-      - "Defining __len__(self) makes len(stack) work."
+      - "Describe which end represents the top of your stack."
+      - "Check the behavior of an operation when the stack has no items."
     tests:
       - label: "push then pop returns items in reverse order"
         code: |
@@ -540,8 +540,8 @@ questions:
               self.withdraw(amount)
               other.deposit(amount)
     hints:
-      - "Check for bad amounts first and raise before touching self.balance."
-      - "transfer can simply call self.withdraw(amount) and then other.deposit(amount): if withdraw raises, deposit never runs."
+      - "Separate checks on a transaction from updating the balance."
+      - "Trace a rejected operation to make sure it leaves the balance unchanged."
     tests:
       - label: "deposit and withdraw update and return the balance"
         code: |
@@ -639,9 +639,8 @@ questions:
                   return NotImplemented
               return (self.title, self.author, self.pages) == (other.title, other.author, other.pages)
     hints:
-      - "__str__ must return the string; print() calls it for you."
-      - "f\"{self.title!r}\" puts repr(self.title) in the string, quotes included."
-      - "In __eq__, compare tuples of the three attributes."
+      - "Distinguish the user-facing string from the representation useful for debugging."
+      - "Check which stored fields determine whether two books are equal."
     tests:
       - label: "str(book) gives 'Dune' by Frank Herbert"
         code: |
@@ -704,8 +703,8 @@ questions:
           def __repr__(self):
               return f"Rectangle({self.width}, {self.height})"
     hints:
-      - "__str__ and __repr__ must return strings, not print them."
-      - "Use f-strings with self.width and self.height."
+      - "Identify the state needed by both text representations."
+      - "Compare the required display format with the format that describes how to rebuild the object."
     tests:
       - label: "area and perimeter of a 3x4 rectangle"
         code: |
@@ -775,8 +774,8 @@ questions:
           def __repr__(self):
               return f"Vector({self.x}, {self.y})"
     hints:
-      - "a + b calls a.__add__(b). Return a brand-new Vector."
-      - "Without __eq__, two different Vector objects are never equal, even with the same numbers."
+      - "Ask what Python method is invoked by the operator in the challenge."
+      - "Check whether applying the operator changes an operand or creates a new vector."
     tests:
       - label: "addition and equality"
         code: |
@@ -869,8 +868,8 @@ questions:
       def chorus(animals):
           return [a.speak() for a in animals]
     hints:
-      - "speak() lives in Animal and uses self.sound(); Python picks the subclass's sound automatically."
-      - "Dog and Cat only need a sound method each."
+      - "Decide which behavior all animals share and which should vary by subclass."
+      - "Check whether a call from a base method can reach the subclass behavior on the same object."
     tests:
       - label: "a dog says Woof"
         code: |
@@ -969,9 +968,8 @@ questions:
           def area(self):
               return 3.14159 * self.radius ** 2
     hints:
-      - "In Rectangle.__init__, call super().__init__(\"rectangle\") and then store width and height."
-      - "Square only needs __init__: call super().__init__(side, side) and then change self.name."
-      - "describe() lives only in Shape; self.area() automatically uses the subclass version."
+      - "Put the shared interface in one place and inspect what each shape needs to store."
+      - "Test two different subclasses through the same method name."
     tests:
       - label: "a rectangle describes itself"
         code: |
@@ -1066,9 +1064,8 @@ questions:
       def team_pay(manager):
           return manager.annual_pay() + sum(e.annual_pay() for e in manager.reports)
     hints:
-      - "Without super().__init__(name, salary), a Manager never gets name or salary."
-      - "Manager.annual_pay can return super().annual_pay() + self.bonus."
-      - "Define __str__ only in Employee and call self.annual_pay() inside it."
+      - "Identify the state a manager shares with a regular employee."
+      - "Reuse the common pay calculation and decide where manager-specific pay belongs."
     tests:
       - label: "an employee's pay and printout"
         code: |
@@ -1141,8 +1138,8 @@ questions:
                   raise ValueError("too many tags")
               self.tags.append(tag)
     hints:
-      - "tags = [] in the class body is created once and shared. Move it into __init__ as self.tags = []."
-      - "Check the limit with len(self.tags) >= Note.max_tags before appending."
+      - "Think about whether the tag collection should be shared between notes."
+      - "Construct two objects using the default and mutate only one to test independence."
     tests:
       - label: "two notes keep separate tag lists"
         code: |
@@ -1228,9 +1225,8 @@ questions:
           def reset(cls):
               cls.issued = 0
     hints:
-      - "self.issued += 1 creates a new attribute on that one ticket; the class counter never changes."
-      - "Update the shared counter with Ticket.issued += 1."
-      - "@classmethod methods receive the class as cls: cls.issued = 0."
+      - "Separate state shared by the class from values specific to one ticket."
+      - "Create two instances and check which count changes for both."
     tests:
       - label: "tickets are numbered 1, 2, 3"
         code: |
@@ -1298,8 +1294,8 @@ questions:
           def initials(self):
               return f"{self.first[0].upper()}.{self.last[0].upper()}."
     hints:
-      - "Storing full_name in __init__ makes it go stale when first changes."
-      - "Put @property above def full_name(self): and return the joined string."
+      - "Ask what should happen to a full name after one part is edited."
+      - "A computed property can read the current component values each time it is accessed."
     tests:
       - label: "full_name and initials"
         code: |
@@ -1367,8 +1363,8 @@ questions:
                   raise ValueError("percent must be between 0 and 100")
               self.price = self.price * (1 - percent / 100)
     hints:
-      - "Define the getter with @property, then the setter with @price.setter (same name)."
-      - "In the setter store self._price, never self.price (that would call the setter again)."
+      - "Find the place where incoming values can be validated consistently."
+      - "Test an update that should be rejected and confirm the previous price remains available."
     tests:
       - label: "price is rounded to 2 decimals"
         code: |
@@ -1457,9 +1453,8 @@ questions:
           def fahrenheit(self, value):
               self.celsius = (value - 32) * 5 / 9
     hints:
-      - "Decorate a getter with @property, then define the setter with @celsius.setter using the same name."
-      - "In __init__, assigning self.celsius = celsius already goes through the setter and its check."
-      - "The fahrenheit setter can convert and then assign self.celsius, reusing the validation."
+      - "Choose one value to store as the source of truth."
+      - "Trace reading and writing through another unit without storing a conflicting copy."
     tests:
       - label: "100 °C is 212 °F"
         code: |

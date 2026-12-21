@@ -152,7 +152,8 @@ questions:
           total += x
           return total
     hints:
-      - "Write `global total` as the first line of the function."
+      - "Decide whether the state should live for one call or across several calls."
+      - "Review what Python does when a function assigns to a name that also exists outside it."
     tests:
       - label: "adds up across calls"
         code: |
@@ -201,7 +202,8 @@ questions:
           global RATE
           RATE = new_rate
     hints:
-      - "set_rate assigns to RATE, so without `global RATE` it creates a local variable that vanishes."
+      - "Compare what happens when a function only reads a name with what happens when it assigns to it."
+      - "Check the rate after two calls so you can tell whether the shared state changed."
     tests:
       - label: "default rate"
         code: |
@@ -258,8 +260,8 @@ questions:
               visit(x)
           return total / count if count else 0.0
     hints:
-      - "The variables belong to summarize, not to the module, so `global` is wrong here."
-      - "One `nonlocal` line can list several names separated by commas."
+      - "Find the assignment that makes Python classify a name as local."
+      - "Trace the order of the first read and first assignment within that scope."
     tests:
       - args: [[2, 4, 9]]
         expected: 5.0
@@ -296,7 +298,8 @@ questions:
               return x * n
           return multiply
     hints:
-      - "Return the inner function itself, without parentheses."
+      - "Which value is supplied when you build the function, and which only arrives when you call it?"
+      - "Create two functions with different settings to test whether each retains its own value."
     tests:
       - label: "triple and double"
         code: |
@@ -348,9 +351,8 @@ questions:
 
           return counter
     hints:
-      - "Inside make_counter, keep a variable with the current value and define an inner function."
-      - "The inner function must say `nonlocal current` before changing it."
-      - "Return the inner function itself: `return counter`, not `return counter()`."
+      - "Decide which state should be retained between calls and where it should live."
+      - "An inner function can read an enclosing variable directly. Check what changes when it assigns to it."
     tests:
       - label: "a default counter returns 1, 2, 3"
         code: |
@@ -408,8 +410,8 @@ questions:
 
           return add
     hints:
-      - "Keep a total and a count in make_averager."
-      - "Inside add, declare them nonlocal, update them, and return total / count."
+      - "What information is enough to compute the running average without retaining every value?"
+      - "Call two independent averagers and check that the state of one does not affect the other."
     tests:
       - label: "averages so far"
         code: |
@@ -454,8 +456,8 @@ questions:
       def make_adders(n):
           return [lambda x, i=i: x + i for i in range(n)]
     hints:
-      - "All the lambdas share one variable i, whose final value is n - 1."
-      - "A default argument is evaluated immediately: lambda x, i=i: x + i captures the current i."
+      - "Ask when the closed-over loop variable is read by the created functions."
+      - "Save a per-iteration value and compare the results after the loop has finished."
     tests:
       - label: "each adder adds its own index"
         code: |
@@ -494,7 +496,8 @@ questions:
                   count += 1
           return count
     hints:
-      - "Loop over items and call predicate(item) for each one."
+      - "Separate the rule for accepting an item from the loop that visits items."
+      - "Check what should happen when the supplied function accepts no items."
     tests:
       - label: "count the even numbers"
         code: |
@@ -532,7 +535,8 @@ questions:
               x = f(x)
           return x
     hints:
-      - "Feed each result back in: x = f(x), n times."
+      - "Trace whether a later call should get the original input or the previous result."
+      - "Test the zero-repetition case before working through several applications."
     tests:
       - label: "doubling three times"
         code: |
@@ -575,8 +579,8 @@ questions:
               return value
           return run
     hints:
-      - "Define an inner function run(value) that loops over funcs."
-      - "Return run itself."
+      - "For one transformation, identify how its result becomes the next transformation's input."
+      - "Decide what an empty pipeline should do when the returned function is called."
     tests:
       - label: "strip, lower, then split"
         code: |
@@ -620,7 +624,8 @@ questions:
       def product(nums):
           return reduce(lambda acc, x: acc * x, nums, 1)
     hints:
-      - "Without a start value, reduce fails on an empty list."
+      - "Determine the value that leaves multiplication unchanged."
+      - "Trace an empty sequence to see why the initial value matters."
     tests:
       - args: [[2, 3, 4]]
         expected: 24
@@ -657,7 +662,8 @@ questions:
       def to_number(digits):
           return reduce(lambda acc, d: acc * 10 + d, digits, 0)
     hints:
-      - "407 = ((0 × 10 + 4) × 10 + 0) × 10 + 7."
+      - "Notice how place values change when you append a digit on the right."
+      - "Trace a number with a zero in the middle so you do not accidentally drop that place."
     tests:
       - args: [[4, 0, 7]]
         expected: 407
@@ -705,8 +711,8 @@ questions:
       cube = partial(power, exp=3)
       from_binary = partial(int, base=2)
     hints:
-      - "partial(power, exp=2) fixes exp, leaving base to be passed later."
-      - "int(\"101\", base=2) parses binary, so pre-fill base=2."
+      - "Identify which arguments are known at construction time and which stay open."
+      - "Compare a call through the configured function with the equivalent direct call."
     tests:
       - label: "square and cube"
         code: |
@@ -760,8 +766,8 @@ questions:
               return None
           return f(a, b)
     hints:
-      - "Build the dict once, outside the function."
-      - "OPS.get(op) returns None for unknown symbols."
+      - "Separate selecting an operation from performing it."
+      - "Check what the lookup should produce for an operation the registry does not contain."
     tests:
       - args: [6, "*", 7]
         expected: 42
@@ -826,8 +832,8 @@ questions:
                   value = handler(value, arg)
           return value
     hints:
-      - "Split each command into a name and an optional number."
-      - "Commands without a number can still receive arg=0 and ignore it."
+      - "Decide which part of a command selects a handler."
+      - "Trace a command you cannot handle and check what should happen to the remaining commands."
     tests:
       - args: [["add 5", "mul 3", "sub 1"]]
         expected: 14
@@ -886,8 +892,8 @@ questions:
 
           return on, emit
     hints:
-      - "Store a LIST of handlers per event name."
-      - "emit loops over handlers.get(event, []) so unknown events give []."
+      - "Identify when one event name needs to refer to more than one handler."
+      - "Think about which registration order should be preserved when an event fires."
     tests:
       - label: "several handlers run in order"
         code: |

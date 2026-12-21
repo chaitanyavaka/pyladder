@@ -50,7 +50,8 @@ questions:
                 result.append("word" if "" in node else "prefix")
         return result
   hints:
-  - Use an end marker that cannot be confused with a character.
+    - "A successful walk through the edges might only prove that the query is a prefix."
+    - "Think about what extra marker distinguishes a word ending at that node."
   tests:
   - args:
     - - art
@@ -111,7 +112,8 @@ questions:
                 output.append(count)
         return output
   hints:
-  - Increment the count associated with every edge taken during insertion.
+    - "Ask what an inserted word contributes to every prefix along its path."
+    - "Check a repeated word to make sure its contributions are counted separately."
   tests:
   - args:
     - - pine

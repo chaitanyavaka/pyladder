@@ -34,7 +34,8 @@ questions:
     def rotate_board(board):
         return [list(column) for column in zip(*board[::-1])]
   hints:
-  - Reverse the row order and then transpose the matrix.
+    - "Draw a two-by-three rectangle and track a corner through the rotation."
+    - "Check the output dimensions and, for one output column, where its entries originate."
   tests:
   - args:
     - - - 1
@@ -86,7 +87,8 @@ questions:
                             count += 1
         return count
   hints:
-  - Inspect the four edge-sharing neighbors of every planted plot.
+    - "An edge can be exposed because the next position is empty or outside the grid."
+    - "Trace two neighboring planted cells and make sure their shared edge adds nothing."
   tests:
   - args:
     - - - 1
