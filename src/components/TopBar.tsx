@@ -12,7 +12,7 @@ function useRunnerState() {
   return s
 }
 
-export default function TopBar({ theme, onTheme, loc }: { theme: Theme; onTheme: (t: Theme) => void; loc?: Located }) {
+export default function TopBar({ theme, onTheme, loc, roadmapTrack }: { theme: Theme; onTheme: (t: Theme) => void; loc?: Located; roadmapTrack?: string }) {
   const p = useProgress()
   const xp = xpOf(p)
   const lv = levelOf(xp)
@@ -46,9 +46,9 @@ export default function TopBar({ theme, onTheme, loc }: { theme: Theme; onTheme:
       )}
 
       <div className="topbar-right">
-        <div className="py-status" data-status={rs.status} title={rs.status === 'error' ? rs.text : undefined}>
+        <div className="py-status" role="status" data-status={rs.status} title={rs.status === 'error' ? rs.text : undefined}>
           {rs.status === 'loading' || rs.status === 'busy' ? <Spinner size={12} /> : <span className="dot" />}
-          <span>
+          <span className="py-status-label">
             {rs.status === 'ready' && `Python ${rs.python}`}
             {rs.status === 'loading' && rs.text}
             {rs.status === 'busy' && rs.text}
@@ -56,9 +56,9 @@ export default function TopBar({ theme, onTheme, loc }: { theme: Theme; onTheme:
           </span>
         </div>
 
-        <button className="btn btn-ghost btn-sm roadmap-link" onClick={() => go.track(loc?.track.id ?? 'foundations')}>
-          <MapIcon size={14} /> Roadmap
-        </button>
+        <a className="btn btn-ghost btn-sm roadmap-link" href={`#/track/${roadmapTrack ?? loc?.track.id ?? 'foundations'}`} aria-label="Roadmap">
+          <MapIcon size={16} /> <span>Roadmap</span>
+        </a>
 
         <div className={`streak${streak.today ? ' lit' : ''}`} title={streak.today ? `${streak.days}-day streak. Solved today!` : streak.days ? `${streak.days}-day streak. Solve one today to keep it.` : 'Solve a question to start a streak'}>
           <Flame size={15} /> <b>{streak.days}</b>

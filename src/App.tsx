@@ -35,7 +35,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <TopBar theme={theme} onTheme={setTheme} loc={loc} />
+      <TopBar theme={theme} onTheme={setTheme} loc={loc} roadmapTrack={track?.id} />
       {page}
     </div>
   )

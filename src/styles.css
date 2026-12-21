@@ -96,7 +96,7 @@ pre { margin: 0; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: var(--accent-soft); }
 
-.app { height: 100%; display: flex; flex-direction: column; background: var(--bg-grad), var(--bg); }
+.app { height: 100%; height: 100dvh; display: flex; flex-direction: column; background: var(--bg-grad), var(--bg); }
 
 kbd {
   font-size: 11px; padding: 1px 5px; border-radius: 4px;
@@ -513,7 +513,7 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 @media (max-width: 900px) {
   .workspace { padding: 6px; }
   .crumbs, .kbd-hint { display: none; }
-  .py-status span { display: none; }
+  .py-status-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .py-status { padding: 0 9px; }
   .compare { grid-template-columns: 1fr; }
   .problem-body { padding: 16px; }
@@ -597,9 +597,6 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 .roadmap { flex: 1; overflow-y: auto; }
 .rm-hero { border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, transparent), transparent); }
 .rm-hero-inner { max-width: 1040px; margin: 0 auto; padding: 26px 28px 26px; }
-.rm-tracks { display: inline-flex; gap: 4px; padding: 3px; border-radius: 11px; background: var(--surface-3); margin-bottom: 22px; flex-wrap: wrap; }
-.rm-tracks button { height: 32px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
-.rm-tracks button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .18); }
 .rm-head { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; flex-wrap: wrap; }
 .rm-head .eyebrow { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; }
 .rm-head h1 { margin: 0; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; }
@@ -632,7 +629,6 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
   transition: border-color .2s, box-shadow .2s;
 }
 .rm-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
-.rm-module.locked .rm-card { opacity: .72; }
 .rm-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .rm-kicker { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .rm-card h2 { margin: 2px 0 0; font-size: 18px; letter-spacing: -.015em; }
@@ -673,7 +669,6 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 .rm-qlist svg { color: var(--good); }
 
 @media (max-width: 1240px) { .xp-bar, .xp-num { display: none; } }
-@media (max-width: 1000px) { .roadmap-link { display: none; } }
 @media (max-width: 700px) {
   .rm-path { padding: 20px 12px 60px; }
   .rm-path::before { left: 33px; }
@@ -744,3 +739,168 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 .submission-guide strong { color: var(--text); }
 .examples > h2 { margin: 0 0 8px; font-size: 17px; }
 .example > h3 { margin: 0 0 8px; font-size: 13px; }
+
+/* Track links stay in reach while browsing a long roadmap. */
+.rm-tracks {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.rm-tracks-inner {
+  display: flex;
+  gap: 6px;
+  max-width: 1040px;
+  padding: 7px 28px;
+  margin-inline: auto;
+}
+.rm-tracks a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 14px;
+  border-radius: 8px;
+  color: var(--text-2);
+  text-decoration: none;
+  font-weight: 650;
+}
+.rm-tracks a:hover { background: var(--hover); }
+.rm-tracks a[aria-current='page'] { background: var(--accent-soft); color: var(--accent-text); }
+.rm-tracks svg, .rm-preview-note > svg { flex: none; }
+.rm-preview-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  color: var(--text-2);
+}
+.rm-preview-note > svg { margin-top: 4px; color: var(--warn); }
+.rm-preview-note strong { color: var(--text); }
+.roadmap-link, .track-actions a { text-decoration: none; }
+.track-card footer, .track-actions { flex-wrap: wrap; }
+.rm-chips li { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .workspace-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+  .mobile-workspace-switch {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  .mobile-workspace-switch button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    border-radius: 7px;
+    font-weight: 650;
+  }
+  .mobile-workspace-switch button[aria-pressed='true'] {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+  .mobile-workspace-pane { flex: 1; min-height: 0; min-width: 0; }
+  .mobile-workspace-pane[hidden] { display: none; }
+  .editor-pane-mobile .console-head { padding: 0 4px; flex: none; }
+  .editor-pane-mobile .console-head .tabs { display: flex; width: 100%; gap: 0; }
+  .editor-pane-mobile .console-head .tabs button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0 3px;
+    font-size: 12px;
+  }
+  .editor-pane-mobile .console-head .tabs button svg { display: none; }
+  .editor-pane-mobile .console-body { min-height: 0; min-width: 0; overflow: auto; }
+  .mobile-editor {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    background: var(--code-bg);
+  }
+  .mobile-editor-tools {
+    display: flex;
+    flex: none;
+    gap: 4px;
+    align-items: center;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .mobile-editor-tools .file-tab { margin-right: auto; }
+  .mobile-editor-tools .btn, .editor-pane-mobile .action-bar .btn { min-height: 44px; }
+  .mobile-code-input {
+    display: block;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    resize: none;
+    border: 0;
+    padding: 12px;
+    line-height: 1.55;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--code-bg);
+    tab-size: 4;
+  }
+  .mobile-code-input:focus-visible { outline-offset: -2px; }
+  .workspace-mobile .case-pills button { min-height: 40px; }
+  .workspace-mobile textarea { font-size: 16px; }
+  .workspace-mobile .action-bar { padding: 5px 7px; }
+  .topbar .roadmap-link { min-height: 44px; }
+}
+
+@media (max-width: 700px) {
+  .topbar { gap: 5px; padding-inline: 10px; }
+  .topbar-right { gap: 4px; }
+  .topbar .icon-btn, .topbar .brand { min-height: 44px; }
+  .topbar .icon-btn { min-width: 44px; }
+  .rm-tracks-inner { display: grid; grid-template-columns: 1fr .76fr 1.16fr; padding: 5px 10px; }
+  .rm-tracks a { min-width: 0; padding: 0 5px; font-size: 12px; text-align: center; }
+  .rm-hero-inner { padding: 16px 14px 20px; }
+  .rm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 5px; }
+  .rm-stats div { padding: 6px 2px; }
+  .rm-head { gap: 14px; }
+  .rm-path::before, .rm-node { display: none; }
+  .rm-module { padding-left: 0; }
+  .rm-card { padding: 12px; }
+  .rm-lesson-title, .rm-practice-link { min-height: 44px; }
+  .rm-q { width: 44px; height: 44px; }
+  .rm-q:disabled { opacity: .6; }
+  .rm-learn, .rm-learn .statement { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 440px) {
+  .topbar .roadmap-link { min-width: 44px; padding: 0; }
+  .topbar .roadmap-link > span { display: none; }
+  .topbar .brand { gap: 5px; }
+  .topbar .brand-name { font-size: 15px; }
+  .topbar .streak { display: none; }
+  .workspace-mobile .problem-body { padding: 12px; }
+  .workspace-mobile .problem-pane > .pane-head { flex-wrap: wrap; gap: 4px; padding: 4px 6px; }
+  .workspace-mobile .problem-pane > .pane-head button { min-height: 44px; }
+  .workspace-mobile .problem-pane .pane-head .nav-arrows button { min-width: 36px; }
+}
+
+@media (max-height: 520px) and (max-width: 900px) {
+  .mobile-workspace-switch button, .editor-pane-mobile .console-head .tabs button { min-height: 38px; }
+  .mobile-editor-tools .btn { min-height: 36px; }
+}

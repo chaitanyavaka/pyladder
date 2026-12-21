@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { curriculum, frontier, isUnlocked, locate, missingRequirements, moduleSolved, trackQuestions, trackSolvedCount } from '../lib/curriculum'
 import { markdown } from '../lib/format'
 import { go } from '../lib/hooks'
@@ -14,26 +14,35 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
   const here = frontier(track.id, progress)
   const missing = missingRequirements(track, progress)
   const [openLesson, setOpenLesson] = useState<string | null>(null)
-  const currentRef = useRef<HTMLButtonElement>(null)
-  const lessonCount = useMemo(() => track.modules.reduce((n, m) => n + m.lessons.length, 0), [track])
+  const lessonCount = track.modules.reduce((count, module) => count + module.lessons.length, 0)
 
   useEffect(() => {
     document.title = `${track.title} roadmap · PyLadder`
-    const t = window.setTimeout(() => currentRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250)
-    return () => window.clearTimeout(t)
-  }, [track])
+  }, [track.title])
 
   return (
     <main className="roadmap" data-track={track.id}>
+      <nav className="rm-tracks" aria-label="Roadmap tracks">
+        <div className="rm-tracks-inner">
+          {curriculum.tracks.map((item) => {
+            const locked = missingRequirements(item, progress).length > 0
+            const label = item.id === 'foundations' ? 'Foundations' : item.id === 'dsa' ? 'DSA' : item.title
+            return (
+              <a
+                key={item.id}
+                href={`#/track/${item.id}`}
+                aria-current={item.id === track.id ? 'page' : undefined}
+                aria-label={`${item.title}${locked ? ', preview' : ''}`}
+              >
+                {locked && <Lock size={12} />}
+                {label}
+              </a>
+            )
+          })}
+        </div>
+      </nav>
       <section className="rm-hero">
         <div className="rm-hero-inner">
-          <nav className="rm-tracks" aria-label="Tracks">
-            {curriculum.tracks.map((t) => (
-              <button key={t.id} className={t.id === track.id ? 'active' : ''} onClick={() => go.track(t.id)}>
-                {t.title}
-              </button>
-            ))}
-          </nav>
           <div className="rm-head">
             <div>
               <span className="eyebrow"><MapIcon size={12} /> Roadmap</span>
@@ -50,7 +59,10 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
           <div className="rm-progress"><div style={{ width: `${pct}%` }} /></div>
           <div className="rm-cta">
             {missing.length ? (
-              <span className="lock-note"><Lock size={13} /> Finish {missing.map((m) => m.title).join(' & ')} to unlock this track.</span>
+              <p className="rm-preview-note">
+                <Lock size={14} />
+                <span><strong>You can browse these lessons now.</strong> Finish <a href={`#/track/${missing[0].id}`}>{missing[0].title}</a> to unlock the exercises.</span>
+              </p>
             ) : here ? (
               <button className="btn btn-primary btn-lg" onClick={() => go.question(here.question.id)}>
                 <Play size={13} /> {solved ? 'Continue' : 'Start'}: {here.question.title}
@@ -103,7 +115,6 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                               return (
                                 <button
                                   key={q.id}
-                                  ref={cur ? currentRef : undefined}
                                   className={`rm-q d-${q.difficulty}${ok ? ' solved' : ''}${cur ? ' current' : ''}`}
                                   disabled={!unlocked}
                                   onClick={() => go.question(q.id)}

@@ -5,15 +5,20 @@ import { go, useMedia, type Theme } from '../lib/hooks'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located } from '../types'
 import EditorArea from './EditorArea'
-import { Lock, Play } from './Icons'
+import { Book, Code, Lock, Play } from './Icons'
 import ProblemPanel from './ProblemPanel'
 import Sidebar from './Sidebar'
 
 export default function Workspace({ loc, progress, theme }: { loc: Located; progress: Progress; theme: Theme }) {
   const [drawer, setDrawer] = useState(false)
+  const [mobileView, setMobileView] = useState<'problem' | 'code'>('problem')
   const narrow = useMedia('(max-width: 900px)')
   const unlocked = isUnlocked(loc, progress)
   const closeDrawer = useCallback(() => setDrawer(false), [])
+
+  useEffect(() => {
+    setMobileView('problem')
+  }, [loc.question.id])
 
   useEffect(() => {
     if (unlocked) store.setLast(loc.question.id)
@@ -53,23 +58,32 @@ export default function Workspace({ loc, progress, theme }: { loc: Located; prog
     )
   }
 
+  const problem = <ProblemPanel key={loc.question.id} loc={loc} progress={progress} onOpenCurriculum={() => setDrawer(true)} />
+  const editor = <EditorArea key={loc.question.id} loc={loc} theme={theme} narrow={narrow} />
+
   return (
-    <div className="workspace">
+    <div className={`workspace${narrow ? ' workspace-mobile' : ''}`}>
       <Sidebar loc={loc} progress={progress} open={drawer} onClose={closeDrawer} />
-      <PanelGroup
-        key={narrow ? 'v' : 'h'}
-        direction={narrow ? 'vertical' : 'horizontal'}
-        autoSaveId={narrow ? undefined : 'pyladder-main'}
-        className="split"
-      >
-        <Panel defaultSize={narrow ? 45 : 42} minSize={20}>
-          <ProblemPanel key={loc.question.id} loc={loc} progress={progress} onOpenCurriculum={() => setDrawer(true)} />
-        </Panel>
-        <PanelResizeHandle className={`resize-handle ${narrow ? 'horizontal' : 'vertical'}`} />
-        <Panel minSize={30}>
-          <EditorArea key={loc.question.id} loc={loc} theme={theme} narrow={narrow} />
-        </Panel>
-      </PanelGroup>
+      {narrow ? (
+        <>
+          <div className="mobile-workspace-switch" role="group" aria-label="Workspace view">
+            <button aria-pressed={mobileView === 'problem'} onClick={() => setMobileView('problem')}>
+              <Book size={15} /> Problem
+            </button>
+            <button aria-pressed={mobileView === 'code'} onClick={() => setMobileView('code')}>
+              <Code size={15} /> Code
+            </button>
+          </div>
+          <section className="mobile-workspace-pane" aria-label="Problem" hidden={mobileView !== 'problem'}>{problem}</section>
+          <section className="mobile-workspace-pane" aria-label="Code workspace" hidden={mobileView !== 'code'}>{editor}</section>
+        </>
+      ) : (
+        <PanelGroup direction="horizontal" autoSaveId="pyladder-main" className="split">
+          <Panel defaultSize={42} minSize={20}>{problem}</Panel>
+          <PanelResizeHandle className="resize-handle vertical" />
+          <Panel minSize={30}>{editor}</Panel>
+        </PanelGroup>
+      )}
     </div>
   )
 }

@@ -79,7 +79,8 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
   const [code, setCode] = useState(() => savedCode.get(q.id) ?? q.starter)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [busy, setBusy] = useState<TestAction | 'play' | null>(null)
-  const [tab, setTab] = useState<'cases' | 'result' | 'play'>('cases')
+  const [tab, setTab] = useState<'edit' | 'cases' | 'result' | 'play'>(narrow ? 'edit' : 'cases')
+  const mobileInput = useRef<HTMLTextAreaElement>(null)
   const [caseIdx, setCaseIdx] = useState(0)
   const [fontSize, setFontSize] = useState(() => Number(localStorage.getItem('pyladder:font') || 14))
   const [stdin, setStdin] = useState(() => (q.mode === 'stdout' ? q.tests.find((t) => !t.hidden)?.input ?? '' : ''))
@@ -158,205 +159,259 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
       keybindings: [monaco.KeyMod.CtrlCmd | monaco.KeyMod.Shift | monaco.KeyCode.Enter],
       run: () => void runRef.current('submit'),
     })
-    if (window.innerWidth > 900) editor.focus()
+    editor.focus()
   }
 
+  const consoleTab = tab === 'edit' ? 'cases' : tab
   const v = outcome ? verdict(outcome) : null
   const accepted = outcome?.kind === 'submit' && v?.tone === 'good'
   const selected = outcome?.report.results[caseIdx]
   const selectedTest = outcome?.tests[caseIdx]
 
-  return (
-    <div className="pane editor-pane">
-      <PanelGroup direction="vertical" autoSaveId={narrow ? undefined : 'pyladder-editor'}>
-        <Panel defaultSize={62} minSize={25}>
-          <div className="editor-wrap">
-            <div className="pane-head editor-head">
-              <span className="file-tab"><span className="py-dot" /> main.py</span>
-              <div className="editor-tools">
-                <button className="icon-btn" onClick={() => setFontSize((f) => Math.max(11, f - 1))} aria-label="Smaller font" title="Smaller font"><Minus size={14} /></button>
-                <span className="font-size">{fontSize}px</span>
-                <button className="icon-btn" onClick={() => setFontSize((f) => Math.min(22, f + 1))} aria-label="Larger font" title="Larger font"><Plus size={14} /></button>
-                <button
-                  className="btn btn-ghost btn-sm"
-                  onClick={() => {
-                    if (code === q.starter || window.confirm('Replace your code with the starter code?')) {
-                      setCode(q.starter)
-                      savedCode.clear(q.id)
-                    }
-                  }}
-                  title="Reset to starter code"
-                >
-                  <Reset size={13} /> Reset
-                </button>
+  function resetCode() {
+    if (code !== q.starter && !window.confirm('Replace your code with the starter code?')) return
+    setCode(q.starter)
+    savedCode.clear(q.id)
+  }
+
+  function indentSelection() {
+    const input = mobileInput.current
+    if (!input) return
+    const start = input.selectionStart
+    const end = input.selectionEnd
+    const indent = '    '
+    setCode(code.slice(0, start) + indent + code.slice(start))
+    input.focus()
+    requestAnimationFrame(() => input.setSelectionRange(start + indent.length, end + indent.length))
+  }
+
+  const desktopEditor = (
+    <div className="editor-wrap">
+      <div className="pane-head editor-head">
+        <span className="file-tab"><span className="py-dot" /> main.py</span>
+        <div className="editor-tools">
+          <button className="icon-btn" onClick={() => setFontSize((f) => Math.max(11, f - 1))} aria-label="Smaller font" title="Smaller font"><Minus size={14} /></button>
+          <span className="font-size">{fontSize}px</span>
+          <button className="icon-btn" onClick={() => setFontSize((f) => Math.min(22, f + 1))} aria-label="Larger font" title="Larger font"><Plus size={14} /></button>
+          <button
+            className="btn btn-ghost btn-sm"
+            onClick={resetCode}
+            title="Reset to starter code"
+          >
+            <Reset size={13} /> Reset
+          </button>
+        </div>
+      </div>
+      <div className="editor-host">
+        <Editor
+          language="python"
+          value={code}
+          onChange={(val) => setCode(val ?? '')}
+          theme={theme === 'dark' ? 'pyladder-dark' : 'pyladder-light'}
+          beforeMount={defineThemes}
+          onMount={onMount}
+          loading={<div className="editor-loading"><Spinner /> Loading editor…</div>}
+          options={{
+            fontSize,
+            fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+            fontLigatures: true,
+            minimap: { enabled: false },
+            scrollBeyondLastLine: false,
+            padding: { top: 14, bottom: 14 },
+            tabSize: 4,
+            insertSpaces: true,
+            automaticLayout: true,
+            renderLineHighlight: 'all',
+            smoothScrolling: true,
+            cursorBlinking: 'smooth',
+            cursorSmoothCaretAnimation: 'on',
+            bracketPairColorization: { enabled: true },
+            guides: { indentation: true, bracketPairs: false },
+            wordWrap: 'on',
+            scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 },
+            stickyScroll: { enabled: false },
+          }}
+        />
+      </div>
+    </div>
+  )
+
+  const consoleTabs = (
+    <div className="pane-head console-head">
+      <div className="tabs" role="group" aria-label="Editor view">
+        {narrow && (
+          <button aria-pressed={tab === 'edit'} className={tab === 'edit' ? 'active' : ''} onClick={() => setTab('edit')}>
+            Editor
+          </button>
+        )}
+        <button aria-pressed={(tab === 'cases' || !narrow && tab === 'edit')} className={(tab === 'cases' || !narrow && tab === 'edit') ? 'active' : ''} onClick={() => setTab('cases')}>
+          <Check size={13} /> Test cases
+        </button>
+        <button aria-pressed={consoleTab === 'result'} className={consoleTab === 'result' ? 'active' : ''} onClick={() => setTab('result')}>
+          {v && <span className={`tone-dot ${v.tone}`} />} Result
+        </button>
+        <button aria-pressed={consoleTab === 'play'} className={consoleTab === 'play' ? 'active' : ''} onClick={() => setTab('play')}>
+          <Terminal size={13} /> Playground
+        </button>
+      </div>
+    </div>
+  )
+
+  const consoleBody = (
+    <div className="console-body">
+      {consoleTab === 'cases' && (
+        <div className="cases">
+          <p className="muted small">
+            <b>Run</b> checks the sample tests. <b>Submit</b>{hiddenCount > 0
+              ? ` also runs ${hiddenCount} hidden ${hiddenCount === 1 ? 'test' : 'tests'}.`
+              : ' records progress when your output passes.'}
+          </p>
+          {visible.map((test, index) => {
+            const sample = formatSample(q, test)
+            return (
+              <div className="case-static" key={index}>
+                <span className="io-label">Sample {index + 1}{test.label ? ' · ' + test.label : ''}</span>
+                <pre>{sample.input}</pre>
+                {'expected' in sample && (
+                  <>
+                    <span className="io-label">Expected</span>
+                    <pre>{sample.expected}</pre>
+                  </>
+                )}
               </div>
+            )
+          })}
+        </div>
+      )}
+
+      {consoleTab === 'result' && (
+        <div className="result">
+          {busy === 'run' || busy === 'submit' ? (
+            <div className="running"><Spinner size={18} /> {busy === 'submit' ? 'Running all tests…' : 'Running examples…'}</div>
+          ) : !outcome || !v ? (
+            <div className="empty-console">
+              <Play size={18} />
+              <p>{narrow ? 'Tap Run to check your code.' : <>Press <kbd>Run</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to test your code.</>}</p>
             </div>
-            <div className="editor-host">
-              <Editor
-                language="python"
+          ) : (
+            <>
+              {accepted ? (
+                <div className="accepted">
+                  <div className="accepted-main">
+                    <span className="accepted-icon"><Trophy size={20} /></span>
+                    <div>
+                      <h3>Accepted {reward && <span className="xp-gain"><Bolt size={12} /> +{reward.xp} XP</span>}</h3>
+                      <p>{v.sub}</p>
+                      {reward?.module ? (
+                        <p className="milestone"><Sparkle size={13} /> Module complete: <b>{reward.module}</b>. The next module is unlocked.</p>
+                      ) : reward?.lesson ? (
+                        <p className="milestone"><Sparkle size={13} /> Topic mastered: <b>{reward.lesson}</b></p>
+                      ) : null}
+                    </div>
+                  </div>
+                  <div className="accepted-actions">
+                    {next ? (
+                      <button className="btn btn-success" onClick={() => go.question(next.question.id)}>
+                        Next: {next.question.title} <ChevronRight size={14} />
+                      </button>
+                    ) : (
+                      <button className="btn btn-success" onClick={go.home}>
+                        Track complete! Back to home <ChevronRight size={14} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className={`verdict ${v.tone}`}>
+                  <h3>{v.title}</h3>
+                  <p>{v.sub}</p>
+                </div>
+              )}
+
+              {outcome.report.results.length > 0 && (
+                <>
+                  <div className="case-pills" role="tablist">
+                    {outcome.report.results.map((r, i) => {
+                      const hidden = outcome.tests[i]?.hidden
+                      return (
+                        <button key={i} role="tab" aria-selected={i === caseIdx} className={`case-pill ${r.passed ? 'pass' : 'fail'}${i === caseIdx ? ' active' : ''}`} onClick={() => setCaseIdx(i)}>
+                          {r.passed ? <Check size={12} /> : <X size={12} />}
+                          {hidden ? <><Lock size={10} /> Hidden {i + 1}</> : `Case ${i + 1}`}
+                        </button>
+                      )
+                    })}
+                  </div>
+                  {selected && selectedTest && (
+                    <TestCaseDetails mode={q.mode} result={selected} hidden={!!selectedTest.hidden} />
+                  )}
+                </>
+              )}
+              {outcome.report.syntaxError && outcome.report.results.length === 0 && <pre className="err">{outcome.report.syntaxError}</pre>}
+            </>
+          )}
+        </div>
+      )}
+
+      {consoleTab === 'play' && (
+        <div className="playground">
+          <p className="muted small">Run your code freely, with your own input. Nothing is graded here.</p>
+          <label className="io-label" htmlFor="stdin">Input (what input() reads, one line per call)</label>
+          <textarea id="stdin" value={stdin} onChange={(e) => setStdin(e.target.value)} rows={3} spellCheck={false} />
+          <button className="btn btn-soft btn-sm" onClick={runPlayground} disabled={!!busy}>
+            {busy === 'play' ? <Spinner /> : <Terminal size={13} />} Run code
+          </button>
+          {play && (
+            <>
+              <span className="io-label">Output</span>
+              <pre>{play.stdout || '(nothing printed)'}</pre>
+              {play.error && <pre className="err">{play.error}</pre>}
+              {play.note && <pre className="err">{play.note}</pre>}
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+
+  return (
+    <div className={`pane editor-pane${narrow ? ' editor-pane-mobile' : ''}`}>
+      {narrow ? (
+        <>
+          {consoleTabs}
+          {tab === 'edit' ? (
+            <div className="mobile-editor">
+              <div className="mobile-editor-tools">
+                <span className="file-tab"><span className="py-dot" /> main.py</span>
+                <button className="btn btn-soft btn-sm" onClick={indentSelection}>Indent</button>
+                <button className="btn btn-ghost btn-sm" onClick={resetCode}><Reset size={13} /> Reset</button>
+              </div>
+              <textarea
+                ref={mobileInput}
+                className="mobile-code-input"
+                aria-label="Python code"
                 value={code}
-                onChange={(val) => setCode(val ?? '')}
-                theme={theme === 'dark' ? 'pyladder-dark' : 'pyladder-light'}
-                beforeMount={defineThemes}
-                onMount={onMount}
-                loading={<div className="editor-loading"><Spinner /> Loading editor…</div>}
-                options={{
-                  fontSize,
-                  fontFamily: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
-                  fontLigatures: true,
-                  minimap: { enabled: false },
-                  scrollBeyondLastLine: false,
-                  padding: { top: 14, bottom: 14 },
-                  tabSize: 4,
-                  insertSpaces: true,
-                  automaticLayout: true,
-                  renderLineHighlight: 'all',
-                  smoothScrolling: true,
-                  cursorBlinking: 'smooth',
-                  cursorSmoothCaretAnimation: 'on',
-                  bracketPairColorization: { enabled: true },
-                  guides: { indentation: true, bracketPairs: false },
-                  wordWrap: 'on',
-                  scrollbar: { verticalScrollbarSize: 10, horizontalScrollbarSize: 10 },
-                  stickyScroll: { enabled: false },
-                }}
+                onChange={(event) => setCode(event.target.value)}
+                spellCheck={false}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                wrap="off"
               />
             </div>
-          </div>
-        </Panel>
-        <PanelResizeHandle className="resize-handle horizontal" />
-        <Panel defaultSize={38} minSize={14}>
-          <div className="console">
-            <div className="pane-head console-head">
-              <div className="tabs" role="tablist">
-                <button role="tab" aria-selected={tab === 'cases'} className={tab === 'cases' ? 'active' : ''} onClick={() => setTab('cases')}>
-                  <Check size={13} /> Test cases
-                </button>
-                <button role="tab" aria-selected={tab === 'result'} className={tab === 'result' ? 'active' : ''} onClick={() => setTab('result')}>
-                  {v && <span className={`tone-dot ${v.tone}`} />} Result
-                </button>
-                <button role="tab" aria-selected={tab === 'play'} className={tab === 'play' ? 'active' : ''} onClick={() => setTab('play')}>
-                  <Terminal size={13} /> Playground
-                </button>
-              </div>
+          ) : consoleBody}
+        </>
+      ) : (
+        <PanelGroup direction="vertical" autoSaveId="pyladder-editor">
+          <Panel defaultSize={62} minSize={25}>{desktopEditor}</Panel>
+          <PanelResizeHandle className="resize-handle horizontal" />
+          <Panel defaultSize={38} minSize={14}>
+            <div className="console">
+              {consoleTabs}
+              {consoleBody}
             </div>
-
-            <div className="console-body">
-              {tab === 'cases' && (
-                <div className="cases">
-                  <p className="muted small">
-                    <b>Run</b> checks the sample tests. <b>Submit</b>{hiddenCount > 0
-                      ? ` also runs ${hiddenCount} hidden ${hiddenCount === 1 ? 'test' : 'tests'}.`
-                      : ' records progress when your output passes.'}
-                  </p>
-                  {visible.map((test, index) => {
-                    const sample = formatSample(q, test)
-                    return (
-                      <div className="case-static" key={index}>
-                        <span className="io-label">Sample {index + 1}{test.label ? ' · ' + test.label : ''}</span>
-                        <pre>{sample.input}</pre>
-                        {'expected' in sample && (
-                          <>
-                            <span className="io-label">Expected</span>
-                            <pre>{sample.expected}</pre>
-                          </>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-
-              {tab === 'result' && (
-                <div className="result">
-                  {busy === 'run' || busy === 'submit' ? (
-                    <div className="running"><Spinner size={18} /> {busy === 'submit' ? 'Running all tests…' : 'Running examples…'}</div>
-                  ) : !outcome || !v ? (
-                    <div className="empty-console">
-                      <Play size={18} />
-                      <p>Press <kbd>Run</kbd> or <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to test your code.</p>
-                    </div>
-                  ) : (
-                    <>
-                      {accepted ? (
-                        <div className="accepted">
-                          <div className="accepted-main">
-                            <span className="accepted-icon"><Trophy size={20} /></span>
-                            <div>
-                              <h3>Accepted {reward && <span className="xp-gain"><Bolt size={12} /> +{reward.xp} XP</span>}</h3>
-                              <p>{v.sub}</p>
-                              {reward?.module ? (
-                                <p className="milestone"><Sparkle size={13} /> Module complete: <b>{reward.module}</b>. The next module is unlocked.</p>
-                              ) : reward?.lesson ? (
-                                <p className="milestone"><Sparkle size={13} /> Topic mastered: <b>{reward.lesson}</b></p>
-                              ) : null}
-                            </div>
-                          </div>
-                          <div className="accepted-actions">
-                            {next ? (
-                              <button className="btn btn-success" onClick={() => go.question(next.question.id)}>
-                                Next: {next.question.title} <ChevronRight size={14} />
-                              </button>
-                            ) : (
-                              <button className="btn btn-success" onClick={go.home}>
-                                Track complete! Back to home <ChevronRight size={14} />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-                      ) : (
-                        <div className={`verdict ${v.tone}`}>
-                          <h3>{v.title}</h3>
-                          <p>{v.sub}</p>
-                        </div>
-                      )}
-
-                      {outcome.report.results.length > 0 && (
-                        <>
-                          <div className="case-pills" role="tablist">
-                            {outcome.report.results.map((r, i) => {
-                              const hidden = outcome.tests[i]?.hidden
-                              return (
-                                <button key={i} role="tab" aria-selected={i === caseIdx} className={`case-pill ${r.passed ? 'pass' : 'fail'}${i === caseIdx ? ' active' : ''}`} onClick={() => setCaseIdx(i)}>
-                                  {r.passed ? <Check size={12} /> : <X size={12} />}
-                                  {hidden ? <><Lock size={10} /> Hidden {i + 1}</> : `Case ${i + 1}`}
-                                </button>
-                              )
-                            })}
-                          </div>
-                          {selected && selectedTest && (
-                            <TestCaseDetails mode={q.mode} result={selected} hidden={!!selectedTest.hidden} />
-                          )}
-                        </>
-                      )}
-                      {outcome.report.syntaxError && outcome.report.results.length === 0 && <pre className="err">{outcome.report.syntaxError}</pre>}
-                    </>
-                  )}
-                </div>
-              )}
-
-              {tab === 'play' && (
-                <div className="playground">
-                  <p className="muted small">Run your code freely, with your own input. Nothing is graded here.</p>
-                  <label className="io-label" htmlFor="stdin">Input (what input() reads, one line per call)</label>
-                  <textarea id="stdin" value={stdin} onChange={(e) => setStdin(e.target.value)} rows={3} spellCheck={false} />
-                  <button className="btn btn-soft btn-sm" onClick={runPlayground} disabled={!!busy}>
-                    {busy === 'play' ? <Spinner /> : <Terminal size={13} />} Run code
-                  </button>
-                  {play && (
-                    <>
-                      <span className="io-label">Output</span>
-                      <pre>{play.stdout || '(nothing printed)'}</pre>
-                      {play.error && <pre className="err">{play.error}</pre>}
-                      {play.note && <pre className="err">{play.note}</pre>}
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
-        </Panel>
-      </PanelGroup>
+          </Panel>
+        </PanelGroup>
+      )}
 
       <div className="action-bar">
         <span className="kbd-hint">

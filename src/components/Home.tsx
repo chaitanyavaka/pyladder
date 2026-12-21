@@ -141,20 +141,18 @@ export default function Home({ progress, tracks }: { progress: Progress; tracks:
                 </ol>
                 <footer>
                   <span className="track-count">{solved} / {total} solved</span>
-                  {locked ? (
-                    <span className="lock-note" onClick={() => go.track(t.id)} role="link" style={{ cursor: 'pointer' }}><Lock size={13} /> Finish {missing.map((m) => m.title).join(' & ')} to unlock</span>
-                  ) : total === 0 ? (
-                    <span className="lock-note">Coming soon</span>
-                  ) : (
                     <div className="track-actions">
-                      <button className="btn btn-ghost" onClick={() => go.track(t.id)}>
-                        <MapIcon size={13} /> Roadmap
-                      </button>
-                      <button className="btn btn-primary" onClick={() => where && go.question(where.question.id)}>
-                        {done ? 'Review' : solved ? 'Continue' : 'Start'} <Play size={12} />
-                      </button>
+                      <a className="btn btn-ghost" href={`#/track/${t.id}`} aria-label={`${t.title} roadmap`}>
+                        <MapIcon size={13} /> {locked ? 'Preview roadmap' : 'Roadmap'}
+                      </a>
+                      {locked ? (
+                        <span className="lock-note"><Lock size={13} /> Finish {missing.map((track) => track.title).join(' & ')} to unlock practice</span>
+                      ) : where && (
+                        <button className="btn btn-primary" onClick={() => go.question(where.question.id)}>
+                          {done ? 'Review' : solved ? 'Continue' : 'Start'} <Play size={12} />
+                        </button>
+                      )}
                     </div>
-                  )}
                 </footer>
               </article>
             )
