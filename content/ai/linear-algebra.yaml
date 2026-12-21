@@ -123,16 +123,7 @@ questions:
     function: dot
     packages: [numpy]
     statement: |
-      The **dot product** multiplies two vectors element by element and adds
-      the results:
-
-      `a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ`
-
-      It is the most common operation in AI: a neuron, a similarity score and
-      an attention weight all start with a dot product.
-
-      Write `dot(a, b)` that returns the dot product of two equal-length lists
-      of numbers (length `>= 1`). Try it with `np.dot` or the `@` operator.
+      Given equally long non-empty vectors a and b, return their scalar dot product. The vectors contain numbers and may include zeros and negative entries. Perpendicular vectors have a dot product of zero.
     topics:
       syntax: ["np.dot(a, b)", "a @ b", "np.array"]
       math: ["dot product"]
@@ -150,21 +141,54 @@ questions:
       - "Pair vector entries that occupy the same position."
       - "After constructing their pairwise contributions, decide how to reduce them to one scalar."
     tests:
-      - args: [[1, 2, 3], [4, 5, 6]]
-        expected: 32
-        explain: "1·4 + 2·5 + 3·6 = 4 + 10 + 18 = 32"
-      - args: [[1, 0], [0, 1]]
-        expected: 0
-        explain: "Perpendicular vectors have a dot product of 0."
-      - args: [[2.5], [-4]]
-        expected: -10.0
-        hidden: true
-      - args: [[-1, -2, 3, 0], [3, -1, 2, 100]]
-        expected: 5
-        hidden: true
-      - args: [[0.1, 0.2, 0.3], [10, 10, 10]]
-        expected: 6.0
-        hidden: true
+    - args:
+      - - 1
+        - 2
+        - 3
+      - - 4
+        - 5
+        - 6
+      expected: 32
+      explain: 1·4 + 2·5 + 3·6 = 4 + 10 + 18 = 32
+    - args:
+      - - 1
+        - 0
+      - - 0
+        - 1
+      expected: 0
+      explain: Perpendicular vectors have a dot product of 0.
+    - args:
+      - - 2
+        - 0
+      - - 0
+        - -3
+      expected: 0
+      label: Orthogonal vectors
+    - args:
+      - - 2.5
+      - - -4
+      expected: -10.0
+      hidden: true
+    - args:
+      - - -1
+        - -2
+        - 3
+        - 0
+      - - 3
+        - -1
+        - 2
+        - 100
+      expected: 5
+      hidden: true
+    - args:
+      - - 0.1
+        - 0.2
+        - 0.3
+      - - 10
+        - 10
+        - 10
+      expected: 6.0
+      hidden: true
 
   - id: la-linear-combination
     topic: la-vectors
@@ -538,20 +562,90 @@ questions:
       - "Each output cell compares one query with one document."
       - "Align the feature dimensions for the multiplication and check the expected row and column counts."
     tests:
-      - args: [[[1, 0], [0, 1]], [[1, 2], [3, 4], [5, 6]]]
-        expected: [[1.0, 3.0, 5.0], [2.0, 4.0, 6.0]]
-        explain: "Query (1, 0) picks the first coordinate of each document, query (0, 1) the second."
-      - args: [[[1, 1, 1]], [[1, 2, 3]]]
-        expected: [[6.0]]
-      - args: [[[2, -1]], [[1, 1], [0, 3], [-2, 0]]]
-        expected: [[1.0, -3.0, -4.0]]
-        hidden: true
-      - args: [[[0.5, 0.5, 0.0], [1.0, -1.0, 2.0]], [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1]]]
-        expected: [[0.5, 0.5, 0.0, 1.0], [1.0, -1.0, 2.0, 2.0]]
-        hidden: true
-      - args: [[[1, 2], [3, 4], [5, 6]], [[1, 0]]]
-        expected: [[1.0], [3.0], [5.0]]
-        hidden: true
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - - 1
+          - 2
+        - - 3
+          - 4
+        - - 5
+          - 6
+      expected:
+      - - 1.0
+        - 3.0
+        - 5.0
+      - - 2.0
+        - 4.0
+        - 6.0
+    - args:
+      - - - 1
+          - 1
+          - 1
+      - - - 1
+          - 2
+          - 3
+      expected:
+      - - 6.0
+    - args:
+      - - - 2
+          - -1
+      - - - 1
+          - 1
+        - - 0
+          - 3
+        - - -2
+          - 0
+      expected:
+      - - 1.0
+        - -3.0
+        - -4.0
+      hidden: true
+    - args:
+      - - - 0.5
+          - 0.5
+          - 0.0
+        - - 1.0
+          - -1.0
+          - 2.0
+      - - - 1
+          - 0
+          - 0
+        - - 0
+          - 1
+          - 0
+        - - 0
+          - 0
+          - 1
+        - - 1
+          - 1
+          - 1
+      expected:
+      - - 0.5
+        - 0.5
+        - 0.0
+        - 1.0
+      - - 1.0
+        - -1.0
+        - 2.0
+        - 2.0
+      hidden: true
+    - args:
+      - - - 1
+          - 2
+        - - 3
+          - 4
+        - - 5
+          - 6
+      - - - 1
+          - 0
+      expected:
+      - - 1.0
+      - - 3.0
+      - - 5.0
+      hidden: true
 
   - id: la-gram-distances
     topic: la-matmul
@@ -561,16 +655,9 @@ questions:
     function: pairwise_sq_dists
     packages: [numpy]
     statement: |
-      Computing distances between many points with loops is slow. The
-      **Gram matrix** `G = X @ X.T` holds every dot product `G[i, j] = xᵢ·xⱼ`, and
-      expanding the square gives
+      Given a matrix X with n rows, each row representing a point, return the n by n matrix of squared Euclidean distances between the points. Entry [i, j] describes the distance squared from row i to row j. Distances are nonnegative, so clamp tiny negative roundoff to zero.
 
-      `‖xᵢ - xⱼ‖² = ‖xᵢ‖² + ‖xⱼ‖² - 2 xᵢ·xⱼ = G[i, i] + G[j, j] - 2 G[i, j]`
-
-      Write `pairwise_sq_dists(X)` that returns the `n×n` matrix of **squared**
-      Euclidean distances between the rows of `X`, using this identity (no Python
-      loops). Rounding can make a value a tiny bit negative, so clip the result at
-      0 with `np.maximum(D, 0)`.
+      Use the Gram matrix relationship and NumPy operations without Python loops.
     topics:
       syntax: ["G = X @ X.T", "np.diag(G)", "sq[:, None] + sq[None, :] - 2 * G", "np.maximum(D, 0)"]
       math: ["‖a - b‖² = ‖a‖² + ‖b‖² - 2a·b", "Gram matrix"]
@@ -618,15 +705,7 @@ questions:
     function: triangle_area
     packages: [numpy]
     statement: |
-      For a 2×2 matrix `[[a, b], [c, d]]`, the determinant `a·d - b·c` is the
-      (signed) area of the parallelogram spanned by its rows. A triangle is half a
-      parallelogram, so the triangle with corners `p`, `q`, `r` has area
-
-      `|det([q - p, r - p])| / 2`
-
-      Write `triangle_area(p, q, r)` that returns this area as a float. Each
-      point is `[x, y]`. Use `np.linalg.det`. An area of 0 means the three points
-      lie on one line.
+      Given three planar points p, q, and r, each as [x, y], return the area of the triangle they form. Use the determinant definition of area. The result is nonnegative regardless of point order, and collinear points have area zero.
     topics:
       syntax: ["np.array([q - p, r - p])", "np.linalg.det", "abs()"]
       math: ["det [[a, b], [c, d]] = ad - bc", "determinant = signed area"]
@@ -699,24 +778,72 @@ questions:
       - "Find a quantity that detects singularity before requesting an inverse."
       - "Test a pair of proportional rows to check your branch for the singular case."
     tests:
-      - args: [[[2, 0], [0, 4]]]
-        expected: [[0.5, 0.0], [0.0, 0.25]]
-        explain: "A diagonal matrix inverts entry by entry."
-      - args: [[[1, 2], [2, 4]]]
-        expected: null
-        explain: "The second row is twice the first: det = 4 - 4 = 0."
-      - args: [[[4, 7], [2, 6]]]
-        expected: [[0.6, -0.7], [-0.2, 0.4]]
-        hidden: true
-      - args: [[[1, 2, 3], [4, 5, 6], [7, 8, 9]]]
-        expected: null
-        hidden: true
-      - args: [[[1, 0, 0], [0, 2, 0], [1, 0, 1]]]
-        expected: [[1.0, 0.0, 0.0], [0.0, 0.5, 0.0], [-1.0, 0.0, 1.0]]
-        hidden: true
-      - args: [[[5]]]
-        expected: [[0.2]]
-        hidden: true
+    - args:
+      - - - 2
+          - 0
+        - - 0
+          - 4
+      expected:
+      - - 0.5
+        - 0.0
+      - - 0.0
+        - 0.25
+      explain: A diagonal matrix inverts entry by entry.
+    - args:
+      - - - 1
+          - 2
+        - - 2
+          - 4
+      expected: null
+    - args:
+      - - - 4
+          - 7
+        - - 2
+          - 6
+      expected:
+      - - 0.6
+        - -0.7
+      - - -0.2
+        - 0.4
+      hidden: true
+    - args:
+      - - - 1
+          - 2
+          - 3
+        - - 4
+          - 5
+          - 6
+        - - 7
+          - 8
+          - 9
+      expected: null
+      hidden: true
+    - args:
+      - - - 1
+          - 0
+          - 0
+        - - 0
+          - 2
+          - 0
+        - - 1
+          - 0
+          - 1
+      expected:
+      - - 1.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.5
+        - 0.0
+      - - -1.0
+        - 0.0
+        - 1.0
+      hidden: true
+    - args:
+      - - - 5
+      expected:
+      - - 0.2
+      hidden: true
 
   - id: la-solve-system
     topic: la-systems
@@ -726,20 +853,7 @@ questions:
     function: solve_system
     packages: [numpy]
     statement: |
-      A system of linear equations such as
-
-      ```
-      2x +  y = 5
-       x + 3y = 10
-      ```
-
-      can be written as one matrix equation `A x = b`, with
-      `A = [[2, 1], [1, 3]]` and `b = [5, 10]`. If `A` is square and
-      invertible, there is exactly one solution `x = A⁻¹ b`.
-
-      Write `solve_system(A, b)` that returns the solution vector `x` as an
-      array. Use `np.linalg.solve` (it is faster and more accurate than
-      computing the inverse yourself). Every test has exactly one solution.
+      Given a square coefficient matrix A and a matching right-hand-side vector b, return the vector x satisfying A x = b. Every test has exactly one solution. Return a numeric vector with one entry per column of A.
     topics:
       syntax: ["np.linalg.solve(A, b)", "np.linalg.inv (and why to avoid it)", "np.eye(n)"]
       math: ["systems of linear equations", "matrix inverse", "identity matrix I: A⁻¹A = I"]
@@ -758,21 +872,62 @@ questions:
       - "Interpret the unknown vector as something that must satisfy the original equations."
       - "Check a candidate by multiplying it by the coefficient matrix and comparing with the right-hand side."
     tests:
-      - args: [[[2, 1], [1, 3]], [5, 10]]
-        expected: [1.0, 3.0]
-        explain: "2·1 + 3 = 5 and 1 + 3·3 = 10."
-      - args: [[[1, 0], [0, 1]], [7, -2]]
-        expected: [7.0, -2.0]
-        explain: "The identity matrix leaves x unchanged, so x = b."
-      - args: [[[1, 1, 1], [0, 2, 5], [2, 5, -1]], [6, -4, 27]]
-        expected: [5.0, 3.0, -2.0]
-        hidden: true
-      - args: [[[4]], [2]]
-        expected: [0.5]
-        hidden: true
-      - args: [[[3, 2], [1, -1]], [0, 5]]
-        expected: [2.0, -3.0]
-        hidden: true
+    - args:
+      - - - 2
+          - 1
+        - - 1
+          - 3
+      - - 5
+        - 10
+      expected:
+      - 1.0
+      - 3.0
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - 7
+        - -2
+      expected:
+      - 7.0
+      - -2.0
+      explain: The identity matrix leaves x unchanged, so x = b.
+    - args:
+      - - - 1
+          - 1
+          - 1
+        - - 0
+          - 2
+          - 5
+        - - 2
+          - 5
+          - -1
+      - - 6
+        - -4
+        - 27
+      expected:
+      - 5.0
+      - 3.0
+      - -2.0
+      hidden: true
+    - args:
+      - - - 4
+      - - 2
+      expected:
+      - 0.5
+      hidden: true
+    - args:
+      - - - 3
+          - 2
+        - - 1
+          - -1
+      - - 0
+        - 5
+      expected:
+      - 2.0
+      - -3.0
+      hidden: true
 
   - id: la-vector-projection
     topic: la-projections
@@ -782,18 +937,7 @@ questions:
     function: project
     packages: [numpy]
     statement: |
-      The **projection** of `a` onto `b` is the "shadow" `a` casts on the line
-      through `b`:
-
-      `proj_b(a) = (a · b / b · b) · b`
-
-      What is left over, `a - proj_b(a)`, is perpendicular (orthogonal) to `b`.
-      This split is used in least squares, in Gram-Schmidt and to remove an
-      unwanted direction (like a bias direction) from embeddings.
-
-      Write `project(a, b)` that returns `[projection, residual]`, two float
-      arrays (or lists), where `residual = a - projection`. `b` is never the
-      zero vector.
+      Given equally sized vectors a and b, with b nonzero, return [projection, residual]. The projection is the closest vector to a on the line through b. The residual is the difference between a and that projection. Both outputs have the same length as a, and the residual is perpendicular to b.
     topics:
       syntax: ["np.dot", "scalar * array", "returning a list of arrays"]
       math: ["orthogonal projection formula", "orthogonal ⇔ dot product is 0"]
@@ -843,17 +987,9 @@ questions:
     function: project_points
     packages: [numpy]
     statement: |
-      Projecting onto the line through a non-zero vector `u` is a linear map, so it
-      has a matrix:
+      Given a nonzero numeric vector u and a matrix points with one point per row, return [P, projected]. P is the orthogonal projection matrix onto the line through u. projected contains one projected row for each input row, in the same order.
 
-      `P = u uᵀ / (uᵀ u)`
-
-      (`np.outer(u, u)` builds `u uᵀ`). Applying it to a point `x` gives `P @ x`,
-      the closest point to `x` on the line.
-
-      Write `project_points(u, points)` returning `[P, projected]`, where
-      `projected` holds `P @ x` for every row `x` of `points` (one row each). With
-      rows as points, all of them at once is `points @ P.T`.
+      The projection leaves vectors along u unchanged and sends vectors perpendicular to u to zero. The magnitude of u does not change the line.
     topics:
       syntax: ["np.outer(u, u)", "u @ u", "points @ P.T"]
       math: ["P = u uᵀ / uᵀu", "P is symmetric and P @ P = P"]

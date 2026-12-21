@@ -630,14 +630,11 @@ questions:
     mode: function
     function: sign_ways
     statement: |
-      Put a `+` or a `-` sign in front of **every** number in `nums` and add them
-      up. Return in how many different ways the result equals `target`. Two ways
-      differ if some position gets a different sign (so a `0` doubles the count).
+      Give every position in nums either a plus or a minus sign. Return how many sign assignments make the signed sum equal target. Choices at different positions count separately, even when values repeat. Adding zero and subtracting zero are two choices.
 
-      **Constraints:** `1 <= len(nums) <= 20`, `0 <= nums[i] <= 1000`, `sum(nums) <= 1000`, `-1000 <= target <= 1000`
+      **Constraints**
 
-      **Goal:** O(len(nums) * sum(nums)). Trying all `2**n` sign patterns is too slow
-      for the intended approach.
+      1 ≤ len(nums) ≤ 20, 0 ≤ nums[i] ≤ 1,000, sum(nums) ≤ 1,000, and −1,000 ≤ target ≤ 1,000. Aim for time proportional to the number of entries times the range of possible sums.
     topics:
       math: ["P - N = target and P + N = total, so P = (total + target) / 2", "no answer if total + target is odd or negative"]
       concepts: ["counting knapsack: number of subsets with a given sum", "or a dict of {running sum: ways}"]
@@ -659,24 +656,54 @@ questions:
       - "Try counting ways to reach a running sum after processing a prefix."
       - "Trace a zero value and check whether its two sign choices affect the count."
     tests:
-      - args: [[1, 1, 1, 1, 1], 3]
-        expected: 5
-        explain: "choose which one of the five 1s gets the minus sign"
-      - args: [[2, 3, 5], 0]
-        expected: 2
-        explain: "+2 +3 -5 and -2 -3 +5"
-      - args: [[1], 1]
-        expected: 1
-        hidden: true
-      - args: [[1], 2]
-        expected: 0
-        hidden: true
-      - args: [[0, 0, 1], 1]
-        expected: 4
-        hidden: true
-      - args: [[1, 2, 3, 4, 5], 3]
-        expected: 3
-        hidden: true
+    - args:
+      - - 1
+        - 1
+        - 1
+        - 1
+        - 1
+      - 3
+      expected: 5
+      explain: choose which one of the five 1s gets the minus sign
+    - args:
+      - - 2
+        - 3
+        - 5
+      - 0
+      expected: 2
+      explain: +2 +3 -5 and -2 -3 +5
+    - args:
+      - - 0
+        - 2
+      - 2
+      expected: 2
+      label: Zero has two sign choices
+    - args:
+      - - 1
+      - 1
+      expected: 1
+      hidden: true
+    - args:
+      - - 1
+      - 2
+      expected: 0
+      hidden: true
+    - args:
+      - - 0
+        - 0
+        - 1
+      - 1
+      expected: 4
+      hidden: true
+    - args:
+      - - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      - 3
+      expected: 3
+      hidden: true
     practice:
       - name: "LeetCode 494 · Target Sum"
         url: "https://leetcode.com/problems/target-sum/"
@@ -721,23 +748,49 @@ questions:
       - "A parenthesization has a last multiplication. What two chains does that operation join?"
       - "Use the dimensions at the ends and at the split to work out the cost of that one operation."
     tests:
-      - args: [[10, 30, 5, 60]]
-        expected: 4500
-        explain: "(A x B) x C = 10*30*5 + 10*5*60"
-      - args: [[1, 2, 3, 4]]
-        expected: 18
-      - args: [[10, 20]]
-        expected: 0
-        hidden: true
-      - args: [[40, 20, 30, 10, 30]]
-        expected: 26000
-        hidden: true
-      - args: [[10, 20, 30, 40, 30]]
-        expected: 30000
-        hidden: true
-      - args: [[5, 10, 3, 12, 5, 50, 6]]
-        expected: 2010
-        hidden: true
+    - args:
+      - - 10
+        - 30
+        - 5
+        - 60
+      expected: 4500
+    - args:
+      - - 1
+        - 2
+        - 3
+        - 4
+      expected: 18
+    - args:
+      - - 10
+        - 20
+      expected: 0
+      hidden: true
+    - args:
+      - - 40
+        - 20
+        - 30
+        - 10
+        - 30
+      expected: 26000
+      hidden: true
+    - args:
+      - - 10
+        - 20
+        - 30
+        - 40
+        - 30
+      expected: 30000
+      hidden: true
+    - args:
+      - - 5
+        - 10
+        - 3
+        - 12
+        - 5
+        - 50
+        - 6
+      expected: 2010
+      hidden: true
 
   - id: d2-min-cost-cuts
     topic: dp2-interval

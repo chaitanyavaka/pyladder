@@ -145,9 +145,11 @@ questions:
     mode: function
     function: factorial
     statement: |
-      Write `factorial(n)` **recursively** (no loops): n! = n × (n − 1)!, with 0! = 1.
+      Implement factorial(n) recursively, without loops. Return the product of the positive integers from 1 through n. The factorial of zero is 1.
 
-      **Constraints:** 0 ≤ n ≤ 18.
+      **Constraints**
+
+      0 ≤ n ≤ 18.
     topics:
       syntax: ["a function that calls itself"]
       math: ["n! = n × (n − 1)!", "0! = 1"]
@@ -266,12 +268,13 @@ questions:
     mode: function
     function: gcd
     statement: |
-      The greatest common divisor of two numbers is the largest number that divides both.
-      Euclid noticed that `gcd(a, b) == gcd(b, a % b)` and that `gcd(a, 0) == a`.
+      Return the greatest common divisor of a and b, the largest integer that divides both. If either input is zero, return the other input. The inputs are nonnegative and are not both zero.
 
-      Write `gcd(a, b)` recursively using that rule (don't use `math.gcd`).
+      Use recursive Euclid's algorithm. Do not call math.gcd.
 
-      **Constraints:** 0 ≤ a, b ≤ 10^15 and not both zero.
+      **Constraints**
+
+      0 ≤ a, b ≤ 10¹⁵. The inputs are not both zero.
     topics:
       math: ["greatest common divisor", "Euclid's algorithm", "a % b is always smaller than b"]
       concepts: ["recursion where the arguments swap and shrink"]
@@ -587,9 +590,9 @@ questions:
       Write `digit_sum_rec(n)` that returns the sum of the digits of a non-negative integer
       using recursion and arithmetic only: no `str()`, no loops.
 
-      The last digit is `n % 10` and the remaining digits are `n // 10`.
+      Zero has digit sum 0, and a single digit has its own value as the sum.
 
-      **Constraints:** 0 ≤ n ≤ 10^18.
+      **Constraints:** 0 ≤ n ≤ 10^15.
     topics:
       syntax: ["n % 10", "n // 10"]
       math: ["n % 10 is the last digit"]
@@ -613,8 +616,8 @@ questions:
       - args: [7]
         expected: 7
         hidden: true
-      - args: [999999999999999999]
-        expected: 162
+      - args: [999999999999999]
+        expected: 135
         hidden: true
 
   - id: rec-to-binary
@@ -627,8 +630,7 @@ questions:
       Write `to_binary(n)` that returns the binary representation of a non-negative integer
       as a string, **recursively** and without `bin()` or `format()`.
 
-      The last binary digit is `n % 2`, and the digits before it are the binary form of
-      `n // 2`.
+      Return "0" for input zero and omit leading zeros for other values.
 
       **Constraints:** 0 ≤ n ≤ 10^15.
     topics:

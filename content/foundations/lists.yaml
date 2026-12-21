@@ -204,17 +204,20 @@ questions:
       - "Decide whether an item's first or last appearance should control its output position."
       - "Track membership separately from the sequence you return."
     tests:
-      - input: "3 1 3 2 1 5"
-        output: "3 1 2 5"
-      - input: "7 7 7"
-        output: "7"
-        hidden: true
-      - input: "1 2 3"
-        output: "1 2 3"
-        hidden: true
-      - input: "-1 0 -1 0 2"
-        output: "-1 0 2"
-        hidden: true
+    - input: 3 1 3 2 1 5
+      output: 3 1 2 5
+    - input: "4 9 4 2 9"
+      output: "4 9 2"
+      label: Nonadjacent duplicates
+    - input: 7 7 7
+      output: '7'
+      hidden: true
+    - input: 1 2 3
+      output: 1 2 3
+      hidden: true
+    - input: -1 0 -1 0 2
+      output: -1 0 2
+      hidden: true
 
   - id: rotate-list
     topic: reorder-and-combine-lists
@@ -246,20 +249,33 @@ questions:
       - "Identify the boundary between the two pieces that change places."
       - "Try a rotation larger than the list and find an equivalent smaller rotation."
     tests:
-      - input: "1 2 3 4 5\n2"
-        output: "4 5 1 2 3"
-      - input: "1 2 3\n0"
-        output: "1 2 3"
-        hidden: true
-      - input: "1 2 3\n3"
-        output: "1 2 3"
-        hidden: true
-      - input: "9\n1000000000"
-        output: "9"
-        hidden: true
-      - input: "1 2 3 4\n1000000001"
-        output: "4 1 2 3"
-        hidden: true
+    - input: '1 2 3 4 5
+
+        2'
+      output: 4 5 1 2 3
+    - input: "1 2 3\n7"
+      output: "3 1 2"
+      label: More than one full rotation
+    - input: '1 2 3
+
+        0'
+      output: 1 2 3
+      hidden: true
+    - input: '1 2 3
+
+        3'
+      output: 1 2 3
+      hidden: true
+    - input: '9
+
+        1000000000'
+      output: '9'
+      hidden: true
+    - input: '1 2 3 4
+
+        1000000001'
+      output: 4 1 2 3
+      hidden: true
 
   - id: matrix-row-col-sums
     topic: reorder-and-combine-lists

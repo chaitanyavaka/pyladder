@@ -63,7 +63,7 @@ function verdict(o: Outcome) {
   if (passed === total) {
     return o.kind === 'submit'
       ? { tone: 'good', title: 'Accepted', sub: `All ${total} tests passed in ${o.ms} ms.` }
-      : { tone: 'good', title: 'Examples passed', sub: `${passed}/${total} example tests passed. Submit to run the hidden tests too.` }
+      : { tone: 'good', title: 'Examples passed', sub: `${passed}/${total} example tests passed. Submit to record your progress.` }
   }
   const firstBad = r.results.find((x) => !x.passed)
   return {
@@ -93,6 +93,7 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
   const [reward, setReward] = useState<{ xp: number; lesson?: string; module?: string } | null>(null)
   const next = nextInTrack(loc)
   const visible = q.tests.filter((t) => !t.hidden)
+  const hiddenCount = q.tests.length - visible.length
 
   // Save code as you type.
   useEffect(() => {
@@ -252,11 +253,13 @@ export default function EditorArea({ loc, theme, narrow }: { loc: Located; theme
               {tab === 'cases' && (
                 <div className="cases">
                   <p className="muted small">
-                    <b>Run</b> checks {visible.length === 1 ? 'this example' : `these ${visible.length} examples`}. <b>Submit</b> also runs {q.tests.length - visible.length === 1 ? '1 hidden test' : `${q.tests.length - visible.length} hidden tests`}. Pass all of them to unlock the next question.
+                    <b>Run</b> checks the sample tests. <b>Submit</b>{hiddenCount > 0
+                      ? ` also runs ${hiddenCount} hidden ${hiddenCount === 1 ? 'test' : 'tests'}.`
+                      : ' records progress when your output passes.'}
                   </p>
                   {visible.map((t, i) => (
                     <div className="case-static" key={i}>
-                      <span className="io-label">Case {i + 1}</span>
+                      <span className="io-label">Sample {i + 1}{t.label ? ` · ${t.label}` : ''}</span>
                       <pre>{inputView(t, loc)}</pre>
                       {q.mode !== 'assert' && (
                         <>

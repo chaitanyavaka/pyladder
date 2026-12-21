@@ -58,28 +58,27 @@ function Examples({ loc }: { loc: Located }) {
   const visible = q.tests.filter((t) => !t.hidden)
   if (!visible.length) return null
   return (
-    <section className="examples">
+    <section className="examples" aria-labelledby="sample-tests-title">
+      <h2 id="sample-tests-title">Sample tests</h2>
       {visible.map((t, i) => (
         <div className="example" key={i}>
-          <h4>Sample test {i + 1}</h4>
+          <h3>Sample {i + 1}{t.label && q.mode !== 'assert' ? ` · ${t.label}` : ''}</h3>
           {q.mode === 'stdout' && (
             <div className="io">
-              {t.input ? (
-                <div><span className="io-label">Input</span><pre>{t.input}</pre></div>
-              ) : null}
-              <div><span className="io-label">Output</span><pre>{t.output}</pre></div>
+              <div><span className="io-label">Standard input</span><pre>{t.input || '(no input)'}</pre></div>
+              <div><span className="io-label">Expected output</span><pre>{t.output || '(no output)'}</pre></div>
             </div>
           )}
           {q.mode === 'function' && (
             <div className="io">
-              <div><span className="io-label">Call</span><pre>{`${q.function}(${(t.args ?? []).map(pyRepr).join(', ')})`}</pre></div>
-              <div><span className="io-label">Returns</span><pre>{pyRepr(t.expected)}</pre></div>
+              <div><span className="io-label">Function call</span><pre>{`${q.function}(${(t.args ?? []).map(pyRepr).join(', ')})`}</pre></div>
+              <div><span className="io-label">Expected return value</span><pre>{pyRepr(t.expected)}</pre></div>
             </div>
           )}
           {q.mode === 'assert' && (
             <div className="io">
               {t.label && <p className="assert-label">{t.label}</p>}
-              <div><span className="io-label">Check</span><pre>{t.code}</pre></div>
+              <div><span className="io-label">Expected behavior checked by Python</span><pre>{t.code}</pre></div>
             </div>
           )}
           {t.explain && <p className="explain">{t.explain}</p>}
@@ -118,6 +117,11 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
   const prev = prevInTrack(loc)
   const next = nextInTrack(loc)
   const hiddenCount = q.tests.filter((t) => t.hidden).length
+  const hasInput = q.tests.some((t) => !!t.input)
+  const submission = q.mode === 'stdout'
+    ? hasInput ? 'Read from standard input and print only the requested output.' : 'No input is provided. Print the requested output.'
+    : q.mode === 'function' ? `Keep the name ${q.function} and return the requested value.`
+    : 'Implement the names shown in the starter code. The sample checks call your code directly.'
 
   return (
     <div className="pane problem-pane">
@@ -170,6 +174,10 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
               <h2 id="challenge-title">Your challenge</h2>
               <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
             </section>
+            <aside className="submission-guide" aria-label="What to submit">
+              <strong>What to submit</strong>
+              <span>{submission}</span>
+            </aside>
             <Examples loc={loc} />
             {hiddenCount > 0 && (
               <p className="hidden-note">

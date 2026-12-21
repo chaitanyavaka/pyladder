@@ -195,25 +195,79 @@ questions:
       - "At each step, distinguish the current token from the set of candidates for the next one."
       - "Check how the process should end when the current token has no continuation."
     tests:
-      - args: [{"the": {"cat": 0.6, "dog": 0.4}, "cat": {"sat": 0.7, "<eos>": 0.3}, "sat": {"<eos>": 0.9, "down": 0.1}}, "the", 10]
-        expected: ["the", "cat", "sat"]
-        explain: "the → cat (0.6) → sat (0.7) → <eos> (0.9), which ends the sequence."
-      - args: [{"a": {"b": 1.0}, "b": {"a": 1.0}}, "a", 4]
-        expected: ["a", "b", "a", "b", "a"]
-        explain: "The model loops forever, so max_new_tokens stops it after 4 new tokens."
-      - args: [{"x": {"y": 0.5, "w": 0.5}, "w": {"<eos>": 1.0}}, "x", 5]
-        expected: ["x", "w"]
-        hidden: true
-        explain: "y and w tie at 0.5; w comes first alphabetically."
-      - args: [{"hi": {"there": 1.0}}, "there", 3]
-        expected: ["there"]
-        hidden: true
-      - args: [{"a": {"b": 0.9}}, "a", 0]
-        expected: ["a"]
-        hidden: true
-      - args: [{"i": {"am": 0.5, "think": 0.3, "<eos>": 0.2}, "am": {"happy": 0.4, "<eos>": 0.6}}, "i", 10]
-        expected: ["i", "am"]
-        hidden: true
+    - args:
+      - the:
+          cat: 0.6
+          dog: 0.4
+        cat:
+          sat: 0.7
+          <eos>: 0.3
+        sat:
+          <eos>: 0.9
+          down: 0.1
+      - the
+      - 10
+      expected:
+      - the
+      - cat
+      - sat
+    - args:
+      - a:
+          b: 1.0
+        b:
+          a: 1.0
+      - a
+      - 4
+      expected:
+      - a
+      - b
+      - a
+      - b
+      - a
+      explain: The model loops forever, so max_new_tokens stops it after 4 new tokens.
+    - args:
+      - x:
+          y: 0.5
+          w: 0.5
+        w:
+          <eos>: 1.0
+      - x
+      - 5
+      expected:
+      - x
+      - w
+      hidden: true
+      explain: y and w tie at 0.5; w comes first alphabetically.
+    - args:
+      - hi:
+          there: 1.0
+      - there
+      - 3
+      expected:
+      - there
+      hidden: true
+    - args:
+      - a:
+          b: 0.9
+      - a
+      - 0
+      expected:
+      - a
+      hidden: true
+    - args:
+      - i:
+          am: 0.5
+          think: 0.3
+          <eos>: 0.2
+        am:
+          happy: 0.4
+          <eos>: 0.6
+      - i
+      - 10
+      expected:
+      - i
+      - am
+      hidden: true
 
   - id: nlp-tf-idf
     topic: weight-tokens-and-choose-what-comes-next
@@ -268,20 +322,88 @@ questions:
       - "Document frequency counts documents, whereas term frequency counts occurrences within one document."
       - "Test a repeated token in one document and a token that occurs in every document."
     tests:
-      - args: [["the cat", "the dog"]]
-        expected: [["cat", "dog", "the"], [[0.702733, 0.0, 0.5], [0.0, 0.702733, 0.5]]]
-        explain: "'the' is in both documents, so its idf is ln(3/3) + 1 = 1. 'cat' and 'dog' get ln(3/2) + 1 ≈ 1.405."
-      - args: [["ai ai ai"]]
-        expected: [["ai"], [[1.0]]]
-      - args: [["a b c", "a b", "a"]]
-        expected: [["a", "b", "c"], [[0.333333, 0.429227, 0.564382], [0.5, 0.643841, 0.0], [1.0, 0.0, 0.0]]]
-        hidden: true
-      - args: [["Deep learning", "deep sea", "machine learning rocks", "rocks"]]
-        expected: [["deep", "learning", "machine", "rocks", "sea"], [[0.755413, 0.755413, 0.0, 0.0, 0.0], [0.755413, 0.0, 0.0, 0.0, 0.958145], [0.0, 0.503609, 0.638764, 0.503609, 0.0], [0.0, 0.0, 0.0, 1.510826, 0.0]]]
-        hidden: true
-      - args: [["x y x", "z"]]
-        expected: [["x", "y", "z"], [[0.936977, 0.468488, 0.0], [0.0, 0.0, 1.405465]]]
-        hidden: true
+    - args:
+      - - the cat
+        - the dog
+      expected:
+      - - cat
+        - dog
+        - the
+      - - - 0.702733
+          - 0.0
+          - 0.5
+        - - 0.0
+          - 0.702733
+          - 0.5
+    - args:
+      - - ai ai ai
+      expected:
+      - - ai
+      - - - 1.0
+    - args:
+      - - a b c
+        - a b
+        - a
+      expected:
+      - - a
+        - b
+        - c
+      - - - 0.333333
+          - 0.429227
+          - 0.564382
+        - - 0.5
+          - 0.643841
+          - 0.0
+        - - 1.0
+          - 0.0
+          - 0.0
+      hidden: true
+    - args:
+      - - Deep learning
+        - deep sea
+        - machine learning rocks
+        - rocks
+      expected:
+      - - deep
+        - learning
+        - machine
+        - rocks
+        - sea
+      - - - 0.755413
+          - 0.755413
+          - 0.0
+          - 0.0
+          - 0.0
+        - - 0.755413
+          - 0.0
+          - 0.0
+          - 0.0
+          - 0.958145
+        - - 0.0
+          - 0.503609
+          - 0.638764
+          - 0.503609
+          - 0.0
+        - - 0.0
+          - 0.0
+          - 0.0
+          - 1.510826
+          - 0.0
+      hidden: true
+    - args:
+      - - x y x
+        - z
+      expected:
+      - - x
+        - y
+        - z
+      - - - 0.936977
+          - 0.468488
+          - 0.0
+        - - 0.0
+          - 0.0
+          - 1.405465
+      hidden: true
 
   - id: nlp-bpe-merge
     topic: weight-tokens-and-choose-what-comes-next
@@ -408,23 +530,76 @@ questions:
       - "Separate changing score sharpness from deciding which candidates are allowed."
       - "Check that discarded tokens stay out when the retained probabilities are normalized."
     tests:
-      - args: [[2.0, 1.0, 0.0, -1.0], 1.0, 2]
-        expected: [0.731059, 0.268941, 0.0, 0.0]
-        explain: "Only logits 2 and 1 survive top-2; softmax of [2, 1] is about [0.731, 0.269]."
-      - args: [[1.0, 2.0, 3.0], 0.5, 3]
-        expected: [0.015876, 0.11731, 0.866813]
-        explain: "Temperature 0.5 doubles the logits, so the top token gets even more probability."
-      - args: [[5.0, 1.0, 3.0], 1.0, 1]
-        expected: [1.0, 0.0, 0.0]
-        hidden: true
-        explain: "k = 1 is greedy decoding: all probability on the best token."
-      - args: [[1.0, 1.0, 0.0], 100.0, 1]
-        expected: [0.5, 0.5, 0.0]
-        hidden: true
-        explain: "Two logits tie for first place, so both are kept."
-      - args: [[0.5, -0.5, 1.5, 0.0, 1.0], 2.0, 3]
-        expected: [0.254275, 0.0, 0.419229, 0.0, 0.326496]
-        hidden: true
-      - args: [[1000.0, 999.0, 0.0], 1.0, 3]
-        expected: [0.731059, 0.268941, 0.0]
-        hidden: true
+    - args:
+      - - 2.0
+        - 1.0
+        - 0.0
+        - -1.0
+      - 1.0
+      - 2
+      expected:
+      - 0.731059
+      - 0.268941
+      - 0.0
+      - 0.0
+    - args:
+      - - 1.0
+        - 2.0
+        - 3.0
+      - 0.5
+      - 3
+      expected:
+      - 0.015876
+      - 0.11731
+      - 0.866813
+      explain: Temperature 0.5 doubles the logits, so the top token gets even more probability.
+    - args:
+      - - 5.0
+        - 1.0
+        - 3.0
+      - 1.0
+      - 1
+      expected:
+      - 1.0
+      - 0.0
+      - 0.0
+      hidden: true
+      explain: 'k = 1 is greedy decoding: all probability on the best token.'
+    - args:
+      - - 1.0
+        - 1.0
+        - 0.0
+      - 100.0
+      - 1
+      expected:
+      - 0.5
+      - 0.5
+      - 0.0
+      hidden: true
+      explain: Two logits tie for first place, so both are kept.
+    - args:
+      - - 0.5
+        - -0.5
+        - 1.5
+        - 0.0
+        - 1.0
+      - 2.0
+      - 3
+      expected:
+      - 0.254275
+      - 0.0
+      - 0.419229
+      - 0.0
+      - 0.326496
+      hidden: true
+    - args:
+      - - 1000.0
+        - 999.0
+        - 0.0
+      - 1.0
+      - 3
+      expected:
+      - 0.731059
+      - 0.268941
+      - 0.0
+      hidden: true

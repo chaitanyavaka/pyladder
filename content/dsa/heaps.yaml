@@ -992,24 +992,67 @@ questions:
       - "Separate projects you can afford now from projects that may become affordable later."
       - "Among available projects, ask which choice increases the resources for future rounds most."
     tests:
-      - args: [2, 0, [1, 2, 3], [0, 1, 1]]
-        expected: 4
-        explain: "do project 0 (capital becomes 1), then project 2 (capital 4)"
-      - args: [3, 0, [1, 2, 3], [0, 1, 2]]
-        expected: 6
-      - args: [1, 0, [5], [1]]
-        expected: 0
-        explain: "nothing is affordable"
-        hidden: true
-      - args: [3, 1, [1, 4, 2, 3], [1, 3, 1, 2]]
-        expected: 10
-        hidden: true
-      - args: [5, 10, [2, 3], [0, 0]]
-        expected: 15
-        hidden: true
-      - args: [2, 4, [10, 1, 1], [5, 0, 1]]
-        expected: 15
-        hidden: true
+    - args:
+      - 2
+      - 0
+      - - 1
+        - 2
+        - 3
+      - - 0
+        - 1
+        - 1
+      expected: 4
+    - args:
+      - 3
+      - 0
+      - - 1
+        - 2
+        - 3
+      - - 0
+        - 1
+        - 2
+      expected: 6
+    - args:
+      - 1
+      - 0
+      - - 5
+      - - 1
+      expected: 0
+      explain: nothing is affordable
+      hidden: true
+    - args:
+      - 3
+      - 1
+      - - 1
+        - 4
+        - 2
+        - 3
+      - - 1
+        - 3
+        - 1
+        - 2
+      expected: 10
+      hidden: true
+    - args:
+      - 5
+      - 10
+      - - 2
+        - 3
+      - - 0
+        - 0
+      expected: 15
+      hidden: true
+    - args:
+      - 2
+      - 4
+      - - 10
+        - 1
+        - 1
+      - - 5
+        - 0
+        - 1
+      expected: 15
+      hidden: true
     practice:
       - name: "LeetCode 502 · IPO"
         url: "https://leetcode.com/problems/ipo/"

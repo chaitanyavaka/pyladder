@@ -645,12 +645,7 @@ questions:
     difficulty: easy
     mode: assert
     statement: |
-      Write `split_parity(nums)` that returns **two lists**: the even numbers and the odd
-      numbers, each in their original order. The tests unpack your result:
-
-      ```python
-      evens, odds = split_parity([1, 2, 3, 4])
-      ```
+      Write split_parity(nums) so its return value can be unpacked into two lists: first the even values, then the odd values. Preserve the original order within both groups and keep repeated values. A group with no matching values is an empty list.
     topics:
       syntax: ["return evens, odds", "list comprehensions with if"]
       concepts: ["the caller unpacks the tuple you return"]

@@ -70,10 +70,7 @@ questions:
       - "Which characters must appear exactly as shown, including punctuation and spaces?"
       - "Use a quoted string as the value you send to print."
     tests:
-      - output: "Hello, World!"
-
-      - output: "Hello, World!"
-        hidden: true
+    - output: Hello, World!
 
   - id: three-lines
     topic: print-basics
@@ -100,9 +97,11 @@ questions:
       - "Count the lines in the expected output before writing any code."
       - "Run two print calls on different pieces of text and notice where the cursor ends up."
     tests:
-      - output: "Python\nis\nfun"
-      - output: "Python\nis\nfun"
-        hidden: true
+    - output: 'Python
+
+        is
+
+        fun'
 
   - id: escape-characters
     topic: escape-sequences
@@ -129,9 +128,7 @@ questions:
       - "Mark each place in the target where a line break, tab, quote or backslash must appear."
       - "Pick one of those characters and test its escape sequence alone before building the full string."
     tests:
-      - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
-      - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
-        hidden: true
+    - output: "She said \"Hi!\"\nName:\tAda\nC:\\Users"
 
   - id: sep-and-end
     topic: print-options
@@ -161,9 +158,9 @@ questions:
       - "Identify the text between values and the text after each group separately."
       - "Change one print argument at a time and compare the line breaks in your output."
     tests:
-      - output: "2026-12-21\na|b|c!!!"
-      - output: "2026-12-21\na|b|c!!!"
-        hidden: true
+    - output: '2026-12-21
+
+        a|b|c!!!'
 
   - id: ascii-box
     topic: print-options
@@ -196,9 +193,15 @@ questions:
       - "Compare the corner characters with the characters repeated across an edge."
       - "Try string repetition for just an edge before joining it to the corners."
     tests:
-      - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
-      - output: "+------+\n|      |\n|  PY  |\n|      |\n+------+"
-        hidden: true
+    - output: '+------+
+
+        |      |
+
+        |  PY  |
+
+        |      |
+
+        +------+'
 
   - id: file-path
     topic: escape-sequences
@@ -225,6 +228,4 @@ questions:
       - "Identify the characters in the path that Python might treat as escapes."
       - "Try printing a short path fragment and check that it contains a literal backslash."
     tests:
-      - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"
-      - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"
-        hidden: true
+    - output: "Path: \"D:\\Projects\\py\"\nIt's\tdone"

@@ -1019,16 +1019,11 @@ questions:
     mode: function
     function: largest_number
     statement: |
-      Given non-negative integers, arrange them side by side to form the
-      **largest possible number**, and return it as a string.
+      Arrange the nonnegative integers in nums so that writing their decimal representations side by side produces the largest possible number. Return the result as a string. Keep each input number intact and use each occurrence once. When all values are zero, return a single "0".
 
-      Sorting the numbers or their strings normally does not work (`"9"` must beat
-      `"10"`, and `"5"` must beat `"50"`). Compare two pieces `a` and `b` by asking
-      which concatenation is bigger, `a + b` or `b + a`, and sort with that rule
-      using `functools.cmp_to_key`. If the result starts with `"0"`, the answer is
-      just `"0"`.
+      **Constraints**
 
-      **Constraints:** `1 <= len(nums) <= 100`, `0 <= nums[i] <= 10**9`
+      1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 10⁹.
     topics:
       syntax: ["functools.cmp_to_key", "comparator returning -1, 0 or 1", "''.join(...)"]
       concepts: ["custom comparison rule", "edge case: all zeros"]
@@ -1059,23 +1054,42 @@ questions:
       - "Try placing two candidate strings in both possible orders."
       - "Trace input consisting only of zeros so the output format still follows the requirement."
     tests:
-      - args: [[10, 2]]
-        expected: "210"
-      - args: [[5, 56, 50]]
-        expected: "56550"
-        explain: "\"56\" + \"5\" beats \"5\" + \"56\", and \"5\" + \"50\" beats \"50\" + \"5\"."
-      - args: [[0, 0]]
-        expected: "0"
-        hidden: true
-      - args: [[1]]
-        expected: "1"
-        hidden: true
-      - args: [[121, 12]]
-        expected: "12121"
-        hidden: true
-      - args: [[9, 91, 909]]
-        expected: "991909"
-        hidden: true
+    - args:
+      - - 10
+        - 2
+      expected: '210'
+    - args:
+      - - 5
+        - 56
+        - 50
+      expected: '56550'
+      explain: '"56" + "5" beats "5" + "56", and "5" + "50" beats "50" + "5".'
+    - args:
+      - - 0
+        - 0
+        - 0
+      expected: '0'
+      label: All pieces are zero
+    - args:
+      - - 0
+        - 0
+      expected: '0'
+      hidden: true
+    - args:
+      - - 1
+      expected: '1'
+      hidden: true
+    - args:
+      - - 121
+        - 12
+      expected: '12121'
+      hidden: true
+    - args:
+      - - 9
+        - 91
+        - 909
+      expected: '991909'
+      hidden: true
     practice:
       - name: "LeetCode 179 · Largest Number"
         url: "https://leetcode.com/problems/largest-number/"

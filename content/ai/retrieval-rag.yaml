@@ -298,24 +298,46 @@ questions:
       - "Decide what punctuation needs to stay with a sentence after splitting."
       - "Trace a sentence that would overflow a partly filled chunk and check the final pending chunk."
     tests:
-      - args: ["RAG finds facts. The model reads them. Then it answers the question!", 7]
-        expected: ["RAG finds facts. The model reads them.", "Then it answers the question!"]
-        explain: "The first two sentences have 3 + 4 = 7 words; the third would push the chunk past 7."
-      - args: ["One. Two. Three.", 10]
-        expected: ["One. Two. Three."]
-      - args: ["", 5]
-        expected: []
-        hidden: true
-      - args: ["This first sentence is definitely far too long for the budget. Short one.", 4]
-        expected: ["This first sentence is definitely far too long for the budget.", "Short one."]
-        hidden: true
-        explain: "An over-long sentence becomes its own chunk instead of being cut."
-      - args: ["Is it   working?\nYes it is.  Great!  Ship   it.", 3]
-        expected: ["Is it working?", "Yes it is.", "Great! Ship it."]
-        hidden: true
-      - args: ["No final punctuation here", 2]
-        expected: ["No final punctuation here"]
-        hidden: true
+    - args:
+      - RAG finds facts. The model reads them. Then it answers the question!
+      - 7
+      expected:
+      - RAG finds facts. The model reads them.
+      - Then it answers the question!
+    - args:
+      - One. Two. Three.
+      - 10
+      expected:
+      - One. Two. Three.
+    - args:
+      - ''
+      - 5
+      expected: []
+      hidden: true
+    - args:
+      - This first sentence is definitely far too long for the budget. Short one.
+      - 4
+      expected:
+      - This first sentence is definitely far too long for the budget.
+      - Short one.
+      hidden: true
+      explain: An over-long sentence becomes its own chunk instead of being cut.
+    - args:
+      - 'Is it   working?
+
+        Yes it is.  Great!  Ship   it.'
+      - 3
+      expected:
+      - Is it working?
+      - Yes it is.
+      - Great! Ship it.
+      hidden: true
+    - args:
+      - No final punctuation here
+      - 2
+      expected:
+      - No final punctuation here
+      hidden: true
 
   - id: rag-inverted-index
     topic: keyword-search
@@ -981,20 +1003,48 @@ questions:
       - "For one query, identify which relevant result determines its score."
       - "Check what a query with no relevant result contributes to the mean."
     tests:
-      - args: [[["a", "b", "c"], ["x", "y", "z"]], [["b"], ["z", "y"]]]
-        expected: 0.5
-        explain: "Query 1: first hit at rank 2 (1/2). Query 2: first hit is y at rank 2 (1/2). Mean 0.5."
-      - args: [[["a"], ["b", "c"], ["d"]], [["a"], ["q"], ["d"]]]
-        expected: 0.666667
-      - args: [[], []]
-        expected: 0.0
-        hidden: true
-      - args: [[["p", "q", "r", "s"]], [["s"]]]
-        expected: 0.25
-        hidden: true
-      - args: [[["a", "b"], []], [["b", "a"], ["a"]]]
-        expected: 0.5
-        hidden: true
+    - args:
+      - - - a
+          - b
+          - c
+        - - x
+          - y
+          - z
+      - - - b
+        - - z
+          - y
+      expected: 0.5
+    - args:
+      - - - a
+        - - b
+          - c
+        - - d
+      - - - a
+        - - q
+        - - d
+      expected: 0.666667
+    - args:
+      - []
+      - []
+      expected: 0.0
+      hidden: true
+    - args:
+      - - - p
+          - q
+          - r
+          - s
+      - - - s
+      expected: 0.25
+      hidden: true
+    - args:
+      - - - a
+          - b
+        - []
+      - - - b
+          - a
+        - - a
+      expected: 0.5
+      hidden: true
 
   - id: rag-ndcg
     topic: retrieval-metrics
@@ -1040,23 +1090,57 @@ questions:
       - "Compare the actual ordering with an ideal ordering under the same cutoff."
       - "Before taking the ratio, check what happens when the available relevance grades are all zero."
     tests:
-      - args: [["a", "b", "c"], {"a": 3, "c": 2}, 3]
-        expected: 0.938557
-        explain: "DCG = 3/1 + 0 + 2/2 = 4. Ideal order a, c gives 3 + 2/log2(3) ≈ 4.262."
-      - args: [["c", "a"], {"a": 3, "c": 2}, 2]
-        expected: 0.913402
-      - args: [["x", "y"], {"a": 3}, 2]
-        expected: 0.0
-        hidden: true
-      - args: [["a", "b"], {}, 2]
-        expected: 0.0
-        hidden: true
-      - args: [["d4", "d1", "d2", "d9", "d3"], {"d1": 3, "d2": 2, "d3": 3, "d4": 1}, 4]
-        expected: 0.61561
-        hidden: true
-      - args: [["a", "b", "c"], {"a": 2, "b": 1}, 1]
-        expected: 1.0
-        hidden: true
+    - args:
+      - - a
+        - b
+        - c
+      - a: 3
+        c: 2
+      - 3
+      expected: 0.938557
+    - args:
+      - - c
+        - a
+      - a: 3
+        c: 2
+      - 2
+      expected: 0.913402
+    - args:
+      - - x
+        - y
+      - a: 3
+      - 2
+      expected: 0.0
+      hidden: true
+    - args:
+      - - a
+        - b
+      - {}
+      - 2
+      expected: 0.0
+      hidden: true
+    - args:
+      - - d4
+        - d1
+        - d2
+        - d9
+        - d3
+      - d1: 3
+        d2: 2
+        d3: 3
+        d4: 1
+      - 4
+      expected: 0.61561
+      hidden: true
+    - args:
+      - - a
+        - b
+        - c
+      - a: 2
+        b: 1
+      - 1
+      expected: 1.0
+      hidden: true
 
   - id: rag-citation-numbers
     topic: grounded-prompt

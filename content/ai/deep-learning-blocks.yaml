@@ -511,22 +511,73 @@ questions:
       - "Decide which part of the previous update is retained for the next gradient."
       - "Trace two gradients with different values to check that the weight uses the correct velocity."
     tests:
-      - args: [[1.0], [[0.5], [0.5], [0.5]], 0.1, 0.9]
-        expected: [0.7195]
-        explain: "v grows 0.5 → 0.95 → 1.355, so w moves 0.05, 0.095 and 0.1355."
-      - args: [[1.0, -1.0], [[1, -1], [1, -1]], 0.5, 0.0]
-        expected: [0.0, 0.0]
-        explain: "beta = 0 is plain SGD."
-      - args: [[0.0, 0.0], [], 0.1, 0.9]
-        expected: [0.0, 0.0]
-        hidden: true
-      - args: [[2.0, 3.0, -1.0], [[1.0, 0.0, -2.0], [-0.5, 1.0, 1.0], [0.2, -0.3, 0.4], [1.0, 1.0, 1.0]], 0.05, 0.8]
-        expected: [1.8454, 2.855, -0.9128]
-        hidden: true
-      - args: [[5.0], [[1.0], [-1.0], [1.0], [-1.0]], 1.0, 0.5]
-        expected: [4.375]
-        hidden: true
-        explain: "Gradients that flip sign partly cancel inside the velocity."
+    - args:
+      - - 1.0
+      - - - 0.5
+        - - 0.5
+        - - 0.5
+      - 0.1
+      - 0.9
+      expected:
+      - 0.7195
+    - args:
+      - - 1.0
+        - -1.0
+      - - - 1
+          - -1
+        - - 1
+          - -1
+      - 0.5
+      - 0.0
+      expected:
+      - 0.0
+      - 0.0
+      explain: beta = 0 is plain SGD.
+    - args:
+      - - 0.0
+        - 0.0
+      - []
+      - 0.1
+      - 0.9
+      expected:
+      - 0.0
+      - 0.0
+      hidden: true
+    - args:
+      - - 2.0
+        - 3.0
+        - -1.0
+      - - - 1.0
+          - 0.0
+          - -2.0
+        - - -0.5
+          - 1.0
+          - 1.0
+        - - 0.2
+          - -0.3
+          - 0.4
+        - - 1.0
+          - 1.0
+          - 1.0
+      - 0.05
+      - 0.8
+      expected:
+      - 1.8454
+      - 2.855
+      - -0.9128
+      hidden: true
+    - args:
+      - - 5.0
+      - - - 1.0
+        - - -1.0
+        - - 1.0
+        - - -1.0
+      - 1.0
+      - 0.5
+      expected:
+      - 4.375
+      hidden: true
+      explain: Gradients that flip sign partly cancel inside the velocity.
 
   - id: dl-adam
     topic: optimizers
@@ -582,22 +633,85 @@ questions:
       - "The two moving averages summarize different quantities. Label each before updating it."
       - "Check the very first step, when the running averages are strongly affected by their initial values."
     tests:
-      - args: [[1.0, 1.0], [[0.1, -100.0]], 0.01, 0.9, 0.999, 1.0e-8]
-        expected: [0.99, 1.01]
-        explain: "After bias correction the first step is lr · sign(g) for both weights, however large g is."
-      - args: [[0.5], [[1.0], [1.0], [1.0]], 0.1, 0.9, 0.999, 1.0e-8]
-        expected: [0.2]
-        explain: "A constant gradient gives m_hat = g and v_hat = g² every step: three steps of 0.1."
-      - args: [[1.0, 2.0, 3.0], [[0.5, -0.2, 0.0], [0.3, 0.1, 0.0], [-0.4, 0.2, 0.0]], 0.05, 0.9, 0.999, 1.0e-8]
-        expected: [0.889696, 2.049682, 3.0]
-        hidden: true
-        explain: "A zero gradient never moves the weight."
-      - args: [[0.0, 0.0], [[1.0, 2.0], [-1.0, 2.0], [1.0, 2.0], [-1.0, 2.0]], 0.1, 0.5, 0.9, 1.0e-8]
-        expected: [-0.07619, -0.4]
-        hidden: true
-      - args: [[-1.0], [[2.0], [0.5], [-1.0], [3.0], [0.0]], 0.01, 0.9, 0.999, 1.0e-8]
-        expected: [-1.032554]
-        hidden: true
+    - args:
+      - - 1.0
+        - 1.0
+      - - - 0.1
+          - -100.0
+      - 0.01
+      - 0.9
+      - 0.999
+      - 1.0e-08
+      expected:
+      - 0.99
+      - 1.01
+    - args:
+      - - 0.5
+      - - - 1.0
+        - - 1.0
+        - - 1.0
+      - 0.1
+      - 0.9
+      - 0.999
+      - 1.0e-08
+      expected:
+      - 0.2
+    - args:
+      - - 1.0
+        - 2.0
+        - 3.0
+      - - - 0.5
+          - -0.2
+          - 0.0
+        - - 0.3
+          - 0.1
+          - 0.0
+        - - -0.4
+          - 0.2
+          - 0.0
+      - 0.05
+      - 0.9
+      - 0.999
+      - 1.0e-08
+      expected:
+      - 0.889696
+      - 2.049682
+      - 3.0
+      hidden: true
+      explain: A zero gradient never moves the weight.
+    - args:
+      - - 0.0
+        - 0.0
+      - - - 1.0
+          - 2.0
+        - - -1.0
+          - 2.0
+        - - 1.0
+          - 2.0
+        - - -1.0
+          - 2.0
+      - 0.1
+      - 0.5
+      - 0.9
+      - 1.0e-08
+      expected:
+      - -0.07619
+      - -0.4
+      hidden: true
+    - args:
+      - - -1.0
+      - - - 2.0
+        - - 0.5
+        - - -1.0
+        - - 3.0
+        - - 0.0
+      - 0.01
+      - 0.9
+      - 0.999
+      - 1.0e-08
+      expected:
+      - -1.032554
+      hidden: true
 
   - id: dl-warmup-cosine
     topic: optimizers
@@ -755,20 +869,44 @@ questions:
       - "Identify which fan sizes each rule depends on."
       - "Change one fan size while holding the other fixed to see which outputs should change."
     tests:
-      - args: [3, 3]
-        expected: [1.0, 0.57735, 0.816497]
-        explain: "xavier_limit = √(6/6) = 1, xavier_std = √(2/6), he_std = √(2/3)."
-      - args: [784, 256]
-        expected: [0.075955, 0.043853, 0.050508]
-      - args: [1, 1]
-        expected: [1.732051, 1.0, 1.414214]
-        hidden: true
-      - args: [512, 512]
-        expected: [0.076547, 0.044194, 0.0625]
-        hidden: true
-      - args: [4096, 11008]
-        expected: [0.019931, 0.011507, 0.022097]
-        hidden: true
+    - args:
+      - 3
+      - 3
+      expected:
+      - 1.0
+      - 0.57735
+      - 0.816497
+    - args:
+      - 784
+      - 256
+      expected:
+      - 0.075955
+      - 0.043853
+      - 0.050508
+    - args:
+      - 1
+      - 1
+      expected:
+      - 1.732051
+      - 1.0
+      - 1.414214
+      hidden: true
+    - args:
+      - 512
+      - 512
+      expected:
+      - 0.076547
+      - 0.044194
+      - 0.0625
+      hidden: true
+    - args:
+      - 4096
+      - 11008
+      expected:
+      - 0.019931
+      - 0.011507
+      - 0.022097
+      hidden: true
 
   - id: dl-l2-regularization
     topic: regularization-init
@@ -811,23 +949,92 @@ questions:
       - "Separate the penalty value from its effect on each gradient."
       - "Trace one nonzero weight and check how its magnitude affects both results."
     tests:
-      - args: [1.0, [[[1, 2], [3, 4]]], [[[0, 0], [0, 0]]], 0.1]
-        expected: [2.5, [[[0.1, 0.2], [0.3, 0.4]]]]
-        explain: "Σw² = 30, penalty = 0.05 · 30 = 1.5. The gradients are just 0.1·W."
-      - args: [0.5, [[[1, -1]], [[2], [0]]], [[[0.1, 0.2]], [[0.3], [0.4]]], 0.0]
-        expected: [0.5, [[[0.1, 0.2]], [[0.3], [0.4]]]]
-        explain: "lam = 0 changes nothing."
-      - args: [2.0, [[[0.5, -0.5, 1.0]], [[2.0], [-1.0], [0.0]]], [[[0.1, 0.1, 0.1]], [[-0.2], [0.3], [0.5]]], 0.01]
-        expected: [2.0325, [[[0.105, 0.095, 0.11]], [[-0.18], [0.29], [0.5]]]]
-        hidden: true
-      - args: [0.0, [[[0, 0], [0, 0]]], [[[1, 2], [3, 4]]], 5.0]
-        expected: [0.0, [[[1.0, 2.0], [3.0, 4.0]]]]
-        hidden: true
-      - args: [3.25, [[[10]]], [[[-1]]], 0.2]
-        expected: [13.25, [[[1.0]]]]
-        hidden: true
-
-  # ---------------- batching ----------------
+    - args:
+      - 1.0
+      - - - - 1
+            - 2
+          - - 3
+            - 4
+      - - - - 0
+            - 0
+          - - 0
+            - 0
+      - 0.1
+      expected:
+      - 2.5
+      - - - - 0.1
+            - 0.2
+          - - 0.3
+            - 0.4
+    - args:
+      - 0.5
+      - - - - 1
+            - -1
+        - - - 2
+          - - 0
+      - - - - 0.1
+            - 0.2
+        - - - 0.3
+          - - 0.4
+      - 0.0
+      expected:
+      - 0.5
+      - - - - 0.1
+            - 0.2
+        - - - 0.3
+          - - 0.4
+      explain: lam = 0 changes nothing.
+    - args:
+      - 2.0
+      - - - - 0.5
+            - -0.5
+            - 1.0
+        - - - 2.0
+          - - -1.0
+          - - 0.0
+      - - - - 0.1
+            - 0.1
+            - 0.1
+        - - - -0.2
+          - - 0.3
+          - - 0.5
+      - 0.01
+      expected:
+      - 2.0325
+      - - - - 0.105
+            - 0.095
+            - 0.11
+        - - - -0.18
+          - - 0.29
+          - - 0.5
+      hidden: true
+    - args:
+      - 0.0
+      - - - - 0
+            - 0
+          - - 0
+            - 0
+      - - - - 1
+            - 2
+          - - 3
+            - 4
+      - 5.0
+      expected:
+      - 0.0
+      - - - - 1.0
+            - 2.0
+          - - 3.0
+            - 4.0
+      hidden: true
+    - args:
+      - 3.25
+      - - - - 10
+      - - - - -1
+      - 0.2
+      expected:
+      - 13.25
+      - - - - 1.0
+      hidden: true
   - id: dl-make-batches
     topic: batching
     title: Split an Epoch into Mini-Batches
@@ -1002,20 +1209,103 @@ questions:
       - "Separate the period for updating parameters from the period for reporting loss."
       - "Trace the final partial batch and check which sample count applies to its gradient."
     tests:
-      - args: [[[1], [2]], [2, 4], [0], 0, 0.1, 2, 1]
-        expected: [[1.0], 0.6, [1.06]]
-        explain: "One full batch: err = [-2, -4], dw = -10, db = -6, so w = 1.0, b = 0.6."
-      - args: [[[1], [2]], [2, 4], [0], 0, 0.1, 1, 1]
-        expected: [[1.52], 0.96, [0.1152]]
-        explain: "batch_size 1 makes two smaller updates in the same epoch."
-      - args: [[[1, 0], [0, 1], [1, 1], [2, 1]], [1, 2, 3, 4], [0, 0], 0, 0.05, 2, 3]
-        expected: [[0.934499, 0.769284], 0.793262, [1.938245, 0.630031, 0.324277]]
-        hidden: true
-      - args: [[[0.5], [1.5], [-1.0], [2.0], [0.0]], [1.0, 3.0, -2.0, 4.0, 0.0], [0.5], 0.5, 0.1, 2, 4]
-        expected: [[1.860941], 0.194072, [0.549651, 0.19264, 0.079956, 0.034285]]
-        hidden: true
-        explain: "5 rows in batches of 2: the third batch has a single row."
-      - args: [[[1], [2], [3]], [3, 5, 7], [2], 1, 0.01, 3, 2]
-        expected: [[2.0], 1.0, [0.0, 0.0]]
-        hidden: true
-        explain: "Starting at the exact solution, the gradients are zero and nothing moves."
+    - args:
+      - - - 1
+        - - 2
+      - - 2
+        - 4
+      - - 0
+      - 0
+      - 0.1
+      - 2
+      - 1
+      expected:
+      - - 1.0
+      - 0.6
+      - - 1.06
+    - args:
+      - - - 1
+        - - 2
+      - - 2
+        - 4
+      - - 0
+      - 0
+      - 0.1
+      - 1
+      - 1
+      expected:
+      - - 1.52
+      - 0.96
+      - - 0.1152
+      explain: batch_size 1 makes two smaller updates in the same epoch.
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+        - - 1
+          - 1
+        - - 2
+          - 1
+      - - 1
+        - 2
+        - 3
+        - 4
+      - - 0
+        - 0
+      - 0
+      - 0.05
+      - 2
+      - 3
+      expected:
+      - - 0.934499
+        - 0.769284
+      - 0.793262
+      - - 1.938245
+        - 0.630031
+        - 0.324277
+      hidden: true
+    - args:
+      - - - 0.5
+        - - 1.5
+        - - -1.0
+        - - 2.0
+        - - 0.0
+      - - 1.0
+        - 3.0
+        - -2.0
+        - 4.0
+        - 0.0
+      - - 0.5
+      - 0.5
+      - 0.1
+      - 2
+      - 4
+      expected:
+      - - 1.860941
+      - 0.194072
+      - - 0.549651
+        - 0.19264
+        - 0.079956
+        - 0.034285
+      hidden: true
+      explain: '5 rows in batches of 2: the third batch has a single row.'
+    - args:
+      - - - 1
+        - - 2
+        - - 3
+      - - 3
+        - 5
+        - 7
+      - - 2
+      - 1
+      - 0.01
+      - 3
+      - 2
+      expected:
+      - - 2.0
+      - 1.0
+      - - 0.0
+        - 0.0
+      hidden: true
+      explain: Starting at the exact solution, the gradients are zero and nothing moves.

@@ -91,10 +91,6 @@
        "tests": [
         {
          "output": "Hello, World!"
-        },
-        {
-         "output": "Hello, World!",
-         "hidden": true
         }
        ],
        "topic": "print-basics"
@@ -119,10 +115,6 @@
        "tests": [
         {
          "output": "Python\nis\nfun"
-        },
-        {
-         "output": "Python\nis\nfun",
-         "hidden": true
         }
        ],
        "topic": "print-basics"
@@ -150,10 +142,6 @@
        "tests": [
         {
          "output": "She said \"Hi!\"\nName:\tAda\nC:\\Users"
-        },
-        {
-         "output": "She said \"Hi!\"\nName:\tAda\nC:\\Users",
-         "hidden": true
         }
        ],
        "topic": "escape-sequences"
@@ -181,10 +169,6 @@
        "tests": [
         {
          "output": "Path: \"D:\\Projects\\py\"\nIt's\tdone"
-        },
-        {
-         "output": "Path: \"D:\\Projects\\py\"\nIt's\tdone",
-         "hidden": true
         }
        ],
        "topic": "escape-sequences"
@@ -210,10 +194,6 @@
        "tests": [
         {
          "output": "2026-12-21\na|b|c!!!"
-        },
-        {
-         "output": "2026-12-21\na|b|c!!!",
-         "hidden": true
         }
        ],
        "topic": "print-options"
@@ -239,10 +219,6 @@
        "tests": [
         {
          "output": "+------+\n|      |\n|  PY  |\n|      |\n+------+"
-        },
-        {
-         "output": "+------+\n|      |\n|  PY  |\n|      |\n+------+",
-         "hidden": true
         }
        ],
        "topic": "print-options"
@@ -787,8 +763,7 @@
        "tests": [
         {
          "input": "23\n4",
-         "output": "Each child: 5\nLeft over: 3\nBags: 5",
-         "explain": "23 = 5 × 4 + 3, and 23 sweets need 5 bags of 5 (the last one has 3)."
+         "output": "Each child: 5\nLeft over: 3\nBags: 5"
         },
         {
          "input": "20\n5",
@@ -1138,8 +1113,7 @@
        "tests": [
         {
          "input": "3725",
-         "output": "1:02:05",
-         "explain": "3725 = 1 hour (3600) + 2 minutes (120) + 5 seconds."
+         "output": "1:02:05"
         },
         {
          "input": "0",
@@ -1357,7 +1331,7 @@
         {
          "input": "0",
          "output": "0",
-         "hidden": true
+         "label": "Zero stays unchanged"
         },
         {
          "input": "-1000000000",
@@ -1450,8 +1424,8 @@
         {
          "input": "0",
          "output": "Even",
-         "hidden": true,
-         "explain": "0 divides evenly by 2."
+         "explain": "0 divides evenly by 2.",
+         "label": "Zero is even"
         },
         {
          "input": "-3",
@@ -2478,8 +2452,7 @@
        "tests": [
         {
          "input": "3\n20",
-         "output": "Hours: 3\nPopulation: 24",
-         "explain": "3 → 6 → 12 → 24: three doublings to reach at least 20."
+         "output": "Hours: 3\nPopulation: 24"
         },
         {
          "input": "50\n10",
@@ -2534,8 +2507,7 @@
        "tests": [
         {
          "input": "6",
-         "output": "Steps: 8\nPeak: 16",
-         "explain": "6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1"
+         "output": "Steps: 8\nPeak: 16"
         },
         {
          "input": "1",
@@ -4084,6 +4056,11 @@
          "output": "3 1 2 5"
         },
         {
+         "input": "4 9 4 2 9",
+         "output": "4 9 2",
+         "label": "Nonadjacent duplicates"
+        },
+        {
          "input": "7 7 7",
          "output": "7",
          "hidden": true
@@ -4129,6 +4106,11 @@
         {
          "input": "1 2 3 4 5\n2",
          "output": "4 5 1 2 3"
+        },
+        {
+         "input": "1 2 3\n7",
+         "output": "3 1 2",
+         "label": "More than one full rotation"
         },
         {
          "input": "1 2 3\n0",
@@ -4927,7 +4909,7 @@
        "title": "Shout the Long Words",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "The first line holds an integer `k`, the second a sentence. Print every word whose\nlength is **at least** `k`, converted to UPPERCASE, in the original order and separated\nby spaces. If no word is long enough, print `none`.\n\nUse a single comprehension that both filters and transforms.",
+       "statement": "The first input line contains an integer k. The second is a sentence with space-separated words.\n\nPrint the words of length at least k in uppercase, separated by single spaces and in their original order. Print none when no words qualify.\n\nUse one comprehension for the filtering and transformation.",
        "topics": {
         "syntax": [
          "[w.upper() for w in words if len(w) >= k]"
@@ -4950,6 +4932,11 @@
         {
          "input": "10\nshort words only",
          "output": "none"
+        },
+        {
+         "input": "8\na small cat",
+         "output": "none",
+         "label": "No words meet the minimum"
         },
         {
          "input": "1\na bb",
@@ -5360,7 +5347,7 @@
        "title": "Transpose a Matrix",
        "difficulty": "medium",
        "mode": "stdout",
-       "statement": "The first line holds `r c`, the number of rows and columns. The next `r` lines each hold\n`c` integers. Print the **transpose**: the first column becomes the first row, and so on.\nSo the output has `c` lines of `r` numbers each.\n\nUse a nested comprehension to build the transposed matrix.",
+       "statement": "The first input line contains the integers r and c. The next r lines contain c integers each.\n\nPrint the transpose as c lines with r values per line, separated by single spaces. Each column of the input becomes a row, keeping its values in their original top-to-bottom order. Use a nested comprehension to build the output matrix.",
        "topics": {
         "syntax": [
          "[[m[i][j] for i in range(r)] for j in range(c)]"
@@ -5379,6 +5366,11 @@
         {
          "input": "2 3\n1 2 3\n4 5 6",
          "output": "1 4\n2 5\n3 6"
+        },
+        {
+         "input": "1 3\n8 3 4",
+         "output": "8\n3\n4",
+         "label": "One row becomes one column"
         },
         {
          "input": "1 1\n9",
@@ -5403,7 +5395,7 @@
        "title": "Pairs That Hit the Target",
        "difficulty": "hard",
        "mode": "stdout",
-       "statement": "The first line is a list of integers, the second line a target. Print every pair of\nvalues at positions `i < j` whose sum equals the target, one pair per line as `a b`\n(the value at `i` first). List pairs in order of `i`, then `j`. If there are none, print\n`none`.\n\nFind all the pairs with **one** comprehension that has two `for` clauses and an `if`.\n\n**Constraints:** up to 200 numbers.",
+       "statement": "The first input line contains up to 200 space-separated integers. The second contains an integer target.\n\nFor every pair of positions i < j with values that sum to the target, print one line with the value at i followed by the value at j, separated by one space. Order the lines first by i, then by j. Equal values can form a pair at different positions. Print none if no pairs match.\n\nFind the pairs with one comprehension.",
        "topics": {
         "syntax": [
          "[(a, b) for i in ... for j in range(i + 1, n) if ...]",
@@ -5427,6 +5419,11 @@
         {
          "input": "1 2\n10",
          "output": "none"
+        },
+        {
+         "input": "4 4\n8",
+         "output": "4 4",
+         "label": "Equal values at different positions"
         },
         {
          "input": "-1 0 1 2\n1",
@@ -6326,7 +6323,7 @@
        "title": "Split into Evens and Odds",
        "difficulty": "easy",
        "mode": "assert",
-       "statement": "Write `split_parity(nums)` that returns **two lists**: the even numbers and the odd\nnumbers, each in their original order. The tests unpack your result:\n\n```python\nevens, odds = split_parity([1, 2, 3, 4])\n```",
+       "statement": "Write split_parity(nums) so its return value can be unpacked into two lists: first the even values, then the odd values. Preserve the original order within both groups and keep repeated values. A group with no matching values is an empty list.",
        "topics": {
         "syntax": [
          "return evens, odds",
@@ -7440,7 +7437,7 @@
        "title": "Digits Back into a Number",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Write `to_number(digits)` that turns a list of digits into the integer they spell:\n`[4, 0, 7]` becomes `407`. Use `reduce` with the rule `acc × 10 + d`. An empty list\ngives `0`.",
+       "statement": "The list digits contains decimal digits in order from most significant to least significant. Use functools.reduce to return the integer they represent. Leading zeros do not change the value. Return 0 for an empty list.",
        "topics": {
         "syntax": [
          "reduce(lambda acc, d: acc * 10 + d, digits, 0)"
@@ -7901,7 +7898,7 @@
        "title": "Recursive Factorial",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "Write `factorial(n)` **recursively** (no loops): n! = n × (n − 1)!, with 0! = 1.\n\n**Constraints:** 0 ≤ n ≤ 18.",
+       "statement": "Implement factorial(n) recursively, without loops. Return the product of the positive integers from 1 through n. The factorial of zero is 1.\n\n**Constraints**\n\n0 ≤ n ≤ 18.",
        "topics": {
         "syntax": [
          "a function that calls itself"
@@ -8074,7 +8071,7 @@
        "title": "Euclid's GCD",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "The greatest common divisor of two numbers is the largest number that divides both.\nEuclid noticed that `gcd(a, b) == gcd(b, a % b)` and that `gcd(a, 0) == a`.\n\nWrite `gcd(a, b)` recursively using that rule (don't use `math.gcd`).\n\n**Constraints:** 0 ≤ a, b ≤ 10^15 and not both zero.",
+       "statement": "Return the greatest common divisor of a and b, the largest integer that divides both. If either input is zero, return the other input. The inputs are nonnegative and are not both zero.\n\nUse recursive Euclid's algorithm. Do not call math.gcd.\n\n**Constraints**\n\n0 ≤ a, b ≤ 10¹⁵. The inputs are not both zero.",
        "topics": {
         "math": [
          "greatest common divisor",
@@ -8140,7 +8137,7 @@
        "title": "Digit Sum by Recursion",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Write `digit_sum_rec(n)` that returns the sum of the digits of a non-negative integer\nusing recursion and arithmetic only: no `str()`, no loops.\n\nThe last digit is `n % 10` and the remaining digits are `n // 10`.\n\n**Constraints:** 0 ≤ n ≤ 10^18.",
+       "statement": "Write `digit_sum_rec(n)` that returns the sum of the digits of a non-negative integer\nusing recursion and arithmetic only: no `str()`, no loops.\n\nZero has digit sum 0, and a single digit has its own value as the sum.\n\n**Constraints:** 0 ≤ n ≤ 10^15.",
        "topics": {
         "syntax": [
          "n % 10",
@@ -8179,9 +8176,9 @@
         },
         {
          "args": [
-          999999999999999999
+          999999999999999
          ],
-         "expected": 162,
+         "expected": 135,
          "hidden": true
         }
        ],
@@ -8193,7 +8190,7 @@
        "title": "Decimal to Binary",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Write `to_binary(n)` that returns the binary representation of a non-negative integer\nas a string, **recursively** and without `bin()` or `format()`.\n\nThe last binary digit is `n % 2`, and the digits before it are the binary form of\n`n // 2`.\n\n**Constraints:** 0 ≤ n ≤ 10^15.",
+       "statement": "Write `to_binary(n)` that returns the binary representation of a non-negative integer\nas a string, **recursively** and without `bin()` or `format()`.\n\nReturn \"0\" for input zero and omit leading zeros for other values.\n\n**Constraints:** 0 ≤ n ≤ 10^15.",
        "topics": {
         "syntax": [
          "to_binary(n // 2) + str(n % 2)"
@@ -10023,8 +10020,7 @@
          "expected": [
           3,
           3
-         ],
-         "explain": "21 items fill 2 pages and part of a 3rd; 21 ÷ 6 = 3.5 → 3 full boxes."
+         ]
         },
         {
          "args": [
@@ -10794,7 +10790,7 @@
        "title": "Recently Viewed Pages",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "A browser keeps a \"recently viewed\" list. Given the pages visited in order, write\n`recent_pages(visits, k)` that returns the `k` most recently viewed **distinct** pages,\nmost recent first. Visiting a page again moves it back to the front.\n\nUse an `OrderedDict` and its `move_to_end` method (or any approach that is linear time).\n`1 ≤ k`, up to 10⁵ visits.",
+       "statement": "Given visits in chronological order and a positive limit k, return up to k distinct pages, most recently visited first. A repeated visit updates that page's recency. If fewer than k distinct pages were visited, return all of them. An empty history returns an empty list.\n\nThere can be up to 100,000 visits. Aim for linear time in the number of visits.",
        "topics": {
         "syntax": [
          "from collections import OrderedDict",
@@ -11100,7 +11096,7 @@
        "title": "Grid Paths with lru_cache",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "A robot starts in the top-left cell of a `rows × cols` grid and may only move **right**\nor **down**. Some cells are blocked. Write `grid_paths(rows, cols, blocked)` returning\nhow many different paths reach the bottom-right cell.\n\n* `blocked` is a list of `[r, c]` cells (0-based) that cannot be entered. If the start or\n  end is blocked, the answer is 0.\n* `1 ≤ rows, cols ≤ 25`, so plain recursion is far too slow: cache it with\n  `@lru_cache(maxsize=None)` from `functools`.",
+       "statement": "A robot starts at the top-left of a rows by cols grid and may move only right or down. Return the number of ways to reach the bottom-right cell. The blocked list contains zero-based [row, column] pairs the robot may not enter. If either endpoint is blocked, return 0.\n\nThe grid has between 1 and 25 rows and columns. Practice memoization so repeated visits to the same subproblem do not cause exponential work.",
        "topics": {
         "syntax": [
          "from functools import lru_cache",
@@ -11471,7 +11467,7 @@
        "title": "Count Lines with Text",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Write text into a file in a directory created with tempfile.mkdtemp(). Read it back and count lines with at least one non-whitespace character. Remove the temporary directory when finished.\n\nImplement `count_lines(text)`.",
+       "statement": "Write count_lines(text) that returns the number of lines containing at least one non-whitespace character. Empty text and text with only blank lines return 0.\n\nWrite and read the input using a file in a directory created with tempfile.mkdtemp(). Use UTF-8 and remove the temporary directory when finished.",
        "topics": {},
        "starter": "def count_lines(text):\n    pass\n",
        "solution": "from pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef count_lines(text):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"notes.txt\"\n        path.write_text(text, encoding=\"utf-8\")\n        return sum(bool(line.strip()) for line in path.read_text(encoding=\"utf-8\").splitlines())\n    finally:\n        rmtree(folder)\n",
@@ -11485,6 +11481,13 @@
           "oak\n\nelm\n"
          ],
          "expected": 2
+        },
+        {
+         "args": [
+          " \n\t\n"
+         ],
+         "expected": 0,
+         "label": "Whitespace-only lines"
         },
         {
          "args": [
@@ -11509,7 +11512,7 @@
        "title": "Sum a Saved Inventory",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Save the dictionary stock to a JSON file in a directory created with tempfile.mkdtemp(). Load the data, sum the quantities and remove the directory when finished.\n\nImplement `saved_total(stock)`.",
+       "statement": "Write saved_total(stock) that returns the total quantity in a dictionary of item names and integer quantities. An empty inventory totals 0.\n\nSave the dictionary as JSON in a directory created with tempfile.mkdtemp(). Read the saved data before computing the total, and remove the temporary directory when finished.",
        "topics": {},
        "starter": "def saved_total(stock):\n    pass\n",
        "solution": "import json\nfrom pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef saved_total(stock):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"stock.json\"\n        path.write_text(json.dumps(stock), encoding=\"utf-8\")\n        saved = json.loads(path.read_text(encoding=\"utf-8\"))\n        return sum(saved.values())\n    finally:\n        rmtree(folder)\n",
@@ -11532,7 +11535,7 @@
           {}
          ],
          "expected": 0,
-         "hidden": true
+         "label": "Empty inventory"
         },
         {
          "args": [
@@ -11576,7 +11579,7 @@
        "title": "Validate an Inventory Label",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Return whether text consists of exactly two uppercase ASCII letters, a dash, and three ASCII digits.\n\nImplement `valid_label(text)`.",
+       "statement": "Given a string text, return True if the entire string is an inventory label, and False otherwise. A label contains exactly two uppercase ASCII letters, one hyphen and exactly three ASCII digits. Reject extra characters, whitespace and digits outside ASCII.",
        "topics": {},
        "starter": "def valid_label(text):\n    pass\n",
        "solution": "import re\ndef valid_label(text):\n    return bool(re.fullmatch(r\"[A-Z]{2}-[0-9]{3}\", text))\n",
@@ -11596,7 +11599,7 @@
           "RX-071\n"
          ],
          "expected": false,
-         "hidden": true
+         "label": "A trailing newline is extra content"
         },
         {
          "args": [
@@ -11621,7 +11624,7 @@
        "title": "Extract Meter Readings",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Find every occurrence of the literal text ppm= followed immediately by one or more ASCII digits. Return the numbers as integers in order.\n\nImplement `readings(text)`.",
+       "statement": "Given a string text, return the integer values of all meter readings in the order they appear. A reading is the exact text ppm= immediately followed by one or more ASCII digits. A marker without digits contributes nothing. Leading zeros do not change the returned value.",
        "topics": {},
        "starter": "def readings(text):\n    pass\n",
        "solution": "import re\ndef readings(text):\n    return [int(value) for value in re.findall(r\"ppm=([0-9]+)\", text)]\n",
@@ -11638,6 +11641,13 @@
           12,
           3
          ]
+        },
+        {
+         "args": [
+          "ppm= pending"
+         ],
+         "expected": [],
+         "label": "A marker has no digits"
         },
         {
          "args": [
@@ -12735,7 +12745,7 @@
        "title": "Running Tallies on Demand",
        "difficulty": "easy",
        "mode": "assert",
-       "statement": "Write a generator that yields the running sum after consuming each value. The judge takes the yielded values in order.\n\nImplement `running_tallies(values)`.",
+       "statement": "Implement running_tallies(values) as a generator. For each number it consumes, yield the sum of all numbers seen so far, including that number. Yield nothing for an empty input. Negative values can decrease the running total. The sample check consumes the generator so you can see its complete sequence.",
        "topics": {},
        "starter": "def running_tallies(values):\n    pass\n",
        "solution": "def running_tallies(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\n",
@@ -12745,7 +12755,8 @@
        ],
        "tests": [
         {
-         "code": "assert list(running_tallies([4, -1, 3])) == [4, 3, 6]"
+         "code": "assert list(running_tallies([4, -1, 3])) == [4, 3, 6]",
+         "label": "Consume the generator and compare the yielded sequence."
         },
         {
          "code": "assert list(running_tallies([])) == []",
@@ -13777,7 +13788,7 @@
        "title": "How Many Steps?",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "Look at this code:\n\n```python\ncount = 0\nfor i in range(n):\n    for j in range(i + 1, n):\n        count += 1\n```\n\nWrite `pair_steps(n)` that returns the final value of `count` **without\nrunning the loops**. `n` can be as large as a billion, so the nested loop\n(O(n^2)) would never finish; find a formula that is O(1).\n\n**Constraints:** `0 <= n <= 10**9`",
+       "statement": "Given the integer n, return how many pairs of positions (i, j) satisfy 0 ≤ i < j < n. Return 0 if there are fewer than two positions.\n\n**Constraints**\n\n0 ≤ n ≤ 10⁹. Use an O(1) calculation without visiting the individual pairs.",
        "topics": {
         "math": [
          "counting pairs i < j",
@@ -13805,7 +13816,8 @@
          "args": [
           1
          ],
-         "expected": 0
+         "expected": 0,
+         "label": "Fewer than two positions"
         },
         {
          "args": [
@@ -14271,7 +14283,7 @@
        "title": "GCD and LCM",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Write `gcd_lcm(a, b)` that returns a list `[g, l]` where `g` is the\n**greatest common divisor** of `a` and `b`, and `l` is their **lowest\ncommon multiple**.\n\nImplement it yourself with **Euclid's algorithm** (do not use `math.gcd`):\nthe gcd of `a` and `b` equals the gcd of `b` and `a % b`, and the gcd of\n`x` and `0` is `x`.\n\n**Constraints:** `1 <= a, b <= 10**12`\n\n**Goal:** O(log(min(a, b))) steps.",
+       "statement": "Given positive integers a and b, return [g, l]. Here g is their greatest common divisor and l is their least common multiple. When a and b are equal, both results equal that common value.\n\n**Constraints**\n\n1 ≤ a, b ≤ 10¹². Practice Euclid's algorithm without calling math.gcd. Aim for O(log(min(a, b))) steps.",
        "topics": {
         "syntax": [
          "while b:",
@@ -14740,8 +14752,7 @@
           3,
           7
          ],
-         "expected": 5,
-         "explain": "3 x 5 = 15 and 15 % 7 = 1"
+         "expected": 5
         },
         {
          "args": [
@@ -14978,8 +14989,7 @@
            6
           ]
          ],
-         "expected": 3,
-         "explain": "1 + 7 + 3 = 11 = 5 + 6"
+         "expected": 3
         },
         {
          "args": [
@@ -16758,7 +16768,7 @@
        "title": "Biggest Number From Pieces",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Given non-negative integers, arrange them side by side to form the\n**largest possible number**, and return it as a string.\n\nSorting the numbers or their strings normally does not work (`\"9\"` must beat\n`\"10\"`, and `\"5\"` must beat `\"50\"`). Compare two pieces `a` and `b` by asking\nwhich concatenation is bigger, `a + b` or `b + a`, and sort with that rule\nusing `functools.cmp_to_key`. If the result starts with `\"0\"`, the answer is\njust `\"0\"`.\n\n**Constraints:** `1 <= len(nums) <= 100`, `0 <= nums[i] <= 10**9`",
+       "statement": "Arrange the nonnegative integers in nums so that writing their decimal representations side by side produces the largest possible number. Return the result as a string. Keep each input number intact and use each occurrence once. When all values are zero, return a single \"0\".\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 10⁹.",
        "topics": {
         "syntax": [
          "functools.cmp_to_key",
@@ -16796,6 +16806,17 @@
          ],
          "expected": "56550",
          "explain": "\"56\" + \"5\" beats \"5\" + \"56\", and \"5\" + \"50\" beats \"50\" + \"5\"."
+        },
+        {
+         "args": [
+          [
+           0,
+           0,
+           0
+          ]
+         ],
+         "expected": "0",
+         "label": "All pieces are zero"
         },
         {
          "args": [
@@ -23336,8 +23357,7 @@
            1
           ]
          ],
-         "expected": 4,
-         "explain": "do project 0 (capital becomes 1), then project 2 (capital 4)"
+         "expected": 4
         },
         {
          "args": [
@@ -25253,7 +25273,7 @@
        "title": "Can You Finish Every Course?",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "There are `n` courses numbered `0..n-1`. Each pair `[a, b]` in\n`prerequisites` means \"you must finish course `b` before course `a`\".\n\nReturn `True` if it is possible to finish **all** courses, i.e. the\nprerequisites contain **no cycle**.\n\n**Constraints:** `1 <= n <= 2000`, `0 <= len(prerequisites) <= 5000`\n\n**Goal:** O(V + E) with **Kahn's algorithm**: repeatedly take a course\nwith no remaining prerequisites (in-degree 0) and \"complete\" it, lowering\nthe in-degree of courses that depend on it. If you complete all `n`, there\nis no cycle.",
+       "statement": "You have n courses, numbered 0 through n − 1. Each pair [a, b] in prerequisites means that b must be finished before a.\n\nReturn True if there is a way to finish every course, or False if the requirements make that impossible. A course may depend on more than one other course. With no prerequisites, all courses can be finished.\n\n**Constraints**\n\n1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(n + len(prerequisites)) time.",
        "topics": {
         "syntax": [
          "indegree = [0] * n",
@@ -25302,6 +25322,14 @@
          ],
          "expected": false,
          "explain": "each course needs the other first: a cycle"
+        },
+        {
+         "args": [
+          2,
+          []
+         ],
+         "expected": true,
+         "label": "No prerequisites"
         },
         {
          "args": [
@@ -25555,7 +25583,7 @@
        "title": "Plan the Course Order",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "There are `n` courses `0..n-1`; each `[a, b]` in `prerequisites` means course\n`b` must be taken before course `a`. Return an order in which to take **all**\ncourses. Whenever several courses are available at once, take the one with\nthe **smallest number** first, so the answer is unique. If it is impossible\n(there is a cycle), return `[]`.\n\n**Constraints:** `1 <= n <= 2000`, `0 <= len(prerequisites) <= 5000`\n\n**Goal:** O(E + V log V): Kahn's algorithm with a **min-heap** of ready courses\ninstead of a queue.",
+       "statement": "You have n courses, numbered 0 through n − 1. Each pair [a, b] in prerequisites means that b must be taken before a.\n\nReturn the full list of course numbers in the order they should be taken. Whenever several courses have all their prerequisites satisfied, choose the lowest course number. Return an empty list if no full order exists.\n\n**Constraints**\n\n1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(E + n log n) time, where E is the number of prerequisite pairs.",
        "topics": {
         "syntax": [
          "heapq.heappush / heappop for ready courses"
@@ -25616,6 +25644,28 @@
           1,
           0
          ]
+        },
+        {
+         "args": [
+          4,
+          [
+           [
+            3,
+            0
+           ],
+           [
+            3,
+            1
+           ]
+          ]
+         ],
+         "expected": [
+          0,
+          1,
+          2,
+          3
+         ],
+         "label": "Smaller course wins when two are available"
         },
         {
          "args": [
@@ -26865,8 +26915,7 @@
            ]
           ]
          ],
-         "expected": 2,
-         "explain": "arrows at x = 6 and x = 12"
+         "expected": 2
         },
         {
          "args": [
@@ -27704,7 +27753,7 @@
        "title": "Climbing Stairs",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "A staircase has `n` steps. Each move, you climb **1 or 2** steps. In how\nmany **different ways** can you reach the top?\n\n**Constraints:** `1 <= n <= 45`\n\n**Goal:** O(n) time, O(1) memory. The plain recursion\n`ways(n) = ways(n - 1) + ways(n - 2)` is correct but recomputes the same\nvalues exponentially many times.",
+       "statement": "Return the number of distinct ways to reach step n from step zero when each move advances one or two steps. Two routes are distinct if their sequences of moves differ. A staircase with one step has one route.\n\n**Constraints**\n\n1 ≤ n ≤ 45. Aim for O(n) time and O(1) extra space.",
        "topics": {
         "math": [
          "Fibonacci-style recurrence"
@@ -28046,7 +28095,7 @@
        "title": "Neighbours in a Circle",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Same rule as \"Never Two Neighbours\" (you may not take two adjacent houses),\nbut now the houses stand in a **circle**: the first and the last house are\nalso neighbours. `nums[i]` is the money in house `i`. Return the largest\ntotal you can collect.\n\n**Constraints:** `1 <= len(nums) <= 100`, `0 <= nums[i] <= 1000`\n\n**Goal:** O(n). Reuse the straight-line solution twice.",
+       "statement": "The entries in nums give the amounts in houses placed around a circle. Return the largest total you can collect without choosing neighboring houses. The first and last houses are neighbors when there is more than one house. If there is just one house, you may choose it.\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 1,000. Aim for O(n) time.",
        "topics": {
         "syntax": [
          "nums[1:] and nums[:-1]",
@@ -28084,6 +28133,15 @@
           ]
          ],
          "expected": 4
+        },
+        {
+         "args": [
+          [
+           9
+          ]
+         ],
+         "expected": 9,
+         "label": "A single house is allowed"
         },
         {
          "args": [
@@ -28536,7 +28594,7 @@
        "title": "Best Contiguous Sum",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Return the **largest sum** of a non-empty **contiguous** part of `nums`.\n\n**Constraints:** `1 <= len(nums) <= 10**5`, `-10**4 <= nums[i] <= 10**4`\n\n**Goal:** O(n) time, O(1) memory (Kadane's algorithm). Checking every\nsubarray is O(n^2).",
+       "statement": "Return the largest sum of any non-empty contiguous span of nums. A span can contain a single value, and the answer can be negative when every value is negative.\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 100,000 and −10,000 ≤ nums[i] ≤ 10,000. Aim for O(n) time and O(1) extra space.",
        "topics": {
         "syntax": [
          "max(x, current + x)"
@@ -28579,6 +28637,17 @@
           ]
          ],
          "expected": -1
+        },
+        {
+         "args": [
+          [
+           -8,
+           -3,
+           -7
+          ]
+         ],
+         "expected": -3,
+         "label": "All values are negative"
         },
         {
          "args": [
@@ -30215,7 +30284,7 @@
        "title": "Plus or Minus to Hit a Target",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Put a `+` or a `-` sign in front of **every** number in `nums` and add them\nup. Return in how many different ways the result equals `target`. Two ways\ndiffer if some position gets a different sign (so a `0` doubles the count).\n\n**Constraints:** `1 <= len(nums) <= 20`, `0 <= nums[i] <= 1000`, `sum(nums) <= 1000`, `-1000 <= target <= 1000`\n\n**Goal:** O(len(nums) * sum(nums)). Trying all `2**n` sign patterns is too slow\nfor the intended approach.",
+       "statement": "Give every position in nums either a plus or a minus sign. Return how many sign assignments make the signed sum equal target. Choices at different positions count separately, even when values repeat. Adding zero and subtracting zero are two choices.\n\n**Constraints**\n\n1 ≤ len(nums) ≤ 20, 0 ≤ nums[i] ≤ 1,000, sum(nums) ≤ 1,000, and −1,000 ≤ target ≤ 1,000. Aim for time proportional to the number of entries times the range of possible sums.",
        "topics": {
         "math": [
          "P - N = target and P + N = total, so P = (total + target) / 2",
@@ -30258,6 +30327,17 @@
          ],
          "expected": 2,
          "explain": "+2 +3 -5 and -2 -3 +5"
+        },
+        {
+         "args": [
+          [
+           0,
+           2
+          ],
+          2
+         ],
+         "expected": 2,
+         "label": "Zero has two sign choices"
         },
         {
          "args": [
@@ -30350,8 +30430,7 @@
            60
           ]
          ],
-         "expected": 4500,
-         "explain": "(A x B) x C = 10*30*5 + 10*5*60"
+         "expected": 4500
         },
         {
          "args": [
@@ -31062,7 +31141,7 @@
        "title": "Count Exposed Plot Edges",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "A rectangular grid contains 1 for planted plots and 0 for empty plots. Count the sides of planted plots that face an empty plot or the edge of the grid.\n\nImplement `exposed_edges(grid)`.",
+       "statement": "grid is a rectangular matrix containing 1 for a planted plot and 0 for an empty plot. Return the total number of sides of planted plots that border an empty plot or the outside of the grid.\n\nOnly horizontal and vertical sides count. Shared sides between two planted plots do not count. An empty grid or a grid without any plants has total exposure 0.",
        "topics": {},
        "starter": "def exposed_edges(grid):\n    pass\n",
        "solution": "def exposed_edges(grid):\n    count = 0\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell:\n                for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                    nr, nc = r + dr, c + dc\n                    if not (0 <= nr < len(grid) and 0 <= nc < len(row)) or grid[nr][nc] == 0:\n                        count += 1\n    return count\n",
@@ -31085,6 +31164,18 @@
           ]
          ],
          "expected": 8
+        },
+        {
+         "args": [
+          [
+           [
+            1,
+            1
+           ]
+          ]
+         ],
+         "expected": 6,
+         "label": "Two neighboring plots share an edge"
         },
         {
          "args": [
@@ -31276,7 +31367,7 @@
        "title": "Describe an Array",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "Every NumPy array knows three basic facts about itself:\n\n* `ndim` - how many dimensions (axes) it has,\n* `shape` - how long each axis is,\n* `size` - how many elements it holds in total.\n\nWrite `describe(data)` that turns the nested Python list `data` into an\narray with `np.array` and returns `[ndim, shape, size]`, where `shape` is\na **list** (not a tuple).\n\n`data` is always \"rectangular\" (every inner list has the same length).",
+       "statement": "Given rectangular nested list data, inspect it as a NumPy array and return [ndim, shape, size]. ndim is the number of axes, shape is a list containing the length of each axis, and size is the total number of entries. A one-dimensional input has one entry in shape.",
        "topics": {
         "syntax": [
          "np.array(list)",
@@ -31427,7 +31518,7 @@
        "title": "Build a Number Grid",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "`np.arange(start, stop)` makes a 1-D array of consecutive integers, and\n`.reshape(rows, cols)` lays those numbers out row by row into a 2-D grid\n(the total number of elements must stay the same).\n\nWrite `number_grid(start, rows, cols)` that returns a `rows x cols` array\nfilled with the consecutive integers `start, start+1, start+2, ...`,\nleft to right, top to bottom. Do it **without** Python loops.\n\nConstraints: `1 <= rows, cols <= 20`, `-1000 <= start <= 1000`.",
+       "statement": "Write `number_grid(start, rows, cols)` that returns a `rows x cols` array\nfilled with the consecutive integers `start, start+1, start+2, ...`,\nleft to right, top to bottom. Do it **without** Python loops.\n\nConstraints: `1 <= rows, cols <= 20`, `-1000 <= start <= 1000`.",
        "topics": {
         "syntax": [
          "np.arange(start, stop)",
@@ -31554,7 +31645,7 @@
        "title": "Evenly Spaced Points",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "Plots, learning-rate schedules and grids all need evenly spaced numbers.\n`np.linspace(a, b, num)` returns `num` floats from `a` to `b`, **both ends\nincluded**.\n\nWrite `even_points(a, b, num)` that returns `[points, step]`, where `points`\nis that array and `step` is the gap between neighbouring points as a float.\nWhen `num` is 1 the step is `0.0`.\n\nConstraints: `1 <= num <= 100`.",
+       "statement": "Write `even_points(a, b, num)` that returns `[points, step]`, where `points`\nis that array and `step` is the gap between neighbouring points as a float.\nWhen `num` is 1 the step is `0.0`.\n\nConstraints: `1 <= num <= 100`.",
        "topics": {
         "syntax": [
          "np.linspace(a, b, num)",
@@ -32414,7 +32505,7 @@
        "title": "Running Balance and Its Peak",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`np.cumsum` turns a list of changes into running totals: `[3, -1, 4]` becomes\n`[3, 2, 6]`.\n\n`changes` are the daily deposits (positive) and withdrawals (negative) of an\naccount that starts at `0`. Write `balance_report(changes)` returning\n`[balances, peak_day, lowest_balance]`:\n\n* `balances` - the balance after each day,\n* `peak_day` - the index of the day with the highest balance (first one on ties),\n* `lowest_balance` - the smallest balance reached on any day.\n\n`changes` has at least one number. No loops.",
+       "statement": "The account starts at zero. Each entry in changes is a deposit, a withdrawal, or zero, in chronological order. Return [balances, peak_day, lowest_balance].\n\n- balances lists the balance after each change.\n- peak_day is the zero-based index of the first day with the highest balance.\n- lowest_balance is the smallest balance after any change. The balance before the first day is excluded from both extrema.\n\nchanges is non-empty. Use NumPy operations without Python loops.",
        "topics": {
         "syntax": [
          "np.cumsum",
@@ -32544,7 +32635,7 @@
        "title": "Times Table by Broadcasting",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Broadcasting can build a whole table from two vectors. If `r` has shape\n`(n, 1)` and `c` has shape `(1, m)`, then `r * c` has shape `(n, m)` and\ncell `(i, j)` is `r[i] * c[j]`. Add the axis of length 1 with `a[:, None]`.\n\nWrite `times_table(rows, cols)` that returns the table whose cell `(i, j)` is\n`rows[i] * cols[j]`. Both lists are non-empty. No loops.",
+       "statement": "Given two non-empty lists of numbers, rows and cols, return a table with len(rows) rows and len(cols) columns. At position (i, j), place the product of rows[i] and cols[j]. Preserve the input order along both axes.\n\nUse NumPy broadcasting without Python loops.",
        "topics": {
         "syntax": [
          "a[:, None]",
@@ -32873,7 +32964,7 @@
        "title": "Turn Counts into Probabilities",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Each row of `counts` records how often a word was followed by each of several\nnext words. Dividing a row by its own total turns it into probabilities that\nsum to 1, the idea behind a bigram language model.\n\nWrite `normalize_rows(counts)` that returns a float array of the same shape in\nwhich each row is divided by its row sum. A row whose sum is `0` must stay all\nzeros (no division by zero).\n\nHint about shapes: `M.sum(axis=1)` has shape `(n,)`, which does **not**\nbroadcast against `(n, m)` the way you want; `keepdims=True` keeps it as\n`(n, 1)`.",
+       "statement": "Given a rectangular array of nonnegative counts, return a float array of the same shape. Each nonzero row should represent its original counts as proportions of that row's total. A row with total zero stays all zeros.",
        "topics": {
         "syntax": [
          "M.sum(axis=1, keepdims=True)",
@@ -32946,6 +33037,31 @@
           ]
          ],
          "explain": "The all-zero row stays zero."
+        },
+        {
+         "args": [
+          [
+           [
+            0,
+            0
+           ],
+           [
+            3,
+            1
+           ]
+          ]
+         ],
+         "expected": [
+          [
+           0.0,
+           0.0
+          ],
+          [
+           0.75,
+           0.25
+          ]
+         ],
+         "label": "A zero row stays zero"
         },
         {
          "args": [
@@ -33441,7 +33557,7 @@
        "title": "Channels-Last to Channels-First",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Images are often stored as `(height, width, channels)` (one RGB triple per\npixel), but PyTorch layers expect `(channels, height, width)`.\n`np.transpose(arr, (2, 0, 1))` builds a new array whose axis 0 is old axis 2,\naxis 1 is old axis 0 and axis 2 is old axis 1.\n\nWrite `to_channels_first(image)` that takes a nested list of shape\n`(H, W, C)` and returns `[array, per_channel_mean]`, where `array` has shape\n`(C, H, W)` and `per_channel_mean` is a list of `C` floats, the mean of each\nchannel over all pixels.",
+       "statement": "Write `to_channels_first(image)` that takes a nested list of shape\n`(H, W, C)` and returns `[array, per_channel_mean]`, where `array` has shape\n`(C, H, W)` and `per_channel_mean` is a list of `C` floats, the mean of each\nchannel over all pixels.",
        "topics": {
         "syntax": [
          "np.transpose(arr, (2, 0, 1))",
@@ -33836,7 +33952,7 @@
        "title": "Dot Product",
        "difficulty": "beginner",
        "mode": "function",
-       "statement": "The **dot product** multiplies two vectors element by element and adds\nthe results:\n\n`a · b = a₁b₁ + a₂b₂ + ... + aₙbₙ`\n\nIt is the most common operation in AI: a neuron, a similarity score and\nan attention weight all start with a dot product.\n\nWrite `dot(a, b)` that returns the dot product of two equal-length lists\nof numbers (length `>= 1`). Try it with `np.dot` or the `@` operator.",
+       "statement": "Given equally long non-empty vectors a and b, return their scalar dot product. The vectors contain numbers and may include zeros and negative entries. Perpendicular vectors have a dot product of zero.",
        "topics": {
         "syntax": [
          "np.dot(a, b)",
@@ -33883,6 +33999,20 @@
          ],
          "expected": 0,
          "explain": "Perpendicular vectors have a dot product of 0."
+        },
+        {
+         "args": [
+          [
+           2,
+           0
+          ],
+          [
+           0,
+           -3
+          ]
+         ],
+         "expected": 0,
+         "label": "Orthogonal vectors"
         },
         {
          "args": [
@@ -34844,8 +34974,7 @@
            4.0,
            6.0
           ]
-         ],
-         "explain": "Query (1, 0) picks the first coordinate of each document, query (0, 1) the second."
+         ]
         },
         {
          "args": [
@@ -35003,7 +35132,7 @@
        "title": "All Pairwise Distances via the Gram Matrix",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Computing distances between many points with loops is slow. The\n**Gram matrix** `G = X @ X.T` holds every dot product `G[i, j] = xᵢ·xⱼ`, and\nexpanding the square gives\n\n`‖xᵢ - xⱼ‖² = ‖xᵢ‖² + ‖xⱼ‖² - 2 xᵢ·xⱼ = G[i, i] + G[j, j] - 2 G[i, j]`\n\nWrite `pairwise_sq_dists(X)` that returns the `n×n` matrix of **squared**\nEuclidean distances between the rows of `X`, using this identity (no Python\nloops). Rounding can make a value a tiny bit negative, so clip the result at\n0 with `np.maximum(D, 0)`.",
+       "statement": "Given a matrix X with n rows, each row representing a point, return the n by n matrix of squared Euclidean distances between the points. Entry [i, j] describes the distance squared from row i to row j. Distances are nonnegative, so clamp tiny negative roundoff to zero.\n\nUse the Gram matrix relationship and NumPy operations without Python loops.",
        "topics": {
         "syntax": [
          "G = X @ X.T",
@@ -35197,7 +35326,7 @@
        "title": "Triangle Area from a Determinant",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "For a 2×2 matrix `[[a, b], [c, d]]`, the determinant `a·d - b·c` is the\n(signed) area of the parallelogram spanned by its rows. A triangle is half a\nparallelogram, so the triangle with corners `p`, `q`, `r` has area\n\n`|det([q - p, r - p])| / 2`\n\nWrite `triangle_area(p, q, r)` that returns this area as a float. Each\npoint is `[x, y]`. Use `np.linalg.det`. An area of 0 means the three points\nlie on one line.",
+       "statement": "Given three planar points p, q, and r, each as [x, y], return the area of the triangle they form. Use the determinant definition of area. The result is nonnegative regardless of point order, and collinear points have area zero.",
        "topics": {
         "syntax": [
          "np.array([q - p, r - p])",
@@ -35379,8 +35508,7 @@
            ]
           ]
          ],
-         "expected": null,
-         "explain": "The second row is twice the first: det = 4 - 4 = 0."
+         "expected": null
         },
         {
          "args": [
@@ -35496,7 +35624,7 @@
        "title": "Solve a Linear System",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "A system of linear equations such as\n\n```\n2x +  y = 5\n x + 3y = 10\n```\n\ncan be written as one matrix equation `A x = b`, with\n`A = [[2, 1], [1, 3]]` and `b = [5, 10]`. If `A` is square and\ninvertible, there is exactly one solution `x = A⁻¹ b`.\n\nWrite `solve_system(A, b)` that returns the solution vector `x` as an\narray. Use `np.linalg.solve` (it is faster and more accurate than\ncomputing the inverse yourself). Every test has exactly one solution.",
+       "statement": "Given a square coefficient matrix A and a matching right-hand-side vector b, return the vector x satisfying A x = b. Every test has exactly one solution. Return a numeric vector with one entry per column of A.",
        "topics": {
         "syntax": [
          "np.linalg.solve(A, b)",
@@ -35539,8 +35667,7 @@
          "expected": [
           1.0,
           3.0
-         ],
-         "explain": "2·1 + 3 = 5 and 1 + 3·3 = 10."
+         ]
         },
         {
          "args": [
@@ -35648,7 +35775,7 @@
        "title": "Project One Vector onto Another",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "The **projection** of `a` onto `b` is the \"shadow\" `a` casts on the line\nthrough `b`:\n\n`proj_b(a) = (a · b / b · b) · b`\n\nWhat is left over, `a - proj_b(a)`, is perpendicular (orthogonal) to `b`.\nThis split is used in least squares, in Gram-Schmidt and to remove an\nunwanted direction (like a bias direction) from embeddings.\n\nWrite `project(a, b)` that returns `[projection, residual]`, two float\narrays (or lists), where `residual = a - projection`. `b` is never the\nzero vector.",
+       "statement": "Given equally sized vectors a and b, with b nonzero, return [projection, residual]. The projection is the closest vector to a on the line through b. The residual is the difference between a and that projection. Both outputs have the same length as a, and the residual is perpendicular to b.",
        "topics": {
         "syntax": [
          "np.dot",
@@ -35827,7 +35954,7 @@
        "title": "The Projection Matrix",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Projecting onto the line through a non-zero vector `u` is a linear map, so it\nhas a matrix:\n\n`P = u uᵀ / (uᵀ u)`\n\n(`np.outer(u, u)` builds `u uᵀ`). Applying it to a point `x` gives `P @ x`,\nthe closest point to `x` on the line.\n\nWrite `project_points(u, points)` returning `[P, projected]`, where\n`projected` holds `P @ x` for every row `x` of `points` (one row each). With\nrows as points, all of them at once is `points @ P.T`.",
+       "statement": "Given a nonzero numeric vector u and a matrix points with one point per row, return [P, projected]. P is the orthogonal projection matrix onto the line through u. projected contains one projected row for each input row, in the same order.\n\nThe projection leaves vectors along u unchanged and sends vectors perpendicular to u to zero. The magnitude of u does not change the line.",
        "topics": {
         "syntax": [
          "np.outer(u, u)",
@@ -36409,8 +36536,7 @@
           4.5,
           4.0,
           2.13809
-         ],
-         "explain": "Mean 5; the squared deviations sum to 32, so σ² = 32/8 = 4 and s = √(32/7) ≈ 2.138."
+         ]
         },
         {
          "args": [
@@ -36521,8 +36647,7 @@
          "expected": [
           82.5,
           18.75
-         ],
-         "explain": "(3·80 + 1·90) / 4 = 82.5. Deviations -2.5 and 7.5 give (3·6.25 + 56.25) / 4 = 18.75."
+         ]
         },
         {
          "args": [
@@ -36607,7 +36732,7 @@
        "title": "Find Outliers with the IQR Rule",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Box plots flag a value as an **outlier** when it lies outside the fences\n\n`[Q1 - 1.5·IQR, Q3 + 1.5·IQR]`, where `IQR = Q3 - Q1`\n\nand `Q1`, `Q3` are the 25th and 75th percentiles. Compute the percentiles\nwith `np.percentile(x, [25, 75])` (its default linear interpolation).\n\nWrite `iqr_outliers(values)` returning `[q1, q3, outliers]`, where\n`outliers` lists the values strictly outside the fences in their original\norder. `values` has at least one number.",
+       "statement": "Given a non-empty list of numbers, return [q1, q3, outliers]. q1 and q3 are the 25th and 75th percentiles with linear interpolation. The interquartile range is q3 minus q1.\n\nOutliers are the values strictly below q1 minus 1.5 times that range or strictly above q3 plus 1.5 times that range. Preserve their original order. Values exactly on the fences are included in the data and excluded from outliers.",
        "topics": {
         "syntax": [
          "np.percentile(x, [25, 75])",
@@ -36651,8 +36776,7 @@
           [
            100.0
           ]
-         ],
-         "explain": "Q1 = 3, Q3 = 7, IQR = 4, so the fences are -3 and 13: only 100 is outside."
+         ]
         },
         {
          "args": [
@@ -36778,8 +36902,7 @@
           0.0,
           1.0,
           2.0
-         ],
-         "explain": "μ = 5 and σ = 2, so 9 becomes (9 - 5) / 2 = 2."
+         ]
         },
         {
          "args": [
@@ -37002,8 +37125,7 @@
           0.0,
           0.5,
           1.0
-         ],
-         "explain": "Median 3, Q1 = 2, Q3 = 4, IQR = 2."
+         ]
         },
         {
          "args": [
@@ -38346,7 +38468,7 @@
        "title": "Add a Computed Column",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Column arithmetic is vectorized: `df[\"a\"] * df[\"b\"]` multiplies row by row.\n\n`records` is a list of order lines `{\"item\": str, \"price\": number, \"qty\": int}`.\nWrite `add_totals(records, tax_rate)` that adds two columns:\n\n* `\"total\"` - `price * qty`,\n* `\"with_tax\"` - `total * (1 + tax_rate)`,\n\nand returns the table as a list of dicts with `df.to_dict(\"records\")`.\n`records` is non-empty.",
+       "statement": "records is a non-empty list of order lines, each containing item, price and qty. Given a decimal tax_rate, return a list of records in the original order with the original fields and these additions:\n\n- total is the cost of all units on that line before tax.\n- with_tax is that line's total including tax.\n\nA tax rate of zero leaves the total unchanged.",
        "topics": {
         "syntax": [
          "df[\"total\"] = df[\"price\"] * df[\"qty\"]",
@@ -38487,7 +38609,7 @@
        "title": "Look Up Rows by Id with loc",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "`df.set_index(\"id\")` makes the `id` column the row **labels**. Then\n`df.loc[label, \"col\"]` reads by label, and `df.loc[[l1, l2], \"col\"]` reads\nseveral rows in the order you ask for them. (Compare `df.iloc[i]`, which uses\nthe row *position*.)\n\n`records` is a list of `{\"id\": int, \"name\": str, \"age\": int}` with unique ids.\nWrite `lookup(records, ids, column)` returning the values of `column` for the\ngiven `ids`, in the order of `ids`, as a list. Every id exists.",
+       "statement": "records contains dictionaries with an integer id, a name string and an integer age. IDs are unique.\n\nGiven a list of requested ids and a column name, return a list of values from that column in the order requested by ids. Every requested ID exists. If an ID is requested more than once, include its value each time.",
        "topics": {
         "syntax": [
          "df.set_index(\"id\")",
@@ -38558,6 +38680,34 @@
           19
          ],
          "explain": "Id 1 is the second row: loc finds it by label, not position."
+        },
+        {
+         "args": [
+          [
+           {
+            "id": 7,
+            "name": "Ana",
+            "age": 21
+           },
+           {
+            "id": 1,
+            "name": "Bo",
+            "age": 19
+           }
+          ],
+          [
+           1,
+           7,
+           1
+          ],
+          "age"
+         ],
+         "expected": [
+          19,
+          21,
+          19
+         ],
+         "label": "Input order and requested order differ"
         },
         {
          "args": [
@@ -38780,7 +38930,7 @@
        "title": "Filter by a List of Values",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "`df[\"city\"].isin([\"Oslo\", \"Rome\"])` is `True` for rows whose city is in the\nlist. Combine it with another condition using `&`.\n\n`records` is a non-empty list of `{\"name\": str, \"city\": str, \"age\": int}`.\nWrite `people_in(records, cities, min_age)` that returns the names of people\nwho live in one of `cities` **and** are at least `min_age`, in their original\norder (an empty list if nobody matches).",
+       "statement": "`records` is a non-empty list of `{\"name\": str, \"city\": str, \"age\": int}`.\nWrite `people_in(records, cities, min_age)` that returns the names of people\nwho live in one of `cities` **and** are at least `min_age`, in their original\norder (an empty list if nobody matches).",
        "topics": {
         "syntax": [
          "df[\"city\"].isin(cities)",
@@ -38929,7 +39079,7 @@
        "title": "Search a Text Column",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "The `.str` accessor applies string methods to a whole column:\n`df[\"title\"].str.contains(\"ai\", case=False, regex=False)` is `True` where the\ntitle contains \"ai\" in any letter case.\n\n`records` is a non-empty list of `{\"title\": str, \"year\": int}`. Write\n`search_titles(records, word)` returning the titles that contain `word`\n(ignoring case), sorted by `year` from newest to oldest, and by title (A to\nZ, as Python compares strings) when years are equal.",
+       "statement": "records is a non-empty list of dictionaries with title strings and integer years. Given a search string word, return the titles containing it as a literal substring, ignoring case.\n\nSort matches from newest to oldest. For equal years, sort by title using Python string order. If nothing matches, return an empty list.",
        "topics": {
         "syntax": [
          "df[\"title\"].str.contains(word, case=False, regex=False)",
@@ -38981,6 +39131,25 @@
           "java"
          ],
          "expected": []
+        },
+        {
+         "args": [
+          [
+           {
+            "title": "A+b",
+            "year": 2000
+           },
+           {
+            "title": "axb",
+            "year": 2025
+           }
+          ],
+          "A+"
+         ],
+         "expected": [
+          "A+b"
+         ],
+         "label": "Case-insensitive literal substring"
         },
         {
          "args": [
@@ -39065,7 +39234,7 @@
        "title": "Most Common Categories",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "`df[\"col\"].value_counts()` counts how often each distinct value appears\n- the quickest way to see if a dataset's labels are balanced.\n\n`records` is a list of `{\"id\": int, \"label\": str}` (for example, support\ntickets labelled by topic). Write `top_categories(records, k)` that\nreturns the `k` most frequent labels as a list of `[label, count]` pairs,\nmost frequent first; labels with the same count are ordered A to Z. If\nthere are fewer than `k` distinct labels, return all of them.",
+       "statement": "`records` is a list of `{\"id\": int, \"label\": str}` (for example, support\ntickets labelled by topic). Write `top_categories(records, k)` that\nreturns the `k` most frequent labels as a list of `[label, count]` pairs,\nmost frequent first; labels with the same count are ordered A to Z. If\nthere are fewer than `k` distinct labels, return all of them.",
        "topics": {
         "syntax": [
          "df[\"label\"].value_counts()",
@@ -39257,7 +39426,7 @@
        "title": "Group By and Aggregate",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "**Split-apply-combine**: split rows into groups, apply a summary to each\ngroup, combine the results into a new table. In pandas:\n\n```python\ndf.groupby(\"key\").agg(total=(\"amount\", \"sum\"), avg=(\"amount\", \"mean\"))\n```\n\nEach keyword creates an output column from `(input column, function)`.\n\n`records` is a list of `{\"region\": str, \"amount\": number}` sales. Write\n`region_summary(records)` that returns a dict mapping each region to a\ndict `{\"orders\": count, \"total\": sum, \"average\": mean}` of its amounts.\n`records` is never empty.",
+       "statement": "Given a non-empty list of sales records, each containing region and amount, return a dictionary keyed by region. Each value has three keys: orders for the number of records, total for their combined amount, and average for their mean amount. Every region present in the input appears in the result, including regions with just one sale.",
        "topics": {
         "syntax": [
          "df.groupby(\"region\")",
@@ -39325,6 +39494,24 @@
            "average": 9.5
           }
          }
+        },
+        {
+         "args": [
+          [
+           {
+            "region": "North",
+            "amount": 6
+           }
+          ]
+         ],
+         "expected": {
+          "North": {
+           "orders": 1,
+           "total": 6,
+           "average": 6
+          }
+         },
+         "label": "One sale in one region"
         },
         {
          "args": [
@@ -39435,7 +39622,7 @@
        "title": "Each Row's Share of Its Group",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`df.groupby(\"team\")[\"points\"].transform(\"sum\")` returns a Series as long as\nthe original table, where every row holds the total of **its own** group.\nThat makes per-group ratios a one-liner.\n\n`records` is a non-empty list of `{\"player\": str, \"team\": str, \"points\": number}`.\nWrite `team_share(records)` returning a list of `[player, share]` pairs in\nthe original row order, where `share = points / total points of that\nplayer's team`. If a team's total is 0, every share in it is `0.0`.",
+       "statement": "`records` is a non-empty list of `{\"player\": str, \"team\": str, \"points\": number}`.\nWrite `team_share(records)` returning a list of `[player, share]` pairs in\nthe original row order, where `share = points / total points of that\nplayer's team`. If a team's total is 0, every share in it is `0.0`.",
        "topics": {
         "syntax": [
          "df.groupby(\"team\")[\"points\"].transform(\"sum\")",
@@ -39586,7 +39773,7 @@
        "title": "Missing Value Report",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Before cleaning, measure. `df.isna()` is a table of `True`/`False` marking\nmissing cells (`None` or `NaN`), and summing it counts the missing values per\ncolumn.\n\nWrite `missing_report(records)` returning `[counts, worst]`:\n\n* `counts` - a dict `{column: number of missing values}` for every column,\n* `worst` - the name of the column with the most missing values (the first\n  such column in column order if several tie).\n\n`records` is non-empty and all dicts have the same keys.",
+       "statement": "Given a non-empty list of records sharing the same fields, count the missing values in each column. Return [counts, worst], where counts maps each column to its count and worst is the name of the column with the highest count.\n\nIf several columns tie, use the first such column in the input's column order. This also applies when no values are missing.",
        "topics": {
         "syntax": [
          "df.isna().sum()",
@@ -39978,8 +40165,7 @@
            3,
            7.0
           ]
-         ],
-         "explain": "The repeated t = 1 row is dropped; t = 2 copies the 5 from t = 1."
+         ]
         },
         {
          "args": [
@@ -40081,7 +40267,7 @@
        "title": "Stack Two Tables",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Two exports of a user list overlap. `pd.concat([df1, df2])` stacks them, and\n`drop_duplicates(subset=\"id\", keep=\"first\")` keeps the first copy of every id.\n\n`old` and `new` are lists of `{\"id\": int, \"email\": str}` (either may be empty,\nbut not both). Write `combine_users(old, new)` that stacks `old` then `new`,\nkeeps the **first** row for each id (so `old` wins), sorts by id and returns\n`[[id, email], ...]`.",
+       "statement": "old and new are lists of records with integer id and string email. Either list can be empty, but at least one has a record.\n\nReturn [id, email] pairs in ascending ID order, one per distinct ID. If an ID repeats, use its first occurrence in the combined order, with every record from old preceding every record from new.",
        "topics": {
         "syntax": [
          "pd.concat([a, b])",
@@ -40223,7 +40409,7 @@
        "title": "Join Two Tables",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Data usually lives in several tables linked by an id. `pd.merge` joins\nthem:\n\n* `how=\"inner\"` keeps only ids found in **both** tables,\n* `how=\"left\"` keeps **every** row of the left table and fills the\n  missing right-hand values with `NaN`.\n\n`customers` is a list of `{\"customer_id\": int, \"name\": str}` and `orders`\na list of `{\"customer_id\": int, \"amount\": number}` (possibly empty).\nWrite `customer_spend(customers, orders)` that returns a list of\n`[name, total_spent]` for **every** customer (0 for customers without\norders), sorted by total spent from highest to lowest and then by name\nA to Z. Customer names are unique.",
+       "statement": "customers is a list of records with customer_id and name. orders contains customer_id and amount and may be empty. Customer names are unique.\n\nReturn [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.",
        "topics": {
         "syntax": [
          "pd.merge(left, right, on=\"key\", how=\"left\")",
@@ -40307,6 +40493,24 @@
            0.0
           ]
          ]
+        },
+        {
+         "args": [
+          [
+           {
+            "customer_id": 3,
+            "name": "Dee"
+           }
+          ],
+          []
+         ],
+         "expected": [
+          [
+           "Dee",
+           0
+          ]
+         ],
+         "label": "Customer without orders"
         },
         {
          "args": [
@@ -40443,7 +40647,7 @@
        "title": "Pivot from Long to Wide",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Logs arrive in **long** format: one row per event. Reports and model\nfeatures often need **wide** format: one row per entity, one column per\ncategory. `df.pivot_table(index=..., columns=..., values=...,\naggfunc=\"sum\", fill_value=0)` does this, summing rows that land in the\nsame cell and filling empty cells.\n\n`records` is a list of `{\"month\": \"YYYY-MM\", \"product\": str, \"units\": int}`.\nWrite `monthly_pivot(records)` that returns a dict:\n\n* `\"months\"`: the distinct months, sorted ascending,\n* `\"products\"`: the distinct products, sorted ascending,\n* `\"table\"`: a list of rows, one per month (same order), each holding\n  the total units per product (same order), with 0 where there were no\n  sales.\n\n`records` is never empty.",
+       "statement": "Each record contains month (YYYY-MM), product (a string) and units (an integer). Turn the non-empty records list into a monthly sales table.\n\nReturn a dictionary containing months, products and table. The months and products values are the distinct labels in ascending order. table is a matrix following those row and column orders. Combine quantities for repeated month-product pairs. Use zero when there were no sales for a pair.",
        "topics": {
         "syntax": [
          "df.pivot_table(index=, columns=, values=, aggfunc=\"sum\", fill_value=0)",
@@ -40796,8 +41000,7 @@
           1.666667,
           1.0,
           1.290994
-         ],
-         "explain": "Errors are 1, 0, -2. MSE = (1 + 0 + 4) / 3, MAE = (1 + 0 + 2) / 3 = 1."
+         ]
         },
         {
          "args": [
@@ -40939,8 +41142,7 @@
           0.666667,
           0.666667,
           0.666667
-         ],
-         "explain": "TP = 2, FP = 1, FN = 1, TN = 2."
+         ]
         },
         {
          "args": [
@@ -41092,8 +41294,7 @@
            1.3
           ],
           0.8
-         ],
-         "explain": "ŷ = [0, 0], so ŷ - y = [-3, -5]. ∂L/∂w = (2/2)(1·(-3) + 2·(-5)) = -13 and ∂L/∂b = (2/2)(-8) = -8. Then w = 0 - 0.1·(-13) = 1.3 and b = 0 - 0.1·(-8) = 0.8."
+         ]
         },
         {
          "args": [
@@ -41295,8 +41496,7 @@
            1.7
           ],
           0.8
-         ],
-         "explain": "One step from w = 0, b = 0: the gradients are -17 and -8, so w = 1.7 and b = 0.8."
+         ]
         },
         {
          "args": [
@@ -41328,8 +41528,7 @@
            2.0
           ],
           1.0
-         ],
-         "explain": "With enough steps it finds the true line y = 2x + 1."
+         ]
         },
         {
          "args": [
@@ -41443,7 +41642,7 @@
        "title": "Least Squares in Closed Form",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "For linear regression there is a shortcut: the best weights can be\nsolved for directly. Add a column of ones to `X` so the bias becomes an\nordinary weight, giving `A = [X | 1]`. The parameters `θ = [w..., b]`\nthat minimise `‖A θ - y‖²` satisfy the **normal equations**\n\n`Aᵀ A θ = Aᵀ y`\n\n`np.linalg.lstsq(A, y, rcond=None)[0]` solves this reliably.\n\nWrite `least_squares(X, y)` returning `[w, b]`, where `w` has one weight\nper column of `X`. Every test has a unique best fit.",
+       "statement": "Given a feature matrix X and corresponding numeric targets y, fit a linear model with both weights and an intercept that minimizes squared prediction errors. Return [w, b], with one weight per feature column and one scalar intercept. Every test has a unique best fit.",
        "topics": {
         "syntax": [
          "np.column_stack([X, np.ones(n)])",
@@ -41494,8 +41693,7 @@
            2.0
           ],
           1.0
-         ],
-         "explain": "The points lie exactly on y = 2x + 1."
+         ]
         },
         {
          "args": [
@@ -42932,8 +43130,7 @@
            -1.0,
            -1.0
           ]
-         ],
-         "explain": "z = [1·1 + 2·2, 1·(-1) + 0, 0 + 2·1] + [0, 0, -3]."
+         ]
         },
         {
          "args": [
@@ -43153,8 +43350,7 @@
            0.880797,
            0.119203
           ]
-         ],
-         "explain": "Hidden = relu([2, -2]) = [2, 0]; logits = [2, 0]; softmax gives about 0.88 vs 0.12."
+         ]
         },
         {
          "args": [
@@ -43440,8 +43636,7 @@
             -0.5
            ]
           ]
-         ],
-         "explain": "Two equal logits give p = 0.5 for the right class: loss = -ln 0.5 = ln 2."
+         ]
         },
         {
          "args": [
@@ -43636,8 +43831,7 @@
            -1.0
           ],
           -0.5
-         ],
-         "explain": "z = 0, a = 0.5, L = -ln 0.5. dz = 0.5 - 1 = -0.5, so dw = -0.5·x."
+         ]
         },
         {
          "args": [
@@ -45311,8 +45505,7 @@
          ],
          "expected": [
           0.7195
-         ],
-         "explain": "v grows 0.5 → 0.95 → 1.355, so w moves 0.05, 0.095 and 0.1355."
+         ]
         },
         {
          "args": [
@@ -45477,8 +45670,7 @@
          "expected": [
           0.99,
           1.01
-         ],
-         "explain": "After bias correction the first step is lr · sign(g) for both weights, however large g is."
+         ]
         },
         {
          "args": [
@@ -45503,8 +45695,7 @@
          ],
          "expected": [
           0.2
-         ],
-         "explain": "A constant gradient gives m_hat = g and v_hat = g² every step: three steps of 0.1."
+         ]
         },
         {
          "args": [
@@ -45931,8 +46122,7 @@
           1.0,
           0.57735,
           0.816497
-         ],
-         "explain": "xavier_limit = √(6/6) = 1, xavier_std = √(2/6), he_std = √(2/3)."
+         ]
         },
         {
          "args": [
@@ -46055,8 +46245,7 @@
             ]
            ]
           ]
-         ],
-         "explain": "Σw² = 30, penalty = 0.05 · 30 = 1.5. The gradients are just 0.1·W."
+         ]
         },
         {
          "args": [
@@ -46608,8 +46797,7 @@
           [
            1.06
           ]
-         ],
-         "explain": "One full batch: err = [-2, -4], dw = -10, db = -6, so w = 1.0, b = 0.6."
+         ]
         },
         {
          "args": [
@@ -47155,8 +47343,7 @@
           "the",
           "cat",
           "sat"
-         ],
-         "explain": "the → cat (0.6) → sat (0.7) → <eos> (0.9), which ends the sequence."
+         ]
         },
         {
          "args": [
@@ -47314,8 +47501,7 @@
             0.5
            ]
           ]
-         ],
-         "explain": "'the' is in both documents, so its idf is ln(3/3) + 1 = 1. 'cat' and 'dog' get ln(3/2) + 1 ≈ 1.405."
+         ]
         },
         {
          "args": [
@@ -47730,8 +47916,7 @@
           0.268941,
           0.0,
           0.0
-         ],
-         "explain": "Only logits 2 and 1 survive top-2; softmax of [2, 1] is about [0.731, 0.269]."
+         ]
         },
         {
          "args": [
@@ -49783,7 +49968,7 @@
        "title": "Split into Attention Heads",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Multi-head attention cuts each token's `d_model` features into `h`\nconsecutive slices of size `d_head = d_model / h`, one per head.\n\nWrite `split_heads(X, h)` that turns `X` (`n × d_model`) into an array of\nshape `(h, n, d_head)`, where `result[k][i]` is features\n`k·d_head .. (k+1)·d_head - 1` of token `i`. `d_model` is divisible by\n`h`.",
+       "statement": "Given X with n tokens as rows and d_model features as columns, return an array shaped (h, n, d_head), where d_head is d_model divided by h. Each head receives its corresponding contiguous feature group from each token, in order. d_model is divisible by h.",
        "topics": {
         "syntax": [
          "X.reshape(n, h, d_head)",
@@ -51490,8 +51675,7 @@
           1.0,
           -2.0,
           0.5
-         ],
-         "explain": "Token 0: 2 / 2 = 1. Token 2 is negative: -1 × 2 = -2, which also lowers it."
+         ]
         },
         {
          "args": [
@@ -51840,7 +52024,7 @@
        "title": "How Much Memory Does the KV Cache Need?",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "During generation the model stores one key vector and one value vector\nper token, per KV head, per layer. The total size in bytes is\n\n`2 × layers × kv_heads × head_dim × seq_len × batch × bytes_per_value`\n\n(the 2 is for keys **and** values; `bytes_per_value` is 2 for fp16/bf16).\nWrite `kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch,\nbytes_per_value)` returning the integer number of bytes.",
+       "statement": "Return the number of bytes occupied by a transformer's key-value cache. The inputs give the number of layers, the KV heads per layer, the entries per head vector, the tokens per sequence, the sequences in the batch and the bytes per entry.\n\nEach cached token has both a key vector and a value vector for each KV head in every layer. Return a single integer byte count for the entire batch.",
        "topics": {
         "syntax": [
          "integer multiplication"
@@ -51884,6 +52068,18 @@
          ],
          "expected": 2147483648,
          "explain": "A 7B-class model with full multi-head attention: exactly 2 GiB for a 4096-token context."
+        },
+        {
+         "args": [
+          1,
+          1,
+          2,
+          1,
+          1,
+          2
+         ],
+         "expected": 8,
+         "label": "One token has both a key and a value"
         },
         {
          "args": [
@@ -51931,7 +52127,7 @@
        "title": "Share KV Heads (Grouped-Query Attention)",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "With **grouped-query attention** there are fewer KV heads than query\nheads: each KV head is shared by a group of `n_rep` consecutive query\nheads (query head `j` uses KV head `j // n_rep`). Only the small KV\ntensor is cached; before attention it is expanded to match the queries.\n\n`K` has shape `(kv_heads, seq_len, head_dim)`. Write `repeat_kv(K, n_rep)`\nreturning shape `(kv_heads·n_rep, seq_len, head_dim)` where KV head 0\nappears `n_rep` times in a row, then KV head 1, and so on.",
+       "statement": "Given an array of cached key or value heads and a repeat count n_rep, return an array with each original head repeated consecutively along the head axis. The other dimensions keep their order and sizes. With n_rep equal to 1, the values and shape stay the same.",
        "topics": {
         "syntax": [
          "np.repeat(K, n_rep, axis=0)",
@@ -52617,8 +52813,7 @@
          "expected": [
           "RAG finds facts. The model reads them.",
           "Then it answers the question!"
-         ],
-         "explain": "The first two sentences have 3 + 4 = 7 words; the third would push the chunk past 7."
+         ]
         },
         {
          "args": [
@@ -54316,8 +54511,7 @@
            ]
           ]
          ],
-         "expected": 0.5,
-         "explain": "Query 1: first hit at rank 2 (1/2). Query 2: first hit is y at rank 2 (1/2). Mean 0.5."
+         "expected": 0.5
         },
         {
          "args": [
@@ -54443,8 +54637,7 @@
           },
           3
          ],
-         "expected": 0.938557,
-         "explain": "DCG = 3/1 + 0 + 2/2 = 4. Ideal order a, c gives 3 + 2/log2(3) ≈ 4.262."
+         "expected": 0.938557
         },
         {
          "args": [
@@ -55480,8 +55673,7 @@
          "expected": [
           0.0,
           0.5
-         ],
-         "explain": "1 shared token: precision 1/3, recall 1/1, F1 = 2·(1/3)·1 / (4/3) = 0.5."
+         ]
         },
         {
          "args": [

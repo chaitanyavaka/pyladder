@@ -119,16 +119,16 @@ questions:
       - "Which inputs should pass through without a change?"
       - "Trace a negative value and zero through the branch to check both cases."
     tests:
-      - input: "-5"
-        output: "5"
-      - input: "8"
-        output: "8"
-      - input: "0"
-        output: "0"
-        hidden: true
-      - input: "-1000000000"
-        output: "1000000000"
-        hidden: true
+    - input: '-5'
+      output: '5'
+    - input: '8'
+      output: '8'
+    - input: '0'
+      output: '0'
+      label: Zero stays unchanged
+    - input: '-1000000000'
+      output: '1000000000'
+      hidden: true
 
   - id: pass-or-fail
     topic: if-else
@@ -199,20 +199,20 @@ questions:
       - "Compare the remainders of two consecutive numbers when divided by two."
       - "Use that distinction as the decision for one of the two output labels."
     tests:
-      - input: "4"
-        output: "Even"
-      - input: "7"
-        output: "Odd"
-      - input: "0"
-        output: "Even"
-        hidden: true
-        explain: "0 divides evenly by 2."
-      - input: "-3"
-        output: "Odd"
-        hidden: true
-      - input: "1000000000"
-        output: "Even"
-        hidden: true
+    - input: '4'
+      output: Even
+    - input: '7'
+      output: Odd
+    - input: '0'
+      output: Even
+      explain: 0 divides evenly by 2.
+      label: Zero is even
+    - input: '-3'
+      output: Odd
+      hidden: true
+    - input: '1000000000'
+      output: Even
+      hidden: true
 
   - id: largest-of-three
     topic: logical-ops

@@ -161,16 +161,12 @@ questions:
     function: add_totals
     packages: [numpy, pandas]
     statement: |
-      Column arithmetic is vectorized: `df["a"] * df["b"]` multiplies row by row.
+      records is a non-empty list of order lines, each containing item, price and qty. Given a decimal tax_rate, return a list of records in the original order with the original fields and these additions:
 
-      `records` is a list of order lines `{"item": str, "price": number, "qty": int}`.
-      Write `add_totals(records, tax_rate)` that adds two columns:
+      - total is the cost of all units on that line before tax.
+      - with_tax is that line's total including tax.
 
-      * `"total"` - `price * qty`,
-      * `"with_tax"` - `total * (1 + tax_rate)`,
-
-      and returns the table as a list of dicts with `df.to_dict("records")`.
-      `records` is non-empty.
+      A tax rate of zero leaves the total unchanged.
     topics:
       syntax: ["df[\"total\"] = df[\"price\"] * df[\"qty\"]", "df.to_dict(\"records\")"]
       concepts: ["vectorized column arithmetic", "a new column can use another new column"]
@@ -211,14 +207,9 @@ questions:
     function: lookup
     packages: [numpy, pandas]
     statement: |
-      `df.set_index("id")` makes the `id` column the row **labels**. Then
-      `df.loc[label, "col"]` reads by label, and `df.loc[[l1, l2], "col"]` reads
-      several rows in the order you ask for them. (Compare `df.iloc[i]`, which uses
-      the row *position*.)
+      records contains dictionaries with an integer id, a name string and an integer age. IDs are unique.
 
-      `records` is a list of `{"id": int, "name": str, "age": int}` with unique ids.
-      Write `lookup(records, ids, column)` returning the values of `column` for the
-      given `ids`, in the order of `ids`, as a list. Every id exists.
+      Given a list of requested ids and a column name, return a list of values from that column in the order requested by ids. Every requested ID exists. If an ID is requested more than once, include its value each time.
     topics:
       syntax: ["df.set_index(\"id\")", "df.loc[ids, column]", ".tolist()"]
       concepts: ["labels vs positions (loc vs iloc)"]
@@ -238,17 +229,83 @@ questions:
       - "Distinguish a lookup by label from selecting a row by position."
       - "Trace a requested label that is absent before deciding how to construct the result."
     tests:
-      - args: [[{"id": 10, "name": "Ana", "age": 30}, {"id": 20, "name": "Ben", "age": 25}], [20, 10], "name"]
-        expected: ["Ben", "Ana"]
-      - args: [[{"id": 3, "name": "Cy", "age": 41}, {"id": 1, "name": "Dee", "age": 19}, {"id": 2, "name": "Eli", "age": 33}], [1], "age"]
-        expected: [19]
-        explain: "Id 1 is the second row: loc finds it by label, not position."
-      - args: [[{"id": 0, "name": "A", "age": 1}, {"id": 1, "name": "B", "age": 2}, {"id": 2, "name": "C", "age": 3}], [2, 0, 2], "name"]
-        expected: ["C", "A", "C"]
-        hidden: true
-      - args: [[{"id": 5, "name": "Q", "age": 50}, {"id": 4, "name": "R", "age": 40}], [4, 5], "age"]
-        expected: [40, 50]
-        hidden: true
+    - args:
+      - - id: 10
+          name: Ana
+          age: 30
+        - id: 20
+          name: Ben
+          age: 25
+      - - 20
+        - 10
+      - name
+      expected:
+      - Ben
+      - Ana
+    - args:
+      - - id: 3
+          name: Cy
+          age: 41
+        - id: 1
+          name: Dee
+          age: 19
+        - id: 2
+          name: Eli
+          age: 33
+      - - 1
+      - age
+      expected:
+      - 19
+      explain: 'Id 1 is the second row: loc finds it by label, not position.'
+    - args:
+      - - id: 7
+          name: Ana
+          age: 21
+        - id: 1
+          name: Bo
+          age: 19
+      - - 1
+        - 7
+        - 1
+      - age
+      expected:
+      - 19
+      - 21
+      - 19
+      label: Input order and requested order differ
+    - args:
+      - - id: 0
+          name: A
+          age: 1
+        - id: 1
+          name: B
+          age: 2
+        - id: 2
+          name: C
+          age: 3
+      - - 2
+        - 0
+        - 2
+      - name
+      expected:
+      - C
+      - A
+      - C
+      hidden: true
+    - args:
+      - - id: 5
+          name: Q
+          age: 50
+        - id: 4
+          name: R
+          age: 40
+      - - 4
+        - 5
+      - age
+      expected:
+      - 40
+      - 50
+      hidden: true
 
   - id: pd-filter-sort
     topic: pd-filtering
@@ -312,9 +369,6 @@ questions:
     function: people_in
     packages: [numpy, pandas]
     statement: |
-      `df["city"].isin(["Oslo", "Rome"])` is `True` for rows whose city is in the
-      list. Combine it with another condition using `&`.
-
       `records` is a non-empty list of `{"name": str, "city": str, "age": int}`.
       Write `people_in(records, cities, min_age)` that returns the names of people
       who live in one of `cities` **and** are at least `min_age`, in their original
@@ -361,14 +415,9 @@ questions:
     function: search_titles
     packages: [numpy, pandas]
     statement: |
-      The `.str` accessor applies string methods to a whole column:
-      `df["title"].str.contains("ai", case=False, regex=False)` is `True` where the
-      title contains "ai" in any letter case.
+      records is a non-empty list of dictionaries with title strings and integer years. Given a search string word, return the titles containing it as a literal substring, ignoring case.
 
-      `records` is a non-empty list of `{"title": str, "year": int}`. Write
-      `search_titles(records, word)` returning the titles that contain `word`
-      (ignoring case), sorted by `year` from newest to oldest, and by title (A to
-      Z, as Python compares strings) when years are equal.
+      Sort matches from newest to oldest. For equal years, sort by title using Python string order. If nothing matches, return an empty list.
     topics:
       syntax: ["df[\"title\"].str.contains(word, case=False, regex=False)", "df.sort_values(by=[\"year\", \"title\"], ascending=[False, True])"]
       concepts: ["vectorized string methods", "regex=False to match text literally"]
@@ -391,20 +440,67 @@ questions:
       - "Decide whether the search is literal or pattern-based and how it treats case."
       - "Check what should happen for a blank or missing field."
     tests:
-      - args: [[{"title": "Intro to AI", "year": 2019}, {"title": "Cooking", "year": 2021}, {"title": "Applied AI", "year": 2023}], "ai"]
-        expected: ["Applied AI", "Intro to AI"]
-      - args: [[{"title": "Python Basics", "year": 2020}], "java"]
-        expected: []
-      - args: [[{"title": "Learn C++ Fast", "year": 2010}, {"title": "C++ Primer", "year": 2010}, {"title": "C Programming", "year": 1988}], "c++"]
-        expected: ["C++ Primer", "Learn C++ Fast"]
-        hidden: true
-        explain: "The + signs must be matched literally."
-      - args: [[{"title": "deep LEARNING", "year": 2016}, {"title": "Machine Learning", "year": 2016}, {"title": "Learning Python", "year": 2013}], "Learning"]
-        expected: ["Machine Learning", "deep LEARNING", "Learning Python"]
-        hidden: true
-      - args: [[{"title": "Data", "year": 2000}, {"title": "Big Data", "year": 2015}], "DATA"]
-        expected: ["Big Data", "Data"]
-        hidden: true
+    - args:
+      - - title: Intro to AI
+          year: 2019
+        - title: Cooking
+          year: 2021
+        - title: Applied AI
+          year: 2023
+      - ai
+      expected:
+      - Applied AI
+      - Intro to AI
+    - args:
+      - - title: Python Basics
+          year: 2020
+      - java
+      expected: []
+    - args:
+      - - title: A+b
+          year: 2000
+        - title: axb
+          year: 2025
+      - A+
+      expected:
+      - A+b
+      label: Case-insensitive literal substring
+    - args:
+      - - title: Learn C++ Fast
+          year: 2010
+        - title: C++ Primer
+          year: 2010
+        - title: C Programming
+          year: 1988
+      - c++
+      expected:
+      - C++ Primer
+      - Learn C++ Fast
+      hidden: true
+      explain: The + signs must be matched literally.
+    - args:
+      - - title: deep LEARNING
+          year: 2016
+        - title: Machine Learning
+          year: 2016
+        - title: Learning Python
+          year: 2013
+      - Learning
+      expected:
+      - Machine Learning
+      - deep LEARNING
+      - Learning Python
+      hidden: true
+    - args:
+      - - title: Data
+          year: 2000
+        - title: Big Data
+          year: 2015
+      - DATA
+      expected:
+      - Big Data
+      - Data
+      hidden: true
 
   - id: pd-value-counts
     topic: pd-groupby
@@ -414,9 +510,6 @@ questions:
     function: top_categories
     packages: [numpy, pandas]
     statement: |
-      `df["col"].value_counts()` counts how often each distinct value appears
-      - the quickest way to see if a dataset's labels are balanced.
-
       `records` is a list of `{"id": int, "label": str}` (for example, support
       tickets labelled by topic). Write `top_categories(records, k)` that
       returns the `k` most frequent labels as a list of `[label, count]` pairs,
@@ -468,19 +561,7 @@ questions:
     function: region_summary
     packages: [numpy, pandas]
     statement: |
-      **Split-apply-combine**: split rows into groups, apply a summary to each
-      group, combine the results into a new table. In pandas:
-
-      ```python
-      df.groupby("key").agg(total=("amount", "sum"), avg=("amount", "mean"))
-      ```
-
-      Each keyword creates an output column from `(input column, function)`.
-
-      `records` is a list of `{"region": str, "amount": number}` sales. Write
-      `region_summary(records)` that returns a dict mapping each region to a
-      dict `{"orders": count, "total": sum, "average": mean}` of its amounts.
-      `records` is never empty.
+      Given a non-empty list of sales records, each containing region and amount, return a dictionary keyed by region. Each value has three keys: orders for the number of records, total for their combined amount, and average for their mean amount. Every region present in the input appears in the result, including regions with just one sale.
     topics:
       syntax: ["df.groupby(\"region\")", ".agg(name=(\"col\", \"func\"))", "df.to_dict(orient=\"index\")"]
       math: ["count, sum, mean"]
@@ -506,19 +587,90 @@ questions:
       - "Each output group should represent all rows with the same key."
       - "Separate the aggregation for one group from shaping the final result."
     tests:
-      - args: [[{"region": "north", "amount": 100}, {"region": "south", "amount": 50}, {"region": "north", "amount": 300}]]
-        expected: {"north": {"orders": 2, "total": 400, "average": 200.0}, "south": {"orders": 1, "total": 50, "average": 50.0}}
-      - args: [[{"region": "eu", "amount": 9.5}]]
-        expected: {"eu": {"orders": 1, "total": 9.5, "average": 9.5}}
-      - args: [[{"region": "a", "amount": 1}, {"region": "b", "amount": 2}, {"region": "a", "amount": 4}, {"region": "b", "amount": 6}, {"region": "a", "amount": 10}]]
-        expected: {"a": {"orders": 3, "total": 15, "average": 5.0}, "b": {"orders": 2, "total": 8, "average": 4.0}}
-        hidden: true
-      - args: [[{"region": "x", "amount": -5}, {"region": "x", "amount": 5}, {"region": "y", "amount": 0}]]
-        expected: {"x": {"orders": 2, "total": 0, "average": 0.0}, "y": {"orders": 1, "total": 0, "average": 0.0}}
-        hidden: true
-      - args: [[{"region": "asia", "amount": 1.25}, {"region": "asia", "amount": 2.5}, {"region": "asia", "amount": 0.25}]]
-        expected: {"asia": {"orders": 3, "total": 4.0, "average": 1.333333}}
-        hidden: true
+    - args:
+      - - region: north
+          amount: 100
+        - region: south
+          amount: 50
+        - region: north
+          amount: 300
+      expected:
+        north:
+          orders: 2
+          total: 400
+          average: 200.0
+        south:
+          orders: 1
+          total: 50
+          average: 50.0
+    - args:
+      - - region: eu
+          amount: 9.5
+      expected:
+        eu:
+          orders: 1
+          total: 9.5
+          average: 9.5
+    - args:
+      - - region: North
+          amount: 6
+      expected:
+        North:
+          orders: 1
+          total: 6
+          average: 6
+      label: One sale in one region
+    - args:
+      - - region: a
+          amount: 1
+        - region: b
+          amount: 2
+        - region: a
+          amount: 4
+        - region: b
+          amount: 6
+        - region: a
+          amount: 10
+      expected:
+        a:
+          orders: 3
+          total: 15
+          average: 5.0
+        b:
+          orders: 2
+          total: 8
+          average: 4.0
+      hidden: true
+    - args:
+      - - region: x
+          amount: -5
+        - region: x
+          amount: 5
+        - region: y
+          amount: 0
+      expected:
+        x:
+          orders: 2
+          total: 0
+          average: 0.0
+        y:
+          orders: 1
+          total: 0
+          average: 0.0
+      hidden: true
+    - args:
+      - - region: asia
+          amount: 1.25
+        - region: asia
+          amount: 2.5
+        - region: asia
+          amount: 0.25
+      expected:
+        asia:
+          orders: 3
+          total: 4.0
+          average: 1.333333
+      hidden: true
 
   - id: pd-group-share
     topic: pd-groupby
@@ -528,10 +680,6 @@ questions:
     function: team_share
     packages: [numpy, pandas]
     statement: |
-      `df.groupby("team")["points"].transform("sum")` returns a Series as long as
-      the original table, where every row holds the total of **its own** group.
-      That makes per-group ratios a one-liner.
-
       `records` is a non-empty list of `{"player": str, "team": str, "points": number}`.
       Write `team_share(records)` returning a list of `[player, share]` pairs in
       the original row order, where `share = points / total points of that
@@ -579,17 +727,9 @@ questions:
     function: missing_report
     packages: [numpy, pandas]
     statement: |
-      Before cleaning, measure. `df.isna()` is a table of `True`/`False` marking
-      missing cells (`None` or `NaN`), and summing it counts the missing values per
-      column.
+      Given a non-empty list of records sharing the same fields, count the missing values in each column. Return [counts, worst], where counts maps each column to its count and worst is the name of the column with the highest count.
 
-      Write `missing_report(records)` returning `[counts, worst]`:
-
-      * `counts` - a dict `{column: number of missing values}` for every column,
-      * `worst` - the name of the column with the most missing values (the first
-        such column in column order if several tie).
-
-      `records` is non-empty and all dicts have the same keys.
+      If several columns tie, use the first such column in the input's column order. This also applies when no values are missing.
     topics:
       syntax: ["df.isna().sum()", ".to_dict()", "series.idxmax()"]
       concepts: ["None and NaN both count as missing"]
@@ -728,18 +868,61 @@ questions:
       - "Determine which records should remain before filling gaps."
       - "Check the ordering used for forward fill, including a missing value at the beginning."
     tests:
-      - args: [[{"t": 2, "value": null}, {"t": 1, "value": 5}, {"t": 3, "value": 7}, {"t": 1, "value": 5}]]
-        expected: [[1, 5.0], [2, 5.0], [3, 7.0]]
-        explain: "The repeated t = 1 row is dropped; t = 2 copies the 5 from t = 1."
-      - args: [[{"t": 1, "value": null}, {"t": 2, "value": 4}]]
-        expected: [[2, 4.0]]
-        explain: "Nothing comes before t = 1, so that row is dropped."
-      - args: [[{"t": 5, "value": 1.5}, {"t": 9, "value": null}, {"t": 7, "value": null}, {"t": 6, "value": 2.5}]]
-        expected: [[5, 1.5], [6, 2.5], [7, 2.5], [9, 2.5]]
-        hidden: true
-      - args: [[{"t": 3, "value": 0}, {"t": 3, "value": 0}, {"t": 3, "value": 0}]]
-        expected: [[3, 0.0]]
-        hidden: true
+    - args:
+      - - t: 2
+          value: null
+        - t: 1
+          value: 5
+        - t: 3
+          value: 7
+        - t: 1
+          value: 5
+      expected:
+      - - 1
+        - 5.0
+      - - 2
+        - 5.0
+      - - 3
+        - 7.0
+    - args:
+      - - t: 1
+          value: null
+        - t: 2
+          value: 4
+      expected:
+      - - 2
+        - 4.0
+      explain: Nothing comes before t = 1, so that row is dropped.
+    - args:
+      - - t: 5
+          value: 1.5
+        - t: 9
+          value: null
+        - t: 7
+          value: null
+        - t: 6
+          value: 2.5
+      expected:
+      - - 5
+        - 1.5
+      - - 6
+        - 2.5
+      - - 7
+        - 2.5
+      - - 9
+        - 2.5
+      hidden: true
+    - args:
+      - - t: 3
+          value: 0
+        - t: 3
+          value: 0
+        - t: 3
+          value: 0
+      expected:
+      - - 3
+        - 0.0
+      hidden: true
 
   - id: pd-concat-tables
     topic: pd-combine
@@ -749,13 +932,9 @@ questions:
     function: combine_users
     packages: [numpy, pandas]
     statement: |
-      Two exports of a user list overlap. `pd.concat([df1, df2])` stacks them, and
-      `drop_duplicates(subset="id", keep="first")` keeps the first copy of every id.
+      old and new are lists of records with integer id and string email. Either list can be empty, but at least one has a record.
 
-      `old` and `new` are lists of `{"id": int, "email": str}` (either may be empty,
-      but not both). Write `combine_users(old, new)` that stacks `old` then `new`,
-      keeps the **first** row for each id (so `old` wins), sorts by id and returns
-      `[[id, email], ...]`.
+      Return [id, email] pairs in ascending ID order, one per distinct ID. If an ID repeats, use its first occurrence in the combined order, with every record from old preceding every record from new.
     topics:
       syntax: ["pd.concat([a, b])", "drop_duplicates(subset=\"id\", keep=\"first\")", "sort_values(\"id\")", ".values.tolist()"]
       concepts: ["stacking tables", "deduplicating by a key"]
@@ -800,19 +979,9 @@ questions:
     function: customer_spend
     packages: [numpy, pandas]
     statement: |
-      Data usually lives in several tables linked by an id. `pd.merge` joins
-      them:
+      customers is a list of records with customer_id and name. orders contains customer_id and amount and may be empty. Customer names are unique.
 
-      * `how="inner"` keeps only ids found in **both** tables,
-      * `how="left"` keeps **every** row of the left table and fills the
-        missing right-hand values with `NaN`.
-
-      `customers` is a list of `{"customer_id": int, "name": str}` and `orders`
-      a list of `{"customer_id": int, "amount": number}` (possibly empty).
-      Write `customer_spend(customers, orders)` that returns a list of
-      `[name, total_spent]` for **every** customer (0 for customers without
-      orders), sorted by total spent from highest to lowest and then by name
-      A to Z. Customer names are unique.
+      Return [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.
     topics:
       syntax: ["pd.merge(left, right, on=\"key\", how=\"left\")", "df.groupby(...)[\"col\"].sum()", "fillna(0)", "sort_values"]
       concepts: ["primary and foreign keys", "inner vs left join", "why a left join produces NaN"]
@@ -838,21 +1007,96 @@ questions:
       - "Identify the shared join key and which input rows must survive without a match."
       - "Trace a matched key and an unmatched key through the requested join."
     tests:
-      - args: [[{"customer_id": 1, "name": "Ana"}, {"customer_id": 2, "name": "Ben"}, {"customer_id": 3, "name": "Cy"}], [{"customer_id": 2, "amount": 30}, {"customer_id": 1, "amount": 5}, {"customer_id": 2, "amount": 20}]]
-        expected: [["Ben", 50.0], ["Ana", 5.0], ["Cy", 0.0]]
-        explain: "Ben has two orders (30 + 20). Cy has none but is still listed with 0."
-      - args: [[{"customer_id": 7, "name": "Zoe"}], []]
-        expected: [["Zoe", 0.0]]
-      - args: [[{"customer_id": 1, "name": "B"}, {"customer_id": 2, "name": "A"}], [{"customer_id": 1, "amount": 10}, {"customer_id": 2, "amount": 4}, {"customer_id": 2, "amount": 6}]]
-        expected: [["A", 10.0], ["B", 10.0]]
-        hidden: true
-      - args: [[{"customer_id": 1, "name": "Al"}, {"customer_id": 2, "name": "Bo"}], [{"customer_id": 1, "amount": 2.5}, {"customer_id": 99, "amount": 1000}]]
-        expected: [["Al", 2.5], ["Bo", 0.0]]
-        hidden: true
-        explain: "Order 99 belongs to no known customer, so a left join from customers ignores it."
-      - args: [[{"customer_id": 3, "name": "C"}, {"customer_id": 1, "name": "A"}, {"customer_id": 2, "name": "B"}], [{"customer_id": 3, "amount": 1}, {"customer_id": 3, "amount": 1}, {"customer_id": 1, "amount": 3}]]
-        expected: [["A", 3.0], ["C", 2.0], ["B", 0.0]]
-        hidden: true
+    - args:
+      - - customer_id: 1
+          name: Ana
+        - customer_id: 2
+          name: Ben
+        - customer_id: 3
+          name: Cy
+      - - customer_id: 2
+          amount: 30
+        - customer_id: 1
+          amount: 5
+        - customer_id: 2
+          amount: 20
+      expected:
+      - - Ben
+        - 50.0
+      - - Ana
+        - 5.0
+      - - Cy
+        - 0.0
+      explain: Ben has two orders (30 + 20). Cy has none but is still listed with 0.
+    - args:
+      - - customer_id: 7
+          name: Zoe
+      - []
+      expected:
+      - - Zoe
+        - 0.0
+    - args:
+      - - customer_id: 3
+          name: Dee
+      - []
+      expected:
+      - - Dee
+        - 0
+      label: Customer without orders
+    - args:
+      - - customer_id: 1
+          name: B
+        - customer_id: 2
+          name: A
+      - - customer_id: 1
+          amount: 10
+        - customer_id: 2
+          amount: 4
+        - customer_id: 2
+          amount: 6
+      expected:
+      - - A
+        - 10.0
+      - - B
+        - 10.0
+      hidden: true
+    - args:
+      - - customer_id: 1
+          name: Al
+        - customer_id: 2
+          name: Bo
+      - - customer_id: 1
+          amount: 2.5
+        - customer_id: 99
+          amount: 1000
+      expected:
+      - - Al
+        - 2.5
+      - - Bo
+        - 0.0
+      hidden: true
+      explain: Order 99 belongs to no known customer, so a left join from customers ignores it.
+    - args:
+      - - customer_id: 3
+          name: C
+        - customer_id: 1
+          name: A
+        - customer_id: 2
+          name: B
+      - - customer_id: 3
+          amount: 1
+        - customer_id: 3
+          amount: 1
+        - customer_id: 1
+          amount: 3
+      expected:
+      - - A
+        - 3.0
+      - - C
+        - 2.0
+      - - B
+        - 0.0
+      hidden: true
 
   - id: pd-pivot-table
     topic: pd-combine
@@ -862,22 +1106,9 @@ questions:
     function: monthly_pivot
     packages: [numpy, pandas]
     statement: |
-      Logs arrive in **long** format: one row per event. Reports and model
-      features often need **wide** format: one row per entity, one column per
-      category. `df.pivot_table(index=..., columns=..., values=...,
-      aggfunc="sum", fill_value=0)` does this, summing rows that land in the
-      same cell and filling empty cells.
+      Each record contains month (YYYY-MM), product (a string) and units (an integer). Turn the non-empty records list into a monthly sales table.
 
-      `records` is a list of `{"month": "YYYY-MM", "product": str, "units": int}`.
-      Write `monthly_pivot(records)` that returns a dict:
-
-      * `"months"`: the distinct months, sorted ascending,
-      * `"products"`: the distinct products, sorted ascending,
-      * `"table"`: a list of rows, one per month (same order), each holding
-        the total units per product (same order), with 0 where there were no
-        sales.
-
-      `records` is never empty.
+      Return a dictionary containing months, products and table. The months and products values are the distinct labels in ascending order. table is a matrix following those row and column orders. Combine quantities for repeated month-product pairs. Use zero when there were no sales for a pair.
     topics:
       syntax: ["df.pivot_table(index=, columns=, values=, aggfunc=\"sum\", fill_value=0)", "pivot.index.tolist()", "pivot.columns.tolist()", "pivot.values.tolist()"]
       concepts: ["long vs wide format", "aggregating duplicates in a pivot", "a pivot's index and columns come out sorted"]

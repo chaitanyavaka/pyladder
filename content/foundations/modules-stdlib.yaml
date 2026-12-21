@@ -202,20 +202,44 @@ questions:
       - "A partially filled page still counts as a page."
       - "Compare an exact fit with an input just beyond an exact fit."
     tests:
-      - args: [21, 10, 6]
-        expected: [3, 3]
-        explain: "21 items fill 2 pages and part of a 3rd; 21 ÷ 6 = 3.5 → 3 full boxes."
-      - args: [20, 10, 5]
-        expected: [2, 4]
-      - args: [0, 10, 3]
-        expected: [0, 0]
-        hidden: true
-      - args: [1, 50, 2]
-        expected: [1, 0]
-        hidden: true
-      - args: [999999999, 1000, 7]
-        expected: [1000000, 142857142]
-        hidden: true
+    - args:
+      - 21
+      - 10
+      - 6
+      expected:
+      - 3
+      - 3
+    - args:
+      - 20
+      - 10
+      - 5
+      expected:
+      - 2
+      - 4
+    - args:
+      - 0
+      - 10
+      - 3
+      expected:
+      - 0
+      - 0
+      hidden: true
+    - args:
+      - 1
+      - 50
+      - 2
+      expected:
+      - 1
+      - 0
+      hidden: true
+    - args:
+      - 999999999
+      - 1000
+      - 7
+      expected:
+      - 1000000
+      - 142857142
+      hidden: true
 
   - id: std-simplify-fraction
     topic: imports-math
@@ -636,12 +660,9 @@ questions:
     mode: function
     function: recent_pages
     statement: |
-      A browser keeps a "recently viewed" list. Given the pages visited in order, write
-      `recent_pages(visits, k)` that returns the `k` most recently viewed **distinct** pages,
-      most recent first. Visiting a page again moves it back to the front.
+      Given visits in chronological order and a positive limit k, return up to k distinct pages, most recently visited first. A repeated visit updates that page's recency. If fewer than k distinct pages were visited, return all of them. An empty history returns an empty list.
 
-      Use an `OrderedDict` and its `move_to_end` method (or any approach that is linear time).
-      `1 ≤ k`, up to 10⁵ visits.
+      There can be up to 100,000 visits. Aim for linear time in the number of visits.
     topics:
       syntax: ["from collections import OrderedDict", "od.move_to_end(key)", "reversed(od)"]
       concepts: ["recency ordering (the idea behind an LRU cache)"]
@@ -773,14 +794,9 @@ questions:
     mode: function
     function: grid_paths
     statement: |
-      A robot starts in the top-left cell of a `rows × cols` grid and may only move **right**
-      or **down**. Some cells are blocked. Write `grid_paths(rows, cols, blocked)` returning
-      how many different paths reach the bottom-right cell.
+      A robot starts at the top-left of a rows by cols grid and may move only right or down. Return the number of ways to reach the bottom-right cell. The blocked list contains zero-based [row, column] pairs the robot may not enter. If either endpoint is blocked, return 0.
 
-      * `blocked` is a list of `[r, c]` cells (0-based) that cannot be entered. If the start or
-        end is blocked, the answer is 0.
-      * `1 ≤ rows, cols ≤ 25`, so plain recursion is far too slow: cache it with
-        `@lru_cache(maxsize=None)` from `functools`.
+      The grid has between 1 and 25 rows and columns. Practice memoization so repeated visits to the same subproblem do not cause exponential work.
     topics:
       syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None)", "a nested helper function", "set of tuples for fast lookups"]
       math: ["paths(r, c) = paths(r−1, c) + paths(r, c−1)"]

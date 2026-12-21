@@ -108,20 +108,11 @@ questions:
     mode: function
     function: pair_steps
     statement: |
-      Look at this code:
+      Given the integer n, return how many pairs of positions (i, j) satisfy 0 ≤ i < j < n. Return 0 if there are fewer than two positions.
 
-      ```python
-      count = 0
-      for i in range(n):
-          for j in range(i + 1, n):
-              count += 1
-      ```
+      **Constraints**
 
-      Write `pair_steps(n)` that returns the final value of `count` **without
-      running the loops**. `n` can be as large as a billion, so the nested loop
-      (O(n^2)) would never finish; find a formula that is O(1).
-
-      **Constraints:** `0 <= n <= 10**9`
+      0 ≤ n ≤ 10⁹. Use an O(1) calculation without visiting the individual pairs.
     topics:
       math: ["counting pairs i < j", "n(n - 1) / 2"]
       concepts: ["replace a loop with a formula"]
@@ -137,20 +128,26 @@ questions:
       - "List how many inner iterations occur for successive outer positions."
       - "Pair the first and last counts to look for a constant total without running the loop."
     tests:
-      - args: [4]
-        expected: 6
-        explain: "3 + 2 + 1 + 0 = 6"
-      - args: [1]
-        expected: 0
-      - args: [0]
-        expected: 0
-        hidden: true
-      - args: [10]
-        expected: 45
-        hidden: true
-      - args: [1000000000]
-        expected: 499999999500000000
-        hidden: true
+    - args:
+      - 4
+      expected: 6
+      explain: 3 + 2 + 1 + 0 = 6
+    - args:
+      - 1
+      expected: 0
+      label: Fewer than two positions
+    - args:
+      - 0
+      expected: 0
+      hidden: true
+    - args:
+      - 10
+      expected: 45
+      hidden: true
+    - args:
+      - 1000000000
+      expected: 499999999500000000
+      hidden: true
 
   - id: halving-steps
     topic: big-o
@@ -498,17 +495,11 @@ questions:
     mode: function
     function: gcd_lcm
     statement: |
-      Write `gcd_lcm(a, b)` that returns a list `[g, l]` where `g` is the
-      **greatest common divisor** of `a` and `b`, and `l` is their **lowest
-      common multiple**.
+      Given positive integers a and b, return [g, l]. Here g is their greatest common divisor and l is their least common multiple. When a and b are equal, both results equal that common value.
 
-      Implement it yourself with **Euclid's algorithm** (do not use `math.gcd`):
-      the gcd of `a` and `b` equals the gcd of `b` and `a % b`, and the gcd of
-      `x` and `0` is `x`.
+      **Constraints**
 
-      **Constraints:** `1 <= a, b <= 10**12`
-
-      **Goal:** O(log(min(a, b))) steps.
+      1 ≤ a, b ≤ 10¹². Practice Euclid's algorithm without calling math.gcd. Aim for O(log(min(a, b))) steps.
     topics:
       syntax: ["while b:", "tuple swap: a, b = b, a % b"]
       math: ["Euclid's algorithm", "gcd(a, b) * lcm(a, b) == a * b"]
@@ -814,23 +805,34 @@ questions:
       - "Write down the condition that defines an inverse in the given modulus."
       - "Look back at the lesson for an identity that applies when the modulus is prime."
     tests:
-      - args: [3, 7]
-        expected: 5
-        explain: "3 x 5 = 15 and 15 % 7 = 1"
-      - args: [2, 1000000007]
-        expected: 500000004
-      - args: [10, 13]
-        expected: 4
-        hidden: true
-      - args: [1, 5]
-        expected: 1
-        hidden: true
-      - args: [6, 7]
-        expected: 6
-        hidden: true
-      - args: [1000000008, 1000000007]
-        expected: 1
-        hidden: true
+    - args:
+      - 3
+      - 7
+      expected: 5
+    - args:
+      - 2
+      - 1000000007
+      expected: 500000004
+    - args:
+      - 10
+      - 13
+      expected: 4
+      hidden: true
+    - args:
+      - 1
+      - 5
+      expected: 1
+      hidden: true
+    - args:
+      - 6
+      - 7
+      expected: 6
+      hidden: true
+    - args:
+      - 1000000008
+      - 1000000007
+      expected: 1
+      hidden: true
 
   - id: range-sum-queries
     topic: prefix-sums
@@ -922,23 +924,42 @@ questions:
       - "Separate the totals on each side and exclude the current value from both."
       - "Trace whether the current value belongs in the left total before or after testing that position."
     tests:
-      - args: [[1, 7, 3, 6, 5, 6]]
-        expected: 3
-        explain: "1 + 7 + 3 = 11 = 5 + 6"
-      - args: [[1, 2, 3]]
-        expected: -1
-      - args: [[2, 1, -1]]
-        expected: 0
-        hidden: true
-      - args: [[]]
-        expected: -1
-        hidden: true
-      - args: [[0]]
-        expected: 0
-        hidden: true
-      - args: [[-1, -1, 0, 1, 1, 0]]
-        expected: 5
-        hidden: true
+    - args:
+      - - 1
+        - 7
+        - 3
+        - 6
+        - 5
+        - 6
+      expected: 3
+    - args:
+      - - 1
+        - 2
+        - 3
+      expected: -1
+    - args:
+      - - 2
+        - 1
+        - -1
+      expected: 0
+      hidden: true
+    - args:
+      - []
+      expected: -1
+      hidden: true
+    - args:
+      - - 0
+      expected: 0
+      hidden: true
+    - args:
+      - - -1
+        - -1
+        - 0
+        - 1
+        - 1
+        - 0
+      expected: 5
+      hidden: true
     practice:
       - name: "LeetCode 724 · Find Pivot Index"
         url: "https://leetcode.com/problems/find-pivot-index/"

@@ -645,9 +645,7 @@ questions:
     mode: function
     function: to_number
     statement: |
-      Write `to_number(digits)` that turns a list of digits into the integer they spell:
-      `[4, 0, 7]` becomes `407`. Use `reduce` with the rule `acc × 10 + d`. An empty list
-      gives `0`.
+      The list digits contains decimal digits in order from most significant to least significant. Use functools.reduce to return the integer they represent. Leading zeros do not change the value. Return 0 for an empty list.
     topics:
       syntax: ["reduce(lambda acc, d: acc * 10 + d, digits, 0)"]
       math: ["place value: each step shifts the number one digit left"]

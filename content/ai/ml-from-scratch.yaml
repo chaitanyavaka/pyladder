@@ -93,21 +93,65 @@ questions:
       - "Compute one residual at a time and keep the two error measures distinct."
       - "Compare a positive and a negative residual of equal size to check they cannot cancel."
     tests:
-      - args: [[3, 5, 2], [2, 5, 4]]
-        expected: [1.666667, 1.0, 1.290994]
-        explain: "Errors are 1, 0, -2. MSE = (1 + 0 + 4) / 3, MAE = (1 + 0 + 2) / 3 = 1."
-      - args: [[1, 2, 3], [1, 2, 3]]
-        expected: [0.0, 0.0, 0.0]
-      - args: [[0, 0, 0, 0], [0, 0, 0, 10]]
-        expected: [25.0, 2.5, 5.0]
-        hidden: true
-        explain: "One outlier: MSE grows with the square of the error, MAE only linearly."
-      - args: [[1.5], [-0.5]]
-        expected: [4.0, 2.0, 2.0]
-        hidden: true
-      - args: [[2.0, -1.0, 4.5, 3.0], [2.5, -2.0, 4.0, 1.0]]
-        expected: [1.375, 1.0, 1.172604]
-        hidden: true
+    - args:
+      - - 3
+        - 5
+        - 2
+      - - 2
+        - 5
+        - 4
+      expected:
+      - 1.666667
+      - 1.0
+      - 1.290994
+    - args:
+      - - 1
+        - 2
+        - 3
+      - - 1
+        - 2
+        - 3
+      expected:
+      - 0.0
+      - 0.0
+      - 0.0
+    - args:
+      - - 0
+        - 0
+        - 0
+        - 0
+      - - 0
+        - 0
+        - 0
+        - 10
+      expected:
+      - 25.0
+      - 2.5
+      - 5.0
+      hidden: true
+      explain: 'One outlier: MSE grows with the square of the error, MAE only linearly.'
+    - args:
+      - - 1.5
+      - - -0.5
+      expected:
+      - 4.0
+      - 2.0
+      - 2.0
+      hidden: true
+    - args:
+      - - 2.0
+        - -1.0
+        - 4.5
+        - 3.0
+      - - 2.5
+        - -2.0
+        - 4.0
+        - 1.0
+      expected:
+      - 1.375
+      - 1.0
+      - 1.172604
+      hidden: true
 
   - id: ml-classification-metrics
     topic: measure-prediction-quality
@@ -168,21 +212,80 @@ questions:
       - "Identify what changes between precision's denominator and recall's denominator."
       - "Trace a case with no predicted positives to check for undefined division."
     tests:
-      - args: [[1, 0, 1, 1, 0, 0], [1, 1, 0, 1, 0, 0]]
-        expected: [0.666667, 0.666667, 0.666667, 0.666667]
-        explain: "TP = 2, FP = 1, FN = 1, TN = 2."
-      - args: [[0, 0, 0, 1], [0, 0, 0, 0]]
-        expected: [0.75, 0.0, 0.0, 0.0]
-        explain: "Never predicting positive: 75% accurate, but precision and recall are 0."
-      - args: [[1, 1, 1], [1, 1, 1]]
-        expected: [1.0, 1.0, 1.0, 1.0]
-        hidden: true
-      - args: [[0, 1, 1, 1, 1], [1, 1, 0, 0, 0]]
-        expected: [0.2, 0.5, 0.25, 0.333333]
-        hidden: true
-      - args: [[0, 0], [1, 1]]
-        expected: [0.0, 0.0, 0.0, 0.0]
-        hidden: true
+    - args:
+      - - 1
+        - 0
+        - 1
+        - 1
+        - 0
+        - 0
+      - - 1
+        - 1
+        - 0
+        - 1
+        - 0
+        - 0
+      expected:
+      - 0.666667
+      - 0.666667
+      - 0.666667
+      - 0.666667
+    - args:
+      - - 0
+        - 0
+        - 0
+        - 1
+      - - 0
+        - 0
+        - 0
+        - 0
+      expected:
+      - 0.75
+      - 0.0
+      - 0.0
+      - 0.0
+      explain: 'Never predicting positive: 75% accurate, but precision and recall are 0.'
+    - args:
+      - - 1
+        - 1
+        - 1
+      - - 1
+        - 1
+        - 1
+      expected:
+      - 1.0
+      - 1.0
+      - 1.0
+      - 1.0
+      hidden: true
+    - args:
+      - - 0
+        - 1
+        - 1
+        - 1
+        - 1
+      - - 1
+        - 1
+        - 0
+        - 0
+        - 0
+      expected:
+      - 0.2
+      - 0.5
+      - 0.25
+      - 0.333333
+      hidden: true
+    - args:
+      - - 0
+        - 0
+      - - 1
+        - 1
+      expected:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      hidden: true
 
   - id: ml-gradient-step
     topic: fit-a-linear-model
@@ -235,21 +338,84 @@ questions:
       - "Identify the residuals before aggregating their effects on each parameter."
       - "Check that the weight gradient has one entry per feature and that the bias gradient is scalar."
     tests:
-      - args: [[[1], [2]], [3, 5], [0], 0, 0.1]
-        expected: [[1.3], 0.8]
-        explain: "ŷ = [0, 0], so ŷ - y = [-3, -5]. ∂L/∂w = (2/2)(1·(-3) + 2·(-5)) = -13 and ∂L/∂b = (2/2)(-8) = -8. Then w = 0 - 0.1·(-13) = 1.3 and b = 0 - 0.1·(-8) = 0.8."
-      - args: [[[1, 0], [0, 1]], [1, 1], [1, 1], 0, 0.5]
-        expected: [[1.0, 1.0], 0.0]
-        explain: "The model is already perfect (residual 0), so nothing moves."
-      - args: [[[1, 2], [3, 4], [5, 6]], [1, 2, 3], [0.1, -0.2], 0.5, 0.01]
-        expected: [[0.252, -0.008], 0.54]
-        hidden: true
-      - args: [[[2]], [10], [1], 1, 0.25]
-        expected: [[8.0], 4.5]
-        hidden: true
-      - args: [[[1, 1], [2, 0], [0, 3], [1, -1]], [2, 1, 0, -1], [0, 0], 0, 0.1]
-        expected: [[0.15, 0.15], 0.1]
-        hidden: true
+    - args:
+      - - - 1
+        - - 2
+      - - 3
+        - 5
+      - - 0
+      - 0
+      - 0.1
+      expected:
+      - - 1.3
+      - 0.8
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - 1
+        - 1
+      - - 1
+        - 1
+      - 0
+      - 0.5
+      expected:
+      - - 1.0
+        - 1.0
+      - 0.0
+      explain: The model is already perfect (residual 0), so nothing moves.
+    - args:
+      - - - 1
+          - 2
+        - - 3
+          - 4
+        - - 5
+          - 6
+      - - 1
+        - 2
+        - 3
+      - - 0.1
+        - -0.2
+      - 0.5
+      - 0.01
+      expected:
+      - - 0.252
+        - -0.008
+      - 0.54
+      hidden: true
+    - args:
+      - - - 2
+      - - 10
+      - - 1
+      - 1
+      - 0.25
+      expected:
+      - - 8.0
+      - 4.5
+      hidden: true
+    - args:
+      - - - 1
+          - 1
+        - - 2
+          - 0
+        - - 0
+          - 3
+        - - 1
+          - -1
+      - - 2
+        - 1
+        - 0
+        - -1
+      - - 0
+        - 0
+      - 0
+      - 0.1
+      expected:
+      - - 0.15
+        - 0.15
+      - 0.1
+      hidden: true
 
   - id: ml-train-linear-regression
     topic: fit-a-linear-model
@@ -302,21 +468,82 @@ questions:
       - "Separate one update from repeating it over several steps."
       - "Both gradients should describe the same current model. Check the order of computation and mutation."
     tests:
-      - args: [[[0], [1], [2], [3]], [1, 3, 5, 7], 0.1, 1]
-        expected: [[1.7], 0.8]
-        explain: "One step from w = 0, b = 0: the gradients are -17 and -8, so w = 1.7 and b = 0.8."
-      - args: [[[0], [1], [2], [3]], [1, 3, 5, 7], 0.1, 2000]
-        expected: [[2.0], 1.0]
-        explain: "With enough steps it finds the true line y = 2x + 1."
-      - args: [[[1, 0], [0, 1], [1, 1], [2, 1]], [3, -1, 2, 5], 0.05, 3000]
-        expected: [[3.0, -1.0], 0.0]
-        hidden: true
-      - args: [[[1], [2], [3]], [2, 4, 6], 0.01, 0]
-        expected: [[0.0], 0.0]
-        hidden: true
-      - args: [[[1], [2], [3], [4]], [1.5, 1.9, 3.2, 3.9], 0.02, 50]
-        expected: [[0.897616], 0.360005]
-        hidden: true
+    - args:
+      - - - 0
+        - - 1
+        - - 2
+        - - 3
+      - - 1
+        - 3
+        - 5
+        - 7
+      - 0.1
+      - 1
+      expected:
+      - - 1.7
+      - 0.8
+    - args:
+      - - - 0
+        - - 1
+        - - 2
+        - - 3
+      - - 1
+        - 3
+        - 5
+        - 7
+      - 0.1
+      - 2000
+      expected:
+      - - 2.0
+      - 1.0
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+        - - 1
+          - 1
+        - - 2
+          - 1
+      - - 3
+        - -1
+        - 2
+        - 5
+      - 0.05
+      - 3000
+      expected:
+      - - 3.0
+        - -1.0
+      - 0.0
+      hidden: true
+    - args:
+      - - - 1
+        - - 2
+        - - 3
+      - - 2
+        - 4
+        - 6
+      - 0.01
+      - 0
+      expected:
+      - - 0.0
+      - 0.0
+      hidden: true
+    - args:
+      - - - 1
+        - - 2
+        - - 3
+        - - 4
+      - - 1.5
+        - 1.9
+        - 3.2
+        - 3.9
+      - 0.02
+      - 50
+      expected:
+      - - 0.897616
+      - 0.360005
+      hidden: true
 
   - id: ml-least-squares
     topic: fit-a-linear-model
@@ -326,17 +553,7 @@ questions:
     function: least_squares
     packages: [numpy]
     statement: |
-      For linear regression there is a shortcut: the best weights can be
-      solved for directly. Add a column of ones to `X` so the bias becomes an
-      ordinary weight, giving `A = [X | 1]`. The parameters `θ = [w..., b]`
-      that minimise `‖A θ - y‖²` satisfy the **normal equations**
-
-      `Aᵀ A θ = Aᵀ y`
-
-      `np.linalg.lstsq(A, y, rcond=None)[0]` solves this reliably.
-
-      Write `least_squares(X, y)` returning `[w, b]`, where `w` has one weight
-      per column of `X`. Every test has a unique best fit.
+      Given a feature matrix X and corresponding numeric targets y, fit a linear model with both weights and an intercept that minimizes squared prediction errors. Return [w, b], with one weight per feature column and one scalar intercept. Every test has a unique best fit.
     topics:
       syntax: ["np.column_stack([X, np.ones(n)])", "np.linalg.lstsq(A, y, rcond=None)", "theta[:-1], theta[-1]"]
       math: ["normal equations AᵀAθ = Aᵀy", "minimising a sum of squares"]
@@ -361,22 +578,79 @@ questions:
       - "Think about how a feature that is always one can represent an intercept."
       - "Check which fitted coefficient corresponds to that added feature."
     tests:
-      - args: [[[0], [1], [2], [3]], [1, 3, 5, 7]]
-        expected: [[2.0], 1.0]
-        explain: "The points lie exactly on y = 2x + 1."
-      - args: [[[0], [1], [2]], [1, 2, 2]]
-        expected: [[0.5], 1.166667]
-        explain: "No line passes through all three points; this is the one with the smallest squared error."
-      - args: [[[1, 0], [0, 1], [1, 1], [2, 1]], [3, -1, 2, 5]]
-        expected: [[3.0, -1.0], 0.0]
-        hidden: true
-      - args: [[[1, 2], [2, 1], [3, 3], [0, 1]], [7, 5, 12, 3]]
-        expected: [[1.0, 3.0], 0.0]
-        hidden: true
-        explain: "y = x₁ + 3x₂ exactly."
-      - args: [[[5], [5.5], [6], [10]], [4, 4, 4, 4]]
-        expected: [[0.0], 4.0]
-        hidden: true
+    - args:
+      - - - 0
+        - - 1
+        - - 2
+        - - 3
+      - - 1
+        - 3
+        - 5
+        - 7
+      expected:
+      - - 2.0
+      - 1.0
+    - args:
+      - - - 0
+        - - 1
+        - - 2
+      - - 1
+        - 2
+        - 2
+      expected:
+      - - 0.5
+      - 1.166667
+      explain: No line passes through all three points; this is the one with the smallest squared error.
+    - args:
+      - - - 1
+          - 0
+        - - 0
+          - 1
+        - - 1
+          - 1
+        - - 2
+          - 1
+      - - 3
+        - -1
+        - 2
+        - 5
+      expected:
+      - - 3.0
+        - -1.0
+      - 0.0
+      hidden: true
+    - args:
+      - - - 1
+          - 2
+        - - 2
+          - 1
+        - - 3
+          - 3
+        - - 0
+          - 1
+      - - 7
+        - 5
+        - 12
+        - 3
+      expected:
+      - - 1.0
+        - 3.0
+      - 0.0
+      hidden: true
+      explain: y = x₁ + 3x₂ exactly.
+    - args:
+      - - - 5
+        - - 5.5
+        - - 6
+        - - 10
+      - - 4
+        - 4
+        - 4
+        - 4
+      expected:
+      - - 0.0
+      - 4.0
+      hidden: true
 
   - id: ml-knn-classifier
     topic: learn-from-nearby-points

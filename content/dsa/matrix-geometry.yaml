@@ -69,9 +69,9 @@ questions:
   mode: function
   function: exposed_edges
   statement: |
-    A rectangular grid contains 1 for planted plots and 0 for empty plots. Count the sides of planted plots that face an empty plot or the edge of the grid.
+    grid is a rectangular matrix containing 1 for a planted plot and 0 for an empty plot. Return the total number of sides of planted plots that border an empty plot or the outside of the grid.
 
-    Implement `exposed_edges(grid)`.
+    Only horizontal and vertical sides count. Shared sides between two planted plots do not count. An empty grid or a grid without any plants has total exposure 0.
   starter: |
     def exposed_edges(grid):
         pass
@@ -96,6 +96,11 @@ questions:
       - - 0
         - 1
     expected: 8
+  - args:
+    - - - 1
+        - 1
+    expected: 6
+    label: Two neighboring plots share an edge
   - args:
     - - - 0
         - 0

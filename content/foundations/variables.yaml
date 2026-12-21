@@ -498,21 +498,50 @@ questions:
       - "Work out the full shares and leftovers on a small pile."
       - "For the bag count, check both an exact multiple of the bag capacity and one sweet more."
     tests:
-      - input: "23\n4"
-        output: "Each child: 5\nLeft over: 3\nBags: 5"
-        explain: "23 = 5 × 4 + 3, and 23 sweets need 5 bags of 5 (the last one has 3)."
-      - input: "20\n5"
-        output: "Each child: 4\nLeft over: 0\nBags: 4"
-        hidden: true
-      - input: "0\n3"
-        output: "Each child: 0\nLeft over: 0\nBags: 0"
-        hidden: true
-      - input: "3\n10"
-        output: "Each child: 0\nLeft over: 3\nBags: 1"
-        hidden: true
-      - input: "1000000000\n7"
-        output: "Each child: 142857142\nLeft over: 6\nBags: 200000000"
-        hidden: true
+    - input: '23
+
+        4'
+      output: 'Each child: 5
+
+        Left over: 3
+
+        Bags: 5'
+    - input: '20
+
+        5'
+      output: 'Each child: 4
+
+        Left over: 0
+
+        Bags: 4'
+      hidden: true
+    - input: '0
+
+        3'
+      output: 'Each child: 0
+
+        Left over: 0
+
+        Bags: 0'
+      hidden: true
+    - input: '3
+
+        10'
+      output: 'Each child: 0
+
+        Left over: 3
+
+        Bags: 1'
+      hidden: true
+    - input: '1000000000
+
+        7'
+      output: 'Each child: 142857142
+
+        Left over: 6
+
+        Bags: 200000000'
+      hidden: true
 
   - id: compare-two-numbers
     topic: booleans-compare
@@ -790,21 +819,20 @@ questions:
       - "Break the interval into full hours and a leftover duration."
       - "Try a duration with fewer than ten leftover minutes to check the padding."
     tests:
-      - input: "3725"
-        output: "1:02:05"
-        explain: "3725 = 1 hour (3600) + 2 minutes (120) + 5 seconds."
-      - input: "0"
-        output: "0:00:00"
-        hidden: true
-      - input: "59"
-        output: "0:00:59"
-        hidden: true
-      - input: "86399"
-        output: "23:59:59"
-        hidden: true
-      - input: "10000000"
-        output: "2777:46:40"
-        hidden: true
+    - input: '3725'
+      output: '1:02:05'
+    - input: '0'
+      output: 0:00:00
+      hidden: true
+    - input: '59'
+      output: 0:00:59
+      hidden: true
+    - input: '86399'
+      output: '23:59:59'
+      hidden: true
+    - input: '10000000'
+      output: '2777:46:40'
+      hidden: true
 
   - id: swap-and-digits
     topic: arithmetic

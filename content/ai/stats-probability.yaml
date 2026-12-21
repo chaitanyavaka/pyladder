@@ -161,20 +161,61 @@ questions:
       - "Distinguish statistics that describe the center from those that describe spread."
       - "Check which spread measure uses a sample correction and what that means for a small sample."
     tests:
-      - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
-        expected: [5.0, 4.5, 4.0, 2.138090]
-        explain: "Mean 5; the squared deviations sum to 32, so σ² = 32/8 = 4 and s = √(32/7) ≈ 2.138."
-      - args: [[1, 3]]
-        expected: [2.0, 2.0, 1.0, 1.414214]
-      - args: [[10, 10, 10]]
-        expected: [10.0, 10.0, 0.0, 0.0]
-        hidden: true
-      - args: [[5, 1, 9, 3, 7]]
-        expected: [5.0, 5.0, 8.0, 3.162278]
-        hidden: true
-      - args: [[-2.5, 0, 1.5, 100]]
-        expected: [24.75, 0.75, 1889.5625, 50.193791]
-        hidden: true
+    - args:
+      - - 2
+        - 4
+        - 4
+        - 4
+        - 5
+        - 5
+        - 7
+        - 9
+      expected:
+      - 5.0
+      - 4.5
+      - 4.0
+      - 2.13809
+    - args:
+      - - 1
+        - 3
+      expected:
+      - 2.0
+      - 2.0
+      - 1.0
+      - 1.414214
+    - args:
+      - - 10
+        - 10
+        - 10
+      expected:
+      - 10.0
+      - 10.0
+      - 0.0
+      - 0.0
+      hidden: true
+    - args:
+      - - 5
+        - 1
+        - 9
+        - 3
+        - 7
+      expected:
+      - 5.0
+      - 5.0
+      - 8.0
+      - 3.162278
+      hidden: true
+    - args:
+      - - -2.5
+        - 0
+        - 1.5
+        - 100
+      expected:
+      - 24.75
+      - 0.75
+      - 1889.5625
+      - 50.193791
+      hidden: true
 
   - id: stats-weighted-mean
     topic: st-center-spread
@@ -217,22 +258,53 @@ questions:
       - "Ask how a larger weight should affect the center."
       - "When measuring spread, check that deviations are measured from the weighted center."
     tests:
-      - args: [[80, 90], [3, 1]]
-        expected: [82.5, 18.75]
-        explain: "(3·80 + 1·90) / 4 = 82.5. Deviations -2.5 and 7.5 give (3·6.25 + 56.25) / 4 = 18.75."
-      - args: [[1, 2, 3], [1, 1, 1]]
-        expected: [2.0, 0.666666666667]
-        explain: "Equal weights give the ordinary mean and (population) variance."
-      - args: [[5, 100], [1, 0]]
-        expected: [5.0, 0.0]
-        hidden: true
-        explain: "A weight of 0 removes a value completely."
-      - args: [[2.5, -1, 4], [0.2, 0.5, 0.3]]
-        expected: [1.2, 5.11]
-        hidden: true
-      - args: [[7], [10]]
-        expected: [7.0, 0.0]
-        hidden: true
+    - args:
+      - - 80
+        - 90
+      - - 3
+        - 1
+      expected:
+      - 82.5
+      - 18.75
+    - args:
+      - - 1
+        - 2
+        - 3
+      - - 1
+        - 1
+        - 1
+      expected:
+      - 2.0
+      - 0.666666666667
+      explain: Equal weights give the ordinary mean and (population) variance.
+    - args:
+      - - 5
+        - 100
+      - - 1
+        - 0
+      expected:
+      - 5.0
+      - 0.0
+      hidden: true
+      explain: A weight of 0 removes a value completely.
+    - args:
+      - - 2.5
+        - -1
+        - 4
+      - - 0.2
+        - 0.5
+        - 0.3
+      expected:
+      - 1.2
+      - 5.11
+      hidden: true
+    - args:
+      - - 7
+      - - 10
+      expected:
+      - 7.0
+      - 0.0
+      hidden: true
 
   - id: stats-iqr-outliers
     topic: st-center-spread
@@ -242,16 +314,9 @@ questions:
     function: iqr_outliers
     packages: [numpy]
     statement: |
-      Box plots flag a value as an **outlier** when it lies outside the fences
+      Given a non-empty list of numbers, return [q1, q3, outliers]. q1 and q3 are the 25th and 75th percentiles with linear interpolation. The interquartile range is q3 minus q1.
 
-      `[Q1 - 1.5·IQR, Q3 + 1.5·IQR]`, where `IQR = Q3 - Q1`
-
-      and `Q1`, `Q3` are the 25th and 75th percentiles. Compute the percentiles
-      with `np.percentile(x, [25, 75])` (its default linear interpolation).
-
-      Write `iqr_outliers(values)` returning `[q1, q3, outliers]`, where
-      `outliers` lists the values strictly outside the fences in their original
-      order. `values` has at least one number.
+      Outliers are the values strictly below q1 minus 1.5 times that range or strictly above q3 plus 1.5 times that range. Preserve their original order. Values exactly on the fences are included in the data and excluded from outliers.
     topics:
       syntax: ["np.percentile(x, [25, 75])", "(x < low) | (x > high)", "x[mask]"]
       math: ["quartiles", "IQR = Q3 - Q1", "1.5·IQR fences"]
@@ -276,20 +341,61 @@ questions:
       - "Find both quartiles before deciding how wide the middle half of the data is."
       - "Check whether a value exactly on a cutoff is considered outside it."
     tests:
-      - args: [[1, 2, 3, 4, 5, 6, 7, 8, 100]]
-        expected: [3.0, 7.0, [100.0]]
-        explain: "Q1 = 3, Q3 = 7, IQR = 4, so the fences are -3 and 13: only 100 is outside."
-      - args: [[10, 10, 10, 10]]
-        expected: [10.0, 10.0, []]
-      - args: [[-50, 1, 2, 2, 3, 3, 4, 60]]
-        expected: [1.75, 3.25, [-50.0, 60.0]]
-        hidden: true
-      - args: [[5]]
-        expected: [5.0, 5.0, []]
-        hidden: true
-      - args: [[1, 2, 3, 4]]
-        expected: [1.75, 3.25, []]
-        hidden: true
+    - args:
+      - - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 100
+      expected:
+      - 3.0
+      - 7.0
+      - - 100.0
+    - args:
+      - - 10
+        - 10
+        - 10
+        - 10
+      expected:
+      - 10.0
+      - 10.0
+      - []
+    - args:
+      - - -50
+        - 1
+        - 2
+        - 2
+        - 3
+        - 3
+        - 4
+        - 60
+      expected:
+      - 1.75
+      - 3.25
+      - - -50.0
+        - 60.0
+      hidden: true
+    - args:
+      - - 5
+      expected:
+      - 5.0
+      - 5.0
+      - []
+      hidden: true
+    - args:
+      - - 1
+        - 2
+        - 3
+        - 4
+      expected:
+      - 1.75
+      - 3.25
+      - []
+      hidden: true
 
   - id: z-score-standardize
     topic: st-scaling
@@ -334,20 +440,61 @@ questions:
       - "Distinguish removing the center from rescaling the deviations."
       - "Try identical observations to check what should happen when there is no spread."
     tests:
-      - args: [[2, 4, 4, 4, 5, 5, 7, 9]]
-        expected: [-1.5, -0.5, -0.5, -0.5, 0.0, 0.0, 1.0, 2.0]
-        explain: "μ = 5 and σ = 2, so 9 becomes (9 - 5) / 2 = 2."
-      - args: [[3, 3, 3]]
-        expected: [0.0, 0.0, 0.0]
-      - args: [[1, 2]]
-        expected: [-1.0, 1.0]
-        hidden: true
-      - args: [[10, 20, 30, 40, 50]]
-        expected: [-1.414214, -0.707107, 0.0, 0.707107, 1.414214]
-        hidden: true
-      - args: [[-1.5, 0.5, 4.0]]
-        expected: [-1.099853, -0.219971, 1.319824]
-        hidden: true
+    - args:
+      - - 2
+        - 4
+        - 4
+        - 4
+        - 5
+        - 5
+        - 7
+        - 9
+      expected:
+      - -1.5
+      - -0.5
+      - -0.5
+      - -0.5
+      - 0.0
+      - 0.0
+      - 1.0
+      - 2.0
+    - args:
+      - - 3
+        - 3
+        - 3
+      expected:
+      - 0.0
+      - 0.0
+      - 0.0
+    - args:
+      - - 1
+        - 2
+      expected:
+      - -1.0
+      - 1.0
+      hidden: true
+    - args:
+      - - 10
+        - 20
+        - 30
+        - 40
+        - 50
+      expected:
+      - -1.414214
+      - -0.707107
+      - 0.0
+      - 0.707107
+      - 1.414214
+      hidden: true
+    - args:
+      - - -1.5
+        - 0.5
+        - 4.0
+      expected:
+      - -1.099853
+      - -0.219971
+      - 1.319824
+      hidden: true
 
   - id: min-max-scaling
     topic: st-scaling
@@ -448,21 +595,58 @@ questions:
       - "Use statistics that change less when one observation is extreme."
       - "Try a dataset with no gap between its middle quartiles."
     tests:
-      - args: [[1, 2, 3, 4, 5]]
-        expected: [-1.0, -0.5, 0.0, 0.5, 1.0]
-        explain: "Median 3, Q1 = 2, Q3 = 4, IQR = 2."
-      - args: [[10, 20, 30, 40, 10000]]
-        expected: [-1.0, -0.5, 0.0, 0.5, 498.5]
-        explain: "The outlier ends up far away, but the other values keep a sensible scale."
-      - args: [[4, 4, 4, 9]]
-        expected: [0.0, 0.0, 0.0, 4.0]
-        hidden: true
-      - args: [[0.5, -0.5]]
-        expected: [1.0, -1.0]
-        hidden: true
-      - args: [[3, 1, 2]]
-        expected: [1.0, -1.0, 0.0]
-        hidden: true
+    - args:
+      - - 1
+        - 2
+        - 3
+        - 4
+        - 5
+      expected:
+      - -1.0
+      - -0.5
+      - 0.0
+      - 0.5
+      - 1.0
+    - args:
+      - - 10
+        - 20
+        - 30
+        - 40
+        - 10000
+      expected:
+      - -1.0
+      - -0.5
+      - 0.0
+      - 0.5
+      - 498.5
+      explain: The outlier ends up far away, but the other values keep a sensible scale.
+    - args:
+      - - 4
+        - 4
+        - 4
+        - 9
+      expected:
+      - 0.0
+      - 0.0
+      - 0.0
+      - 4.0
+      hidden: true
+    - args:
+      - - 0.5
+        - -0.5
+      expected:
+      - 1.0
+      - -1.0
+      hidden: true
+    - args:
+      - - 3
+        - 1
+        - 2
+      expected:
+      - 1.0
+      - -1.0
+      - 0.0
+      hidden: true
 
   - id: prob-two-dice
     topic: st-probability

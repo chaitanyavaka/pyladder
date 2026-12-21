@@ -25,9 +25,7 @@ questions:
   difficulty: easy
   mode: assert
   statement: |
-    Write a generator that yields the running sum after consuming each value. The judge takes the yielded values in order.
-
-    Implement `running_tallies(values)`.
+    Implement running_tallies(values) as a generator. For each number it consumes, yield the sum of all numbers seen so far, including that number. Yield nothing for an empty input. Negative values can decrease the running total. The sample check consumes the generator so you can see its complete sequence.
   starter: |
     def running_tallies(values):
         pass
@@ -42,6 +40,7 @@ questions:
     - "Trace when the total should change relative to the value the caller next receives."
   tests:
   - code: assert list(running_tallies([4, -1, 3])) == [4, 3, 6]
+    label: Consume the generator and compare the yielded sequence.
   - code: assert list(running_tallies([])) == []
     hidden: true
   - code: assert list(running_tallies([0, 1, -2])) == [0, 1, -1]

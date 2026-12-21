@@ -380,26 +380,49 @@ questions:
       - "Use the same normalization for both answers before comparing them."
       - "Test a repeated token to check whether ordinary sets throw away information you need."
     tests:
-      - args: ["The Eiffel Tower!", "eiffel tower"]
-        expected: [1.0, 1.0]
-        explain: "After normalizing, both become ['eiffel', 'tower']."
-      - args: ["in Paris, France", "Paris"]
-        expected: [0.0, 0.5]
-        explain: "1 shared token: precision 1/3, recall 1/1, F1 = 2·(1/3)·1 / (4/3) = 0.5."
-      - args: ["", "the"]
-        expected: [1.0, 1.0]
-        hidden: true
-        explain: "Both normalize to an empty list."
-      - args: ["blue", "red"]
-        expected: [0.0, 0.0]
-        hidden: true
-      - args: ["new new york", "New York city"]
-        expected: [0.0, 0.666667]
-        hidden: true
-        explain: "Shared tokens: 'new' once and 'york' once. P = 2/3, R = 2/3."
-      - args: ["an apple a day", "Apple day."]
-        expected: [1.0, 1.0]
-        hidden: true
+    - args:
+      - The Eiffel Tower!
+      - eiffel tower
+      expected:
+      - 1.0
+      - 1.0
+      explain: After normalizing, both become ['eiffel', 'tower'].
+    - args:
+      - in Paris, France
+      - Paris
+      expected:
+      - 0.0
+      - 0.5
+    - args:
+      - ''
+      - the
+      expected:
+      - 1.0
+      - 1.0
+      hidden: true
+      explain: Both normalize to an empty list.
+    - args:
+      - blue
+      - red
+      expected:
+      - 0.0
+      - 0.0
+      hidden: true
+    - args:
+      - new new york
+      - New York city
+      expected:
+      - 0.0
+      - 0.666667
+      hidden: true
+      explain: 'Shared tokens: ''new'' once and ''york'' once. P = 2/3, R = 2/3.'
+    - args:
+      - an apple a day
+      - Apple day.
+      expected:
+      - 1.0
+      - 1.0
+      hidden: true
 
   - id: llm-lru-cache
     topic: manage-context-and-model-responses

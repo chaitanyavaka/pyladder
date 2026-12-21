@@ -729,3 +729,18 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
   .rm-lesson-row { gap: 6px; }
   .rm-practice-link small { font-size: 10px; }
 }
+
+.submission-guide {
+  display: grid;
+  gap: 4px;
+  margin: 12px 0 18px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--text-2);
+  font-size: 13px;
+}
+.submission-guide strong { color: var(--text); }
+.examples > h2 { margin: 0 0 8px; font-size: 17px; }
+.example > h3 { margin: 0 0 8px; font-size: 13px; }

@@ -514,13 +514,7 @@ questions:
     function: split_heads
     packages: [numpy]
     statement: |
-      Multi-head attention cuts each token's `d_model` features into `h`
-      consecutive slices of size `d_head = d_model / h`, one per head.
-
-      Write `split_heads(X, h)` that turns `X` (`n × d_model`) into an array of
-      shape `(h, n, d_head)`, where `result[k][i]` is features
-      `k·d_head .. (k+1)·d_head - 1` of token `i`. `d_model` is divisible by
-      `h`.
+      Given X with n tokens as rows and d_model features as columns, return an array shaped (h, n, d_head), where d_head is d_model divided by h. Each head receives its corresponding contiguous feature group from each token, in order. d_model is divisible by h.
     topics:
       syntax: ["X.reshape(n, h, d_head)", ".transpose(1, 0, 2)"]
       concepts: ["heads are slices of the feature dimension", "reshape alone is not enough: the axes must be reordered"]
@@ -930,21 +924,68 @@ questions:
       - "Identify which score positions are eligible for a penalty."
       - "Test a repeated token and one with a negative score to check the two independent rules."
     tests:
-      - args: [[2.0, 1.0, -1.0, 0.5], [0, 2], 2.0]
-        expected: [1.0, 1.0, -2.0, 0.5]
-        explain: "Token 0: 2 / 2 = 1. Token 2 is negative: -1 × 2 = -2, which also lowers it."
-      - args: [[3.0, 3.0], [1, 1, 1], 1.5]
-        expected: [3.0, 2.0]
-        explain: "Token 1 appeared three times but is penalized once."
-      - args: [[1.0, 2.0, 3.0], [], 1.3]
-        expected: [1.0, 2.0, 3.0]
-        hidden: true
-      - args: [[0.0, -4.0, 6.0, 1.2], [3, 0, 1, 2], 1.2]
-        expected: [0.0, -4.8, 5.0, 1.0]
-        hidden: true
-      - args: [[5, -5, 5], [2], 2]
-        expected: [5.0, -5.0, 2.5]
-        hidden: true
+    - args:
+      - - 2.0
+        - 1.0
+        - -1.0
+        - 0.5
+      - - 0
+        - 2
+      - 2.0
+      expected:
+      - 1.0
+      - 1.0
+      - -2.0
+      - 0.5
+    - args:
+      - - 3.0
+        - 3.0
+      - - 1
+        - 1
+        - 1
+      - 1.5
+      expected:
+      - 3.0
+      - 2.0
+      explain: Token 1 appeared three times but is penalized once.
+    - args:
+      - - 1.0
+        - 2.0
+        - 3.0
+      - []
+      - 1.3
+      expected:
+      - 1.0
+      - 2.0
+      - 3.0
+      hidden: true
+    - args:
+      - - 0.0
+        - -4.0
+        - 6.0
+        - 1.2
+      - - 3
+        - 0
+        - 1
+        - 2
+      - 1.2
+      expected:
+      - 0.0
+      - -4.8
+      - 5.0
+      - 1.0
+      hidden: true
+    - args:
+      - - 5
+        - -5
+        - 5
+      - - 2
+      - 2
+      expected:
+      - 5.0
+      - -5.0
+      - 2.5
+      hidden: true
 
   - id: tf-min-p
     topic: sampling
@@ -1077,14 +1118,9 @@ questions:
     mode: function
     function: kv_cache_bytes
     statement: |
-      During generation the model stores one key vector and one value vector
-      per token, per KV head, per layer. The total size in bytes is
+      Return the number of bytes occupied by a transformer's key-value cache. The inputs give the number of layers, the KV heads per layer, the entries per head vector, the tokens per sequence, the sequences in the batch and the bytes per entry.
 
-      `2 × layers × kv_heads × head_dim × seq_len × batch × bytes_per_value`
-
-      (the 2 is for keys **and** values; `bytes_per_value` is 2 for fp16/bf16).
-      Write `kv_cache_bytes(layers, kv_heads, head_dim, seq_len, batch,
-      bytes_per_value)` returning the integer number of bytes.
+      Each cached token has both a key vector and a value vector for each KV head in every layer. Return a single integer byte count for the entire batch.
     topics:
       syntax: ["integer multiplication"]
       math: ["product of dimensions", "1 GiB = 2^30 bytes"]
@@ -1099,22 +1135,61 @@ questions:
       - "List what determines the number of elements in one stored tensor."
       - "Distinguish bytes per element from the separate storage for keys and values."
     tests:
-      - args: [1, 1, 4, 3, 1, 2]
-        expected: 48
-        explain: "2 × 1 × 1 × 4 × 3 × 1 × 2 = 48 bytes."
-      - args: [32, 32, 128, 4096, 1, 2]
-        expected: 2147483648
-        explain: "A 7B-class model with full multi-head attention: exactly 2 GiB for a 4096-token context."
-      - args: [32, 8, 128, 4096, 1, 2]
-        expected: 536870912
-        hidden: true
-        explain: "Grouped-query attention with 8 KV heads: 4× smaller."
-      - args: [80, 8, 128, 32768, 4, 2]
-        expected: 42949672960
-        hidden: true
-      - args: [2, 4, 16, 10, 3, 4]
-        expected: 30720
-        hidden: true
+    - args:
+      - 1
+      - 1
+      - 4
+      - 3
+      - 1
+      - 2
+      expected: 48
+      explain: 2 × 1 × 1 × 4 × 3 × 1 × 2 = 48 bytes.
+    - args:
+      - 32
+      - 32
+      - 128
+      - 4096
+      - 1
+      - 2
+      expected: 2147483648
+      explain: 'A 7B-class model with full multi-head attention: exactly 2 GiB for a 4096-token context.'
+    - args:
+      - 1
+      - 1
+      - 2
+      - 1
+      - 1
+      - 2
+      expected: 8
+      label: One token has both a key and a value
+    - args:
+      - 32
+      - 8
+      - 128
+      - 4096
+      - 1
+      - 2
+      expected: 536870912
+      hidden: true
+      explain: 'Grouped-query attention with 8 KV heads: 4× smaller.'
+    - args:
+      - 80
+      - 8
+      - 128
+      - 32768
+      - 4
+      - 2
+      expected: 42949672960
+      hidden: true
+    - args:
+      - 2
+      - 4
+      - 16
+      - 10
+      - 3
+      - 4
+      expected: 30720
+      hidden: true
 
   - id: tf-repeat-kv
     topic: kv-cache
@@ -1124,14 +1199,7 @@ questions:
     function: repeat_kv
     packages: [numpy]
     statement: |
-      With **grouped-query attention** there are fewer KV heads than query
-      heads: each KV head is shared by a group of `n_rep` consecutive query
-      heads (query head `j` uses KV head `j // n_rep`). Only the small KV
-      tensor is cached; before attention it is expanded to match the queries.
-
-      `K` has shape `(kv_heads, seq_len, head_dim)`. Write `repeat_kv(K, n_rep)`
-      returning shape `(kv_heads·n_rep, seq_len, head_dim)` where KV head 0
-      appears `n_rep` times in a row, then KV head 1, and so on.
+      Given an array of cached key or value heads and a repeat count n_rep, return an array with each original head repeated consecutively along the head axis. The other dimensions keep their order and sizes. With n_rep equal to 1, the values and shape stay the same.
     topics:
       syntax: ["np.repeat(K, n_rep, axis=0)", "why np.tile gives the wrong order"]
       concepts: ["grouped-query attention", "query head j → KV head j // n_rep", "memory saved = n_rep times"]

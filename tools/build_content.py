@@ -165,8 +165,12 @@ def validate_question(q, where, p, seen_ids):
         p.error(where, f"compare must be one of {sorted(COMPARES)}")
 
     tests = q["tests"]
-    if not isinstance(tests, list) or len(tests) < 2:
-        p.error(where, "needs at least 2 tests (aim for 4-6)")
+    if not isinstance(tests, list) or not tests or not all(isinstance(t, dict) for t in tests):
+        p.error(where, "needs a nonempty list of test mappings")
+        return None
+    fixed_output = q["mode"] == "stdout" and all(not t.get("input") for t in tests)
+    if len(tests) < 2 and not fixed_output:
+        p.error(where, "needs at least 2 tests when the challenge accepts input")
         return None
     if all(t.get("hidden") for t in tests):
         p.error(where, "at least one test must be visible (not hidden) to act as an example")

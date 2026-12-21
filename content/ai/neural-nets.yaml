@@ -145,20 +145,83 @@ questions:
       - "Track how many output features should be produced by one row of input."
       - "Check when the requested activation is applied relative to the bias."
     tests:
-      - args: [[[1, 2]], [[1, -1, 0], [2, 0, 1]], [0, 0, -3], "linear"]
-        expected: [[5.0, -1.0, -1.0]]
-        explain: "z = [1·1 + 2·2, 1·(-1) + 0, 0 + 2·1] + [0, 0, -3]."
-      - args: [[[1, 2]], [[1, -1, 0], [2, 0, 1]], [0, 0, -3], "relu"]
-        expected: [[5.0, 0.0, 0.0]]
-      - args: [[[0, 0], [1, 1]], [[1], [1]], [0], "sigmoid"]
-        expected: [[0.5], [0.880797]]
-        hidden: true
-      - args: [[[1, 0, -1], [2, 1, 0]], [[0.5, -1], [1, 1], [0, 2]], [0.1, 0.2], "relu"]
-        expected: [[0.6, 0.0], [2.1, 0.0]]
-        hidden: true
-      - args: [[[3]], [[2]], [-6], "sigmoid"]
-        expected: [[0.5]]
-        hidden: true
+    - args:
+      - - - 1
+          - 2
+      - - - 1
+          - -1
+          - 0
+        - - 2
+          - 0
+          - 1
+      - - 0
+        - 0
+        - -3
+      - linear
+      expected:
+      - - 5.0
+        - -1.0
+        - -1.0
+    - args:
+      - - - 1
+          - 2
+      - - - 1
+          - -1
+          - 0
+        - - 2
+          - 0
+          - 1
+      - - 0
+        - 0
+        - -3
+      - relu
+      expected:
+      - - 5.0
+        - 0.0
+        - 0.0
+    - args:
+      - - - 0
+          - 0
+        - - 1
+          - 1
+      - - - 1
+        - - 1
+      - - 0
+      - sigmoid
+      expected:
+      - - 0.5
+      - - 0.880797
+      hidden: true
+    - args:
+      - - - 1
+          - 0
+          - -1
+        - - 2
+          - 1
+          - 0
+      - - - 0.5
+          - -1
+        - - 1
+          - 1
+        - - 0
+          - 2
+      - - 0.1
+        - 0.2
+      - relu
+      expected:
+      - - 0.6
+        - 0.0
+      - - 2.1
+        - 0.0
+      hidden: true
+    - args:
+      - - - 3
+      - - - 2
+      - - -6
+      - sigmoid
+      expected:
+      - - 0.5
+      hidden: true
 
   - id: nn-mlp-forward
     topic: compute-a-forward-pass
@@ -205,22 +268,130 @@ questions:
       - "Draw the intermediate shape after each layer."
       - "Check the probability sum for each example and make sure examples are not normalized together."
     tests:
-      - args: [[[1, 1]], [[1, -1], [1, -1]], [0, 0], [[1, 0], [0, 1]], [0, 0]]
-        expected: [[0.880797, 0.119203]]
-        explain: "Hidden = relu([2, -2]) = [2, 0]; logits = [2, 0]; softmax gives about 0.88 vs 0.12."
-      - args: [[[0, 0], [5, 5]], [[1, 0], [0, 1]], [0, 0], [[1, 1, 1], [1, 1, 1]], [0, 0, 0]]
-        expected: [[0.333333, 0.333333, 0.333333], [0.333333, 0.333333, 0.333333]]
-        explain: "Every class gets the same logit, so the probabilities are uniform."
-      - args: [[[1, 2, 3]], [[0.1, 0.2], [0.3, -0.1], [-0.2, 0.4]], [0.0, 0.1], [[1, -1, 0.5], [0.5, 2, -1]], [0.1, 0, -0.1]]
-        expected: [[0.158283, 0.824178, 0.017538]]
-        hidden: true
-      - args: [[[100, 0]], [[10, 0], [0, 10]], [0, 0], [[1, 0], [0, 1]], [0, 0]]
-        expected: [[1.0, 0.0]]
-        hidden: true
-        explain: "Logits of 1000 and 0: an unstable softmax returns nan here."
-      - args: [[[-1, -1], [2, 0], [0, 3]], [[1, 0, 1], [0, 1, 1]], [0, 0, -1], [[1, 0], [0, 1], [1, 1]], [0, 0.5]]
-        expected: [[0.377541, 0.622459], [0.817574, 0.182426], [0.029312, 0.970688]]
-        hidden: true
+    - args:
+      - - - 1
+          - 1
+      - - - 1
+          - -1
+        - - 1
+          - -1
+      - - 0
+        - 0
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - 0
+        - 0
+      expected:
+      - - 0.880797
+        - 0.119203
+    - args:
+      - - - 0
+          - 0
+        - - 5
+          - 5
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - 0
+        - 0
+      - - - 1
+          - 1
+          - 1
+        - - 1
+          - 1
+          - 1
+      - - 0
+        - 0
+        - 0
+      expected:
+      - - 0.333333
+        - 0.333333
+        - 0.333333
+      - - 0.333333
+        - 0.333333
+        - 0.333333
+      explain: Every class gets the same logit, so the probabilities are uniform.
+    - args:
+      - - - 1
+          - 2
+          - 3
+      - - - 0.1
+          - 0.2
+        - - 0.3
+          - -0.1
+        - - -0.2
+          - 0.4
+      - - 0.0
+        - 0.1
+      - - - 1
+          - -1
+          - 0.5
+        - - 0.5
+          - 2
+          - -1
+      - - 0.1
+        - 0
+        - -0.1
+      expected:
+      - - 0.158283
+        - 0.824178
+        - 0.017538
+      hidden: true
+    - args:
+      - - - 100
+          - 0
+      - - - 10
+          - 0
+        - - 0
+          - 10
+      - - 0
+        - 0
+      - - - 1
+          - 0
+        - - 0
+          - 1
+      - - 0
+        - 0
+      expected:
+      - - 1.0
+        - 0.0
+      hidden: true
+      explain: 'Logits of 1000 and 0: an unstable softmax returns nan here.'
+    - args:
+      - - - -1
+          - -1
+        - - 2
+          - 0
+        - - 0
+          - 3
+      - - - 1
+          - 0
+          - 1
+        - - 0
+          - 1
+          - 1
+      - - 0
+        - 0
+        - -1
+      - - - 1
+          - 0
+        - - 0
+          - 1
+        - - 1
+          - 1
+      - - 0
+        - 0.5
+      expected:
+      - - 0.377541
+        - 0.622459
+      - - 0.817574
+        - 0.182426
+      - - 0.029312
+        - 0.970688
+      hidden: true
 
   - id: nn-softmax-cross-entropy
     topic: compute-and-check-gradients
@@ -278,22 +449,82 @@ questions:
       - "Each row's label identifies a single correct class."
       - "Separate the loss reduction from the per-class gradient and check the requested batch averaging."
     tests:
-      - args: [[[0, 0]], [1]]
-        expected: [0.693147, [[0.5, -0.5]]]
-        explain: "Two equal logits give p = 0.5 for the right class: loss = -ln 0.5 = ln 2."
-      - args: [[[2, 1, 0], [0, 0, 3]], [0, 2]]
-        expected: [0.251264, [[-0.16738, 0.122364, 0.045015], [0.022639, 0.022639, -0.045279]]]
-      - args: [[[1000, 0]], [0]]
-        expected: [0.0, [[0.0, 0.0]]]
-        hidden: true
-        explain: "A confident, correct prediction: loss 0. Naive exp(1000) would overflow."
-      - args: [[[0, 1000]], [0]]
-        expected: [1000.0, [[-1.0, 1.0]]]
-        hidden: true
-        explain: "A confident, wrong prediction: huge loss, but still finite with log-sum-exp."
-      - args: [[[0.5, -1.0, 2.0, 0.0], [1.0, 1.0, 1.0, 1.0], [-2.0, 0.0, 0.5, 3.0]], [2, 3, 0]]
-        expected: [2.286151, [[0.052815, 0.011785, -0.096633, 0.032034], [0.083333, 0.083333, 0.083333, -0.25], [-0.331361, 0.014575, 0.024031, 0.292755]]]
-        hidden: true
+    - args:
+      - - - 0
+          - 0
+      - - 1
+      expected:
+      - 0.693147
+      - - - 0.5
+          - -0.5
+    - args:
+      - - - 2
+          - 1
+          - 0
+        - - 0
+          - 0
+          - 3
+      - - 0
+        - 2
+      expected:
+      - 0.251264
+      - - - -0.16738
+          - 0.122364
+          - 0.045015
+        - - 0.022639
+          - 0.022639
+          - -0.045279
+    - args:
+      - - - 1000
+          - 0
+      - - 0
+      expected:
+      - 0.0
+      - - - 0.0
+          - 0.0
+      hidden: true
+      explain: 'A confident, correct prediction: loss 0. Naive exp(1000) would overflow.'
+    - args:
+      - - - 0
+          - 1000
+      - - 0
+      expected:
+      - 1000.0
+      - - - -1.0
+          - 1.0
+      hidden: true
+      explain: 'A confident, wrong prediction: huge loss, but still finite with log-sum-exp.'
+    - args:
+      - - - 0.5
+          - -1.0
+          - 2.0
+          - 0.0
+        - - 1.0
+          - 1.0
+          - 1.0
+          - 1.0
+        - - -2.0
+          - 0.0
+          - 0.5
+          - 3.0
+      - - 2
+        - 3
+        - 0
+      expected:
+      - 2.286151
+      - - - 0.052815
+          - 0.011785
+          - -0.096633
+          - 0.032034
+        - - 0.083333
+          - 0.083333
+          - 0.083333
+          - -0.25
+        - - -0.331361
+          - 0.014575
+          - 0.024031
+          - 0.292755
+      hidden: true
 
   - id: nn-neuron-backprop
     topic: compute-and-check-gradients
@@ -347,20 +578,75 @@ questions:
       - "Trace the loss backward through the activation and then through the weighted input."
       - "Check which gradient terms share an upstream factor and which also depend on a feature value."
     tests:
-      - args: [[1, 2], 1, [0, 0], 0]
-        expected: [0.693147, [-0.5, -1.0], -0.5]
-        explain: "z = 0, a = 0.5, L = -ln 0.5. dz = 0.5 - 1 = -0.5, so dw = -0.5·x."
-      - args: [[1, -1, 2], 0, [0.5, 0.5, 0.25], 0.1]
-        expected: [1.037488, [0.645656, -0.645656, 1.291313], 0.645656]
-      - args: [[3], 1, [2], -1]
-        expected: [0.006715, [-0.020079], -0.006693]
-        hidden: true
-      - args: [[0.5, 0.5], 0, [-1, 1], 0]
-        expected: [0.693147, [0.25, 0.25], 0.5]
-        hidden: true
-      - args: [[2, 0, -1, 1], 1, [0.3, -0.2, 0.1, 0.4], -0.5]
-        expected: [0.513015, [-0.802625, 0.0, 0.401312, -0.401312], -0.401312]
-        hidden: true
+    - args:
+      - - 1
+        - 2
+      - 1
+      - - 0
+        - 0
+      - 0
+      expected:
+      - 0.693147
+      - - -0.5
+        - -1.0
+      - -0.5
+    - args:
+      - - 1
+        - -1
+        - 2
+      - 0
+      - - 0.5
+        - 0.5
+        - 0.25
+      - 0.1
+      expected:
+      - 1.037488
+      - - 0.645656
+        - -0.645656
+        - 1.291313
+      - 0.645656
+    - args:
+      - - 3
+      - 1
+      - - 2
+      - -1
+      expected:
+      - 0.006715
+      - - -0.020079
+      - -0.006693
+      hidden: true
+    - args:
+      - - 0.5
+        - 0.5
+      - 0
+      - - -1
+        - 1
+      - 0
+      expected:
+      - 0.693147
+      - - 0.25
+        - 0.25
+      - 0.5
+      hidden: true
+    - args:
+      - - 2
+        - 0
+        - -1
+        - 1
+      - 1
+      - - 0.3
+        - -0.2
+        - 0.1
+        - 0.4
+      - -0.5
+      expected:
+      - 0.513015
+      - - -0.802625
+        - 0.0
+        - 0.401312
+        - -0.401312
+      - -0.401312
+      hidden: true
 
   - id: nn-gradient-check
     topic: compute-and-check-gradients

@@ -62,7 +62,7 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `starter` | yes | code shown in the editor at first |
 | `solution` | yes | reference solution, shown after the learner solves it |
 | `hints` | yes | Progressive hints, revealed one at a time |
-| `tests` | yes | at least 2; at least 1 visible; aim for 4–6 with edge cases hidden |
+| `tests` | yes | at least one visible sample and at least two cases for challenges that accept input. A fixed no-input output can use one case. |
 | `function` | function mode | the function name to call |
 | `compare` | no | `exact` (default, floats compared with tolerance 1e-6), `unordered` (order of a returned list does not matter), `unordered_nested` (also order inside inner lists) |
 | `setup` | no | assert mode: Python run after the learner's code and before each test (e.g. helpers that build a linked list) |

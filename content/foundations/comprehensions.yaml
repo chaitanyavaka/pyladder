@@ -254,11 +254,11 @@ questions:
     difficulty: easy
     mode: stdout
     statement: |
-      The first line holds an integer `k`, the second a sentence. Print every word whose
-      length is **at least** `k`, converted to UPPERCASE, in the original order and separated
-      by spaces. If no word is long enough, print `none`.
+      The first input line contains an integer k. The second is a sentence with space-separated words.
 
-      Use a single comprehension that both filters and transforms.
+      Print the words of length at least k in uppercase, separated by single spaces and in their original order. Print none when no words qualify.
+
+      Use one comprehension for the filtering and transformation.
     topics:
       syntax: ["[w.upper() for w in words if len(w) >= k]"]
       concepts: ["transform and filter in the same comprehension"]
@@ -275,16 +275,29 @@ questions:
       - "Work out which words pass the length requirement before changing their case."
       - "In a comprehension, the leading expression describes what a kept word becomes."
     tests:
-      - input: "4\nI love list comprehensions so much"
-        output: "LOVE LIST COMPREHENSIONS MUCH"
-      - input: "10\nshort words only"
-        output: "none"
-      - input: "1\na bb"
-        output: "A BB"
-        hidden: true
-      - input: "3\nthe cat sat on a mat"
-        output: "THE CAT SAT MAT"
-        hidden: true
+    - input: '4
+
+        I love list comprehensions so much'
+      output: LOVE LIST COMPREHENSIONS MUCH
+    - input: '10
+
+        short words only'
+      output: none
+    - input: '8
+
+        a small cat'
+      output: none
+      label: No words meet the minimum
+    - input: '1
+
+        a bb'
+      output: A BB
+      hidden: true
+    - input: '3
+
+        the cat sat on a mat'
+      output: THE CAT SAT MAT
+      hidden: true
 
   - id: comp-divisors
     topic: comp-filter
@@ -650,11 +663,9 @@ questions:
     difficulty: medium
     mode: stdout
     statement: |
-      The first line holds `r c`, the number of rows and columns. The next `r` lines each hold
-      `c` integers. Print the **transpose**: the first column becomes the first row, and so on.
-      So the output has `c` lines of `r` numbers each.
+      The first input line contains the integers r and c. The next r lines contain c integers each.
 
-      Use a nested comprehension to build the transposed matrix.
+      Print the transpose as c lines with r values per line, separated by single spaces. Each column of the input becomes a row, keeping its values in their original top-to-bottom order. Use a nested comprehension to build the output matrix.
     topics:
       syntax: ["[[m[i][j] for i in range(r)] for j in range(c)]"]
       math: ["transpose: element (i, j) moves to (j, i)"]
@@ -673,17 +684,48 @@ questions:
       - "Draw a two-by-three input and label where one off-diagonal entry moves."
       - "The output's row count comes from the input's column count."
     tests:
-      - input: "2 3\n1 2 3\n4 5 6"
-        output: "1 4\n2 5\n3 6"
-      - input: "1 1\n9"
-        output: "9"
-        hidden: true
-      - input: "3 1\n1\n2\n3"
-        output: "1 2 3"
-        hidden: true
-      - input: "2 2\n1 2\n3 4"
-        output: "1 3\n2 4"
-        hidden: true
+    - input: '2 3
+
+        1 2 3
+
+        4 5 6'
+      output: '1 4
+
+        2 5
+
+        3 6'
+    - input: '1 3
+
+        8 3 4'
+      output: '8
+
+        3
+
+        4'
+      label: One row becomes one column
+    - input: '1 1
+
+        9'
+      output: '9'
+      hidden: true
+    - input: '3 1
+
+        1
+
+        2
+
+        3'
+      output: 1 2 3
+      hidden: true
+    - input: '2 2
+
+        1 2
+
+        3 4'
+      output: '1 3
+
+        2 4'
+      hidden: true
 
   - id: comp-pair-sums
     topic: nested-comp
@@ -691,14 +733,11 @@ questions:
     difficulty: hard
     mode: stdout
     statement: |
-      The first line is a list of integers, the second line a target. Print every pair of
-      values at positions `i < j` whose sum equals the target, one pair per line as `a b`
-      (the value at `i` first). List pairs in order of `i`, then `j`. If there are none, print
-      `none`.
+      The first input line contains up to 200 space-separated integers. The second contains an integer target.
 
-      Find all the pairs with **one** comprehension that has two `for` clauses and an `if`.
+      For every pair of positions i < j with values that sum to the target, print one line with the value at i followed by the value at j, separated by one space. Order the lines first by i, then by j. Equal values can form a pair at different positions. Print none if no pairs match.
 
-      **Constraints:** up to 200 numbers.
+      Find the pairs with one comprehension.
     topics:
       syntax: ["[(a, b) for i in ... for j in range(i + 1, n) if ...]", "unpacking for a, b in pairs"]
       concepts: ["j starts at i + 1 so each pair is used once and never with itself"]
@@ -722,17 +761,40 @@ questions:
       - "Use positions instead of just values, so equal values can still represent distinct items."
       - "Decide how to prevent choosing the same position twice or listing both orders of one pair."
     tests:
-      - input: "1 2 3 4 5\n6"
-        output: "1 5\n2 4"
-      - input: "1 2\n10"
-        output: "none"
-      - input: "-1 0 1 2\n1"
-        output: "-1 2\n0 1"
-        hidden: true
-      - input: "5\n10"
-        output: "none"
-        hidden: true
-        explain: "A single number cannot pair with itself."
-      - input: "3 3 3\n6"
-        output: "3 3\n3 3\n3 3"
-        hidden: true
+    - input: '1 2 3 4 5
+
+        6'
+      output: '1 5
+
+        2 4'
+    - input: '1 2
+
+        10'
+      output: none
+    - input: '4 4
+
+        8'
+      output: 4 4
+      label: Equal values at different positions
+    - input: '-1 0 1 2
+
+        1'
+      output: '-1 2
+
+        0 1'
+      hidden: true
+    - input: '5
+
+        10'
+      output: none
+      hidden: true
+      explain: A single number cannot pair with itself.
+    - input: '3 3 3
+
+        6'
+      output: '3 3
+
+        3 3
+
+        3 3'
+      hidden: true

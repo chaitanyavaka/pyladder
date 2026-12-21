@@ -32,9 +32,9 @@ questions:
   mode: function
   function: count_lines
   statement: |
-    Write text into a file in a directory created with tempfile.mkdtemp(). Read it back and count lines with at least one non-whitespace character. Remove the temporary directory when finished.
+    Write count_lines(text) that returns the number of lines containing at least one non-whitespace character. Empty text and text with only blank lines return 0.
 
-    Implement `count_lines(text)`.
+    Write and read the input using a file in a directory created with tempfile.mkdtemp(). Use UTF-8 and remove the temporary directory when finished.
   starter: |
     def count_lines(text):
         pass
@@ -55,19 +55,25 @@ questions:
     - "Keep the directory cleanup separate from reading and counting the lines."
   tests:
   - args:
-    - |
-      oak
+    - 'oak
+
 
       elm
+
+      '
     expected: 2
+  - args:
+    - " \n\t\n"
+    expected: 0
+    label: Whitespace-only lines
   - args:
     - " \n\t"
     expected: 0
     hidden: true
   - args:
-    - |-
-      café
-      lime
+    - 'café
+
+      lime'
     expected: 2
     hidden: true
 - id: file-json-total
@@ -77,9 +83,9 @@ questions:
   mode: function
   function: saved_total
   statement: |
-    Save the dictionary stock to a JSON file in a directory created with tempfile.mkdtemp(). Load the data, sum the quantities and remove the directory when finished.
+    Write saved_total(stock) that returns the total quantity in a dictionary of item names and integer quantities. An empty inventory totals 0.
 
-    Implement `saved_total(stock)`.
+    Save the dictionary as JSON in a directory created with tempfile.mkdtemp(). Read the saved data before computing the total, and remove the temporary directory when finished.
   starter: |
     def saved_total(stock):
         pass
@@ -108,7 +114,7 @@ questions:
   - args:
     - {}
     expected: 0
-    hidden: true
+    label: Empty inventory
   - args:
     - é: 7
       a: 0
