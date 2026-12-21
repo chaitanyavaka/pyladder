@@ -11,8 +11,35 @@ topics:
   math: ["chain rule", "derivative of sigmoid σ'(z) = σ(z)(1 - σ(z))", "log-sum-exp", "finite differences"]
   concepts: ["forward pass vs backward pass", "batches of examples as matrix rows", "activations add non-linearity", "logits → probabilities → loss", "gradient checking"]
 
+lessons:
+- id: compute-a-forward-pass
+  title: Compute a forward pass
+  learn: A dense layer computes weighted sums and adds biases. ReLU sets negative values to zero
+    before the next layer.
+  example: |
+    score = sum(x * w for x, w in zip([2, -3], [0.5, 2])) + 1
+    print(score, max(0, score))
+  concepts:
+  - Weighted sums
+  - Bias
+  - ReLU
+- id: compute-and-check-gradients
+  title: Compute and check gradients
+  learn: A gradient measures how loss changes with a parameter. Apply the chain rule through intermediate
+    operations. Compare nearby loss values to check a derivative.
+  example: |
+    def loss(weight):
+        return (2 * weight - 5) ** 2
+    weight, step = 1, 0.0001
+    print(round((loss(weight + step) - loss(weight - step)) / (2 * step), 4))
+  concepts:
+  - Loss gradients
+  - Chain rule
+  - Finite differences
+
 questions:
   - id: nn-relu-gradient
+    topic: compute-a-forward-pass
     title: ReLU and Its Derivative
     difficulty: easy
     mode: function
@@ -65,6 +92,7 @@ questions:
         hidden: true
 
   - id: nn-dense-layer
+    topic: compute-a-forward-pass
     title: A Dense Layer
     difficulty: easy
     mode: function
@@ -127,6 +155,7 @@ questions:
         hidden: true
 
   - id: nn-mlp-forward
+    topic: compute-a-forward-pass
     title: Forward Pass of a 2-Layer Network
     difficulty: medium
     mode: function
@@ -188,6 +217,7 @@ questions:
         hidden: true
 
   - id: nn-softmax-cross-entropy
+    topic: compute-and-check-gradients
     title: Softmax Cross-Entropy Loss and Gradient
     difficulty: medium
     mode: function
@@ -261,6 +291,7 @@ questions:
         hidden: true
 
   - id: nn-neuron-backprop
+    topic: compute-and-check-gradients
     title: Backpropagation Through One Neuron
     difficulty: medium
     mode: function
@@ -327,6 +358,7 @@ questions:
         hidden: true
 
   - id: nn-gradient-check
+    topic: compute-and-check-gradients
     title: Gradient Checking with Finite Differences
     difficulty: hard
     mode: assert

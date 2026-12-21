@@ -551,11 +551,6 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 .lesson-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 14px 16px 10px; }
 .lesson-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--accent-text); text-transform: uppercase; }
 .lesson-head h3 { margin: 2px 0 0; font-size: 16px; letter-spacing: -.01em; }
-.lesson-dots { display: flex; align-items: center; gap: 5px; padding-top: 4px; flex: none; }
-.lesson-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--border-strong); }
-.lesson-dots span.done { background: var(--good); border-color: var(--good); }
-.lesson-dots span.cur { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-.lesson-dots em { font-style: normal; font-size: 11.5px; color: var(--muted); margin-left: 3px; font-family: var(--mono); }
 .master { padding: 2px 16px 8px; }
 .master-label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; }
 .lesson-toggle {
@@ -688,4 +683,49 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
   .rm-chips, .rm-learn { margin-left: 0; padding-left: 0; }
   .rm-learn { padding: 12px; }
   .xp { display: none; }
+}
+
+/* Lesson and practice navigation */
+.lesson-position {
+  align-self: flex-start;
+  flex: none;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 650;
+}
+.master { margin: 4px 12px 10px; padding: 12px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; }
+.master-label { font-size: 14px; color: var(--accent-text); }
+.lesson-toggle { min-height: 44px; }
+.challenge { margin-top: 20px; }
+.challenge h2 { margin: 0 0 9px; font-size: 17px; }
+.tryit-help { margin: 0; padding: 8px 12px; color: var(--text-2); font-size: 12px; }
+.tryit-code:focus-visible { outline-offset: -2px; }
+.tryit-head { flex-wrap: wrap; }
+.rm-lesson-title { min-height: 40px; flex: 1 1 210px; }
+.rm-lesson-title small { display: block; margin-top: 3px; color: var(--text-2); font-size: 11px; font-weight: 500; }
+.rm-lesson-title .chev { flex-shrink: 0; }
+.rm-practice-heading { font-size: 13px; margin: 15px 0 7px; }
+.rm-practice-link {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: left;
+  background: var(--surface);
+}
+.rm-practice-link:not(:disabled):hover { border-color: var(--accent); color: var(--accent-text); }
+.rm-practice-link:disabled { opacity: 1; cursor: default; }
+.rm-practice-link small, .rm-practice-link:disabled svg { color: var(--text-2); }
+@media (max-width: 580px) {
+  .lesson-position { display: none; }
+  .rm-lesson-row { gap: 6px; }
+  .rm-practice-link small { font-size: 10px; }
 }

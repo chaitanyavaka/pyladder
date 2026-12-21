@@ -9,8 +9,41 @@ topics:
   math: ["sum of a new window = old sum + entering - leaving", "window length = right - left + 1", "amortized O(n): each index enters and leaves the window at most once"]
   concepts: ["fixed-size window", "variable-size window (expand right, shrink left)", "keeping window state (sum, counts, last-seen index) up to date in O(1)"]
 
+lessons:
+- id: update-a-running-summary
+  title: Update a running summary
+  learn: Add the entering value and subtract the departing one to update a fixed window. To track
+    a buy and sell opportunity, keep the smallest earlier price.
+  example: |
+    data = [5, 1, 4, 8]
+    window = sum(data[:2])
+    for right in range(2, len(data)):
+        window += data[right] - data[right - 2]
+        print(window)
+  concepts:
+  - Fixed windows
+  - Running sums
+  - Running minimum
+- id: resize-windows
+  title: Resize windows
+  learn: Extend the right edge and move the left edge while the window breaks a rule or can be shortened.
+    Maintain counts or a total to check the rule efficiently.
+  example: |
+    text = "abca"
+    left = 0
+    last = {}
+    for right, char in enumerate(text):
+        left = max(left, last.get(char, -1) + 1)
+        last[char] = right
+        print(text[left:right + 1])
+  concepts:
+  - Variable windows
+  - Frequency constraints
+  - Last seen index
+
 questions:
   - id: max-sum-window-k
+    topic: update-a-running-summary
     title: Best Window of Size K
     difficulty: easy
     mode: function
@@ -60,6 +93,7 @@ questions:
         url: "https://leetcode.com/problems/maximum-average-subarray-i/"
 
   - id: best-time-stock
+    topic: update-a-running-summary
     title: Buy Low, Sell High
     difficulty: easy
     mode: function
@@ -111,6 +145,7 @@ questions:
         url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
 
   - id: longest-unique-substring
+    topic: resize-windows
     title: Longest Substring Without Repeats
     difficulty: medium
     mode: function
@@ -166,6 +201,7 @@ questions:
         url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
 
   - id: min-subarray-sum
+    topic: resize-windows
     title: Shortest Subarray Reaching a Target
     difficulty: medium
     mode: function
@@ -223,6 +259,7 @@ questions:
         url: "https://leetcode.com/problems/minimum-size-subarray-sum/"
 
   - id: char-replacement
+    topic: resize-windows
     title: Longest Repeat After K Changes
     difficulty: medium
     mode: function

@@ -1,0 +1,113 @@
+id: files-json
+title: Files and JSON
+summary: Read text and round-trip structured data in a temporary directory.
+lessons:
+- id: text-and-json-round-trips
+  title: Text and JSON round trips
+  learn: A file stores text separately from your program. Use an explicit encoding for text. JSON
+    represents lists and dictionaries as text that can be read back into Python values.
+  example: |
+    import json
+    import tempfile
+    from pathlib import Path
+    from shutil import rmtree
+
+    folder = tempfile.mkdtemp()
+    try:
+        path = Path(folder) / "inventory.json"
+        path.write_text(json.dumps({"pens": 3}), encoding="utf-8")
+        print(json.loads(path.read_text(encoding="utf-8")))
+    finally:
+        rmtree(folder)
+  concepts:
+  - UTF-8
+  - Temporary files
+  - JSON serialization
+questions:
+- id: file-nonempty-lines
+  topic: text-and-json-round-trips
+  title: Count Lines with Text
+  difficulty: easy
+  mode: function
+  function: count_lines
+  statement: |
+    Write text into a file in a directory created with tempfile.mkdtemp(). Read it back and count lines with at least one non-whitespace character. Remove the temporary directory when finished.
+
+    Implement `count_lines(text)`.
+  starter: |
+    def count_lines(text):
+        pass
+  solution: |
+    from pathlib import Path
+    from tempfile import mkdtemp
+    from shutil import rmtree
+    def count_lines(text):
+        folder = mkdtemp()
+        try:
+            path = Path(folder) / "notes.txt"
+            path.write_text(text, encoding="utf-8")
+            return sum(bool(line.strip()) for line in path.read_text(encoding="utf-8").splitlines())
+        finally:
+            rmtree(folder)
+  hints:
+  - Use strip() on each line after reading the file.
+  tests:
+  - args:
+    - |
+      oak
+
+      elm
+    expected: 2
+  - args:
+    - " \n\t"
+    expected: 0
+    hidden: true
+  - args:
+    - |-
+      café
+      lime
+    expected: 2
+    hidden: true
+- id: file-json-total
+  topic: text-and-json-round-trips
+  title: Sum a Saved Inventory
+  difficulty: easy
+  mode: function
+  function: saved_total
+  statement: |
+    Save the dictionary stock to a JSON file in a directory created with tempfile.mkdtemp(). Load the data, sum the quantities and remove the directory when finished.
+
+    Implement `saved_total(stock)`.
+  starter: |
+    def saved_total(stock):
+        pass
+  solution: |
+    import json
+    from pathlib import Path
+    from tempfile import mkdtemp
+    from shutil import rmtree
+    def saved_total(stock):
+        folder = mkdtemp()
+        try:
+            path = Path(folder) / "stock.json"
+            path.write_text(json.dumps(stock), encoding="utf-8")
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            return sum(saved.values())
+        finally:
+            rmtree(folder)
+  hints:
+  - Use json.dumps to serialize and json.loads to read the saved text.
+  tests:
+  - args:
+    - pen: 2
+      pad: 3
+    expected: 5
+  - args:
+    - {}
+    expected: 0
+    hidden: true
+  - args:
+    - é: 7
+      a: 0
+    expected: 7
+    hidden: true

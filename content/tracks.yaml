@@ -4,7 +4,7 @@
 tracks:
   - id: foundations
     title: Python Foundations
-    tagline: From print() to classes, comprehensions and the standard library
+    tagline: From print() to regular expressions, generators and decorators
     requires: []
     modules:
       - output
@@ -20,7 +20,12 @@ tracks:
       - recursion
       - errors
       - modules-stdlib
+      - files-json
+      - regex
       - oop
+      - oop-advanced
+      - iterators-generators
+      - decorators-context
       - pythonic
 
   - id: dsa
@@ -38,15 +43,19 @@ tracks:
       - linked-list
       - backtracking
       - trees
+      - tries
       - heaps
       - graphs
+      - advanced-graphs
       - greedy-intervals
       - dynamic-programming
       - dp-2d
+      - bit-manipulation
+      - matrix-geometry
 
   - id: ai
     title: AI Engineering
-    tagline: NumPy, Pandas, ML from scratch, transformers and RAG
+    tagline: NumPy, Pandas, ML from scratch, transformers, RAG and agents
     requires: [foundations]
     modules:
       - numpy-basics
@@ -54,9 +63,13 @@ tracks:
       - stats-probability
       - pandas
       - ml-from-scratch
+      - ml-evaluation
+      - trees-ensembles
+      - unsupervised
       - neural-nets
       - deep-learning-blocks
       - nlp-llm
       - transformers
       - retrieval-rag
       - llm-apps
+      - agents

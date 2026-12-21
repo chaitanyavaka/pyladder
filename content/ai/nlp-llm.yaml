@@ -10,8 +10,37 @@ topics:
   math: ["counting and frequencies", "logarithms (IDF)", "softmax", "matrix products QKᵀ", "sine and cosine waves"]
   concepts: ["tokens and vocabularies", "sparse vs dense text representations", "subword tokenization (BPE)", "autoregressive generation", "temperature and top-k sampling", "self-attention and causal masking"]
 
+lessons:
+- id: turn-text-into-counts
+  title: Turn text into counts
+  learn: A tokenizer splits normalized text into tokens. Bag of words records how often each vocabulary
+    item appears.
+  example: |
+    from collections import Counter
+    words = "Blue sky blue sea".lower().split()
+    print(words)
+    print(Counter(words))
+  concepts:
+  - Normalization
+  - Tokens
+  - Vocabulary counts
+- id: weight-tokens-and-choose-what-comes-next
+  title: Weight tokens and choose what comes next
+  learn: TF-IDF weights terms with document statistics. Subword training merges frequent token pairs.
+    During decoding, score tokens and choose the best or limit the pool before sampling.
+  example: |
+    scores = {"fern": 0.5, "moss": 1.3, "pine": 0.8}
+    ranked = sorted(scores, key=scores.get, reverse=True)
+    print("Greedy:", ranked[0])
+    print("Top two:", ranked[:2])
+  concepts:
+  - TF-IDF
+  - Pair merges
+  - Top-k decoding
+
 questions:
   - id: nlp-tokenize
+    topic: turn-text-into-counts
     title: A Simple Word Tokenizer
     difficulty: easy
     mode: function
@@ -58,6 +87,7 @@ questions:
         explain: "Accented letters are outside a-z, so this simple tokenizer splits on them (real tokenizers handle Unicode better)."
 
   - id: nlp-bag-of-words
+    topic: turn-text-into-counts
     title: Bag-of-Words Vectors
     difficulty: easy
     mode: function
@@ -114,6 +144,7 @@ questions:
         hidden: true
 
   - id: nlp-greedy-decoding
+    topic: weight-tokens-and-choose-what-comes-next
     title: Greedy Decoding from a Bigram Model
     difficulty: medium
     mode: function
@@ -182,6 +213,7 @@ questions:
         hidden: true
 
   - id: nlp-tf-idf
+    topic: weight-tokens-and-choose-what-comes-next
     title: TF-IDF Vectors
     difficulty: medium
     mode: function
@@ -249,6 +281,7 @@ questions:
         hidden: true
 
   - id: nlp-bpe-merge
+    topic: weight-tokens-and-choose-what-comes-next
     title: One Byte-Pair-Encoding Merge
     difficulty: medium
     mode: function
@@ -330,6 +363,7 @@ questions:
         explain: "Symbols can be multi-character after earlier merges; ('t','h') is a different pair."
 
   - id: nlp-temperature-top-k
+    topic: weight-tokens-and-choose-what-comes-next
     title: Temperature and Top-k Sampling
     difficulty: medium
     mode: function

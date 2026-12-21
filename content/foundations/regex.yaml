@@ -1,0 +1,88 @@
+id: regex
+title: Regular Expressions
+summary: Validate whole strings and extract fields with Python's re module.
+lessons:
+- id: matching-and-extracting-text
+  title: Matching and extracting text
+  learn: In a raw string, backslashes reach the regular expression engine unchanged. Use fullmatch
+    for validation and findall for repeated extraction.
+  example: |
+    import re
+    print(bool(re.fullmatch(r"[A-Z]{2}-[0-9]{2}", "BX-07")))
+    print(re.findall(r"#([a-z]+)", "#fern near #moss"))
+  concepts:
+  - Character classes
+  - Quantifiers
+  - Capture groups
+questions:
+- id: regex-inventory-label
+  topic: matching-and-extracting-text
+  title: Validate an Inventory Label
+  difficulty: easy
+  mode: function
+  function: valid_label
+  statement: |
+    Return whether text consists of exactly two uppercase ASCII letters, a dash, and three ASCII digits.
+
+    Implement `valid_label(text)`.
+  starter: |
+    def valid_label(text):
+        pass
+  solution: |
+    import re
+    def valid_label(text):
+        return bool(re.fullmatch(r"[A-Z]{2}-[0-9]{3}", text))
+  hints:
+  - Use fullmatch so extra characters are rejected.
+  tests:
+  - args:
+    - RX-071
+    expected: true
+  - args:
+    - |
+      RX-071
+    expected: false
+    hidden: true
+  - args:
+    - rx-071
+    expected: false
+    hidden: true
+  - args:
+    - RX-٠٧١
+    expected: false
+    hidden: true
+- id: regex-readings
+  topic: matching-and-extracting-text
+  title: Extract Meter Readings
+  difficulty: easy
+  mode: function
+  function: readings
+  statement: |
+    Find every occurrence of the literal text ppm= followed immediately by one or more ASCII digits. Return the numbers as integers in order.
+
+    Implement `readings(text)`.
+  starter: |
+    def readings(text):
+        pass
+  solution: |
+    import re
+    def readings(text):
+        return [int(value) for value in re.findall(r"ppm=([0-9]+)", text)]
+  hints:
+  - Capture only the digits and convert each match.
+  tests:
+  - args:
+    - ppm=12, ppm=003
+    expected:
+    - 12
+    - 3
+  - args:
+    - ppm= low
+    expected: []
+    hidden: true
+  - args:
+    - ppm=01ppm=0
+    expected:
+    - 1
+    - 0
+    hidden: true

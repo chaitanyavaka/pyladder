@@ -1,0 +1,146 @@
+id: tries
+title: Tries
+summary: Search shared text prefixes with a character tree.
+lessons:
+- id: prefix-indexes
+  title: Prefix indexes
+  learn: A trie walks one edge per character. Store an end marker to distinguish a full word from
+    a prefix. A terminal marker can coexist with child edges.
+  example: |
+    root = {}
+    for word in ["art", "artist"]:
+        node = root
+        for char in word:
+            node = node.setdefault(char, {})
+        node[""] = True
+    print(root["a"]["r"]["t"][""])
+    print("i" in root["a"]["r"]["t"])
+  concepts:
+  - Character edges
+  - Prefix traversal
+  - Terminal markers
+questions:
+- id: trie-classify-query
+  topic: prefix-indexes
+  title: Classify a Trie Lookup
+  difficulty: medium
+  mode: function
+  function: classify_queries
+  statement: |
+    Build a trie of nonempty words. For each nonempty query return word for a complete entry, prefix for a proper prefix only, or missing for neither.
+
+    Implement `classify_queries(words, queries)`.
+  starter: |
+    def classify_queries(words, queries):
+        pass
+  solution: |
+    def classify_queries(words, queries):
+        root = {}
+        for word in words:
+            node = root
+            for char in word:
+                node = node.setdefault(char, {})
+            node[""] = True
+        result = []
+        for query in queries:
+            node = root
+            for char in query:
+                if char not in node:
+                    result.append("missing")
+                    break
+                node = node[char]
+            else:
+                result.append("word" if "" in node else "prefix")
+        return result
+  hints:
+  - Use an end marker that cannot be confused with a character.
+  tests:
+  - args:
+    - - art
+      - artist
+    - - ar
+      - art
+      - arm
+    expected:
+    - prefix
+    - word
+    - missing
+  - args:
+    - []
+    - - a
+    expected:
+    - missing
+    hidden: true
+  - args:
+    - - ab
+      - abc
+    - - abc
+      - a
+    expected:
+    - word
+    - prefix
+    hidden: true
+- id: trie-prefix-frequency
+  topic: prefix-indexes
+  title: Count Prefix Matches
+  difficulty: medium
+  mode: function
+  function: prefix_counts
+  statement: |
+    Insert each nonempty word into a trie and count how many input words pass through each node, including duplicates. Return the counts for each requested nonempty prefix.
+
+    Implement `prefix_counts(words, prefixes)`.
+  starter: |
+    def prefix_counts(words, prefixes):
+        pass
+  solution: |
+    def prefix_counts(words, prefixes):
+        root = {}
+        for word in words:
+            node = root
+            for char in word:
+                edge = node.setdefault(char, [0, {}])
+                edge[0] += 1
+                node = edge[1]
+        output = []
+        for prefix in prefixes:
+            node = root
+            for char in prefix:
+                if char not in node:
+                    output.append(0)
+                    break
+                count, node = node[char]
+            else:
+                output.append(count)
+        return output
+  hints:
+  - Increment the count associated with every edge taken during insertion.
+  tests:
+  - args:
+    - - pine
+      - pin
+      - pie
+      - pin
+    - - pi
+      - pin
+      - pea
+    expected:
+    - 4
+    - 3
+    - 0
+  - args:
+    - []
+    - - a
+    expected:
+    - 0
+    hidden: true
+  - args:
+    - - a
+      - a
+      - ab
+    - - a
+      - ab
+    expected:
+    - 3
+    - 1
+    hidden: true

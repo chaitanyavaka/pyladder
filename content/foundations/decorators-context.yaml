@@ -1,0 +1,119 @@
+id: decorators-context
+title: Decorators and Context Managers
+summary: Wrap a call and manage setup and cleanup.
+lessons:
+- id: wrapping-calls-and-scopes
+  title: Wrapping calls and scopes
+  learn: A decorator receives a function and returns its replacement. A context manager surrounds
+    a with block. Put cleanup in finally so it also happens on errors.
+  example: |
+    from contextlib import contextmanager
+    @contextmanager
+    def activity(log):
+        log.append("start")
+        try:
+            yield
+        finally:
+            log.append("finish")
+    log = []
+    with activity(log):
+        log.append("working")
+    print(log)
+  concepts:
+  - Function wrappers
+  - with blocks
+  - Guaranteed cleanup
+questions:
+- id: decorator-clamp-value
+  topic: wrapping-calls-and-scopes
+  title: Clamp a Decorated Result
+  difficulty: easy
+  mode: function
+  function: clamped_total
+  statement: |
+    Write a decorator factory that caps a function's return value at cap. Apply it to a function that sums values, then return its decorated result.
+
+    Implement `clamped_total(values, cap)`.
+  starter: |
+    def clamped_total(values, cap):
+        pass
+  solution: |
+    from functools import wraps
+    def clamped_total(values, cap):
+        def capped(fn):
+            @wraps(fn)
+            def wrapped(*args, **kwargs):
+                return min(fn(*args, **kwargs), cap)
+            return wrapped
+        @capped
+        def total(items):
+            return sum(items)
+        return total(values)
+  hints:
+  - Capture cap in the wrapper's enclosing scope.
+  tests:
+  - args:
+    - - 4
+      - 5
+    - 6
+    expected: 6
+  - args:
+    - - 4
+      - 5
+    - 20
+    expected: 9
+    hidden: true
+  - args:
+    - - -3
+    - 0
+    expected: -3
+    hidden: true
+- id: context-phase-log
+  topic: wrapping-calls-and-scopes
+  title: Record a Work Scope
+  difficulty: easy
+  mode: function
+  function: phase_log
+  statement: |
+    Use a context manager that adds open on entry and close on exit. In its body add work, then if fail is true raise and catch ValueError outside the with block and add recovered. Return the log.
+
+    Implement `phase_log(fail)`.
+  starter: |
+    def phase_log(fail):
+        pass
+  solution: |
+    from contextlib import contextmanager
+    def phase_log(fail):
+        log = []
+        @contextmanager
+        def phase():
+            log.append("open")
+            try:
+                yield
+            finally:
+                log.append("close")
+        try:
+            with phase():
+                log.append("work")
+                if fail:
+                    raise ValueError("failed")
+        except ValueError:
+            log.append("recovered")
+        return log
+  hints:
+  - Put close in the finally block and catch the raised error outside with.
+  tests:
+  - args:
+    - false
+    expected:
+    - open
+    - work
+    - close
+  - args:
+    - true
+    expected:
+    - open
+    - work
+    - close
+    - recovered
+    hidden: true

@@ -1,0 +1,124 @@
+id: ml-evaluation
+title: Model Evaluation
+summary: Evaluate a classifier with explicit thresholds and held-out folds.
+lessons:
+- id: classification-thresholds-and-folds
+  title: Classification thresholds and folds
+  learn: A threshold turns scores into labels. Report how errors change with the threshold. To estimate
+    performance on unseen examples, evaluate each fold with a model trained on its complement.
+  example: |
+    scores = [0.2, 0.7, 0.4, 0.9]
+    for threshold in [0.5, 0.8]:
+        print(threshold, [int(s >= threshold) for s in scores])
+    print([list(range(i, len(scores), 2)) for i in range(2)])
+  concepts:
+  - Thresholding
+  - Confusion counts
+  - Held-out folds
+questions:
+- id: eval-confusion-counts
+  topic: classification-thresholds-and-folds
+  title: Report Threshold Outcomes
+  difficulty: medium
+  mode: function
+  function: threshold_counts
+  statement: |
+    Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.
+
+    Implement `threshold_counts(scores, labels, threshold)`.
+  starter: |
+    def threshold_counts(scores, labels, threshold):
+        pass
+  solution: |
+    def threshold_counts(scores, labels, threshold):
+        counts = [0, 0, 0, 0]
+        for score, label in zip(scores, labels):
+            if score >= threshold:
+                counts[0 if label else 1] += 1
+            else:
+                counts[3 if label else 2] += 1
+        return counts
+  hints:
+  - Check which of the four cells receives each prediction.
+  tests:
+  - args:
+    - - 0.8
+      - 0.6
+      - 0.4
+      - 0.2
+    - - 1
+      - 0
+      - 1
+      - 0
+    - 0.6
+    expected:
+    - 1
+    - 1
+    - 1
+    - 1
+  - args:
+    - []
+    - []
+    - 0.5
+    expected:
+    - 0
+    - 0
+    - 0
+    - 0
+    hidden: true
+  - args:
+    - - 0.5
+    - - 1
+    - 0.5
+    expected:
+    - 1
+    - 0
+    - 0
+    - 0
+    hidden: true
+- id: eval-round-robin-folds
+  topic: classification-thresholds-and-folds
+  title: Build Held-Out Folds
+  difficulty: medium
+  mode: function
+  function: held_out_folds
+  statement: |
+    Assign indexes 0 through n-1 to k nonempty or empty folds by index modulo k, where k is positive. Return each fold's indexes in ascending order.
+
+    Implement `held_out_folds(n, k)`.
+  starter: |
+    def held_out_folds(n, k):
+        pass
+  solution: |
+    def held_out_folds(n, k):
+        return [list(range(fold, n, k)) for fold in range(k)]
+  hints:
+  - The index of the first item in fold i is i. Continue with step k.
+  tests:
+  - args:
+    - 7
+    - 3
+    expected:
+    - - 0
+      - 3
+      - 6
+    - - 1
+      - 4
+    - - 2
+      - 5
+  - args:
+    - 0
+    - 2
+    expected:
+    - []
+    - []
+    hidden: true
+  - args:
+    - 2
+    - 4
+    expected:
+    - - 0
+    - - 1
+    - []
+    - []
+    hidden: true

@@ -1,0 +1,126 @@
+id: trees-ensembles
+title: Trees and Ensembles
+summary: Separate examples with one split and aggregate several models.
+lessons:
+- id: split-rules-and-voting
+  title: Split rules and voting
+  learn: A decision stump uses a threshold and one prediction on each side. Gini impurity measures
+    label mixing. A voting ensemble can combine binary predictions with a majority rule.
+  example: |
+    scores = [1, 5, 8]
+    print([int(value >= 5) for value in scores])
+    model_votes = [1, 0, 1]
+    print(int(sum(model_votes) > len(model_votes) / 2))
+  concepts:
+  - Decision stumps
+  - Gini impurity
+  - Majority vote
+questions:
+- id: tree-split-impurity
+  topic: split-rules-and-voting
+  title: Score a Candidate Split
+  difficulty: medium
+  mode: function
+  function: split_impurity
+  statement: |
+    Send values below threshold left and the rest right. Return the weighted mean of the groups' Gini impurity, where binary Gini is 2*p*(1-p). Empty groups contribute zero and an empty dataset scores zero.
+
+    Implement `split_impurity(values, labels, threshold)`.
+  starter: |
+    def split_impurity(values, labels, threshold):
+        pass
+  solution: |
+    def split_impurity(values, labels, threshold):
+        if not labels:
+            return 0.0
+        groups = [[], []]
+        for value, label in zip(values, labels):
+            groups[value >= threshold].append(label)
+        score = 0.0
+        for group in groups:
+            if group:
+                p = sum(group) / len(group)
+                score += len(group) * 2 * p * (1 - p)
+        return score / len(labels)
+  hints:
+  - Multiply each nonempty group's impurity by its size before averaging.
+  tests:
+  - args:
+    - - 1
+      - 2
+      - 3
+      - 4
+    - - 0
+      - 0
+      - 1
+      - 1
+    - 3
+    expected: 0.0
+  - args:
+    - - 1
+      - 2
+      - 3
+      - 4
+    - - 0
+      - 1
+      - 1
+      - 1
+    - 3
+    expected: 0.25
+    hidden: true
+  - args:
+    - []
+    - []
+    - 1
+    expected: 0.0
+    hidden: true
+  - args:
+    - - 1
+      - 2
+    - - 0
+      - 1
+    - 0
+    expected: 0.5
+    hidden: true
+- id: ensemble-vote-labels
+  topic: split-rules-and-voting
+  title: Vote Across Models
+  difficulty: medium
+  mode: function
+  function: ensemble_vote
+  statement: |
+    Each row is one model's predictions of 0 or 1 for the same examples. Return the majority label for each example and use 0 on ties. Return an empty list if there are no models.
+
+    Implement `ensemble_vote(predictions)`.
+  starter: |
+    def ensemble_vote(predictions):
+        pass
+  solution: |
+    def ensemble_vote(predictions):
+        return [int(sum(votes) * 2 > len(votes)) for votes in zip(*predictions)]
+  hints:
+  - Transpose the predictions to gather the votes for each example.
+  tests:
+  - args:
+    - - - 1
+        - 0
+      - - 1
+        - 0
+      - - 0
+        - 1
+    expected:
+    - 1
+    - 0
+  - args:
+    - - - 1
+        - 1
+      - - 0
+        - 1
+    expected:
+    - 0
+    - 1
+    hidden: true
+  - args:
+    - []
+    expected: []
+    hidden: true

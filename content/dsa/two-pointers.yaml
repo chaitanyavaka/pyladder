@@ -9,8 +9,45 @@ topics:
   math: ["why a sorted order lets you discard one side safely", "O(n^2) for 3sum: sort + two pointers per element"]
   concepts: ["opposite-end pointers", "fast/slow (read/write) pointers for in-place edits", "skipping duplicates", "greedy move: always move the pointer that cannot improve the answer"]
 
+lessons:
+- id: move-pointers-with-a-rule
+  title: Move pointers with a rule
+  learn: Order tells you which end to move. When writing into a list in place, use a second index
+    for the next output position.
+  example: |
+    values = [1, 3, 6, 9]
+    left, right = 0, len(values) - 1
+    while left < right:
+        total = values[left] + values[right]
+        if total == 9:
+            print(values[left], values[right])
+            break
+        if total < 9:
+            left += 1
+        else:
+            right -= 1
+  concepts:
+  - Sorted pairs
+  - Opposing pointers
+  - Read and write indexes
+- id: eliminate-candidates
+  title: Eliminate candidates
+  learn: For a container, the shorter side limits height. For a triple sum, fix one value and search
+    the sorted remainder for a pair. Skip repeat choices when results must be unique.
+  example: |
+    heights = [2, 5, 4]
+    left, right = 0, 2
+    print(min(heights[left], heights[right]) * (right - left))
+    left += 1
+    print(min(heights[left], heights[right]) * (right - left))
+  concepts:
+  - Limiting height
+  - Reducing three values to a pair
+  - Duplicate skipping
+
 questions:
   - id: valid-palindrome
+    topic: move-pointers-with-a-rule
     title: Valid Palindrome
     difficulty: easy
     mode: function
@@ -72,6 +109,7 @@ questions:
         url: "https://leetcode.com/problems/valid-palindrome/"
 
   - id: two-sum-sorted
+    topic: move-pointers-with-a-rule
     title: Two Sum on a Sorted List
     difficulty: easy
     mode: function
@@ -123,6 +161,7 @@ questions:
         url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
 
   - id: remove-duplicates-sorted
+    topic: move-pointers-with-a-rule
     title: Remove Duplicates In Place
     difficulty: easy
     mode: assert
@@ -198,6 +237,7 @@ questions:
         url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
 
   - id: container-most-water
+    topic: eliminate-candidates
     title: Container With Most Water
     difficulty: medium
     mode: function
@@ -257,6 +297,7 @@ questions:
         url: "https://leetcode.com/problems/container-with-most-water/"
 
   - id: three-sum
+    topic: eliminate-candidates
     title: Three Sum to Zero
     difficulty: medium
     mode: function

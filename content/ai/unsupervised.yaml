@@ -1,0 +1,109 @@
+id: unsupervised
+title: Unsupervised Learning
+summary: Study distances and measure how tightly points group without labels.
+lessons:
+- id: distances-and-cluster-quality
+  title: Distances and cluster quality
+  learn: Assign points by comparing squared Euclidean distances. Compare the size of within-cluster
+    errors by summing each point's squared distance to its assigned center.
+  example: |
+    point = [3, 4]
+    centers = [[0, 0], [2, 3]]
+    distances = [sum((x - y) ** 2 for x, y in zip(point, c)) for c in centers]
+    print(distances, distances.index(min(distances)))
+  concepts:
+  - Centroid assignment
+  - Squared Euclidean distance
+  - Within-cluster variation
+questions:
+- id: unsup-nearest-center
+  topic: distances-and-cluster-quality
+  title: Assign Sensor Readings to Centers
+  difficulty: medium
+  mode: function
+  function: assign_centers
+  statement: |
+    Return the nearest center index for each point using squared Euclidean distance. All vectors have the same dimension and at least one center exists. Break ties by earliest index.
+
+    Implement `assign_centers(points, centers)`.
+  starter: |
+    def assign_centers(points, centers):
+        pass
+  solution: |
+    def assign_centers(points, centers):
+        return [min(range(len(centers)), key=lambda i: sum((x-y)**2 for x,y in zip(p, centers[i]))) for p in points]
+  hints:
+  - Use the center index as the candidate and compare distances with a key function.
+  tests:
+  - args:
+    - - - 0
+        - 1
+      - - 4
+        - 4
+    - - - 0
+        - 0
+      - - 5
+        - 5
+    expected:
+    - 0
+    - 1
+  - args:
+    - - - 1
+    - - - 0
+      - - 2
+    expected:
+    - 0
+    hidden: true
+  - args:
+    - []
+    - - - 9
+    expected: []
+    hidden: true
+- id: unsup-cluster-error
+  topic: distances-and-cluster-quality
+  title: Measure Cluster Inertia
+  difficulty: medium
+  mode: function
+  function: cluster_error
+  statement: |
+    Each label is an index into centers. Add the squared Euclidean distance from each point to its assigned center and return the total. Empty points yield zero.
+
+    Implement `cluster_error(points, centers, labels)`.
+  starter: |
+    def cluster_error(points, centers, labels):
+        pass
+  solution: |
+    def cluster_error(points, centers, labels):
+        error = 0
+        for point, label in zip(points, labels):
+            error += sum((x-y)**2 for x,y in zip(point, centers[label]))
+        return error
+  hints:
+  - Match each point with its assigned center before summing coordinate errors.
+  tests:
+  - args:
+    - - - 0
+        - 2
+      - - 4
+        - 4
+    - - - 0
+        - 0
+      - - 5
+        - 5
+    - - 0
+      - 1
+    expected: 6
+  - args:
+    - []
+    - - - 0
+    - []
+    expected: 0
+    hidden: true
+  - args:
+    - - - 3
+      - - 3
+    - - - 3
+    - - 0
+      - 0
+    expected: 0
+    hidden: true

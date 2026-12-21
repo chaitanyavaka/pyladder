@@ -3,7 +3,7 @@
   {
    "id": "foundations",
    "title": "Python Foundations",
-   "tagline": "From print() to classes, comprehensions and the standard library",
+   "tagline": "From print() to regular expressions, generators and decorators",
    "requires": [],
    "modules": [
     {
@@ -3894,10 +3894,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Lists",
-       "learn": "A list holds many values in order. Learn to read a whole line of numbers,\nbuild and change lists, slice them, sort them, and write list\ncomprehensions: the tool you will use in almost every program from now on.",
-       "topics": {}
+       "id": "filter-and-summarize-lists",
+       "title": "Filter and summarize lists",
+       "learn": "Pick values with a condition, then summarize them with len, sum or max. Use a loop when you need to update more than one result.",
+       "topics": {
+        "concepts": [
+         "Selection",
+         "Iteration",
+         "List statistics"
+        ]
+       },
+       "example": "values = [4, 9, 6, 1]\nevens = [n for n in values if n % 2 == 0]\nprint(evens, sum(evens))\n"
+      },
+      {
+       "id": "reorder-and-combine-lists",
+       "title": "Reorder and combine lists",
+       "learn": "Slices let you rotate a list. For ordered output, keep track of which items have been added or compare the next candidates from both inputs.",
+       "topics": {
+        "concepts": [
+         "Stable deduplication",
+         "Slicing",
+         "Merging sorted lists"
+        ]
+       },
+       "example": "values = [8, 3, 3, 5]\nunique = []\nfor n in values:\n    if n not in unique:\n        unique.append(n)\nprint(unique[-1:] + unique[:-1])\n"
       }
      ],
      "questions": [
@@ -3944,7 +3964,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "filter-and-summarize-lists"
       },
       {
        "id": "squares-of-evens",
@@ -3991,7 +4011,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "filter-and-summarize-lists"
       },
       {
        "id": "second-largest",
@@ -4042,7 +4062,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "filter-and-summarize-lists"
       },
       {
        "id": "dedupe-keep-order",
@@ -4086,7 +4106,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "reorder-and-combine-lists"
       },
       {
        "id": "rotate-list",
@@ -4138,7 +4158,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "reorder-and-combine-lists"
       },
       {
        "id": "matrix-row-col-sums",
@@ -4184,7 +4204,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "reorder-and-combine-lists"
       },
       {
        "id": "merge-sorted",
@@ -4236,7 +4256,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "reorder-and-combine-lists"
       }
      ]
     },
@@ -4267,10 +4287,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Dictionaries & Sets",
-       "learn": "Dictionaries map keys to values (a word to its count, a name to a score)\nand sets keep unique items with lightning-fast membership tests. Together\nthey turn many slow nested-loop problems into one quick pass.",
-       "topics": {}
+       "id": "membership-and-frequencies",
+       "title": "Membership and frequencies",
+       "learn": "A set holds unique keys. A dictionary can record frequencies, and a second pass through the input keeps ties in input order.",
+       "topics": {
+        "concepts": [
+         "Set membership",
+         "Frequency tables",
+         "Input order"
+        ]
+       },
+       "example": "counts = {}\nfor word in [\"fern\", \"ivy\", \"fern\"]:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts, len(counts))\n"
+      },
+      {
+       "id": "compare-and-group-values",
+       "title": "Compare and group values",
+       "learn": "Use set operations to compare membership. Use a dictionary of lists to group values under a shared key.",
+       "topics": {
+        "concepts": [
+         "Intersection and difference",
+         "Grouping",
+         "Ranking frequencies"
+        ]
+       },
+       "example": "groups = {}\nfor word in [\"ivy\", \"iris\", \"fern\"]:\n    groups.setdefault(word[0], []).append(word)\nprint(groups)\nprint({\"ivy\", \"elm\"} & {\"ivy\", \"fern\"})\n"
       }
      ],
      "questions": [
@@ -4317,7 +4357,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "membership-and-frequencies"
       },
       {
        "id": "word-frequency",
@@ -4362,7 +4402,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "membership-and-frequencies"
       },
       {
        "id": "first-unique-char",
@@ -4408,7 +4448,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "membership-and-frequencies"
       },
       {
        "id": "anagram-check",
@@ -4458,7 +4498,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "membership-and-frequencies"
       },
       {
        "id": "set-operations",
@@ -4507,7 +4547,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "compare-and-group-values"
       },
       {
        "id": "group-by-first-letter",
@@ -4553,7 +4593,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "compare-and-group-values"
       },
       {
        "id": "top-k-letters",
@@ -4601,7 +4641,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "compare-and-group-values"
       }
      ]
     },
@@ -9200,10 +9240,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Errors & Exceptions",
-       "learn": "Real programs meet bad input, missing keys and impossible math. Learn to\ncatch exceptions with try / except, run clean-up code with else and\nfinally, raise your own errors, and define custom exception types.",
-       "topics": {}
+       "id": "recover-from-invalid-input",
+       "title": "Recover from invalid input",
+       "learn": "Catch the specific exception you expect and handle it with a fallback or by skipping the bad item.",
+       "topics": {
+        "concepts": [
+         "ValueError",
+         "ZeroDivisionError",
+         "Recovery"
+        ]
+       },
+       "example": "for text in [\"7\", \"oops\", \"3\"]:\n    try:\n        print(int(text))\n    except ValueError:\n        print(\"Skipped\", text)\n"
+      },
+      {
+       "id": "trace-and-raise-exceptions",
+       "title": "Trace and raise exceptions",
+       "learn": "The else block runs if try succeeds. The finally block runs on exit. Raise a specific exception when input violates a rule.",
+       "topics": {
+        "concepts": [
+         "Custom exceptions",
+         "Raising errors",
+         "else and finally"
+        ]
+       },
+       "example": "class InvalidScore(ValueError):\n    pass\ntry:\n    raise InvalidScore(\"Score must be nonnegative\")\nexcept InvalidScore as error:\n    print(error)\nfinally:\n    print(\"Check finished\")\n"
       }
      ],
      "questions": [
@@ -9270,7 +9330,7 @@
         }
        ],
        "function": "safe_divide",
-       "topic": "all"
+       "topic": "recover-from-invalid-input"
       },
       {
        "id": "parse-int-or-default",
@@ -9337,7 +9397,7 @@
         }
        ],
        "function": "parse_int",
-       "topic": "all"
+       "topic": "recover-from-invalid-input"
       },
       {
        "id": "sum-valid-numbers",
@@ -9415,7 +9475,7 @@
         }
        ],
        "function": "sum_valid",
-       "topic": "all"
+       "topic": "recover-from-invalid-input"
       },
       {
        "id": "division-trace",
@@ -9498,7 +9558,7 @@
         }
        ],
        "function": "trace_divide",
-       "topic": "all"
+       "topic": "trace-and-raise-exceptions"
       },
       {
        "id": "validate-age",
@@ -9549,7 +9609,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "trace-and-raise-exceptions"
       },
       {
        "id": "safe-nested-get",
@@ -9673,7 +9733,7 @@
         }
        ],
        "function": "dig",
-       "topic": "all"
+       "topic": "trace-and-raise-exceptions"
       },
       {
        "id": "custom-exception",
@@ -9725,7 +9785,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "trace-and-raise-exceptions"
       }
      ]
     },
@@ -11390,6 +11450,219 @@
      ]
     },
     {
+     "id": "files-json",
+     "title": "Files and JSON",
+     "summary": "Read text and round-trip structured data in a temporary directory.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "text-and-json-round-trips",
+       "title": "Text and JSON round trips",
+       "learn": "A file stores text separately from your program. Use an explicit encoding for text. JSON represents lists and dictionaries as text that can be read back into Python values.",
+       "topics": {
+        "concepts": [
+         "UTF-8",
+         "Temporary files",
+         "JSON serialization"
+        ]
+       },
+       "example": "import json\nimport tempfile\nfrom pathlib import Path\nfrom shutil import rmtree\n\nfolder = tempfile.mkdtemp()\ntry:\n    path = Path(folder) / \"inventory.json\"\n    path.write_text(json.dumps({\"pens\": 3}), encoding=\"utf-8\")\n    print(json.loads(path.read_text(encoding=\"utf-8\")))\nfinally:\n    rmtree(folder)\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "file-nonempty-lines",
+       "title": "Count Lines with Text",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Write text into a file in a directory created with tempfile.mkdtemp(). Read it back and count lines with at least one non-whitespace character. Remove the temporary directory when finished.\n\nImplement `count_lines(text)`.",
+       "topics": {},
+       "starter": "def count_lines(text):\n    pass\n",
+       "solution": "from pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef count_lines(text):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"notes.txt\"\n        path.write_text(text, encoding=\"utf-8\")\n        return sum(bool(line.strip()) for line in path.read_text(encoding=\"utf-8\").splitlines())\n    finally:\n        rmtree(folder)\n",
+       "hints": [
+        "Use strip() on each line after reading the file."
+       ],
+       "tests": [
+        {
+         "args": [
+          "oak\n\nelm\n"
+         ],
+         "expected": 2
+        },
+        {
+         "args": [
+          " \n\t"
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          "café\nlime"
+         ],
+         "expected": 2,
+         "hidden": true
+        }
+       ],
+       "function": "count_lines",
+       "topic": "text-and-json-round-trips"
+      },
+      {
+       "id": "file-json-total",
+       "title": "Sum a Saved Inventory",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Save the dictionary stock to a JSON file in a directory created with tempfile.mkdtemp(). Load the data, sum the quantities and remove the directory when finished.\n\nImplement `saved_total(stock)`.",
+       "topics": {},
+       "starter": "def saved_total(stock):\n    pass\n",
+       "solution": "import json\nfrom pathlib import Path\nfrom tempfile import mkdtemp\nfrom shutil import rmtree\ndef saved_total(stock):\n    folder = mkdtemp()\n    try:\n        path = Path(folder) / \"stock.json\"\n        path.write_text(json.dumps(stock), encoding=\"utf-8\")\n        saved = json.loads(path.read_text(encoding=\"utf-8\"))\n        return sum(saved.values())\n    finally:\n        rmtree(folder)\n",
+       "hints": [
+        "Use json.dumps to serialize and json.loads to read the saved text."
+       ],
+       "tests": [
+        {
+         "args": [
+          {
+           "pen": 2,
+           "pad": 3
+          }
+         ],
+         "expected": 5
+        },
+        {
+         "args": [
+          {}
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          {
+           "é": 7,
+           "a": 0
+          }
+         ],
+         "expected": 7,
+         "hidden": true
+        }
+       ],
+       "function": "saved_total",
+       "topic": "text-and-json-round-trips"
+      }
+     ]
+    },
+    {
+     "id": "regex",
+     "title": "Regular Expressions",
+     "summary": "Validate whole strings and extract fields with Python's re module.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "matching-and-extracting-text",
+       "title": "Matching and extracting text",
+       "learn": "In a raw string, backslashes reach the regular expression engine unchanged. Use fullmatch for validation and findall for repeated extraction.",
+       "topics": {
+        "concepts": [
+         "Character classes",
+         "Quantifiers",
+         "Capture groups"
+        ]
+       },
+       "example": "import re\nprint(bool(re.fullmatch(r\"[A-Z]{2}-[0-9]{2}\", \"BX-07\")))\nprint(re.findall(r\"#([a-z]+)\", \"#fern near #moss\"))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "regex-inventory-label",
+       "title": "Validate an Inventory Label",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Return whether text consists of exactly two uppercase ASCII letters, a dash, and three ASCII digits.\n\nImplement `valid_label(text)`.",
+       "topics": {},
+       "starter": "def valid_label(text):\n    pass\n",
+       "solution": "import re\ndef valid_label(text):\n    return bool(re.fullmatch(r\"[A-Z]{2}-[0-9]{3}\", text))\n",
+       "hints": [
+        "Use fullmatch so extra characters are rejected."
+       ],
+       "tests": [
+        {
+         "args": [
+          "RX-071"
+         ],
+         "expected": true
+        },
+        {
+         "args": [
+          "RX-071\n"
+         ],
+         "expected": false,
+         "hidden": true
+        },
+        {
+         "args": [
+          "rx-071"
+         ],
+         "expected": false,
+         "hidden": true
+        },
+        {
+         "args": [
+          "RX-٠٧١"
+         ],
+         "expected": false,
+         "hidden": true
+        }
+       ],
+       "function": "valid_label",
+       "topic": "matching-and-extracting-text"
+      },
+      {
+       "id": "regex-readings",
+       "title": "Extract Meter Readings",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Find every occurrence of the literal text ppm= followed immediately by one or more ASCII digits. Return the numbers as integers in order.\n\nImplement `readings(text)`.",
+       "topics": {},
+       "starter": "def readings(text):\n    pass\n",
+       "solution": "import re\ndef readings(text):\n    return [int(value) for value in re.findall(r\"ppm=([0-9]+)\", text)]\n",
+       "hints": [
+        "Capture only the digits and convert each match."
+       ],
+       "tests": [
+        {
+         "args": [
+          "ppm=12, ppm=003"
+         ],
+         "expected": [
+          12,
+          3
+         ]
+        },
+        {
+         "args": [
+          "ppm= low"
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          "ppm=01ppm=0"
+         ],
+         "expected": [
+          1,
+          0
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "readings",
+       "topic": "matching-and-extracting-text"
+      }
+     ]
+    },
+    {
      "id": "oop",
      "title": "Object-Oriented Programming",
      "summary": "Classes bundle data and the functions that work on it. Build your own\ntypes with __init__ and methods, make them print and compare nicely with\ndunder methods, reuse code with inheritance and super(), and protect data\nwith properties. Each test runs small checks against your class.",
@@ -12322,6 +12595,340 @@
      ]
     },
     {
+     "id": "oop-advanced",
+     "title": "Advanced Object-Oriented Python",
+     "summary": "Apply shared interfaces through inheritance and composition.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "inheritance-and-composition",
+       "title": "Inheritance and composition",
+       "learn": "A subclass can override a method on a base class. An object can also hold another object and delegate a step to it. Keep the interface small so callers can swap implementations.",
+       "topics": {
+        "concepts": [
+         "Method overriding",
+         "Polymorphism",
+         "Delegation"
+        ]
+       },
+       "example": "class Regular:\n    def price(self, subtotal):\n        return subtotal\nclass Student(Regular):\n    def price(self, subtotal):\n        return subtotal * 0.8\nfor plan in [Regular(), Student()]:\n    print(plan.price(20))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "oop-shipping-quote",
+       "title": "Quote Shipping for a Parcel",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Create a Standard class whose cost(units) returns 2 times units and an Express subclass whose override adds 5 using super(). Return the cost for the requested kind, standard or express.\n\nImplement `shipping_quote(kind, units)`.",
+       "topics": {},
+       "starter": "def shipping_quote(kind, units):\n    pass\n",
+       "solution": "class Standard:\n    def cost(self, units):\n        return 2 * units\nclass Express(Standard):\n    def cost(self, units):\n        return super().cost(units) + 5\ndef shipping_quote(kind, units):\n    plan = Express() if kind == \"express\" else Standard()\n    return plan.cost(units)\n",
+       "hints": [
+        "Define cost on both classes with the same signature."
+       ],
+       "tests": [
+        {
+         "args": [
+          "express",
+          4
+         ],
+         "expected": 13
+        },
+        {
+         "args": [
+          "standard",
+          0
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          "standard",
+          8
+         ],
+         "expected": 16,
+         "hidden": true
+        },
+        {
+         "args": [
+          "express",
+          1
+         ],
+         "expected": 7,
+         "hidden": true
+        }
+       ],
+       "function": "shipping_quote",
+       "topic": "inheritance-and-composition"
+      },
+      {
+       "id": "oop-delegated-receipt",
+       "title": "Use a Tax Policy",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Create a FeePolicy object with apply(subtotal), then a Receipt that stores a policy object. Use that policy to add the flat fee once to the sum of prices. Return the total.\n\nImplement `receipt_total(prices, fee)`.",
+       "topics": {},
+       "starter": "def receipt_total(prices, fee):\n    pass\n",
+       "solution": "class FeePolicy:\n    def __init__(self, fee):\n        self.fee = fee\n    def apply(self, subtotal):\n        return subtotal + self.fee\nclass Receipt:\n    def __init__(self, policy):\n        self.policy = policy\n    def total(self, prices):\n        return self.policy.apply(sum(prices))\ndef receipt_total(prices, fee):\n    return Receipt(FeePolicy(fee)).total(prices)\n",
+       "hints": [
+        "Pass the policy into the Receipt constructor."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           3,
+           4
+          ],
+          2
+         ],
+         "expected": 9
+        },
+        {
+         "args": [
+          [],
+          2
+         ],
+         "expected": 2,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           1,
+           1,
+           1
+          ],
+          0
+         ],
+         "expected": 3,
+         "hidden": true
+        }
+       ],
+       "function": "receipt_total",
+       "topic": "inheritance-and-composition"
+      }
+     ]
+    },
+    {
+     "id": "iterators-generators",
+     "title": "Iterators and Generators",
+     "summary": "Consume streams and write generators with yield.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "lazy-iteration",
+       "title": "Lazy iteration",
+       "learn": "iter obtains an iterator and next advances it. A generator remembers its local state each time it yields. Slicing an iterator with islice limits how many values you consume.",
+       "topics": {
+        "concepts": [
+         "Iterator protocol",
+         "yield",
+         "Lazy consumption"
+        ]
+       },
+       "example": "from itertools import islice\ndef squares():\n    n = 1\n    while True:\n        yield n * n\n        n += 1\nprint(list(islice(squares(), 4)))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "iter-running-tallies",
+       "title": "Running Tallies on Demand",
+       "difficulty": "easy",
+       "mode": "assert",
+       "statement": "Write a generator that yields the running sum after consuming each value. The judge takes the yielded values in order.\n\nImplement `running_tallies(values)`.",
+       "topics": {},
+       "starter": "def running_tallies(values):\n    pass\n",
+       "solution": "def running_tallies(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\n",
+       "hints": [
+        "Keep the accumulator in the generator's local state."
+       ],
+       "tests": [
+        {
+         "code": "assert list(running_tallies([4, -1, 3])) == [4, 3, 6]"
+        },
+        {
+         "code": "assert list(running_tallies([])) == []",
+         "hidden": true
+        },
+        {
+         "code": "assert list(running_tallies([0, 1, -2])) == [0, 1, -1]",
+         "hidden": true
+        }
+       ],
+       "topic": "lazy-iteration"
+      },
+      {
+       "id": "iter-first-matches",
+       "title": "Take a Limited Number of Matches",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Use a lazy filter or generator expression and return at most limit positive values in order. limit is nonnegative.\n\nImplement `first_positive(values, limit)`.",
+       "topics": {},
+       "starter": "def first_positive(values, limit):\n    pass\n",
+       "solution": "from itertools import islice\ndef first_positive(values, limit):\n    return list(islice((n for n in values if n > 0), limit))\n",
+       "hints": [
+        "Use islice to stop taking values when you reach the limit."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           0,
+           5,
+           -3,
+           8,
+           4
+          ],
+          2
+         ],
+         "expected": [
+          5,
+          8
+         ]
+        },
+        {
+         "args": [
+          [
+           7
+          ],
+          0
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           -1,
+           3
+          ],
+          9
+         ],
+         "expected": [
+          3
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "first_positive",
+       "topic": "lazy-iteration"
+      }
+     ]
+    },
+    {
+     "id": "decorators-context",
+     "title": "Decorators and Context Managers",
+     "summary": "Wrap a call and manage setup and cleanup.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "wrapping-calls-and-scopes",
+       "title": "Wrapping calls and scopes",
+       "learn": "A decorator receives a function and returns its replacement. A context manager surrounds a with block. Put cleanup in finally so it also happens on errors.",
+       "topics": {
+        "concepts": [
+         "Function wrappers",
+         "with blocks",
+         "Guaranteed cleanup"
+        ]
+       },
+       "example": "from contextlib import contextmanager\n@contextmanager\ndef activity(log):\n    log.append(\"start\")\n    try:\n        yield\n    finally:\n        log.append(\"finish\")\nlog = []\nwith activity(log):\n    log.append(\"working\")\nprint(log)\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "decorator-clamp-value",
+       "title": "Clamp a Decorated Result",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Write a decorator factory that caps a function's return value at cap. Apply it to a function that sums values, then return its decorated result.\n\nImplement `clamped_total(values, cap)`.",
+       "topics": {},
+       "starter": "def clamped_total(values, cap):\n    pass\n",
+       "solution": "from functools import wraps\ndef clamped_total(values, cap):\n    def capped(fn):\n        @wraps(fn)\n        def wrapped(*args, **kwargs):\n            return min(fn(*args, **kwargs), cap)\n        return wrapped\n    @capped\n    def total(items):\n        return sum(items)\n    return total(values)\n",
+       "hints": [
+        "Capture cap in the wrapper's enclosing scope."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           4,
+           5
+          ],
+          6
+         ],
+         "expected": 6
+        },
+        {
+         "args": [
+          [
+           4,
+           5
+          ],
+          20
+         ],
+         "expected": 9,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           -3
+          ],
+          0
+         ],
+         "expected": -3,
+         "hidden": true
+        }
+       ],
+       "function": "clamped_total",
+       "topic": "wrapping-calls-and-scopes"
+      },
+      {
+       "id": "context-phase-log",
+       "title": "Record a Work Scope",
+       "difficulty": "easy",
+       "mode": "function",
+       "statement": "Use a context manager that adds open on entry and close on exit. In its body add work, then if fail is true raise and catch ValueError outside the with block and add recovered. Return the log.\n\nImplement `phase_log(fail)`.",
+       "topics": {},
+       "starter": "def phase_log(fail):\n    pass\n",
+       "solution": "from contextlib import contextmanager\ndef phase_log(fail):\n    log = []\n    @contextmanager\n    def phase():\n        log.append(\"open\")\n        try:\n            yield\n        finally:\n            log.append(\"close\")\n    try:\n        with phase():\n            log.append(\"work\")\n            if fail:\n                raise ValueError(\"failed\")\n    except ValueError:\n        log.append(\"recovered\")\n    return log\n",
+       "hints": [
+        "Put close in the finally block and catch the raised error outside with."
+       ],
+       "tests": [
+        {
+         "args": [
+          false
+         ],
+         "expected": [
+          "open",
+          "work",
+          "close"
+         ]
+        },
+        {
+         "args": [
+          true
+         ],
+         "expected": [
+          "open",
+          "work",
+          "close",
+          "recovered"
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "phase_log",
+       "topic": "wrapping-calls-and-scopes"
+      }
+     ]
+    },
+    {
      "id": "pythonic",
      "title": "Pythonic Python",
      "summary": "Write Python the way experienced developers do: enumerate and zip, star\nunpacking, dict comprehensions, any/all, the collections module,\ngenerators, decorators and context managers. These are the idioms you will\nsee in every real codebase and AI library.",
@@ -12348,10 +12955,43 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Pythonic Python",
-       "learn": "Write Python the way experienced developers do: enumerate and zip, star\nunpacking, dict comprehensions, any/all, the collections module,\ngenerators, decorators and context managers. These are the idioms you will\nsee in every real codebase and AI library.",
-       "topics": {}
+       "id": "pair-and-unpack-values",
+       "title": "Pair and unpack values",
+       "learn": "Use enumerate for indexes and zip for related items. Star unpacking gathers the remaining values. Use any and all to combine predicates.",
+       "topics": {
+        "concepts": [
+         "Indexed iteration",
+         "Unpacking",
+         "Predicates"
+        ]
+       },
+       "example": "for rank, (name, score) in enumerate(zip([\"Ana\", \"Kai\"], [9, 7]), 1):\n    print(rank, name, score)\nprint(all(n >= 7 for n in [9, 7]))\n"
+      },
+      {
+       "id": "counting-and-grouping-with-collections",
+       "title": "Counting and grouping with collections",
+       "learn": "Counter counts items. defaultdict supplies an initial value on the first access to a missing key.",
+       "topics": {
+        "concepts": [
+         "Counter",
+         "defaultdict",
+         "Grouping"
+        ]
+       },
+       "example": "from collections import Counter, defaultdict\nwords = [\"ant\", \"ape\", \"ant\"]\ngroups = defaultdict(list)\nfor word in words:\n    groups[word[0]].append(word)\nprint(Counter(words), dict(groups))\n"
+      },
+      {
+       "id": "generators-and-reusable-wrappers",
+       "title": "Generators and reusable wrappers",
+       "learn": "Generators suspend at yield. Decorators wrap functions. Context managers pair setup with cleanup, including exits caused by exceptions.",
+       "topics": {
+        "concepts": [
+         "Generators",
+         "Decorators",
+         "Context managers"
+        ]
+       },
+       "example": "from contextlib import contextmanager\n@contextmanager\ndef session():\n    try:\n        yield (n * n for n in range(3))\n    finally:\n        print(\"Closed\")\nwith session() as values:\n    print(list(values))\n"
       }
      ],
      "questions": [
@@ -12438,7 +13078,7 @@
         }
        ],
        "function": "score_report",
-       "topic": "all"
+       "topic": "pair-and-unpack-values"
       },
       {
        "id": "star-unpacking",
@@ -12523,7 +13163,7 @@
         }
        ],
        "function": "split_ends",
-       "topic": "all"
+       "topic": "pair-and-unpack-values"
       },
       {
        "id": "invert-dict",
@@ -12593,7 +13233,7 @@
         }
        ],
        "function": "invert",
-       "topic": "all"
+       "topic": "pair-and-unpack-values"
       },
       {
        "id": "password-rules",
@@ -12662,7 +13302,7 @@
         }
        ],
        "function": "password_ok",
-       "topic": "all"
+       "topic": "pair-and-unpack-values"
       },
       {
        "id": "counter-top-words",
@@ -12749,7 +13389,7 @@
         }
        ],
        "function": "top_words",
-       "topic": "all"
+       "topic": "counting-and-grouping-with-collections"
       },
       {
        "id": "defaultdict-index",
@@ -12841,7 +13481,7 @@
         }
        ],
        "function": "word_index",
-       "topic": "all"
+       "topic": "counting-and-grouping-with-collections"
       },
       {
        "id": "chunk-generator",
@@ -12887,7 +13527,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "generators-and-reusable-wrappers"
       },
       {
        "id": "count-calls-decorator",
@@ -12931,7 +13571,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "generators-and-reusable-wrappers"
       },
       {
        "id": "suppress-context-manager",
@@ -12980,7 +13620,7 @@
          "hidden": true
         }
        ],
-       "topic": "all"
+       "topic": "generators-and-reusable-wrappers"
       }
      ]
     }
@@ -16242,10 +16882,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Arrays & Hashing",
-       "learn": "The most common interview pattern of all: trade a little memory for a lot of\nspeed by remembering what you have seen in a set or a dictionary. Turns many\nO(n^2) double loops into a single O(n) pass.",
-       "topics": {}
+       "id": "lookup-keys-and-complements",
+       "title": "Lookup keys and complements",
+       "learn": "Use a set to test membership and a dictionary to record counts or positions. For a target sum, look up the difference between the target and the current item.",
+       "topics": {
+        "concepts": [
+         "Membership",
+         "Complements",
+         "Frequency tables"
+        ]
+       },
+       "example": "seen = set()\nfor number in [7, 3, 8]:\n    if 11 - number in seen:\n        print(11 - number, number)\n    seen.add(number)\n"
+      },
+      {
+       "id": "grouping-and-range-summaries",
+       "title": "Grouping and range summaries",
+       "learn": "Group equivalent items by a canonical key. To compute products excluding the current item, combine a summary of the values on each side. For runs, start at values with no predecessor.",
+       "topics": {
+        "concepts": [
+         "Canonical keys",
+         "Prefix and suffix products",
+         "Consecutive runs"
+        ]
+       },
+       "example": "groups = {}\nfor word in [\"rail\", \"liar\", \"fern\"]:\n    groups.setdefault(\"\".join(sorted(word)), []).append(word)\nprint(list(groups.values()))\n"
       }
      ],
      "questions": [
@@ -16344,7 +17004,7 @@
          "url": "https://leetcode.com/problems/contains-duplicate/"
         }
        ],
-       "topic": "all"
+       "topic": "lookup-keys-and-complements"
       },
       {
        "id": "valid-anagram",
@@ -16423,7 +17083,7 @@
          "url": "https://leetcode.com/problems/valid-anagram/"
         }
        ],
-       "topic": "all"
+       "topic": "lookup-keys-and-complements"
       },
       {
        "id": "two-sum",
@@ -16533,7 +17193,7 @@
          "url": "https://leetcode.com/problems/two-sum/"
         }
        ],
-       "topic": "all"
+       "topic": "lookup-keys-and-complements"
       },
       {
        "id": "group-anagrams",
@@ -16669,7 +17329,7 @@
          "url": "https://leetcode.com/problems/group-anagrams/"
         }
        ],
-       "topic": "all"
+       "topic": "grouping-and-range-summaries"
       },
       {
        "id": "top-k-frequent",
@@ -16794,7 +17454,7 @@
          "url": "https://leetcode.com/problems/top-k-frequent-elements/"
         }
        ],
-       "topic": "all"
+       "topic": "grouping-and-range-summaries"
       },
       {
        "id": "product-except-self",
@@ -16911,7 +17571,7 @@
          "url": "https://leetcode.com/problems/product-of-array-except-self/"
         }
        ],
-       "topic": "all"
+       "topic": "grouping-and-range-summaries"
       },
       {
        "id": "longest-consecutive-sequence",
@@ -17016,7 +17676,7 @@
          "url": "https://leetcode.com/problems/longest-consecutive-sequence/"
         }
        ],
-       "topic": "all"
+       "topic": "grouping-and-range-summaries"
       }
      ]
     },
@@ -17044,10 +17704,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Two Pointers",
-       "learn": "Two indexes walking through the same list, either from both ends towards\nthe middle or one fast and one slow. On sorted data this replaces a nested\nloop with a single O(n) sweep and O(1) extra memory.",
-       "topics": {}
+       "id": "move-pointers-with-a-rule",
+       "title": "Move pointers with a rule",
+       "learn": "Order tells you which end to move. When writing into a list in place, use a second index for the next output position.",
+       "topics": {
+        "concepts": [
+         "Sorted pairs",
+         "Opposing pointers",
+         "Read and write indexes"
+        ]
+       },
+       "example": "values = [1, 3, 6, 9]\nleft, right = 0, len(values) - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == 9:\n        print(values[left], values[right])\n        break\n    if total < 9:\n        left += 1\n    else:\n        right -= 1\n"
+      },
+      {
+       "id": "eliminate-candidates",
+       "title": "Eliminate candidates",
+       "learn": "For a container, the shorter side limits height. For a triple sum, fix one value and search the sorted remainder for a pair. Skip repeat choices when results must be unique.",
+       "topics": {
+        "concepts": [
+         "Limiting height",
+         "Reducing three values to a pair",
+         "Duplicate skipping"
+        ]
+       },
+       "example": "heights = [2, 5, 4]\nleft, right = 0, 2\nprint(min(heights[left], heights[right]) * (right - left))\nleft += 1\nprint(min(heights[left], heights[right]) * (right - left))\n"
       }
      ],
      "questions": [
@@ -17122,7 +17802,7 @@
          "url": "https://leetcode.com/problems/valid-palindrome/"
         }
        ],
-       "topic": "all"
+       "topic": "move-pointers-with-a-rule"
       },
       {
        "id": "two-sum-sorted",
@@ -17234,7 +17914,7 @@
          "url": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
         }
        ],
-       "topic": "all"
+       "topic": "move-pointers-with-a-rule"
       },
       {
        "id": "remove-duplicates-sorted",
@@ -17293,7 +17973,7 @@
          "url": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
         }
        ],
-       "topic": "all"
+       "topic": "move-pointers-with-a-rule"
       },
       {
        "id": "container-most-water",
@@ -17403,7 +18083,7 @@
          "url": "https://leetcode.com/problems/container-with-most-water/"
         }
        ],
-       "topic": "all"
+       "topic": "eliminate-candidates"
       },
       {
        "id": "three-sum",
@@ -17578,7 +18258,7 @@
          "url": "https://leetcode.com/problems/3sum/"
         }
        ],
-       "topic": "all"
+       "topic": "eliminate-candidates"
       }
      ]
     },
@@ -17606,10 +18286,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Sliding Window",
-       "learn": "Look at a contiguous slice of a list or string, then slide it: add what\nenters on the right, remove what leaves on the left. Fixed-size windows and\ngrow/shrink windows solve most \"best subarray / substring\" questions in O(n).",
-       "topics": {}
+       "id": "update-a-running-summary",
+       "title": "Update a running summary",
+       "learn": "Add the entering value and subtract the departing one to update a fixed window. To track a buy and sell opportunity, keep the smallest earlier price.",
+       "topics": {
+        "concepts": [
+         "Fixed windows",
+         "Running sums",
+         "Running minimum"
+        ]
+       },
+       "example": "data = [5, 1, 4, 8]\nwindow = sum(data[:2])\nfor right in range(2, len(data)):\n    window += data[right] - data[right - 2]\n    print(window)\n"
+      },
+      {
+       "id": "resize-windows",
+       "title": "Resize windows",
+       "learn": "Extend the right edge and move the left edge while the window breaks a rule or can be shortened. Maintain counts or a total to check the rule efficiently.",
+       "topics": {
+        "concepts": [
+         "Variable windows",
+         "Frequency constraints",
+         "Last seen index"
+        ]
+       },
+       "example": "text = \"abca\"\nleft = 0\nlast = {}\nfor right, char in enumerate(text):\n    left = max(left, last.get(char, -1) + 1)\n    last[char] = right\n    print(text[left:right + 1])\n"
       }
      ],
      "questions": [
@@ -17709,7 +18409,7 @@
          "url": "https://leetcode.com/problems/maximum-average-subarray-i/"
         }
        ],
-       "topic": "all"
+       "topic": "update-a-running-summary"
       },
       {
        "id": "best-time-stock",
@@ -17808,7 +18508,7 @@
          "url": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"
         }
        ],
-       "topic": "all"
+       "topic": "update-a-running-summary"
       },
       {
        "id": "longest-unique-substring",
@@ -17883,7 +18583,7 @@
          "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
         }
        ],
-       "topic": "all"
+       "topic": "resize-windows"
       },
       {
        "id": "min-subarray-sum",
@@ -17990,7 +18690,7 @@
          "url": "https://leetcode.com/problems/minimum-size-subarray-sum/"
         }
        ],
-       "topic": "all"
+       "topic": "resize-windows"
       },
       {
        "id": "char-replacement",
@@ -18072,7 +18772,7 @@
          "url": "https://leetcode.com/problems/longest-repeating-character-replacement/"
         }
        ],
-       "topic": "all"
+       "topic": "resize-windows"
       }
      ]
     },
@@ -18101,10 +18801,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Stacks & Queues",
-       "learn": "A stack is last-in-first-out (a Python list with append/pop); a queue is\nfirst-in-first-out (collections.deque). Stacks match brackets, evaluate\nexpressions and power the \"monotonic stack\" pattern for next-greater problems.",
-       "topics": {}
+       "id": "stack-and-queue-operations",
+       "title": "Stack and queue operations",
+       "learn": "A stack removes the newest item first. A queue removes the oldest. Transferring between stacks reverses the ordering.",
+       "topics": {
+        "concepts": [
+         "LIFO",
+         "FIFO",
+         "Stack invariants"
+        ]
+       },
+       "example": "incoming = [\"first\", \"second\", \"third\"]\noutgoing = []\nwhile incoming:\n    outgoing.append(incoming.pop())\nprint(outgoing.pop())\n"
+      },
+      {
+       "id": "stack-evaluation-and-ordering",
+       "title": "Stack evaluation and ordering",
+       "learn": "Push operands for postfix calculations. For next-greater problems, store unresolved indexes and pop them when a new value provides their answer.",
+       "topics": {
+        "concepts": [
+         "Postfix evaluation",
+         "Monotonic stacks",
+         "Unresolved indexes"
+        ]
+       },
+       "example": "values = [4, 2, 5]\nwaiting = []\nfor i, value in enumerate(values):\n    while waiting and values[waiting[-1]] < value:\n        print(waiting.pop(), i)\n    waiting.append(i)\n"
       }
      ],
      "questions": [
@@ -18185,7 +18905,7 @@
          "url": "https://leetcode.com/problems/valid-parentheses/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-and-queue-operations"
       },
       {
        "id": "min-stack",
@@ -18239,7 +18959,7 @@
          "url": "https://leetcode.com/problems/min-stack/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-and-queue-operations"
       },
       {
        "id": "queue-two-stacks",
@@ -18295,7 +19015,7 @@
          "url": "https://leetcode.com/problems/implement-queue-using-stacks/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-and-queue-operations"
       },
       {
        "id": "eval-rpn",
@@ -18411,7 +19131,7 @@
          "url": "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-evaluation-and-ordering"
       },
       {
        "id": "daily-temperatures",
@@ -18523,7 +19243,7 @@
          "url": "https://leetcode.com/problems/daily-temperatures/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-evaluation-and-ordering"
       },
       {
        "id": "largest-rectangle-histogram",
@@ -18630,7 +19350,7 @@
          "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/"
         }
        ],
-       "topic": "all"
+       "topic": "stack-evaluation-and-ordering"
       }
      ]
     },
@@ -18658,10 +19378,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Binary Search",
-       "learn": "Halve the search space on every step. Works on any sorted list and, more\nsurprisingly, on any yes/no question whose answer flips only once\n(\"binary search on the answer\").",
-       "topics": {}
+       "id": "find-a-sorted-position",
+       "title": "Find a sorted position",
+       "learn": "Use comparisons at the midpoint to shrink the interval. A lower bound is the first position with value at least the target.",
+       "topics": {
+        "concepts": [
+         "Half-open intervals",
+         "Lower bounds",
+         "Insertion indexes"
+        ]
+       },
+       "example": "values = [2, 5, 5, 9]\nlo, hi = 0, len(values)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if values[mid] < 5:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)\n"
+      },
+      {
+       "id": "search-a-boundary-or-answer",
+       "title": "Search a boundary or answer",
+       "learn": "Binary search can find the first true value of a monotonic condition. In a rotated list, identify the sorted half first and test whether that half could contain the target.",
+       "topics": {
+        "concepts": [
+         "Monotonic conditions",
+         "Minimum feasible answer",
+         "Rotated arrays"
+        ]
+       },
+       "example": "lo, hi = 1, 19\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if 4 * mid >= 19:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)\n"
       }
      ],
      "questions": [
@@ -18772,7 +19512,7 @@
          "url": "https://leetcode.com/problems/binary-search/"
         }
        ],
-       "topic": "all"
+       "topic": "find-a-sorted-position"
       },
       {
        "id": "search-insert-position",
@@ -18859,7 +19599,7 @@
          "url": "https://leetcode.com/problems/search-insert-position/"
         }
        ],
-       "topic": "all"
+       "topic": "find-a-sorted-position"
       },
       {
        "id": "integer-sqrt",
@@ -18933,7 +19673,7 @@
          "url": "https://leetcode.com/problems/sqrtx/"
         }
        ],
-       "topic": "all"
+       "topic": "search-a-boundary-or-answer"
       },
       {
        "id": "first-last-position",
@@ -19055,7 +19795,7 @@
          "url": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
         }
        ],
-       "topic": "all"
+       "topic": "search-a-boundary-or-answer"
       },
       {
        "id": "search-rotated-array",
@@ -19174,7 +19914,7 @@
          "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/"
         }
        ],
-       "topic": "all"
+       "topic": "search-a-boundary-or-answer"
       },
       {
        "id": "min-eating-speed",
@@ -19283,7 +20023,7 @@
          "url": "https://leetcode.com/problems/koko-eating-bananas/"
         }
        ],
-       "topic": "all"
+       "topic": "search-a-boundary-or-answer"
       }
      ]
     },
@@ -19311,10 +20051,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Linked Lists",
-       "learn": "A chain of nodes where each node points to the next one. No indexing, so you\nmove pointers around instead: reversing, merging, finding the middle and\nspotting cycles with fast and slow pointers.",
-       "topics": {}
+       "id": "follow-and-change-links",
+       "title": "Follow and change links",
+       "learn": "Save a reference to the remaining chain before changing next. A dummy head gives you one uniform place to begin attaching merged nodes.",
+       "topics": {
+        "concepts": [
+         "Node references",
+         "Reversing links",
+         "Merging chains"
+        ]
+       },
+       "example": "class Node:\n    def __init__(self, value, next_node=None):\n        self.value, self.next = value, next_node\nfirst = Node(3, Node(6))\nsecond = first.next\nfirst.next = None\nsecond.next = first\nprint(second.value, second.next.value)\n"
+      },
+      {
+       "id": "advance-pointers-at-different-speeds",
+       "title": "Advance pointers at different speeds",
+       "learn": "Two references can move at different rates or maintain a fixed gap. In a cycle, a fast pointer will eventually catch a slower one.",
+       "topics": {
+        "concepts": [
+         "Cycle detection",
+         "Pointer gaps",
+         "End-of-list checks"
+        ]
+       },
+       "example": "links = [1, 2, 3, 1]\nslow = fast = 0\nwhile True:\n    slow = links[slow]\n    fast = links[links[fast]]\n    if slow == fast:\n        print(\"Meeting at\", slow)\n        break\n"
       }
      ],
      "questions": [
@@ -19371,7 +20131,7 @@
          "url": "https://leetcode.com/problems/reverse-linked-list/"
         }
        ],
-       "topic": "all"
+       "topic": "follow-and-change-links"
       },
       {
        "id": "middle-of-linked-list",
@@ -19422,7 +20182,7 @@
          "url": "https://leetcode.com/problems/middle-of-the-linked-list/"
         }
        ],
-       "topic": "all"
+       "topic": "follow-and-change-links"
       },
       {
        "id": "merge-two-sorted-lists",
@@ -19484,7 +20244,7 @@
          "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
         }
        ],
-       "topic": "all"
+       "topic": "follow-and-change-links"
       },
       {
        "id": "linked-list-cycle",
@@ -19544,7 +20304,7 @@
          "url": "https://leetcode.com/problems/linked-list-cycle/"
         }
        ],
-       "topic": "all"
+       "topic": "advance-pointers-at-different-speeds"
       },
       {
        "id": "remove-nth-from-end",
@@ -19600,7 +20360,7 @@
          "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
         }
        ],
-       "topic": "all"
+       "topic": "advance-pointers-at-different-speeds"
       }
      ]
     },
@@ -19629,10 +20389,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Backtracking",
-       "learn": "Build an answer one choice at a time, recurse, then undo the choice and try\nthe next one. The universal tool for \"list all subsets / permutations /\ncombinations / arrangements\", with pruning to skip hopeless branches early.",
-       "topics": {}
+       "id": "make-and-undo-choices",
+       "title": "Make and undo choices",
+       "learn": "Choose a candidate, explore the next level and undo the choice. Save a copy of the path as each answer is found.",
+       "topics": {
+        "concepts": [
+         "Decision trees",
+         "Base cases",
+         "State restoration"
+        ]
+       },
+       "example": "def visit(index, path):\n    if index == len(items):\n        print(path.copy())\n        return\n    visit(index + 1, path)\n    path.append(items[index])\n    visit(index + 1, path)\n    path.pop()\nitems = [\"a\", \"b\"]\nvisit(0, [])\n"
+      },
+      {
+       "id": "prune-invalid-choices",
+       "title": "Prune invalid choices",
+       "learn": "Skip a branch as soon as it breaks a constraint. Track just the state needed to check each candidate, such as unmatched openings or occupied columns.",
+       "topics": {
+        "concepts": [
+         "Pruning",
+         "Feasible prefixes",
+         "Constraint state"
+        ]
+       },
+       "example": "def build(text, opened, closed):\n    if closed == 2:\n        print(text)\n        return\n    if opened < 2:\n        build(text + \"(\", opened + 1, closed)\n    if closed < opened:\n        build(text + \")\", opened, closed + 1)\nbuild(\"\", 0, 0)\n"
       }
      ],
      "questions": [
@@ -19828,7 +20608,7 @@
          "url": "https://leetcode.com/problems/subsets/"
         }
        ],
-       "topic": "all"
+       "topic": "make-and-undo-choices"
       },
       {
        "id": "permutations",
@@ -20134,7 +20914,7 @@
          "url": "https://leetcode.com/problems/permutations/"
         }
        ],
-       "topic": "all"
+       "topic": "make-and-undo-choices"
       },
       {
        "id": "generate-parentheses",
@@ -20221,7 +21001,7 @@
          "url": "https://leetcode.com/problems/generate-parentheses/"
         }
        ],
-       "topic": "all"
+       "topic": "prune-invalid-choices"
       },
       {
        "id": "combination-sum",
@@ -20400,7 +21180,7 @@
          "url": "https://leetcode.com/problems/combination-sum/"
         }
        ],
-       "topic": "all"
+       "topic": "prune-invalid-choices"
       },
       {
        "id": "n-queens-count",
@@ -20478,7 +21258,7 @@
          "url": "https://leetcode.com/problems/n-queens-ii/"
         }
        ],
-       "topic": "all"
+       "topic": "prune-invalid-choices"
       }
      ]
     },
@@ -20508,10 +21288,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Binary Trees",
-       "learn": "Each node has up to two children. Almost every tree problem is a short\nrecursive function (depth-first search) or a queue-driven level-by-level walk\n(breadth-first search). Binary search trees add an ordering you can exploit.",
-       "topics": {}
+       "id": "traverse-a-binary-tree",
+       "title": "Traverse a binary tree",
+       "learn": "Depth-first recursion solves and combines subtrees. For level order, use a queue and process the nodes currently in it before moving to the next level.",
+       "topics": {
+        "concepts": [
+         "DFS",
+         "BFS",
+         "Base cases"
+        ]
+       },
+       "example": "def height(tree):\n    if tree is None:\n        return 0\n    value, left, right = tree\n    return 1 + max(height(left), height(right))\nprint(height((4, (2, None, None), None)))\n"
+      },
+      {
+       "id": "carry-bounds-and-path-totals",
+       "title": "Carry bounds and path totals",
+       "learn": "Search-tree ordering applies to every ancestor. Carry the full permitted range down the tree. For path sums, distinguish a branch that can extend upward from a path using both children.",
+       "topics": {
+        "concepts": [
+         "Ancestor bounds",
+         "Common ancestors",
+         "Branch gains"
+        ]
+       },
+       "example": "def inside(value, low, high):\n    return low < value < high\nprint(inside(7, float(\"-inf\"), 10))\nprint(inside(11, 5, 10))\n"
       }
      ],
      "questions": [
@@ -20565,7 +21365,7 @@
          "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
         }
        ],
-       "topic": "all"
+       "topic": "traverse-a-binary-tree"
       },
       {
        "id": "invert-binary-tree",
@@ -20619,7 +21419,7 @@
          "url": "https://leetcode.com/problems/invert-binary-tree/"
         }
        ],
-       "topic": "all"
+       "topic": "traverse-a-binary-tree"
       },
       {
        "id": "same-tree",
@@ -20676,7 +21476,7 @@
          "url": "https://leetcode.com/problems/same-tree/"
         }
        ],
-       "topic": "all"
+       "topic": "traverse-a-binary-tree"
       },
       {
        "id": "level-order-traversal",
@@ -20732,7 +21532,7 @@
          "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
         }
        ],
-       "topic": "all"
+       "topic": "traverse-a-binary-tree"
       },
       {
        "id": "validate-bst",
@@ -20792,7 +21592,7 @@
          "url": "https://leetcode.com/problems/validate-binary-search-tree/"
         }
        ],
-       "topic": "all"
+       "topic": "carry-bounds-and-path-totals"
       },
       {
        "id": "lca-bst",
@@ -20844,7 +21644,7 @@
          "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
         }
        ],
-       "topic": "all"
+       "topic": "carry-bounds-and-path-totals"
       },
       {
        "id": "max-path-sum",
@@ -20902,7 +21702,161 @@
          "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
         }
        ],
-       "topic": "all"
+       "topic": "carry-bounds-and-path-totals"
+      }
+     ]
+    },
+    {
+     "id": "tries",
+     "title": "Tries",
+     "summary": "Search shared text prefixes with a character tree.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "prefix-indexes",
+       "title": "Prefix indexes",
+       "learn": "A trie walks one edge per character. Store an end marker to distinguish a full word from a prefix. A terminal marker can coexist with child edges.",
+       "topics": {
+        "concepts": [
+         "Character edges",
+         "Prefix traversal",
+         "Terminal markers"
+        ]
+       },
+       "example": "root = {}\nfor word in [\"art\", \"artist\"]:\n    node = root\n    for char in word:\n        node = node.setdefault(char, {})\n    node[\"\"] = True\nprint(root[\"a\"][\"r\"][\"t\"][\"\"])\nprint(\"i\" in root[\"a\"][\"r\"][\"t\"])\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "trie-classify-query",
+       "title": "Classify a Trie Lookup",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Build a trie of nonempty words. For each nonempty query return word for a complete entry, prefix for a proper prefix only, or missing for neither.\n\nImplement `classify_queries(words, queries)`.",
+       "topics": {},
+       "starter": "def classify_queries(words, queries):\n    pass\n",
+       "solution": "def classify_queries(words, queries):\n    root = {}\n    for word in words:\n        node = root\n        for char in word:\n            node = node.setdefault(char, {})\n        node[\"\"] = True\n    result = []\n    for query in queries:\n        node = root\n        for char in query:\n            if char not in node:\n                result.append(\"missing\")\n                break\n            node = node[char]\n        else:\n            result.append(\"word\" if \"\" in node else \"prefix\")\n    return result\n",
+       "hints": [
+        "Use an end marker that cannot be confused with a character."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           "art",
+           "artist"
+          ],
+          [
+           "ar",
+           "art",
+           "arm"
+          ]
+         ],
+         "expected": [
+          "prefix",
+          "word",
+          "missing"
+         ]
+        },
+        {
+         "args": [
+          [],
+          [
+           "a"
+          ]
+         ],
+         "expected": [
+          "missing"
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           "ab",
+           "abc"
+          ],
+          [
+           "abc",
+           "a"
+          ]
+         ],
+         "expected": [
+          "word",
+          "prefix"
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "classify_queries",
+       "topic": "prefix-indexes"
+      },
+      {
+       "id": "trie-prefix-frequency",
+       "title": "Count Prefix Matches",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Insert each nonempty word into a trie and count how many input words pass through each node, including duplicates. Return the counts for each requested nonempty prefix.\n\nImplement `prefix_counts(words, prefixes)`.",
+       "topics": {},
+       "starter": "def prefix_counts(words, prefixes):\n    pass\n",
+       "solution": "def prefix_counts(words, prefixes):\n    root = {}\n    for word in words:\n        node = root\n        for char in word:\n            edge = node.setdefault(char, [0, {}])\n            edge[0] += 1\n            node = edge[1]\n    output = []\n    for prefix in prefixes:\n        node = root\n        for char in prefix:\n            if char not in node:\n                output.append(0)\n                break\n            count, node = node[char]\n        else:\n            output.append(count)\n    return output\n",
+       "hints": [
+        "Increment the count associated with every edge taken during insertion."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           "pine",
+           "pin",
+           "pie",
+           "pin"
+          ],
+          [
+           "pi",
+           "pin",
+           "pea"
+          ]
+         ],
+         "expected": [
+          4,
+          3,
+          0
+         ]
+        },
+        {
+         "args": [
+          [],
+          [
+           "a"
+          ]
+         ],
+         "expected": [
+          0
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           "a",
+           "a",
+           "ab"
+          ],
+          [
+           "a",
+           "ab"
+          ]
+         ],
+         "expected": [
+          3,
+          1
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "prefix_counts",
+       "topic": "prefix-indexes"
       }
      ]
     },
@@ -24795,6 +25749,163 @@
         }
        ],
        "topic": "graph-topo"
+      }
+     ]
+    },
+    {
+     "id": "advanced-graphs",
+     "title": "Advanced Graphs",
+     "summary": "Order dependencies and compute distances on weighted graphs.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "graph-order-and-shortest-paths",
+       "title": "Graph order and shortest paths",
+       "learn": "A node with no incoming dependency can be processed immediately. In Dijkstra's algorithm, expand the cheapest tentative distance first and ignore outdated heap entries. All edge weights must be nonnegative.",
+       "topics": {
+        "concepts": [
+         "Topological ordering",
+         "In-degree",
+         "Distance relaxation"
+        ]
+       },
+       "example": "from heapq import heappush, heappop\nqueue = [(0, \"start\")]\nheappush(queue, (8, \"park\"))\nheappush(queue, (3, \"shop\"))\nwhile queue:\n    print(heappop(queue))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "graph-build-ready",
+       "title": "Order a Set of Jobs",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Jobs are numbered 0 through n-1. Each edge [a,b] requires a before b. Return the lexicographically smallest valid order or an empty list if there is a cycle. Edges are distinct.\n\nImplement `job_order(n, edges)`.",
+       "topics": {},
+       "starter": "def job_order(n, edges):\n    pass\n",
+       "solution": "from heapq import heapify, heappop, heappush\ndef job_order(n, edges):\n    graph = [[] for _ in range(n)]\n    degree = [0] * n\n    for a, b in edges:\n        graph[a].append(b)\n        degree[b] += 1\n    ready = [i for i in range(n) if degree[i] == 0]\n    heapify(ready)\n    order = []\n    while ready:\n        a = heappop(ready)\n        order.append(a)\n        for b in graph[a]:\n            degree[b] -= 1\n            if degree[b] == 0:\n                heappush(ready, b)\n    return order if len(order) == n else []\n",
+       "hints": [
+        "Use a min-heap for the currently available jobs."
+       ],
+       "tests": [
+        {
+         "args": [
+          4,
+          [
+           [
+            0,
+            2
+           ],
+           [
+            1,
+            2
+           ]
+          ]
+         ],
+         "expected": [
+          0,
+          1,
+          2,
+          3
+         ]
+        },
+        {
+         "args": [
+          2,
+          [
+           [
+            0,
+            1
+           ],
+           [
+            1,
+            0
+           ]
+          ]
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          3,
+          [
+           [
+            2,
+            0
+           ]
+          ]
+         ],
+         "expected": [
+          1,
+          2,
+          0
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "job_order",
+       "topic": "graph-order-and-shortest-paths"
+      },
+      {
+       "id": "graph-courier-distance",
+       "title": "Cheapest Courier Route",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Each directed edge is [source,destination,cost] with a nonnegative cost. Return the minimum total cost from start to end, or -1 if unreachable.\n\nImplement `courier_cost(n, edges, start, end)`.",
+       "topics": {},
+       "starter": "def courier_cost(n, edges, start, end):\n    pass\n",
+       "solution": "from heapq import heappop, heappush\ndef courier_cost(n, edges, start, end):\n    graph = [[] for _ in range(n)]\n    for a, b, cost in edges:\n        graph[a].append((b, cost))\n    distance = [float(\"inf\")] * n\n    distance[start] = 0\n    heap = [(0, start)]\n    while heap:\n        cost, node = heappop(heap)\n        if cost != distance[node]:\n            continue\n        if node == end:\n            return cost\n        for next_node, weight in graph[node]:\n            candidate = cost + weight\n            if candidate < distance[next_node]:\n                distance[next_node] = candidate\n                heappush(heap, (candidate, next_node))\n    return -1\n",
+       "hints": [
+        "When a route is cheaper, update its distance and push the new pair."
+       ],
+       "tests": [
+        {
+         "args": [
+          3,
+          [
+           [
+            0,
+            1,
+            8
+           ],
+           [
+            0,
+            2,
+            2
+           ],
+           [
+            2,
+            1,
+            3
+           ]
+          ],
+          0,
+          1
+         ],
+         "expected": 5
+        },
+        {
+         "args": [
+          2,
+          [],
+          0,
+          1
+         ],
+         "expected": -1,
+         "hidden": true
+        },
+        {
+         "args": [
+          1,
+          [],
+          0,
+          0
+         ],
+         "expected": 0,
+         "hidden": true
+        }
+       ],
+       "function": "courier_cost",
+       "topic": "graph-order-and-shortest-paths"
       }
      ]
     },
@@ -29791,13 +30902,284 @@
        "topic": "dp2-strings"
       }
      ]
+    },
+    {
+     "id": "bit-manipulation",
+     "title": "Bit Manipulation",
+     "summary": "Build bit masks and use them to represent flags.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "bit-masks-and-parity",
+       "title": "Bit masks and parity",
+       "learn": "Shift 1 left by k to select bit k. OR sets a bit, AND tests it and XOR toggles it. Bit positions start at zero from the right.",
+       "topics": {
+        "concepts": [
+         "Shifts",
+         "Bit masks",
+         "XOR parity"
+        ]
+       },
+       "example": "mask = 0\nmask |= 1 << 3\nmask |= 1 << 1\nprint(bin(mask))\nmask ^= 1 << 3\nprint(bool(mask & (1 << 1)), bin(mask))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "bits-pack-switches",
+       "title": "Pack Active Switches",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Return an integer with bits at the given nonnegative positions set to 1. Repeated positions are allowed.\n\nImplement `active_mask(positions)`.",
+       "topics": {},
+       "starter": "def active_mask(positions):\n    pass\n",
+       "solution": "def active_mask(positions):\n    mask = 0\n    for position in positions:\n        mask |= 1 << position\n    return mask\n",
+       "hints": [
+        "Use OR so setting the same bit twice has the same effect as setting it once."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           1,
+           3
+          ]
+         ],
+         "expected": 10
+        },
+        {
+         "args": [
+          []
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           0,
+           0,
+           4
+          ]
+         ],
+         "expected": 17,
+         "hidden": true
+        }
+       ],
+       "function": "active_mask",
+       "topic": "bit-masks-and-parity"
+      },
+      {
+       "id": "bits-toggle-switches",
+       "title": "Toggle a Bank of Switches",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Starting from a nonnegative integer mask, toggle every listed bit position in order and return the final mask.\n\nImplement `toggle_switches(mask, positions)`.",
+       "topics": {},
+       "starter": "def toggle_switches(mask, positions):\n    pass\n",
+       "solution": "def toggle_switches(mask, positions):\n    for position in positions:\n        mask ^= 1 << position\n    return mask\n",
+       "hints": [
+        "Repeated XOR with the same mask cancels out."
+       ],
+       "tests": [
+        {
+         "args": [
+          10,
+          [
+           1,
+           0
+          ]
+         ],
+         "expected": 9
+        },
+        {
+         "args": [
+          0,
+          [
+           3,
+           3
+          ]
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          4,
+          []
+         ],
+         "expected": 4,
+         "hidden": true
+        }
+       ],
+       "function": "toggle_switches",
+       "topic": "bit-masks-and-parity"
+      }
+     ]
+    },
+    {
+     "id": "matrix-geometry",
+     "title": "Matrix and Grid Geometry",
+     "summary": "Work with row and column coordinates and their boundaries.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "coordinate-transformations",
+       "title": "Coordinate transformations",
+       "learn": "A matrix position is a row and column. A clockwise rotation takes (row, column) to (column, height - 1 - row). When visiting neighbors, check row and column bounds separately.",
+       "topics": {
+        "concepts": [
+         "Coordinate mapping",
+         "Rectangular grids",
+         "Bounds checks"
+        ]
+       },
+       "example": "height, width = 2, 3\nrow, column = 1, 2\nprint(\"Rotated position:\", (column, height - 1 - row))\nprint([(r, c) for r, c in [(row - 1, column), (row, column + 1)] if 0 <= r < height and 0 <= c < width])\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "matrix-clockwise-board",
+       "title": "Rotate a Rectangular Board",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Return a new matrix rotated 90 degrees clockwise. Each input row has the same positive length. Return an empty list for an empty board.\n\nImplement `rotate_board(board)`.",
+       "topics": {},
+       "starter": "def rotate_board(board):\n    pass\n",
+       "solution": "def rotate_board(board):\n    return [list(column) for column in zip(*board[::-1])]\n",
+       "hints": [
+        "Reverse the row order and then transpose the matrix."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           [
+            1,
+            2,
+            3
+           ],
+           [
+            4,
+            5,
+            6
+           ]
+          ]
+         ],
+         "expected": [
+          [
+           4,
+           1
+          ],
+          [
+           5,
+           2
+          ],
+          [
+           6,
+           3
+          ]
+         ]
+        },
+        {
+         "args": [
+          []
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           [
+            5
+           ],
+           [
+            7
+           ]
+          ]
+         ],
+         "expected": [
+          [
+           7,
+           5
+          ]
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "rotate_board",
+       "topic": "coordinate-transformations"
+      },
+      {
+       "id": "matrix-grid-exposure",
+       "title": "Count Exposed Plot Edges",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "A rectangular grid contains 1 for planted plots and 0 for empty plots. Count the sides of planted plots that face an empty plot or the edge of the grid.\n\nImplement `exposed_edges(grid)`.",
+       "topics": {},
+       "starter": "def exposed_edges(grid):\n    pass\n",
+       "solution": "def exposed_edges(grid):\n    count = 0\n    for r, row in enumerate(grid):\n        for c, cell in enumerate(row):\n            if cell:\n                for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:\n                    nr, nc = r + dr, c + dc\n                    if not (0 <= nr < len(grid) and 0 <= nc < len(row)) or grid[nr][nc] == 0:\n                        count += 1\n    return count\n",
+       "hints": [
+        "Inspect the four edge-sharing neighbors of every planted plot."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           [
+            1,
+            1
+           ],
+           [
+            0,
+            1
+           ]
+          ]
+         ],
+         "expected": 8
+        },
+        {
+         "args": [
+          [
+           [
+            0,
+            0
+           ]
+          ]
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           [
+            1
+           ]
+          ]
+         ],
+         "expected": 4,
+         "hidden": true
+        },
+        {
+         "args": [
+          []
+         ],
+         "expected": 0,
+         "hidden": true
+        }
+       ],
+       "function": "exposed_edges",
+       "topic": "coordinate-transformations"
+      }
+     ]
     }
    ]
   },
   {
    "id": "ai",
    "title": "AI Engineering",
-   "tagline": "NumPy, Pandas, ML from scratch, transformers and RAG",
+   "tagline": "NumPy, Pandas, ML from scratch, transformers, RAG and agents",
    "requires": [
     "foundations"
    ],
@@ -39385,10 +40767,43 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Machine Learning from Scratch",
-       "learn": "Build the classic algorithms yourself with NumPy: loss functions and\nevaluation metrics, linear regression trained by gradient descent and\nsolved in closed form, k-nearest neighbours and k-means. Once you have\nwritten them, library calls like model.fit() stop being magic.",
-       "topics": {}
+       "id": "measure-prediction-quality",
+       "title": "Measure prediction quality",
+       "learn": "Average absolute or squared residuals for regression. For classification, count true positives, false positives and false negatives before computing precision and recall.",
+       "topics": {
+        "concepts": [
+         "Residuals",
+         "Classification counts",
+         "Precision and recall"
+        ]
+       },
+       "example": "errors = [p - a for p, a in zip([3, 2, 8], [2, 4, 8])]\nprint(sum(abs(e) for e in errors) / len(errors))\nprint(sum(e ** 2 for e in errors) / len(errors))\n"
+      },
+      {
+       "id": "fit-a-linear-model",
+       "title": "Fit a linear model",
+       "learn": "Predict with weights and a bias. Least squares minimizes squared residuals. Gradient descent steps in the direction opposite the gradient.",
+       "topics": {
+        "concepts": [
+         "Linear regression",
+         "Gradients",
+         "Least squares"
+        ]
+       },
+       "example": "x, y = 2, 5\nweight, bias = 1.0, 0.0\nerror = weight * x + bias - y\nweight -= 0.1 * 2 * error * x\nbias -= 0.1 * 2 * error\nprint(weight * x + bias)\n"
+      },
+      {
+       "id": "learn-from-nearby-points",
+       "title": "Learn from nearby points",
+       "learn": "Nearest neighbors vote by label. A k-means update assigns points to their closest center and moves each center to the mean of its group.",
+       "topics": {
+        "concepts": [
+         "Distances",
+         "Nearest neighbors",
+         "Centroids"
+        ]
+       },
+       "example": "centers = [1, 7]\ngroups = {center: [] for center in centers}\nfor point in [1, 2, 7, 9]:\n    groups[min(centers, key=lambda c: abs(c - point))].append(point)\nprint([sum(g) / len(g) for g in groups.values()])\n"
       }
      ],
      "questions": [
@@ -39526,7 +40941,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "measure-prediction-quality"
       },
       {
        "id": "ml-classification-metrics",
@@ -39677,7 +41092,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "measure-prediction-quality"
       },
       {
        "id": "ml-gradient-step",
@@ -39878,7 +41293,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "fit-a-linear-model"
       },
       {
        "id": "ml-train-linear-regression",
@@ -40079,7 +41494,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "fit-a-linear-model"
       },
       {
        "id": "ml-least-squares",
@@ -40276,7 +41691,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "fit-a-linear-model"
       },
       {
        "id": "ml-knn-classifier",
@@ -40510,7 +41925,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "learn-from-nearby-points"
       },
       {
        "id": "ml-kmeans-step",
@@ -40790,7 +42205,517 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "learn-from-nearby-points"
+      }
+     ]
+    },
+    {
+     "id": "ml-evaluation",
+     "title": "Model Evaluation",
+     "summary": "Evaluate a classifier with explicit thresholds and held-out folds.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "classification-thresholds-and-folds",
+       "title": "Classification thresholds and folds",
+       "learn": "A threshold turns scores into labels. Report how errors change with the threshold. To estimate performance on unseen examples, evaluate each fold with a model trained on its complement.",
+       "topics": {
+        "concepts": [
+         "Thresholding",
+         "Confusion counts",
+         "Held-out folds"
+        ]
+       },
+       "example": "scores = [0.2, 0.7, 0.4, 0.9]\nfor threshold in [0.5, 0.8]:\n    print(threshold, [int(s >= threshold) for s in scores])\nprint([list(range(i, len(scores), 2)) for i in range(2)])\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "eval-confusion-counts",
+       "title": "Report Threshold Outcomes",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.\n\nImplement `threshold_counts(scores, labels, threshold)`.",
+       "topics": {},
+       "starter": "def threshold_counts(scores, labels, threshold):\n    pass\n",
+       "solution": "def threshold_counts(scores, labels, threshold):\n    counts = [0, 0, 0, 0]\n    for score, label in zip(scores, labels):\n        if score >= threshold:\n            counts[0 if label else 1] += 1\n        else:\n            counts[3 if label else 2] += 1\n    return counts\n",
+       "hints": [
+        "Check which of the four cells receives each prediction."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           0.8,
+           0.6,
+           0.4,
+           0.2
+          ],
+          [
+           1,
+           0,
+           1,
+           0
+          ],
+          0.6
+         ],
+         "expected": [
+          1,
+          1,
+          1,
+          1
+         ]
+        },
+        {
+         "args": [
+          [],
+          [],
+          0.5
+         ],
+         "expected": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           0.5
+          ],
+          [
+           1
+          ],
+          0.5
+         ],
+         "expected": [
+          1,
+          0,
+          0,
+          0
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "threshold_counts",
+       "topic": "classification-thresholds-and-folds"
+      },
+      {
+       "id": "eval-round-robin-folds",
+       "title": "Build Held-Out Folds",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Assign indexes 0 through n-1 to k nonempty or empty folds by index modulo k, where k is positive. Return each fold's indexes in ascending order.\n\nImplement `held_out_folds(n, k)`.",
+       "topics": {},
+       "starter": "def held_out_folds(n, k):\n    pass\n",
+       "solution": "def held_out_folds(n, k):\n    return [list(range(fold, n, k)) for fold in range(k)]\n",
+       "hints": [
+        "The index of the first item in fold i is i. Continue with step k."
+       ],
+       "tests": [
+        {
+         "args": [
+          7,
+          3
+         ],
+         "expected": [
+          [
+           0,
+           3,
+           6
+          ],
+          [
+           1,
+           4
+          ],
+          [
+           2,
+           5
+          ]
+         ]
+        },
+        {
+         "args": [
+          0,
+          2
+         ],
+         "expected": [
+          [],
+          []
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          2,
+          4
+         ],
+         "expected": [
+          [
+           0
+          ],
+          [
+           1
+          ],
+          [],
+          []
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "held_out_folds",
+       "topic": "classification-thresholds-and-folds"
+      }
+     ]
+    },
+    {
+     "id": "trees-ensembles",
+     "title": "Trees and Ensembles",
+     "summary": "Separate examples with one split and aggregate several models.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "split-rules-and-voting",
+       "title": "Split rules and voting",
+       "learn": "A decision stump uses a threshold and one prediction on each side. Gini impurity measures label mixing. A voting ensemble can combine binary predictions with a majority rule.",
+       "topics": {
+        "concepts": [
+         "Decision stumps",
+         "Gini impurity",
+         "Majority vote"
+        ]
+       },
+       "example": "scores = [1, 5, 8]\nprint([int(value >= 5) for value in scores])\nmodel_votes = [1, 0, 1]\nprint(int(sum(model_votes) > len(model_votes) / 2))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "tree-split-impurity",
+       "title": "Score a Candidate Split",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Send values below threshold left and the rest right. Return the weighted mean of the groups' Gini impurity, where binary Gini is 2*p*(1-p). Empty groups contribute zero and an empty dataset scores zero.\n\nImplement `split_impurity(values, labels, threshold)`.",
+       "topics": {},
+       "starter": "def split_impurity(values, labels, threshold):\n    pass\n",
+       "solution": "def split_impurity(values, labels, threshold):\n    if not labels:\n        return 0.0\n    groups = [[], []]\n    for value, label in zip(values, labels):\n        groups[value >= threshold].append(label)\n    score = 0.0\n    for group in groups:\n        if group:\n            p = sum(group) / len(group)\n            score += len(group) * 2 * p * (1 - p)\n    return score / len(labels)\n",
+       "hints": [
+        "Multiply each nonempty group's impurity by its size before averaging."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           0,
+           0,
+           1,
+           1
+          ],
+          3
+         ],
+         "expected": 0.0
+        },
+        {
+         "args": [
+          [
+           1,
+           2,
+           3,
+           4
+          ],
+          [
+           0,
+           1,
+           1,
+           1
+          ],
+          3
+         ],
+         "expected": 0.25,
+         "hidden": true
+        },
+        {
+         "args": [
+          [],
+          [],
+          1
+         ],
+         "expected": 0.0,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           1,
+           2
+          ],
+          [
+           0,
+           1
+          ],
+          0
+         ],
+         "expected": 0.5,
+         "hidden": true
+        }
+       ],
+       "function": "split_impurity",
+       "topic": "split-rules-and-voting"
+      },
+      {
+       "id": "ensemble-vote-labels",
+       "title": "Vote Across Models",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Each row is one model's predictions of 0 or 1 for the same examples. Return the majority label for each example and use 0 on ties. Return an empty list if there are no models.\n\nImplement `ensemble_vote(predictions)`.",
+       "topics": {},
+       "starter": "def ensemble_vote(predictions):\n    pass\n",
+       "solution": "def ensemble_vote(predictions):\n    return [int(sum(votes) * 2 > len(votes)) for votes in zip(*predictions)]\n",
+       "hints": [
+        "Transpose the predictions to gather the votes for each example."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           [
+            1,
+            0
+           ],
+           [
+            1,
+            0
+           ],
+           [
+            0,
+            1
+           ]
+          ]
+         ],
+         "expected": [
+          1,
+          0
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            1,
+            1
+           ],
+           [
+            0,
+            1
+           ]
+          ]
+         ],
+         "expected": [
+          0,
+          1
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          []
+         ],
+         "expected": [],
+         "hidden": true
+        }
+       ],
+       "function": "ensemble_vote",
+       "topic": "split-rules-and-voting"
+      }
+     ]
+    },
+    {
+     "id": "unsupervised",
+     "title": "Unsupervised Learning",
+     "summary": "Study distances and measure how tightly points group without labels.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "distances-and-cluster-quality",
+       "title": "Distances and cluster quality",
+       "learn": "Assign points by comparing squared Euclidean distances. Compare the size of within-cluster errors by summing each point's squared distance to its assigned center.",
+       "topics": {
+        "concepts": [
+         "Centroid assignment",
+         "Squared Euclidean distance",
+         "Within-cluster variation"
+        ]
+       },
+       "example": "point = [3, 4]\ncenters = [[0, 0], [2, 3]]\ndistances = [sum((x - y) ** 2 for x, y in zip(point, c)) for c in centers]\nprint(distances, distances.index(min(distances)))\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "unsup-nearest-center",
+       "title": "Assign Sensor Readings to Centers",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Return the nearest center index for each point using squared Euclidean distance. All vectors have the same dimension and at least one center exists. Break ties by earliest index.\n\nImplement `assign_centers(points, centers)`.",
+       "topics": {},
+       "starter": "def assign_centers(points, centers):\n    pass\n",
+       "solution": "def assign_centers(points, centers):\n    return [min(range(len(centers)), key=lambda i: sum((x-y)**2 for x,y in zip(p, centers[i]))) for p in points]\n",
+       "hints": [
+        "Use the center index as the candidate and compare distances with a key function."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           [
+            0,
+            1
+           ],
+           [
+            4,
+            4
+           ]
+          ],
+          [
+           [
+            0,
+            0
+           ],
+           [
+            5,
+            5
+           ]
+          ]
+         ],
+         "expected": [
+          0,
+          1
+         ]
+        },
+        {
+         "args": [
+          [
+           [
+            1
+           ]
+          ],
+          [
+           [
+            0
+           ],
+           [
+            2
+           ]
+          ]
+         ],
+         "expected": [
+          0
+         ],
+         "hidden": true
+        },
+        {
+         "args": [
+          [],
+          [
+           [
+            9
+           ]
+          ]
+         ],
+         "expected": [],
+         "hidden": true
+        }
+       ],
+       "function": "assign_centers",
+       "topic": "distances-and-cluster-quality"
+      },
+      {
+       "id": "unsup-cluster-error",
+       "title": "Measure Cluster Inertia",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Each label is an index into centers. Add the squared Euclidean distance from each point to its assigned center and return the total. Empty points yield zero.\n\nImplement `cluster_error(points, centers, labels)`.",
+       "topics": {},
+       "starter": "def cluster_error(points, centers, labels):\n    pass\n",
+       "solution": "def cluster_error(points, centers, labels):\n    error = 0\n    for point, label in zip(points, labels):\n        error += sum((x-y)**2 for x,y in zip(point, centers[label]))\n    return error\n",
+       "hints": [
+        "Match each point with its assigned center before summing coordinate errors."
+       ],
+       "tests": [
+        {
+         "args": [
+          [
+           [
+            0,
+            2
+           ],
+           [
+            4,
+            4
+           ]
+          ],
+          [
+           [
+            0,
+            0
+           ],
+           [
+            5,
+            5
+           ]
+          ],
+          [
+           0,
+           1
+          ]
+         ],
+         "expected": 6
+        },
+        {
+         "args": [
+          [],
+          [
+           [
+            0
+           ]
+          ],
+          []
+         ],
+         "expected": 0,
+         "hidden": true
+        },
+        {
+         "args": [
+          [
+           [
+            3
+           ],
+           [
+            3
+           ]
+          ],
+          [
+           [
+            3
+           ]
+          ],
+          [
+           0,
+           0
+          ]
+         ],
+         "expected": 0,
+         "hidden": true
+        }
+       ],
+       "function": "cluster_error",
+       "topic": "distances-and-cluster-quality"
       }
      ]
     },
@@ -40823,10 +42748,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Neural Networks from Scratch",
-       "learn": "A neural network is layers of matrix multiplications with simple\nnon-linear functions in between, trained by backpropagation. Write the\npieces yourself - activations, dense layers, a full forward pass, the\nsoftmax cross-entropy loss, gradients via the chain rule - and finish with\nthe gradient check every framework author uses to catch bugs.",
-       "topics": {}
+       "id": "compute-a-forward-pass",
+       "title": "Compute a forward pass",
+       "learn": "A dense layer computes weighted sums and adds biases. ReLU sets negative values to zero before the next layer.",
+       "topics": {
+        "concepts": [
+         "Weighted sums",
+         "Bias",
+         "ReLU"
+        ]
+       },
+       "example": "score = sum(x * w for x, w in zip([2, -3], [0.5, 2])) + 1\nprint(score, max(0, score))\n"
+      },
+      {
+       "id": "compute-and-check-gradients",
+       "title": "Compute and check gradients",
+       "learn": "A gradient measures how loss changes with a parameter. Apply the chain rule through intermediate operations. Compare nearby loss values to check a derivative.",
+       "topics": {
+        "concepts": [
+         "Loss gradients",
+         "Chain rule",
+         "Finite differences"
+        ]
+       },
+       "example": "def loss(weight):\n    return (2 * weight - 5) ** 2\nweight, step = 1, 0.0001\nprint(round((loss(weight + step) - loss(weight - step)) / (2 * step), 4))\n"
       }
      ],
      "questions": [
@@ -40977,7 +42922,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-a-forward-pass"
       },
       {
        "id": "nn-dense-layer",
@@ -41189,7 +43134,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-a-forward-pass"
       },
       {
        "id": "nn-mlp-forward",
@@ -41496,7 +43441,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-a-forward-pass"
       },
       {
        "id": "nn-softmax-cross-entropy",
@@ -41694,7 +43639,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-and-check-gradients"
       },
       {
        "id": "nn-neuron-backprop",
@@ -41851,7 +43796,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-and-check-gradients"
       },
       {
        "id": "nn-gradient-check",
@@ -41917,7 +43862,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "compute-and-check-gradients"
       }
      ]
     },
@@ -44935,10 +46880,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "NLP & LLM Internals",
-       "learn": "How does a language model read text and pick the next word? Build the\npipeline piece by piece: tokenizing, bag-of-words and TF-IDF vectors, a\nbyte-pair-encoding merge, decoding strategies, positional encodings and\nthe scaled dot-product attention at the heart of every transformer.",
-       "topics": {}
+       "id": "turn-text-into-counts",
+       "title": "Turn text into counts",
+       "learn": "A tokenizer splits normalized text into tokens. Bag of words records how often each vocabulary item appears.",
+       "topics": {
+        "concepts": [
+         "Normalization",
+         "Tokens",
+         "Vocabulary counts"
+        ]
+       },
+       "example": "from collections import Counter\nwords = \"Blue sky blue sea\".lower().split()\nprint(words)\nprint(Counter(words))\n"
+      },
+      {
+       "id": "weight-tokens-and-choose-what-comes-next",
+       "title": "Weight tokens and choose what comes next",
+       "learn": "TF-IDF weights terms with document statistics. Subword training merges frequent token pairs. During decoding, score tokens and choose the best or limit the pool before sampling.",
+       "topics": {
+        "concepts": [
+         "TF-IDF",
+         "Pair merges",
+         "Top-k decoding"
+        ]
+       },
+       "example": "scores = {\"fern\": 0.5, \"moss\": 1.3, \"pine\": 0.8}\nranked = sorted(scores, key=scores.get, reverse=True)\nprint(\"Greedy:\", ranked[0])\nprint(\"Top two:\", ranked[:2])\n"
       }
      ],
      "questions": [
@@ -45025,7 +46990,7 @@
         }
        ],
        "function": "tokenize",
-       "topic": "all"
+       "topic": "turn-text-into-counts"
       },
       {
        "id": "nlp-bag-of-words",
@@ -45193,7 +47158,7 @@
         }
        ],
        "function": "bag_of_words",
-       "topic": "all"
+       "topic": "turn-text-into-counts"
       },
       {
        "id": "nlp-greedy-decoding",
@@ -45348,7 +47313,7 @@
         }
        ],
        "function": "greedy_decode",
-       "topic": "all"
+       "topic": "weight-tokens-and-choose-what-comes-next"
       },
       {
        "id": "nlp-tf-idf",
@@ -45544,7 +47509,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "weight-tokens-and-choose-what-comes-next"
       },
       {
        "id": "nlp-bpe-merge",
@@ -45775,7 +47740,7 @@
         }
        ],
        "function": "bpe_merge_step",
-       "topic": "all"
+       "topic": "weight-tokens-and-choose-what-comes-next"
       },
       {
        "id": "nlp-temperature-top-k",
@@ -45924,7 +47889,7 @@
        "packages": [
         "numpy"
        ],
-       "topic": "all"
+       "topic": "weight-tokens-and-choose-what-comes-next"
       }
      ]
     },
@@ -52990,10 +54955,30 @@
      },
      "lessons": [
       {
-       "id": "all",
-       "title": "Building LLM Applications",
-       "learn": "Most AI engineering in 2026 is the code *around* the model: prompts,\nparsing messy outputs, tool calling, retrieval-augmented generation (RAG),\ncontext-window budgets, caching and evaluation. Every question here is a\npure-Python building block you would find in a real LLM app - no network\nneeded.",
-       "topics": {}
+       "id": "build-and-validate-structured-data",
+       "title": "Build and validate structured data",
+       "learn": "Fill known prompt placeholders. Parse structured model output and check expected keys and types before acting.",
+       "topics": {
+        "concepts": [
+         "Templates",
+         "JSON parsing",
+         "Schema checks"
+        ]
+       },
+       "example": "import json\nreply = json.loads('{\"tool\":\"lookup\",\"arguments\":{\"key\":\"oak\"}}')\nargs = reply.get(\"arguments\")\nprint(reply.get(\"tool\") == \"lookup\" and isinstance(args, dict) and isinstance(args.get(\"key\"), str))\n"
+      },
+      {
+       "id": "manage-context-and-model-responses",
+       "title": "Manage context and model responses",
+       "learn": "Use a budget to decide which messages fit. Score outputs consistently and cache repeats using keys that identify the full request.",
+       "topics": {
+        "concepts": [
+         "Context budgets",
+         "Response scoring",
+         "Cache keys"
+        ]
+       },
+       "example": "remaining = 20\nkept = []\nfor message in reversed([\"Hello\", \"Show the dashboard\", \"Filter by month\"]):\n    if len(message) > remaining:\n        break\n    kept.append(message)\n    remaining -= len(message)\nprint(list(reversed(kept)))\n"
       }
      ],
      "questions": [
@@ -53089,7 +55074,7 @@
         }
        ],
        "function": "fill_template",
-       "topic": "all"
+       "topic": "build-and-validate-structured-data"
       },
       {
        "id": "llm-extract-json",
@@ -53177,7 +55162,7 @@
         }
        ],
        "function": "extract_json",
-       "topic": "all"
+       "topic": "build-and-validate-structured-data"
       },
       {
        "id": "llm-validate-tool-call",
@@ -53346,7 +55331,7 @@
         }
        ],
        "function": "validate_tool_call",
-       "topic": "all"
+       "topic": "build-and-validate-structured-data"
       },
       {
        "id": "llm-trim-history",
@@ -53523,7 +55508,7 @@
         }
        ],
        "function": "trim_history",
-       "topic": "all"
+       "topic": "manage-context-and-model-responses"
       },
       {
        "id": "llm-eval-f1",
@@ -53626,7 +55611,7 @@
         }
        ],
        "function": "answer_scores",
-       "topic": "all"
+       "topic": "manage-context-and-model-responses"
       },
       {
        "id": "llm-lru-cache",
@@ -53681,7 +55666,178 @@
          "code": "c = LRUCache(1)\nc.put(\"x\", 0)\nassert c.get(\"x\") == 0 and c.hits == 1\nc.put(\"y\", \"\")\nassert c.get(\"x\") is None and c.get(\"y\") == \"\"\nassert len(c) == 1 and (c.hits, c.misses) == (2, 1)\n"
         }
        ],
-       "topic": "all"
+       "topic": "manage-context-and-model-responses"
+      }
+     ]
+    },
+    {
+     "id": "agents",
+     "title": "AI Agents",
+     "summary": "Route a request through local tools and enforce explicit execution limits.",
+     "topics": {},
+     "lessons": [
+      {
+       "id": "tool-dispatch-and-stopping-rules",
+       "title": "Tool dispatch and stopping rules",
+       "learn": "A tool registry maps names to functions. Validate a requested name and its arguments before dispatch. A step limit gives a deterministic stopping point for local tool workflows.",
+       "topics": {
+        "concepts": [
+         "Tool registries",
+         "Argument validation",
+         "Step budgets"
+        ]
+       },
+       "example": "tools = {\"double\": lambda value: value * 2, \"square\": lambda value: value ** 2}\nfor name in [\"double\", \"square\", \"unknown\"]:\n    tool = tools.get(name)\n    print(tool(4) if tool else \"unsupported\")\n"
+      }
+     ],
+     "questions": [
+      {
+       "id": "agent-local-dispatch",
+       "title": "Dispatch a Local Calculator Tool",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Support add and multiply. args must contain exactly two integers and booleans do not qualify. Return the result, or None for an unknown tool or invalid arguments.\n\nImplement `local_tool(name, args)`.",
+       "topics": {},
+       "starter": "def local_tool(name, args):\n    pass\n",
+       "solution": "import operator\ndef local_tool(name, args):\n    tools = {\"add\": operator.add, \"multiply\": operator.mul}\n    if name not in tools or len(args) != 2 or any(type(x) is not int for x in args):\n        return None\n    return tools[name](*args)\n",
+       "hints": [
+        "Check the name, argument count and exact type before calling the function."
+       ],
+       "tests": [
+        {
+         "args": [
+          "multiply",
+          [
+           2,
+           4
+          ]
+         ],
+         "expected": 8
+        },
+        {
+         "args": [
+          "add",
+          [
+           true,
+           2
+          ]
+         ],
+         "expected": null,
+         "hidden": true
+        },
+        {
+         "args": [
+          "unknown",
+          [
+           1,
+           2
+          ]
+         ],
+         "expected": null,
+         "hidden": true
+        },
+        {
+         "args": [
+          "add",
+          [
+           1
+          ]
+         ],
+         "expected": null,
+         "hidden": true
+        }
+       ],
+       "function": "local_tool",
+       "topic": "tool-dispatch-and-stopping-rules"
+      },
+      {
+       "id": "agent-capped-workflow",
+       "title": "Run a Bounded Calculator Plan",
+       "difficulty": "medium",
+       "mode": "function",
+       "statement": "Process up to budget actions on start, where budget is nonnegative. Each action is [name, integer]. Tools add and multiply update the value. Stop before the first unknown action. Return the list of values after successful actions.\n\nImplement `run_plan(start, actions, budget)`.",
+       "topics": {},
+       "starter": "def run_plan(start, actions, budget):\n    pass\n",
+       "solution": "def run_plan(start, actions, budget):\n    output = []\n    for name, value in actions[:budget]:\n        if name == \"add\":\n            start += value\n        elif name == \"multiply\":\n            start *= value\n        else:\n            break\n        output.append(start)\n    return output\n",
+       "hints": [
+        "Slice the actions to respect the budget and stop the loop when a tool is unavailable."
+       ],
+       "tests": [
+        {
+         "args": [
+          3,
+          [
+           [
+            "add",
+            2
+           ],
+           [
+            "multiply",
+            3
+           ]
+          ],
+          2
+         ],
+         "expected": [
+          5,
+          15
+         ]
+        },
+        {
+         "args": [
+          5,
+          [
+           [
+            "unknown",
+            1
+           ],
+           [
+            "add",
+            3
+           ]
+          ],
+          2
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          4,
+          [
+           [
+            "add",
+            2
+           ]
+          ],
+          0
+         ],
+         "expected": [],
+         "hidden": true
+        },
+        {
+         "args": [
+          2,
+          [
+           [
+            "multiply",
+            4
+           ],
+           [
+            "add",
+            5
+           ]
+          ],
+          1
+         ],
+         "expected": [
+          8
+         ],
+         "hidden": true
+        }
+       ],
+       "function": "run_plan",
+       "topic": "tool-dispatch-and-stopping-rules"
       }
      ]
     }

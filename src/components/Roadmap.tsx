@@ -4,7 +4,8 @@ import { markdown } from '../lib/format'
 import { go } from '../lib/hooks'
 import type { Progress } from '../lib/progress'
 import type { Track } from '../types'
-import { Book, Check, ChevronDown, Lock, Map as MapIcon, Play } from './Icons'
+import { Book, Check, ChevronDown, ChevronRight, Lock, Map as MapIcon, Play } from './Icons'
+import { TopicGroups, TryIt } from './LessonTools'
 
 export default function Roadmap({ track, progress }: { track: Track; progress: Progress }) {
   const total = trackQuestions(track.id).length
@@ -84,13 +85,13 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                     const qs = m.questions.filter((q) => q.topic === l.id || (!q.topic && li === 0))
                     const key = `${m.id}/${l.id}`
                     const open = openLesson === key
-                    const chips = [...(l.topics.syntax ?? []), ...(l.topics.math ?? [])].slice(0, 4)
+                    const chips = [...(l.topics.syntax ?? []), ...(l.topics.concepts ?? []), ...(l.topics.math ?? [])].slice(0, 5)
                     return (
                       <li key={l.id} className="rm-lesson">
                         <div className="rm-lesson-row">
                           <button className="rm-lesson-title" onClick={() => setOpenLesson(open ? null : key)} aria-expanded={open}>
                             <span className="rm-topic-n">{li + 1}</span>
-                            <span>{l.title}</span>
+                            <span>{l.title}<small>{qs.length} practice questions</small></span>
                             <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} />
                           </button>
                           <div className="rm-qs">
@@ -123,15 +124,24 @@ export default function Roadmap({ track, progress }: { track: Track; progress: P
                         {open && (
                           <div className="rm-learn">
                             <span className="rm-learn-label"><Book size={13} /> What you'll learn</span>
+                            <TopicGroups topics={l.topics} />
                             <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(l.learn) }} />
-                            {l.example && <pre className="code-block">{l.example}</pre>}
+                            {l.example && <TryIt code={l.example} />}
+                            <h3 className="rm-practice-heading">Practice this topic</h3>
                             <ul className="rm-qlist">
-                              {qs.map((q) => (
-                                <li key={q.id}>
-                                  <span className={`diff-dot d-${q.difficulty}`} /> {q.title}
-                                  {progress.solved[q.id] && <Check size={12} />}
-                                </li>
-                              ))}
+                              {qs.map((q) => {
+                                const unlocked = isUnlocked(locate(q.id)!, progress)
+                                const solvedQuestion = !!progress.solved[q.id]
+                                return (
+                                  <li key={q.id}>
+                                    <button type="button" className="rm-practice-link" disabled={!unlocked} onClick={() => go.question(q.id)}>
+                                      <span>{q.title}</span>
+                                      <small>{solvedQuestion ? 'Solved' : unlocked ? 'Open question' : 'Locked'}</small>
+                                      {solvedQuestion ? <Check size={14} /> : unlocked ? <ChevronRight size={14} /> : <Lock size={13} />}
+                                    </button>
+                                  </li>
+                                )
+                              })}
                             </ul>
                           </div>
                         )}

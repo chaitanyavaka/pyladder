@@ -1,90 +1,11 @@
 import { useMemo, useState } from 'react'
-import { runner } from '../lib/runner'
 import { nextInTrack, prevInTrack } from '../lib/curriculum'
 import { difficultyLabel, markdown, pyRepr } from '../lib/format'
 import { go } from '../lib/hooks'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located, Topics } from '../types'
-import { Book, Brain, Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, Code, External, Lock, Menu, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
-
-const groups: { key: keyof Topics; label: string; icon: JSX.Element }[] = [
-  { key: 'syntax', label: 'Syntax', icon: <Code size={13} /> },
-  { key: 'math', label: 'Math', icon: <Sigma size={13} /> },
-  { key: 'concepts', label: 'Concepts', icon: <Brain size={13} /> },
-]
-
-function TopicGroups({ topics }: { topics: Topics }) {
-  return (
-    <>
-      {groups.map((g) =>
-        topics[g.key]?.length ? (
-          <div className={`topic-group tg-${g.key}`} key={g.key}>
-            <span className="tg-label">{g.icon} {g.label}</span>
-            <ul className="chips">
-              {topics[g.key]!.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null,
-      )}
-    </>
-  )
-}
-
-function TryIt({ code }: { code: string }) {
-  const [src, setSrc] = useState(code)
-  const [out, setOut] = useState<{ text: string; error: boolean } | null>(null)
-  const [busy, setBusy] = useState(false)
-  const rows = Math.min(14, src.split('\n').length + 1)
-  async function run() {
-    setBusy(true)
-    const r = await runner.runPlayground(src, '')
-    setBusy(false)
-    if (r.timedOut) setOut({ text: 'Stopped: ran too long.', error: true })
-    else if (r.crashed) setOut({ text: r.crashed, error: true })
-    else setOut({ text: (r.stdout || '') + (r.error ? (r.stdout ? '\n' : '') + r.error : '') || '(nothing printed)', error: !!r.error })
-  }
-  return (
-    <div className="tryit">
-      <div className="tryit-head">
-        <span><Sparkle size={13} /> Try it. Edit the example and run it</span>
-        <div>
-          {src !== code && (
-            <button className="btn btn-ghost btn-sm" onClick={() => { setSrc(code); setOut(null) }}>
-              <Reset size={12} /> Reset
-            </button>
-          )}
-          <button className="btn btn-soft btn-sm" onClick={run} disabled={busy}>
-            {busy ? <Spinner /> : <Play size={11} />} Run
-          </button>
-        </div>
-      </div>
-      <textarea
-        className="tryit-code"
-        value={src}
-        rows={rows}
-        spellCheck={false}
-        onChange={(e) => setSrc(e.target.value)}
-        onKeyDown={(e) => {
-          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-            e.preventDefault()
-            run()
-          } else if (e.key === 'Tab') {
-            e.preventDefault()
-            const t = e.currentTarget
-            const { selectionStart: a, selectionEnd: b } = t
-            const next = src.slice(0, a) + '    ' + src.slice(b)
-            setSrc(next)
-            requestAnimationFrame(() => t.setSelectionRange(a + 4, a + 4))
-          }
-        }}
-        aria-label="Example code you can edit"
-      />
-      {out && <pre className={`tryit-out${out.error ? ' err' : ''}`}>{out.text}</pre>}
-    </div>
-  )
-}
+import { Book, Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
+import { TopicGroups, TryIt } from './LessonTools'
 
 function mergeTopics(a: Topics, b: Topics): Topics {
   const out: Topics = {}
@@ -109,23 +30,18 @@ function LessonCard({ loc }: { loc: Located }) {
           </span>
           <h3>{lesson.title}</h3>
         </div>
-        <div className="lesson-dots" title={`Question ${loc.indexInLesson + 1} of ${loc.lessonSize} in this topic`}>
-          {Array.from({ length: loc.lessonSize }, (_, i) => (
-            <span key={i} className={i < loc.indexInLesson ? 'done' : i === loc.indexInLesson ? 'cur' : ''} />
-          ))}
-          <em>{loc.indexInLesson + 1}/{loc.lessonSize}</em>
-        </div>
+        <span className="lesson-position">Practice {loc.indexInLesson + 1} of {loc.lessonSize}</span>
       </header>
 
       {hasTopics && (
         <div className="master">
-          <span className="master-label"><Book size={14} /> Master these first</span>
+          <span className="master-label"><Book size={14} /> What to learn</span>
           <TopicGroups topics={topics} />
         </div>
       )}
 
       <button className="lesson-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} /> {open ? 'Hide the lesson' : 'Show the lesson for this topic'}
+        <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} /> {open ? 'Hide lesson and example' : 'Open lesson and Try it'}
       </button>
       {open && (
         <div className="lesson-body">
@@ -250,7 +166,10 @@ export default function ProblemPanel({ loc, progress, onOpenCurriculum }: { loc:
         {tab === 'problem' ? (
           <>
             <LessonCard loc={loc} />
-            <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
+            <section className="challenge" aria-labelledby="challenge-title">
+              <h2 id="challenge-title">Your challenge</h2>
+              <article className="statement" dangerouslySetInnerHTML={{ __html: html }} />
+            </section>
             <Examples loc={loc} />
             {hiddenCount > 0 && (
               <p className="hidden-note">

@@ -9,8 +9,39 @@ topics:
   math: ["a tree with n nodes has n - 1 edges", "a balanced tree has height about log2(n)", "recursion depth = tree height"]
   concepts: ["depth-first search (pre-order, in-order, post-order)", "breadth-first search / level-order traversal", "binary search tree property: left < node < right for every subtree", "passing information down (bounds) vs returning information up (heights, sums)"]
 
+lessons:
+- id: traverse-a-binary-tree
+  title: Traverse a binary tree
+  learn: Depth-first recursion solves and combines subtrees. For level order, use a queue and process
+    the nodes currently in it before moving to the next level.
+  example: |
+    def height(tree):
+        if tree is None:
+            return 0
+        value, left, right = tree
+        return 1 + max(height(left), height(right))
+    print(height((4, (2, None, None), None)))
+  concepts:
+  - DFS
+  - BFS
+  - Base cases
+- id: carry-bounds-and-path-totals
+  title: Carry bounds and path totals
+  learn: Search-tree ordering applies to every ancestor. Carry the full permitted range down the
+    tree. For path sums, distinguish a branch that can extend upward from a path using both children.
+  example: |
+    def inside(value, low, high):
+        return low < value < high
+    print(inside(7, float("-inf"), 10))
+    print(inside(11, 5, 10))
+  concepts:
+  - Ancestor bounds
+  - Common ancestors
+  - Branch gains
+
 questions:
   - id: max-depth-binary-tree
+    topic: traverse-a-binary-tree
     title: Height of a Tree
     difficulty: easy
     mode: assert
@@ -124,6 +155,7 @@ questions:
         url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
 
   - id: invert-binary-tree
+    topic: traverse-a-binary-tree
     title: Mirror a Tree
     difficulty: easy
     mode: assert
@@ -193,6 +225,7 @@ questions:
         url: "https://leetcode.com/problems/invert-binary-tree/"
 
   - id: same-tree
+    topic: traverse-a-binary-tree
     title: Identical Trees
     difficulty: easy
     mode: assert
@@ -262,6 +295,7 @@ questions:
         url: "https://leetcode.com/problems/same-tree/"
 
   - id: level-order-traversal
+    topic: traverse-a-binary-tree
     title: Level by Level
     difficulty: medium
     mode: assert
@@ -346,6 +380,7 @@ questions:
         url: "https://leetcode.com/problems/binary-tree-level-order-traversal/"
 
   - id: validate-bst
+    topic: carry-bounds-and-path-totals
     title: Is It a Binary Search Tree?
     difficulty: medium
     mode: assert
@@ -422,6 +457,7 @@ questions:
         url: "https://leetcode.com/problems/validate-binary-search-tree/"
 
   - id: lca-bst
+    topic: carry-bounds-and-path-totals
     title: Lowest Common Ancestor in a BST
     difficulty: medium
     mode: assert
@@ -504,6 +540,7 @@ questions:
         url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
 
   - id: max-path-sum
+    topic: carry-bounds-and-path-totals
     title: Maximum Path Sum
     difficulty: hard
     mode: assert

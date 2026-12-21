@@ -90,9 +90,12 @@ def build_lessons(doc, questions, where_m, p, strict):
         topics = {k: les[k] for k in ("syntax", "math", "concepts") if les.get(k)}
         out = {"id": lid, "title": les.get("title", ""), "learn": (les.get("learn") or "").strip(),
                "topics": check_topics(topics, lw, p)}
-        if les.get("example"):
-            out["example"] = les["example"].rstrip() + "\n"
-            res = json.loads(harness.run_playground(les["example"]))
+        example = les.get("example")
+        if not isinstance(example, str) or not example.strip():
+            (p.error if strict else p.warn)(lw, "missing runnable 'example'")
+        else:
+            out["example"] = example.rstrip() + "\n"
+            res = json.loads(harness.run_playground(example))
             if res["error"]:
                 if strict:
                     p.error(lw, f"example code raises: {res['error'].splitlines()[-1]}")
@@ -257,7 +260,7 @@ def main():
                 continue
             path = CONTENT / tid / f"{mid}.yaml"
             if not path.exists():
-                p.warn(f"{tid}/{mid}", "file not written yet (skipped)")
+                (p.warn if args.skip_broken else p.error)(f"{tid}/{mid}", "module YAML file is missing")
                 continue
             where_m = f"{tid}/{mid}"
             try:
@@ -317,7 +320,8 @@ def main():
     print(f"\nAll {total} questions valid.")
     if not args.check:
         OUT.parent.mkdir(parents=True, exist_ok=True)
-        OUT.write_text(json.dumps({"tracks": tracks_out}, ensure_ascii=False, indent=1), encoding="utf-8")
+        OUT.write_text(json.dumps({"tracks": tracks_out}, ensure_ascii=False, indent=1), encoding="utf-8", newline="
+")
         print(f"Wrote {OUT.relative_to(ROOT)}")
 
 

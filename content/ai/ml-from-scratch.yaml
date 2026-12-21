@@ -10,8 +10,52 @@ topics:
   math: ["mean squared error", "derivatives / gradients", "the normal equations", "Euclidean distance", "precision, recall and F1"]
   concepts: ["training = repeatedly stepping against the gradient", "learning rate", "supervised vs unsupervised learning", "evaluating a classifier beyond accuracy"]
 
+lessons:
+- id: measure-prediction-quality
+  title: Measure prediction quality
+  learn: Average absolute or squared residuals for regression. For classification, count true positives,
+    false positives and false negatives before computing precision and recall.
+  example: |
+    errors = [p - a for p, a in zip([3, 2, 8], [2, 4, 8])]
+    print(sum(abs(e) for e in errors) / len(errors))
+    print(sum(e ** 2 for e in errors) / len(errors))
+  concepts:
+  - Residuals
+  - Classification counts
+  - Precision and recall
+- id: fit-a-linear-model
+  title: Fit a linear model
+  learn: Predict with weights and a bias. Least squares minimizes squared residuals. Gradient descent
+    steps in the direction opposite the gradient.
+  example: |
+    x, y = 2, 5
+    weight, bias = 1.0, 0.0
+    error = weight * x + bias - y
+    weight -= 0.1 * 2 * error * x
+    bias -= 0.1 * 2 * error
+    print(weight * x + bias)
+  concepts:
+  - Linear regression
+  - Gradients
+  - Least squares
+- id: learn-from-nearby-points
+  title: Learn from nearby points
+  learn: Nearest neighbors vote by label. A k-means update assigns points to their closest center
+    and moves each center to the mean of its group.
+  example: |
+    centers = [1, 7]
+    groups = {center: [] for center in centers}
+    for point in [1, 2, 7, 9]:
+        groups[min(centers, key=lambda c: abs(c - point))].append(point)
+    print([sum(g) / len(g) for g in groups.values()])
+  concepts:
+  - Distances
+  - Nearest neighbors
+  - Centroids
+
 questions:
   - id: ml-regression-errors
+    topic: measure-prediction-quality
     title: Regression Error Metrics
     difficulty: easy
     mode: function
@@ -65,6 +109,7 @@ questions:
         hidden: true
 
   - id: ml-classification-metrics
+    topic: measure-prediction-quality
     title: Precision, Recall and F1
     difficulty: medium
     mode: function
@@ -139,6 +184,7 @@ questions:
         hidden: true
 
   - id: ml-gradient-step
+    topic: fit-a-linear-model
     title: One Gradient Descent Step
     difficulty: medium
     mode: function
@@ -206,6 +252,7 @@ questions:
         hidden: true
 
   - id: ml-train-linear-regression
+    topic: fit-a-linear-model
     title: Train Linear Regression
     difficulty: medium
     mode: function
@@ -272,6 +319,7 @@ questions:
         hidden: true
 
   - id: ml-least-squares
+    topic: fit-a-linear-model
     title: Least Squares in Closed Form
     difficulty: medium
     mode: function
@@ -331,6 +379,7 @@ questions:
         hidden: true
 
   - id: ml-knn-classifier
+    topic: learn-from-nearby-points
     title: k-Nearest Neighbours
     difficulty: medium
     mode: function
@@ -404,6 +453,7 @@ questions:
         explain: "From (0, 0), both (3, 4) and (-3, -4) are 5 away; (3, 4) comes first. Votes 1 and 2 tie, so 1 wins. From (3, 4): itself (label 2) and (0, 0) / (6, 8) at distance 5, (0, 0) first: votes 2 and 1 tie, so 1."
 
   - id: ml-kmeans-step
+    topic: learn-from-nearby-points
     title: One Iteration of k-Means
     difficulty: hard
     mode: function

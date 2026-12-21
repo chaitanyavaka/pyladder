@@ -9,8 +9,56 @@ topics:
   syntax: ["enumerate(items, start=1)", "zip(a, b)", "first, *rest = items", "dict comprehension {k: v for ...}", "generator expressions (x for x in ...)", "any() and all()", "from collections import Counter, defaultdict", "yield", "@decorator and functools.wraps", "with statement, __enter__ / __exit__"]
   concepts: ["iterables and iterators", "lazy evaluation: generators produce values on demand", "functions that wrap other functions", "context managers guarantee clean-up", "readability counts (the Zen of Python)"]
 
+lessons:
+- id: pair-and-unpack-values
+  title: Pair and unpack values
+  learn: Use enumerate for indexes and zip for related items. Star unpacking gathers the remaining
+    values. Use any and all to combine predicates.
+  example: |
+    for rank, (name, score) in enumerate(zip(["Ana", "Kai"], [9, 7]), 1):
+        print(rank, name, score)
+    print(all(n >= 7 for n in [9, 7]))
+  concepts:
+  - Indexed iteration
+  - Unpacking
+  - Predicates
+- id: counting-and-grouping-with-collections
+  title: Counting and grouping with collections
+  learn: Counter counts items. defaultdict supplies an initial value on the first access to a missing
+    key.
+  example: |
+    from collections import Counter, defaultdict
+    words = ["ant", "ape", "ant"]
+    groups = defaultdict(list)
+    for word in words:
+        groups[word[0]].append(word)
+    print(Counter(words), dict(groups))
+  concepts:
+  - Counter
+  - defaultdict
+  - Grouping
+- id: generators-and-reusable-wrappers
+  title: Generators and reusable wrappers
+  learn: Generators suspend at yield. Decorators wrap functions. Context managers pair setup with
+    cleanup, including exits caused by exceptions.
+  example: |
+    from contextlib import contextmanager
+    @contextmanager
+    def session():
+        try:
+            yield (n * n for n in range(3))
+        finally:
+            print("Closed")
+    with session() as values:
+        print(list(values))
+  concepts:
+  - Generators
+  - Decorators
+  - Context managers
+
 questions:
   - id: enumerate-zip-report
+    topic: pair-and-unpack-values
     title: Report with enumerate and zip
     difficulty: beginner
     mode: function
@@ -50,6 +98,7 @@ questions:
         hidden: true
 
   - id: star-unpacking
+    topic: pair-and-unpack-values
     title: Star Unpacking
     difficulty: easy
     mode: function
@@ -84,6 +133,7 @@ questions:
         hidden: true
 
   - id: invert-dict
+    topic: pair-and-unpack-values
     title: Invert a Dictionary
     difficulty: easy
     mode: function
@@ -118,6 +168,7 @@ questions:
         hidden: true
 
   - id: password-rules
+    topic: pair-and-unpack-values
     title: Password Rules with any() and all()
     difficulty: easy
     mode: function
@@ -169,6 +220,7 @@ questions:
         hidden: true
 
   - id: counter-top-words
+    topic: counting-and-grouping-with-collections
     title: Top Words with Counter
     difficulty: medium
     mode: function
@@ -212,6 +264,7 @@ questions:
         hidden: true
 
   - id: defaultdict-index
+    topic: counting-and-grouping-with-collections
     title: Build an Index with defaultdict
     difficulty: medium
     mode: function
@@ -259,6 +312,7 @@ questions:
         hidden: true
 
   - id: chunk-generator
+    topic: generators-and-reusable-wrappers
     title: A Lazy Chunker (Generators)
     difficulty: medium
     mode: assert
@@ -312,6 +366,7 @@ questions:
         hidden: true
 
   - id: count-calls-decorator
+    topic: generators-and-reusable-wrappers
     title: A Call-Counting Decorator
     difficulty: hard
     mode: assert
@@ -379,6 +434,7 @@ questions:
         hidden: true
 
   - id: suppress-context-manager
+    topic: generators-and-reusable-wrappers
     title: Write a Context Manager
     difficulty: hard
     mode: assert

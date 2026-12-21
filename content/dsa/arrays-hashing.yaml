@@ -9,8 +9,38 @@ topics:
   math: ["average O(1) hash lookups vs O(n) list searches", "O(n log n) sorting vs O(n) hashing"]
   concepts: ["hash set for 'have I seen this?'", "hash map for 'where / how many times did I see this?'", "complement lookups (target - x)", "bucket sort by frequency", "prefix and suffix products"]
 
+lessons:
+- id: lookup-keys-and-complements
+  title: Lookup keys and complements
+  learn: Use a set to test membership and a dictionary to record counts or positions. For a target
+    sum, look up the difference between the target and the current item.
+  example: |
+    seen = set()
+    for number in [7, 3, 8]:
+        if 11 - number in seen:
+            print(11 - number, number)
+        seen.add(number)
+  concepts:
+  - Membership
+  - Complements
+  - Frequency tables
+- id: grouping-and-range-summaries
+  title: Grouping and range summaries
+  learn: Group equivalent items by a canonical key. To compute products excluding the current item,
+    combine a summary of the values on each side. For runs, start at values with no predecessor.
+  example: |
+    groups = {}
+    for word in ["rail", "liar", "fern"]:
+        groups.setdefault("".join(sorted(word)), []).append(word)
+    print(list(groups.values()))
+  concepts:
+  - Canonical keys
+  - Prefix and suffix products
+  - Consecutive runs
+
 questions:
   - id: contains-duplicate
+    topic: lookup-keys-and-complements
     title: Contains Duplicate
     difficulty: easy
     mode: function
@@ -61,6 +91,7 @@ questions:
         url: "https://leetcode.com/problems/contains-duplicate/"
 
   - id: valid-anagram
+    topic: lookup-keys-and-complements
     title: Valid Anagram
     difficulty: easy
     mode: function
@@ -117,6 +148,7 @@ questions:
         url: "https://leetcode.com/problems/valid-anagram/"
 
   - id: two-sum
+    topic: lookup-keys-and-complements
     title: Two Sum
     difficulty: easy
     mode: function
@@ -170,6 +202,7 @@ questions:
         url: "https://leetcode.com/problems/two-sum/"
 
   - id: group-anagrams
+    topic: grouping-and-range-summaries
     title: Group Anagrams
     difficulty: medium
     mode: function
@@ -223,6 +256,7 @@ questions:
         url: "https://leetcode.com/problems/group-anagrams/"
 
   - id: top-k-frequent
+    topic: grouping-and-range-summaries
     title: Top K Frequent Elements
     difficulty: medium
     mode: function
@@ -281,6 +315,7 @@ questions:
         url: "https://leetcode.com/problems/top-k-frequent-elements/"
 
   - id: product-except-self
+    topic: grouping-and-range-summaries
     title: Product of Everything Else
     difficulty: medium
     mode: function
@@ -337,6 +372,7 @@ questions:
         url: "https://leetcode.com/problems/product-of-array-except-self/"
 
   - id: longest-consecutive-sequence
+    topic: grouping-and-range-summaries
     title: Longest Consecutive Run
     difficulty: hard
     mode: function

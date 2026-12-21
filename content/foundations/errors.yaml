@@ -8,8 +8,42 @@ topics:
   syntax: ["try: ... except SomeError: ...", "except (A, B):", "else: runs only when no exception happened", "finally: always runs", "raise ValueError(\"message\")", "class MyError(Exception): pass", "except SomeError as e:"]
   concepts: ["common built-in exceptions: ValueError, TypeError, ZeroDivisionError, KeyError, IndexError", "catch only the errors you expect (never a bare except:)", "failing loudly with a clear message beats returning garbage", "EAFP: \"easier to ask forgiveness than permission\""]
 
+lessons:
+- id: recover-from-invalid-input
+  title: Recover from invalid input
+  learn: Catch the specific exception you expect and handle it with a fallback or by skipping the
+    bad item.
+  example: |
+    for text in ["7", "oops", "3"]:
+        try:
+            print(int(text))
+        except ValueError:
+            print("Skipped", text)
+  concepts:
+  - ValueError
+  - ZeroDivisionError
+  - Recovery
+- id: trace-and-raise-exceptions
+  title: Trace and raise exceptions
+  learn: The else block runs if try succeeds. The finally block runs on exit. Raise a specific exception
+    when input violates a rule.
+  example: |
+    class InvalidScore(ValueError):
+        pass
+    try:
+        raise InvalidScore("Score must be nonnegative")
+    except InvalidScore as error:
+        print(error)
+    finally:
+        print("Check finished")
+  concepts:
+  - Custom exceptions
+  - Raising errors
+  - else and finally
+
 questions:
   - id: safe-divide
+    topic: recover-from-invalid-input
     title: Safe Division
     difficulty: beginner
     mode: function
@@ -51,6 +85,7 @@ questions:
         hidden: true
 
   - id: parse-int-or-default
+    topic: recover-from-invalid-input
     title: Parse a Number or Fall Back
     difficulty: easy
     mode: function
@@ -94,6 +129,7 @@ questions:
         hidden: true
 
   - id: sum-valid-numbers
+    topic: recover-from-invalid-input
     title: Skip the Bad Data
     difficulty: easy
     mode: function
@@ -140,6 +176,7 @@ questions:
         hidden: true
 
   - id: division-trace
+    topic: trace-and-raise-exceptions
     title: Trace try / except / else / finally
     difficulty: medium
     mode: function
@@ -195,6 +232,7 @@ questions:
         hidden: true
 
   - id: validate-age
+    topic: trace-and-raise-exceptions
     title: Raise Your Own Errors
     difficulty: medium
     mode: assert
@@ -270,6 +308,7 @@ questions:
         hidden: true
 
   - id: safe-nested-get
+    topic: trace-and-raise-exceptions
     title: Dig Through Nested Data
     difficulty: medium
     mode: function
@@ -324,6 +363,7 @@ questions:
         hidden: true
 
   - id: custom-exception
+    topic: trace-and-raise-exceptions
     title: Custom Exceptions
     difficulty: hard
     mode: assert

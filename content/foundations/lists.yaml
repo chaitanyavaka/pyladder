@@ -9,9 +9,38 @@ topics:
   math: ["average = sum / len", "rotating by k is the same as rotating by k % n"]
   concepts: ["lists are mutable and ordered", "indexes 0..len-1", "two-pointer walking over two lists", "membership test with in"]
 
+lessons:
+- id: filter-and-summarize-lists
+  title: Filter and summarize lists
+  learn: Pick values with a condition, then summarize them with len, sum or max. Use a loop when
+    you need to update more than one result.
+  example: |
+    values = [4, 9, 6, 1]
+    evens = [n for n in values if n % 2 == 0]
+    print(evens, sum(evens))
+  concepts:
+  - Selection
+  - Iteration
+  - List statistics
+- id: reorder-and-combine-lists
+  title: Reorder and combine lists
+  learn: Slices let you rotate a list. For ordered output, keep track of which items have been added
+    or compare the next candidates from both inputs.
+  example: |
+    values = [8, 3, 3, 5]
+    unique = []
+    for n in values:
+        if n not in unique:
+            unique.append(n)
+    print(unique[-1:] + unique[:-1])
+  concepts:
+  - Stable deduplication
+  - Slicing
+  - Merging sorted lists
+
 questions:
   - id: list-stats
-    topic: list-basics
+    topic: filter-and-summarize-lists
     title: Quick Statistics
     difficulty: beginner
     mode: stdout
@@ -56,7 +85,7 @@ questions:
         hidden: true
 
   - id: squares-of-evens
-    topic: list-basics
+    topic: filter-and-summarize-lists
     title: Squares of the Even Numbers
     difficulty: beginner
     mode: stdout
@@ -99,7 +128,7 @@ questions:
         hidden: true
 
   - id: second-largest
-    topic: sort-search
+    topic: filter-and-summarize-lists
     title: Runner-Up Score
     difficulty: easy
     mode: stdout
@@ -147,7 +176,7 @@ questions:
         hidden: true
 
   - id: dedupe-keep-order
-    topic: list-basics
+    topic: reorder-and-combine-lists
     title: Remove Duplicates, Keep Order
     difficulty: easy
     mode: stdout
@@ -187,7 +216,7 @@ questions:
         hidden: true
 
   - id: rotate-list
-    topic: slicing-copying
+    topic: reorder-and-combine-lists
     title: Rotate Right by k
     difficulty: medium
     mode: stdout
@@ -232,7 +261,7 @@ questions:
         hidden: true
 
   - id: matrix-row-col-sums
-    topic: grids
+    topic: reorder-and-combine-lists
     title: Row and Column Totals
     difficulty: medium
     mode: stdout
@@ -284,7 +313,7 @@ questions:
         hidden: true
 
   - id: merge-sorted
-    topic: sort-search
+    topic: reorder-and-combine-lists
     title: Merge Two Sorted Lists
     difficulty: hard
     mode: stdout

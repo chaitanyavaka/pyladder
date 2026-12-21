@@ -11,8 +11,41 @@ topics:
   math: ["cosine similarity", "precision, recall and F1"]
   concepts: ["prompt templates", "structured output parsing", "tool / function calling", "RAG: chunk → embed → retrieve → generate", "context windows and token budgets", "caching", "evaluating model answers"]
 
+lessons:
+- id: build-and-validate-structured-data
+  title: Build and validate structured data
+  learn: Fill known prompt placeholders. Parse structured model output and check expected keys and
+    types before acting.
+  example: |
+    import json
+    reply = json.loads('{"tool":"lookup","arguments":{"key":"oak"}}')
+    args = reply.get("arguments")
+    print(reply.get("tool") == "lookup" and isinstance(args, dict) and isinstance(args.get("key"), str))
+  concepts:
+  - Templates
+  - JSON parsing
+  - Schema checks
+- id: manage-context-and-model-responses
+  title: Manage context and model responses
+  learn: Use a budget to decide which messages fit. Score outputs consistently and cache repeats
+    using keys that identify the full request.
+  example: |
+    remaining = 20
+    kept = []
+    for message in reversed(["Hello", "Show the dashboard", "Filter by month"]):
+        if len(message) > remaining:
+            break
+        kept.append(message)
+        remaining -= len(message)
+    print(list(reversed(kept)))
+  concepts:
+  - Context budgets
+  - Response scoring
+  - Cache keys
+
 questions:
   - id: app-prompt-template
+    topic: build-and-validate-structured-data
     title: Fill a Prompt Template
     difficulty: easy
     mode: function
@@ -72,6 +105,7 @@ questions:
         explain: "2bad is not a valid name (it starts with a digit), so it is not a placeholder."
 
   - id: llm-extract-json
+    topic: build-and-validate-structured-data
     title: Extract JSON from a Chatty Reply
     difficulty: medium
     mode: function
@@ -137,6 +171,7 @@ questions:
         explain: "A trailing comma is not valid JSON."
 
   - id: llm-validate-tool-call
+    topic: build-and-validate-structured-data
     title: Validate a Tool Call
     difficulty: medium
     mode: function
@@ -219,6 +254,7 @@ questions:
         hidden: true
 
   - id: llm-trim-history
+    topic: manage-context-and-model-responses
     title: Fit a Chat into the Context Window
     difficulty: medium
     mode: function
@@ -290,6 +326,7 @@ questions:
         hidden: true
 
   - id: llm-eval-f1
+    topic: manage-context-and-model-responses
     title: Evaluate Answers with Exact Match and F1
     difficulty: medium
     mode: function
@@ -370,6 +407,7 @@ questions:
         hidden: true
 
   - id: llm-lru-cache
+    topic: manage-context-and-model-responses
     title: An LRU Cache for Model Responses
     difficulty: hard
     mode: assert

@@ -9,8 +9,40 @@ topics:
   math: ["amortized O(1): every item is pushed once and popped once", "postfix (reverse Polish) notation"]
   concepts: ["LIFO vs FIFO", "monotonic stack invariant (stack stays increasing or decreasing)", "storing extra info next to each stack item (e.g. the minimum so far)", "designing a class with methods"]
 
+lessons:
+- id: stack-and-queue-operations
+  title: Stack and queue operations
+  learn: A stack removes the newest item first. A queue removes the oldest. Transferring between
+    stacks reverses the ordering.
+  example: |
+    incoming = ["first", "second", "third"]
+    outgoing = []
+    while incoming:
+        outgoing.append(incoming.pop())
+    print(outgoing.pop())
+  concepts:
+  - LIFO
+  - FIFO
+  - Stack invariants
+- id: stack-evaluation-and-ordering
+  title: Stack evaluation and ordering
+  learn: Push operands for postfix calculations. For next-greater problems, store unresolved indexes
+    and pop them when a new value provides their answer.
+  example: |
+    values = [4, 2, 5]
+    waiting = []
+    for i, value in enumerate(values):
+        while waiting and values[waiting[-1]] < value:
+            print(waiting.pop(), i)
+        waiting.append(i)
+  concepts:
+  - Postfix evaluation
+  - Monotonic stacks
+  - Unresolved indexes
+
 questions:
   - id: valid-parentheses
+    topic: stack-and-queue-operations
     title: Balanced Brackets
     difficulty: easy
     mode: function
@@ -68,6 +100,7 @@ questions:
         url: "https://leetcode.com/problems/valid-parentheses/"
 
   - id: min-stack
+    topic: stack-and-queue-operations
     title: Stack With Instant Minimum
     difficulty: medium
     mode: assert
@@ -162,6 +195,7 @@ questions:
         url: "https://leetcode.com/problems/min-stack/"
 
   - id: queue-two-stacks
+    topic: stack-and-queue-operations
     title: Queue Built From Two Stacks
     difficulty: medium
     mode: assert
@@ -266,6 +300,7 @@ questions:
         url: "https://leetcode.com/problems/implement-queue-using-stacks/"
 
   - id: eval-rpn
+    topic: stack-evaluation-and-ordering
     title: Evaluate Postfix Expressions
     difficulty: medium
     mode: function
@@ -335,6 +370,7 @@ questions:
         url: "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
 
   - id: daily-temperatures
+    topic: stack-evaluation-and-ordering
     title: Days Until Warmer
     difficulty: medium
     mode: function
@@ -386,6 +422,7 @@ questions:
         url: "https://leetcode.com/problems/daily-temperatures/"
 
   - id: largest-rectangle-histogram
+    topic: stack-evaluation-and-ordering
     title: Largest Rectangle in a Bar Chart
     difficulty: hard
     mode: function

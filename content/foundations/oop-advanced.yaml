@@ -1,0 +1,113 @@
+id: oop-advanced
+title: Advanced Object-Oriented Python
+summary: Apply shared interfaces through inheritance and composition.
+lessons:
+- id: inheritance-and-composition
+  title: Inheritance and composition
+  learn: A subclass can override a method on a base class. An object can also hold another object
+    and delegate a step to it. Keep the interface small so callers can swap implementations.
+  example: |
+    class Regular:
+        def price(self, subtotal):
+            return subtotal
+    class Student(Regular):
+        def price(self, subtotal):
+            return subtotal * 0.8
+    for plan in [Regular(), Student()]:
+        print(plan.price(20))
+  concepts:
+  - Method overriding
+  - Polymorphism
+  - Delegation
+questions:
+- id: oop-shipping-quote
+  topic: inheritance-and-composition
+  title: Quote Shipping for a Parcel
+  difficulty: easy
+  mode: function
+  function: shipping_quote
+  statement: |
+    Create a Standard class whose cost(units) returns 2 times units and an Express subclass whose override adds 5 using super(). Return the cost for the requested kind, standard or express.
+
+    Implement `shipping_quote(kind, units)`.
+  starter: |
+    def shipping_quote(kind, units):
+        pass
+  solution: |
+    class Standard:
+        def cost(self, units):
+            return 2 * units
+    class Express(Standard):
+        def cost(self, units):
+            return super().cost(units) + 5
+    def shipping_quote(kind, units):
+        plan = Express() if kind == "express" else Standard()
+        return plan.cost(units)
+  hints:
+  - Define cost on both classes with the same signature.
+  tests:
+  - args:
+    - express
+    - 4
+    expected: 13
+  - args:
+    - standard
+    - 0
+    expected: 0
+    hidden: true
+  - args:
+    - standard
+    - 8
+    expected: 16
+    hidden: true
+  - args:
+    - express
+    - 1
+    expected: 7
+    hidden: true
+- id: oop-delegated-receipt
+  topic: inheritance-and-composition
+  title: Use a Tax Policy
+  difficulty: easy
+  mode: function
+  function: receipt_total
+  statement: |
+    Create a FeePolicy object with apply(subtotal), then a Receipt that stores a policy object. Use that policy to add the flat fee once to the sum of prices. Return the total.
+
+    Implement `receipt_total(prices, fee)`.
+  starter: |
+    def receipt_total(prices, fee):
+        pass
+  solution: |
+    class FeePolicy:
+        def __init__(self, fee):
+            self.fee = fee
+        def apply(self, subtotal):
+            return subtotal + self.fee
+    class Receipt:
+        def __init__(self, policy):
+            self.policy = policy
+        def total(self, prices):
+            return self.policy.apply(sum(prices))
+    def receipt_total(prices, fee):
+        return Receipt(FeePolicy(fee)).total(prices)
+  hints:
+  - Pass the policy into the Receipt constructor.
+  tests:
+  - args:
+    - - 3
+      - 4
+    - 2
+    expected: 9
+  - args:
+    - []
+    - 2
+    expected: 2
+    hidden: true
+  - args:
+    - - 1
+      - 1
+      - 1
+    - 0
+    expected: 3
+    hidden: true

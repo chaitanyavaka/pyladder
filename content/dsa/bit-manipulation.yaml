@@ -1,0 +1,93 @@
+id: bit-manipulation
+title: Bit Manipulation
+summary: Build bit masks and use them to represent flags.
+lessons:
+- id: bit-masks-and-parity
+  title: Bit masks and parity
+  learn: Shift 1 left by k to select bit k. OR sets a bit, AND tests it and XOR toggles it. Bit positions
+    start at zero from the right.
+  example: |
+    mask = 0
+    mask |= 1 << 3
+    mask |= 1 << 1
+    print(bin(mask))
+    mask ^= 1 << 3
+    print(bool(mask & (1 << 1)), bin(mask))
+  concepts:
+  - Shifts
+  - Bit masks
+  - XOR parity
+questions:
+- id: bits-pack-switches
+  topic: bit-masks-and-parity
+  title: Pack Active Switches
+  difficulty: medium
+  mode: function
+  function: active_mask
+  statement: |
+    Return an integer with bits at the given nonnegative positions set to 1. Repeated positions are allowed.
+
+    Implement `active_mask(positions)`.
+  starter: |
+    def active_mask(positions):
+        pass
+  solution: |
+    def active_mask(positions):
+        mask = 0
+        for position in positions:
+            mask |= 1 << position
+        return mask
+  hints:
+  - Use OR so setting the same bit twice has the same effect as setting it once.
+  tests:
+  - args:
+    - - 1
+      - 3
+    expected: 10
+  - args:
+    - []
+    expected: 0
+    hidden: true
+  - args:
+    - - 0
+      - 0
+      - 4
+    expected: 17
+    hidden: true
+- id: bits-toggle-switches
+  topic: bit-masks-and-parity
+  title: Toggle a Bank of Switches
+  difficulty: medium
+  mode: function
+  function: toggle_switches
+  statement: |
+    Starting from a nonnegative integer mask, toggle every listed bit position in order and return the final mask.
+
+    Implement `toggle_switches(mask, positions)`.
+  starter: |
+    def toggle_switches(mask, positions):
+        pass
+  solution: |
+    def toggle_switches(mask, positions):
+        for position in positions:
+            mask ^= 1 << position
+        return mask
+  hints:
+  - Repeated XOR with the same mask cancels out.
+  tests:
+  - args:
+    - 10
+    - - 1
+      - 0
+    expected: 9
+  - args:
+    - 0
+    - - 3
+      - 3
+    expected: 0
+    hidden: true
+  - args:
+    - 4
+    - []
+    expected: 4
+    hidden: true

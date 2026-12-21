@@ -9,8 +9,45 @@ topics:
   math: ["the fast pointer moves 2 steps per 1 slow step, so it gains 1 step each round"]
   concepts: ["pointer rewiring", "dummy (sentinel) head node to avoid special cases", "fast and slow pointers (Floyd's cycle detection)", "keeping a gap of n nodes between two pointers", "O(1) extra memory"]
 
+lessons:
+- id: follow-and-change-links
+  title: Follow and change links
+  learn: Save a reference to the remaining chain before changing next. A dummy head gives you one
+    uniform place to begin attaching merged nodes.
+  example: |
+    class Node:
+        def __init__(self, value, next_node=None):
+            self.value, self.next = value, next_node
+    first = Node(3, Node(6))
+    second = first.next
+    first.next = None
+    second.next = first
+    print(second.value, second.next.value)
+  concepts:
+  - Node references
+  - Reversing links
+  - Merging chains
+- id: advance-pointers-at-different-speeds
+  title: Advance pointers at different speeds
+  learn: Two references can move at different rates or maintain a fixed gap. In a cycle, a fast pointer
+    will eventually catch a slower one.
+  example: |
+    links = [1, 2, 3, 1]
+    slow = fast = 0
+    while True:
+        slow = links[slow]
+        fast = links[links[fast]]
+        if slow == fast:
+            print("Meeting at", slow)
+            break
+  concepts:
+  - Cycle detection
+  - Pointer gaps
+  - End-of-list checks
+
 questions:
   - id: reverse-linked-list
+    topic: follow-and-change-links
     title: Reverse a Linked List
     difficulty: easy
     mode: assert
@@ -101,6 +138,7 @@ questions:
         url: "https://leetcode.com/problems/reverse-linked-list/"
 
   - id: middle-of-linked-list
+    topic: follow-and-change-links
     title: Middle Node
     difficulty: easy
     mode: assert
@@ -184,6 +222,7 @@ questions:
         url: "https://leetcode.com/problems/middle-of-the-linked-list/"
 
   - id: merge-two-sorted-lists
+    topic: follow-and-change-links
     title: Merge Two Sorted Lists
     difficulty: easy
     mode: assert
@@ -282,6 +321,7 @@ questions:
         url: "https://leetcode.com/problems/merge-two-sorted-lists/"
 
   - id: linked-list-cycle
+    topic: advance-pointers-at-different-speeds
     title: Does the List Loop?
     difficulty: medium
     mode: assert
@@ -361,6 +401,7 @@ questions:
         url: "https://leetcode.com/problems/linked-list-cycle/"
 
   - id: remove-nth-from-end
+    topic: advance-pointers-at-different-speeds
     title: Remove the N-th Node From the End
     difficulty: medium
     mode: assert

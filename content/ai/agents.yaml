@@ -1,0 +1,127 @@
+id: agents
+title: AI Agents
+summary: Route a request through local tools and enforce explicit execution limits.
+lessons:
+- id: tool-dispatch-and-stopping-rules
+  title: Tool dispatch and stopping rules
+  learn: A tool registry maps names to functions. Validate a requested name and its arguments before
+    dispatch. A step limit gives a deterministic stopping point for local tool workflows.
+  example: |
+    tools = {"double": lambda value: value * 2, "square": lambda value: value ** 2}
+    for name in ["double", "square", "unknown"]:
+        tool = tools.get(name)
+        print(tool(4) if tool else "unsupported")
+  concepts:
+  - Tool registries
+  - Argument validation
+  - Step budgets
+questions:
+- id: agent-local-dispatch
+  topic: tool-dispatch-and-stopping-rules
+  title: Dispatch a Local Calculator Tool
+  difficulty: medium
+  mode: function
+  function: local_tool
+  statement: |
+    Support add and multiply. args must contain exactly two integers and booleans do not qualify. Return the result, or None for an unknown tool or invalid arguments.
+
+    Implement `local_tool(name, args)`.
+  starter: |
+    def local_tool(name, args):
+        pass
+  solution: |
+    import operator
+    def local_tool(name, args):
+        tools = {"add": operator.add, "multiply": operator.mul}
+        if name not in tools or len(args) != 2 or any(type(x) is not int for x in args):
+            return None
+        return tools[name](*args)
+  hints:
+  - Check the name, argument count and exact type before calling the function.
+  tests:
+  - args:
+    - multiply
+    - - 2
+      - 4
+    expected: 8
+  - args:
+    - add
+    - - true
+      - 2
+    expected: null
+    hidden: true
+  - args:
+    - unknown
+    - - 1
+      - 2
+    expected: null
+    hidden: true
+  - args:
+    - add
+    - - 1
+    expected: null
+    hidden: true
+- id: agent-capped-workflow
+  topic: tool-dispatch-and-stopping-rules
+  title: Run a Bounded Calculator Plan
+  difficulty: medium
+  mode: function
+  function: run_plan
+  statement: |
+    Process up to budget actions on start, where budget is nonnegative. Each action is [name, integer]. Tools add and multiply update the value. Stop before the first unknown action. Return the list of values after successful actions.
+
+    Implement `run_plan(start, actions, budget)`.
+  starter: |
+    def run_plan(start, actions, budget):
+        pass
+  solution: |
+    def run_plan(start, actions, budget):
+        output = []
+        for name, value in actions[:budget]:
+            if name == "add":
+                start += value
+            elif name == "multiply":
+                start *= value
+            else:
+                break
+            output.append(start)
+        return output
+  hints:
+  - Slice the actions to respect the budget and stop the loop when a tool is unavailable.
+  tests:
+  - args:
+    - 3
+    - - - add
+        - 2
+      - - multiply
+        - 3
+    - 2
+    expected:
+    - 5
+    - 15
+  - args:
+    - 5
+    - - - unknown
+        - 1
+      - - add
+        - 3
+    - 2
+    expected: []
+    hidden: true
+  - args:
+    - 4
+    - - - add
+        - 2
+    - 0
+    expected: []
+    hidden: true
+  - args:
+    - 2
+    - - - multiply
+        - 4
+      - - add
+        - 5
+    - 1
+    expected:
+    - 8
+    hidden: true

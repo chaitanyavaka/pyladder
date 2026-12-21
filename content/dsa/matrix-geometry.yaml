@@ -1,0 +1,108 @@
+id: matrix-geometry
+title: Matrix and Grid Geometry
+summary: Work with row and column coordinates and their boundaries.
+lessons:
+- id: coordinate-transformations
+  title: Coordinate transformations
+  learn: A matrix position is a row and column. A clockwise rotation takes (row, column) to (column,
+    height - 1 - row). When visiting neighbors, check row and column bounds separately.
+  example: |
+    height, width = 2, 3
+    row, column = 1, 2
+    print("Rotated position:", (column, height - 1 - row))
+    print([(r, c) for r, c in [(row - 1, column), (row, column + 1)] if 0 <= r < height and 0 <= c < width])
+  concepts:
+  - Coordinate mapping
+  - Rectangular grids
+  - Bounds checks
+questions:
+- id: matrix-clockwise-board
+  topic: coordinate-transformations
+  title: Rotate a Rectangular Board
+  difficulty: medium
+  mode: function
+  function: rotate_board
+  statement: |
+    Return a new matrix rotated 90 degrees clockwise. Each input row has the same positive length. Return an empty list for an empty board.
+
+    Implement `rotate_board(board)`.
+  starter: |
+    def rotate_board(board):
+        pass
+  solution: |
+    def rotate_board(board):
+        return [list(column) for column in zip(*board[::-1])]
+  hints:
+  - Reverse the row order and then transpose the matrix.
+  tests:
+  - args:
+    - - - 1
+        - 2
+        - 3
+      - - 4
+        - 5
+        - 6
+    expected:
+    - - 4
+      - 1
+    - - 5
+      - 2
+    - - 6
+      - 3
+  - args:
+    - []
+    expected: []
+    hidden: true
+  - args:
+    - - - 5
+      - - 7
+    expected:
+    - - 7
+      - 5
+    hidden: true
+- id: matrix-grid-exposure
+  topic: coordinate-transformations
+  title: Count Exposed Plot Edges
+  difficulty: medium
+  mode: function
+  function: exposed_edges
+  statement: |
+    A rectangular grid contains 1 for planted plots and 0 for empty plots. Count the sides of planted plots that face an empty plot or the edge of the grid.
+
+    Implement `exposed_edges(grid)`.
+  starter: |
+    def exposed_edges(grid):
+        pass
+  solution: |
+    def exposed_edges(grid):
+        count = 0
+        for r, row in enumerate(grid):
+            for c, cell in enumerate(row):
+                if cell:
+                    for dr, dc in [(-1,0),(1,0),(0,-1),(0,1)]:
+                        nr, nc = r + dr, c + dc
+                        if not (0 <= nr < len(grid) and 0 <= nc < len(row)) or grid[nr][nc] == 0:
+                            count += 1
+        return count
+  hints:
+  - Inspect the four edge-sharing neighbors of every planted plot.
+  tests:
+  - args:
+    - - - 1
+        - 1
+      - - 0
+        - 1
+    expected: 8
+  - args:
+    - - - 0
+        - 0
+    expected: 0
+    hidden: true
+  - args:
+    - - - 1
+    expected: 4
+    hidden: true
+  - args:
+    - []
+    expected: 0
+    hidden: true

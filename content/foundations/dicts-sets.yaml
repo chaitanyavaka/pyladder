@@ -9,9 +9,38 @@ topics:
   math: ["set theory: intersection, union, difference"]
   concepts: ["counting pattern: d[k] = d.get(k, 0) + 1", "dicts remember insertion order", "set membership is O(1), list membership is O(n)", "tuples sort by first item, then second, ..."]
 
+lessons:
+- id: membership-and-frequencies
+  title: Membership and frequencies
+  learn: A set holds unique keys. A dictionary can record frequencies, and a second pass through
+    the input keeps ties in input order.
+  example: |
+    counts = {}
+    for word in ["fern", "ivy", "fern"]:
+        counts[word] = counts.get(word, 0) + 1
+    print(counts, len(counts))
+  concepts:
+  - Set membership
+  - Frequency tables
+  - Input order
+- id: compare-and-group-values
+  title: Compare and group values
+  learn: Use set operations to compare membership. Use a dictionary of lists to group values under
+    a shared key.
+  example: |
+    groups = {}
+    for word in ["ivy", "iris", "fern"]:
+        groups.setdefault(word[0], []).append(word)
+    print(groups)
+    print({"ivy", "elm"} & {"ivy", "fern"})
+  concepts:
+  - Intersection and difference
+  - Grouping
+  - Ranking frequencies
+
 questions:
   - id: unique-words
-    topic: sets
+    topic: membership-and-frequencies
     title: Distinct Words
     difficulty: beginner
     mode: stdout
@@ -49,7 +78,7 @@ questions:
         hidden: true
 
   - id: word-frequency
-    topic: counting
+    topic: membership-and-frequencies
     title: Word Frequency
     difficulty: easy
     mode: stdout
@@ -90,7 +119,7 @@ questions:
         hidden: true
 
   - id: first-unique-char
-    topic: counting
+    topic: membership-and-frequencies
     title: First Non-Repeating Character
     difficulty: easy
     mode: stdout
@@ -138,7 +167,7 @@ questions:
         hidden: true
 
   - id: anagram-check
-    topic: counting
+    topic: membership-and-frequencies
     title: Anagram Detector
     difficulty: easy
     mode: stdout
@@ -190,7 +219,7 @@ questions:
         hidden: true
 
   - id: set-operations
-    topic: sets
+    topic: compare-and-group-values
     title: Shared and Exclusive
     difficulty: medium
     mode: stdout
@@ -240,7 +269,7 @@ questions:
         hidden: true
 
   - id: group-by-first-letter
-    topic: nesting-grouping
+    topic: compare-and-group-values
     title: Group Words by First Letter
     difficulty: medium
     mode: stdout
@@ -285,7 +314,7 @@ questions:
         hidden: true
 
   - id: top-k-letters
-    topic: iterate-sort
+    topic: compare-and-group-values
     title: Most Common Letters
     difficulty: hard
     mode: stdout

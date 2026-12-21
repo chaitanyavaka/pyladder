@@ -14,7 +14,7 @@ the **starter** code (it must fail at least one test), and writes
 ## Module file
 
 A module is split into **lessons** (its topics). Each lesson has a short
-explanation, an optional runnable example, and the topics to master; every
+explanation, a runnable example, and the topics to master; every
 lesson needs **at least 2 questions** (3 is better), easiest first. Learners
 see: Module → Topic (lesson card with "Try it") → its questions.
 
@@ -28,7 +28,7 @@ lessons:                       # the module's topics, in teaching order
     title: "for loops and range()"
     learn: |                   # 2-6 sentences of Markdown: the idea, how to use it, a common pitfall
       `for i in range(n)` repeats a block n times...
-    example: |                 # optional, runnable, must not raise; shown with a "Try it" button
+    example: |                 # required, runnable, must not raise; shown with a "Try it" button
       for i in range(3):
           print(i)
     syntax: ["for x in ...", "range(start, stop, step)"]   # "Master these first" chips

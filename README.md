@@ -48,10 +48,10 @@ for the format. After editing, rebuild the question bank (needs Python with
 
 ```
 pip install pyyaml numpy pandas
-python tools/build_content.py --lenient
+python tools/build_content.py
 ```
 
-During the lesson migration, `--lenient` groups questions in modules that lack lessons under one topic. Omit the flag to check lesson coverage strictly.
+Each topic needs a working Try it example and at least two questions.
 
 The script runs every reference solution against every test and refuses to
 build if anything is wrong. Commit the regenerated `src/data/curriculum.json`.
