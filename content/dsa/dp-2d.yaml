@@ -43,15 +43,14 @@ lessons:
       **Pitfall:** the table is `(len(a) + 1) x (len(b) + 1)`; mixing up `i` and
       `i - 1` is the classic bug.
     example: |
-      a, b = "kitten", "sitting"
-      dp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
-      for i in range(1, len(a) + 1):
-          for j in range(1, len(b) + 1):
-              if a[i - 1] == b[j - 1]:
-                  dp[i][j] = dp[i - 1][j - 1] + 1
-              else:
-                  dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
-      print("LCS length:", dp[-1][-1])
+      a, b = "rain", "train"
+      # Each cell records how many characters match consecutively at these positions.
+      runs = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]
+      for i, x in enumerate(a, 1):
+          for j, y in enumerate(b, 1):
+              if x == y:
+                  runs[i][j] = 1 + runs[i - 1][j - 1]
+      print("Longest contiguous match:", max(map(max, runs)))
     syntax: ["[[0] * (m + 1) for _ in range(n + 1)]", "a[i - 1] == b[j - 1]"]
     math: ["deletions to make two strings equal = len(a) + len(b) - 2 * LCS"]
     concepts: ["prefix-pair state dp[i][j]", "diagonal on match, up/left otherwise", "empty-prefix base row and column"]
@@ -116,14 +115,14 @@ lessons:
       `dp[i][j] = dp[i+1][j-1] + 2` on a match, else `max(dp[i+1][j], dp[i][j-1])`.
       **Pitfall:** do not forget the even-length centers like `"abba"`.
     example: |
-      s = "abacaba"
-      count = 0
-      for center in range(2 * len(s) - 1):
-          lo, hi = center // 2, (center + 1) // 2
-          while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
-              count += 1
-              lo, hi = lo - 1, hi + 1
-      print("palindromic substrings:", count)
+      text = "abracadabra"
+      pairs = [[0] * len(text) for _ in text]
+      # Count matching pairs of letters inside progressively longer ranges.
+      for i in range(len(text) - 1, -1, -1):
+          for j in range(i + 1, len(text)):
+              pairs[i][j] = pairs[i + 1][j] + pairs[i][j - 1] - pairs[i + 1][j - 1]
+              pairs[i][j] += int(text[i] == text[j])
+      print("Equal-letter pairs:", pairs[0][-1])
     syntax: ["while lo >= 0 and hi < len(s) and s[lo] == s[hi]", "s[lo:hi + 1]", "for i in range(n - 1, -1, -1)"]
     math: ["a string of length n has 2n - 1 centers", "n(n + 1) / 2 substrings in total"]
     concepts: ["expand around center", "range DP on dp[i][j] for a substring", "subsequence vs substring"]

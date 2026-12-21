@@ -34,15 +34,15 @@ lessons:
   learn: Skip a branch as soon as it breaks a constraint. Track just the state needed to check each
     candidate, such as unmatched openings or occupied columns.
   example: |
-    def build(text, opened, closed):
-        if closed == 2:
-            print(text)
+    def make_badges(badge):
+        if len(badge) == 3:
+            print(badge)
             return
-        if opened < 2:
-            build(text + "(", opened + 1, closed)
-        if closed < opened:
-            build(text + ")", opened, closed + 1)
-    build("", 0, 0)
+        for color in "RGB":
+            if not badge or color != badge[-1]:
+                make_badges(badge + color)
+
+    make_badges("")
   concepts:
   - Pruning
   - Feasible prefixes

@@ -77,15 +77,11 @@ lessons:
       list of words, then `join()` it back. Pitfall: remember the last piece. Patterns that
       write something when a value *changes* often need one final write after the loop.
     example: |
-      word = "banana"
-      result = ""
-      for i in range(len(word)):
-          if i % 2 == 0:
-              result += word[i].upper()
-          else:
-              result += word[i]
-      print(result)
-      print(" ".join("one two three".split()[::-1]))
+      words = ["oak", "ash", "elm"]
+      labels = []
+      for word in words:
+          labels.append("Tree: " + word.upper())
+      print("\n".join(labels))
     syntax: ["result = \"\" then result += ...", "str(n) to add numbers", "\" \".join(words[::-1])"]
     concepts: ["filter: only add the characters you want", "transform: add a changed version", "palindrome: s == s[::-1]"]
   - id: checks-ascii

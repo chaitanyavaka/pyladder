@@ -88,13 +88,14 @@ lessons:
       adding a BM25 score of 12.3 to a cosine of 0.8 is meaningless; fuse ranks, not
       raw scores.
     example: |
-      bm25 = ["d1", "d2", "d3"]
-      dense = ["d3", "d1", "d4"]
-      scores = {}
-      for ranking in (bm25, dense):
-          for rank, doc in enumerate(ranking, start=1):
-              scores[doc] = scores.get(doc, 0) + 1 / (60 + rank)
-      print(sorted(scores, key=lambda d: (-scores[d], d)))
+      keyword_results = ["guide", "glossary", "manual"]
+      semantic_results = ["manual", "guide", "appendix"]
+      # Compare ranks for one document. A missing rank contributes zero.
+      doc = "guide"
+      rank_a = keyword_results.index(doc) + 1
+      rank_b = semantic_results.index(doc) + 1
+      print("Ranks:", rank_a, rank_b)
+      print("Combined score:", round(1 / (60 + rank_a) + 1 / (60 + rank_b), 4))
     syntax: ["enumerate(ranking, start=1)", "dict.get(key, 0)", "sorted(..., key=lambda d: (-score[d], d))", "max(...) over a selected set"]
     math: ["reciprocal rank 1 / (k + rank)", "MMR = λ·sim(q, d) - (1 - λ)·max sim(d, selected)"]
     concepts: ["hybrid search", "rank fusion", "two-stage retrieval", "diversity"]

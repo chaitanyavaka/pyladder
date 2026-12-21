@@ -61,7 +61,7 @@ function Examples({ loc }: { loc: Located }) {
     <section className="examples">
       {visible.map((t, i) => (
         <div className="example" key={i}>
-          <h4>Example {i + 1}</h4>
+          <h4>Sample test {i + 1}</h4>
           {q.mode === 'stdout' && (
             <div className="io">
               {t.input ? (

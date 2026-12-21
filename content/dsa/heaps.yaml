@@ -65,17 +65,12 @@ lessons:
       whole merge is O(N log k). Pitfall: if two values tie, Python compares the
       next tuple fields, so include an index rather than an object that can't be compared.
     example: |
-      import heapq
-      lists = [[1, 4, 9], [2, 3], [5]]
-      h = [(lst[0], i, 0) for i, lst in enumerate(lists)]
-      heapq.heapify(h)
-      out = []
-      while h:
-          v, i, j = heapq.heappop(h)
-          out.append(v)
-          if j + 1 < len(lists[i]):
-              heapq.heappush(h, (lists[i][j + 1], i, j + 1))
-      print(out)
+      from heapq import heapify, heappop
+      next_events = [(12, "garden"), (3, "lobby"), (8, "roof")]
+      heapify(next_events)
+      while next_events:
+          minute, location = heappop(next_events)
+          print(minute, location)
     syntax: ["heap entries (value, list_index, item_index)", "tuples compare item by item"]
     math: ["N pushes and pops of O(log k) each"]
     concepts: ["the global minimum is one of the k fronts", "advance only the list you popped from"]
@@ -89,16 +84,15 @@ lessons:
       Pitfall: after every insert you must re-balance, or the tops stop being the
       middle values.
     example: |
-      import heapq
-      low, high = [], []   # low holds negatives
-      for x in [5, 2, 8, 1]:
-          heapq.heappush(high, -heapq.heappushpop(low, -x))
-          if len(high) > len(low):
-              heapq.heappush(low, -heapq.heappop(high))
-          if len(low) > len(high):
-              print(x, "->", -low[0])
+      from heapq import heappush, heappop
+      # Store distances below a cutoff in a max-heap and the rest in a min-heap.
+      nearby, distant = [], []
+      for distance in [12, 4, 9, 3, 15]:
+          if distance < 10:
+              heappush(nearby, -distance)
           else:
-              print(x, "->", (-low[0] + high[0]) / 2)
+              heappush(distant, distance)
+      print("Closest values to the cutoff:", -heappop(nearby), heappop(distant))
     syntax: ["heapq.heappushpop(h, x)", "two heaps as separate lists"]
     math: ["median: middle value, or average of the two middle values"]
     concepts: ["invariant: every value in low <= every value in high", "size balance between the halves"]

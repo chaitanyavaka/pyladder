@@ -15,15 +15,16 @@ lessons:
   learn: Use comparisons at the midpoint to shrink the interval. A lower bound is the first position
     with value at least the target.
   example: |
-    values = [2, 5, 5, 9]
-    lo, hi = 0, len(values)
+    speeds = [5, 10, 20, 40]
+    limit = 24
+    lo, hi = 0, len(speeds)
     while lo < hi:
         mid = (lo + hi) // 2
-        if values[mid] < 5:
+        if speeds[mid] <= limit:
             lo = mid + 1
         else:
             hi = mid
-    print(lo)
+    print("Speeds at or below the limit:", lo)
   concepts:
   - Half-open intervals
   - Lower bounds
@@ -33,14 +34,16 @@ lessons:
   learn: Binary search can find the first true value of a monotonic condition. In a rotated list,
     identify the sorted half first and test whether that half could contain the target.
   example: |
-    lo, hi = 1, 19
-    while lo < hi:
+    prices = [3, 5, 6, 8, 10]
+    budget = 15
+    lo, hi = 0, len(prices) + 1
+    while hi - lo > 1:
         mid = (lo + hi) // 2
-        if 4 * mid >= 19:
-            hi = mid
+        if sum(prices[:mid]) <= budget:
+            lo = mid
         else:
-            lo = mid + 1
-    print(lo)
+            hi = mid
+    print("Affordable prefix length:", lo)
   concepts:
   - Monotonic conditions
   - Minimum feasible answer

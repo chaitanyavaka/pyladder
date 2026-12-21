@@ -8,15 +8,16 @@ lessons:
     represents lists and dictionaries as text that can be read back into Python values.
   example: |
     import json
-    import tempfile
     from pathlib import Path
     from shutil import rmtree
+    from tempfile import mkdtemp
 
-    folder = tempfile.mkdtemp()
+    folder = mkdtemp()
     try:
-        path = Path(folder) / "inventory.json"
-        path.write_text(json.dumps({"pens": 3}), encoding="utf-8")
-        print(json.loads(path.read_text(encoding="utf-8")))
+        path = Path(folder) / "preferences.json"
+        path.write_text(json.dumps({"theme": "dark"}), encoding="utf-8")
+        settings = json.loads(path.read_text(encoding="utf-8"))
+        print("Saved theme:", settings["theme"])
     finally:
         rmtree(folder)
   concepts:

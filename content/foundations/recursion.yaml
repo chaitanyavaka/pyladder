@@ -88,15 +88,12 @@ lessons:
       sub-result once and store it in a variable; calling the same recursion twice can make
       the work explode.
     example: |
-      def biggest(nums):
-          if len(nums) == 1:
-              return nums[0]
-          mid = len(nums) // 2
-          left = biggest(nums[:mid])
-          right = biggest(nums[mid:])
-          return left if left > right else right
-
-      print(biggest([3, 9, 2, 7, 5]))
+      def count_lit(lights):
+          if len(lights) <= 1:
+              return sum(lights)
+          middle = len(lights) // 2
+          return count_lit(lights[:middle]) + count_lit(lights[middle:])
+      print(count_lit([1, 0, 1, 1]))
     syntax: ["mid = len(items) // 2", "items[:mid] and items[mid:]", "store a recursive result in a variable"]
     math: ["halving gives about log₂(n) levels", "b^(2k) = (b^k)²", "Hanoi needs 2ⁿ − 1 moves"]
     concepts: ["split, solve, combine", "trust the recursive call (the \"leap of faith\")"]
@@ -114,12 +111,14 @@ lessons:
       from functools import lru_cache
 
       @lru_cache(maxsize=None)
-      def fib(n):
-          if n < 2:
-              return n
-          return fib(n - 1) + fib(n - 2)
+      def triangular(n):
+          if n == 0:
+              return 0
+          return n + triangular(n - 1)
 
-      print(fib(80))
+      print(triangular(4))
+      print(triangular(5))
+      print("Reused results:", triangular.cache_info().hits)
     syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None) above def", "or a dict memo: if n in memo: return memo[n]"]
     math: ["Fibonacci F(n) = F(n−1) + F(n−2)", "counting paths: ways(n) = ways(n−1) + ways(n−2) + ..."]
     concepts: ["overlapping sub-problems", "memoization turns exponential time into linear", "cached arguments must be hashable"]

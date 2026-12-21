@@ -21,13 +21,14 @@ lessons:
       **Pitfall:** greedy feels right far more often than it is right. Try a small
       counter-example by hand before trusting it.
     example: |
-      # Give each child the smallest cookie that satisfies them
-      greed, cookies = sorted([1, 3, 2]), sorted([1, 2])
-      child = 0
-      for size in cookies:
-          if child < len(greed) and size >= greed[child]:
-              child += 1
-      print("happy children:", child)
+      budget = 10
+      bought = []
+      for price in sorted([7, 2, 5, 4]):
+          if price > budget:
+              break
+          bought.append(price)
+          budget -= price
+      print("Most items within the budget:", bought)
     syntax: ["list.sort() / sorted()", "two indices walking two sorted lists", "running counters"]
     math: ["sum(gain) >= sum(cost) as a feasibility test"]
     concepts: ["locally best choice", "exchange argument: why greedy is safe", "spending the most specific resource first"]
@@ -42,14 +43,11 @@ lessons:
       **Pitfall:** when extending, use `max(last_end, end)`: a long interval can
       swallow several shorter ones that come after it.
     example: |
-      intervals = sorted([[8, 10], [1, 3], [2, 6]])
-      merged = [intervals[0]]
-      for start, end in intervals[1:]:
-          if start <= merged[-1][1]:
-              merged[-1][1] = max(merged[-1][1], end)
-          else:
-              merged.append([start, end])
-      print(merged)
+      bookings = sorted([(12, 14), (8, 10), (9, 11)])
+      furthest_end = -1
+      for start, end in bookings:
+          print((start, end), "conflict" if start < furthest_end else "clear")
+          furthest_end = max(furthest_end, end)
     syntax: ["intervals.sort(key=lambda iv: iv[0])", "result[-1][1] = max(result[-1][1], end)", "for start, end in intervals"]
     math: ["[a, b] and [c, d] overlap when a < d and c < b"]
     concepts: ["sort by start, then compare with the last kept interval", "touching vs overlapping"]
@@ -86,14 +84,16 @@ lessons:
       and the next window ends at the farthest point any of them can reach.
       **Pitfall:** do not simulate every jump length; that is exponential.
     example: |
-      nums = [2, 3, 1, 1, 4]
-      reach = 0
-      for i, jump in enumerate(nums):
-          if i > reach:
-              print("stuck at", i)
+      supplies = [3, 1, 4]
+      required = [2, 2, 3]
+      reserve = 0
+      for day, (received, needed) in enumerate(zip(supplies, required), 1):
+          reserve += received - needed
+          if reserve < 0:
+              print("Run out on day", day)
               break
-          reach = max(reach, i + jump)
-      print("farthest reach:", reach)
+      else:
+          print("Reserve after the final day:", reserve)
     syntax: ["enumerate(nums)", "max(reach, i + nums[i])", "dict of last positions: {ch: i for i, ch in enumerate(s)}"]
     math: ["windows (layers) of reachable indices"]
     concepts: ["farthest-reach greedy", "BFS by layers without a queue", "extending the current window to a known end"]

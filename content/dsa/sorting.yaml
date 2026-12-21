@@ -40,16 +40,13 @@ lessons:
       ties makes it **stable**. Pitfall: the base case is a list of length 0 or 1, which
       is already sorted.
     example: |
-      def merge(a, b):
-          out, i, j = [], 0, 0
-          while i < len(a) and j < len(b):
-              if a[i] <= b[j]:
-                  out.append(a[i]); i += 1
-              else:
-                  out.append(b[j]); j += 1
-          return out + a[i:] + b[j:]
-
-      print(merge([1, 4, 9], [2, 3, 10, 11]))
+      local = [(2, "train"), (8, "bus")]
+      express = [(3, "tram"), (7, "ferry")]
+      # Compare the first item of each sorted timetable before taking either one.
+      a, b = local[0], express[0]
+      first, remaining = (a, local[1:]) if a < b else (b, express[1:])
+      print("First departure:", first)
+      print("Next from that timetable:", remaining[0])
     syntax: ["mid = len(nums) // 2", "nums[:mid] and nums[mid:]", "out + a[i:] + b[j:]"]
     math: ["T(n) = 2T(n/2) + O(n) = O(n log n)", "log2(n) levels of recursion"]
     concepts: ["divide and conquer", "two-pointer merge", "stability"]
@@ -85,15 +82,14 @@ lessons:
       "bucket by value" idea solves many problems where a value range is limited.
       Pitfall: it only works when the range `k` is small compared to what you can store.
     example: |
-      scores = [3, 1, 4, 1, 5, 2, 3]
-      counts = [0] * 6
-      for s in scores:
-          counts[s] += 1
-      print(counts)
-      out = []
-      for value, c in enumerate(counts):
-          out.extend([value] * c)
-      print(out)
+      levels = [2, 0, 2, 1, 0]
+      counts = [0, 0, 0]
+      for level in levels:
+          counts[level] += 1
+      position = 0
+      for level, count in enumerate(counts):
+          print("Level", level, "occupies output indexes", list(range(position, position + count)))
+          position += count
     syntax: ["[0] * (k + 1)", "enumerate(counts)", "list.extend([v] * c)"]
     math: ["O(n + k) time and O(k) memory"]
     concepts: ["bucket by value instead of comparing", "when a value range is bounded"]

@@ -39,15 +39,13 @@ lessons:
       instead of `elif 80 <= score < 90`. Pitfall: using several separate `if`s instead
       of `elif` can run more than one branch.
     example: |
-      score = 84
-      if score >= 90:
-          print("A")
-      elif score >= 80:
-          print("B")
-      elif score >= 70:
-          print("C")
+      minutes = 45
+      if minutes < 20:
+          print("Short walk")
+      elif minutes < 60:
+          print("Afternoon outing")
       else:
-          print("Keep going")
+          print("Long hike")
     syntax: ["if / elif / elif / else", "chained comparisons 13 <= age <= 19"]
     concepts: ["only the first true branch runs", "order the checks from most specific / highest to lowest", "handle invalid input first"]
   - id: logical-ops

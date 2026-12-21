@@ -28,10 +28,10 @@ lessons:
       backslash `\` to start an **escape sequence**: `\n` is a new line, `\t` is a tab,
       `\"` is a double quote inside a double-quoted string, and `\\` is one backslash.
     example: |
-      print("Line one\nLine two")
-      print("Name:\tAda")
-      print("She said \"hi\"")
-      print("C:\\temp")
+      print("Weather bulletin\nUpdated at noon")
+      print("Rainfall\t12 mm")
+      print("The sensor displays \"ready\".")
+      print("A single backslash looks like this: \\")
     syntax: ["\\n new line", "\\t tab", "\\\" quote", "\\\\ backslash"]
   - id: print-options
     title: "sep, end, and building strings"

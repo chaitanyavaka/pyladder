@@ -53,7 +53,7 @@
          "\\\\ backslash"
         ]
        },
-       "example": "print(\"Line one\\nLine two\")\nprint(\"Name:\\tAda\")\nprint(\"She said \\\"hi\\\"\")\nprint(\"C:\\\\temp\")\n"
+       "example": "print(\"Weather bulletin\\nUpdated at noon\")\nprint(\"Rainfall\\t12 mm\")\nprint(\"The sensor displays \\\"ready\\\".\")\nprint(\"A single backslash looks like this: \\\\\")\n"
       },
       {
        "id": "print-options",
@@ -1279,7 +1279,7 @@
          "handle invalid input first"
         ]
        },
-       "example": "score = 84\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"Keep going\")\n"
+       "example": "minutes = 45\nif minutes < 20:\n    print(\"Short walk\")\nelif minutes < 60:\n    print(\"Afternoon outing\")\nelse:\n    print(\"Long hike\")\n"
       },
       {
        "id": "logical-ops",
@@ -3010,7 +3010,7 @@
          "palindrome: s == s[::-1]"
         ]
        },
-       "example": "word = \"banana\"\nresult = \"\"\nfor i in range(len(word)):\n    if i % 2 == 0:\n        result += word[i].upper()\n    else:\n        result += word[i]\nprint(result)\nprint(\" \".join(\"one two three\".split()[::-1]))\n"
+       "example": "words = [\"oak\", \"ash\", \"elm\"]\nlabels = []\nfor word in words:\n    labels.append(\"Tree: \" + word.upper())\nprint(\"\\n\".join(labels))\n"
       },
       {
        "id": "checks-ascii",
@@ -7848,7 +7848,7 @@
          "trust the recursive call (the \"leap of faith\")"
         ]
        },
-       "example": "def biggest(nums):\n    if len(nums) == 1:\n        return nums[0]\n    mid = len(nums) // 2\n    left = biggest(nums[:mid])\n    right = biggest(nums[mid:])\n    return left if left > right else right\n\nprint(biggest([3, 9, 2, 7, 5]))\n"
+       "example": "def count_lit(lights):\n    if len(lights) <= 1:\n        return sum(lights)\n    middle = len(lights) // 2\n    return count_lit(lights[:middle]) + count_lit(lights[middle:])\nprint(count_lit([1, 0, 1, 1]))\n"
       },
       {
        "id": "memoization",
@@ -7870,7 +7870,7 @@
          "cached arguments must be hashable"
         ]
        },
-       "example": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(80))\n"
+       "example": "from functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef triangular(n):\n    if n == 0:\n        return 0\n    return n + triangular(n - 1)\n\nprint(triangular(4))\nprint(triangular(5))\nprint(\"Reused results:\", triangular.cache_info().hits)\n"
       },
       {
        "id": "rec-generate",
@@ -11466,7 +11466,7 @@
          "JSON serialization"
         ]
        },
-       "example": "import json\nimport tempfile\nfrom pathlib import Path\nfrom shutil import rmtree\n\nfolder = tempfile.mkdtemp()\ntry:\n    path = Path(folder) / \"inventory.json\"\n    path.write_text(json.dumps({\"pens\": 3}), encoding=\"utf-8\")\n    print(json.loads(path.read_text(encoding=\"utf-8\")))\nfinally:\n    rmtree(folder)\n"
+       "example": "import json\nfrom pathlib import Path\nfrom shutil import rmtree\nfrom tempfile import mkdtemp\n\nfolder = mkdtemp()\ntry:\n    path = Path(folder) / \"preferences.json\"\n    path.write_text(json.dumps({\"theme\": \"dark\"}), encoding=\"utf-8\")\n    settings = json.loads(path.read_text(encoding=\"utf-8\"))\n    print(\"Saved theme:\", settings[\"theme\"])\nfinally:\n    rmtree(folder)\n"
       }
      ],
      "questions": [
@@ -15219,7 +15219,7 @@
          "stability"
         ]
        },
-       "example": "def merge(a, b):\n    out, i, j = [], 0, 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i]); i += 1\n        else:\n            out.append(b[j]); j += 1\n    return out + a[i:] + b[j:]\n\nprint(merge([1, 4, 9], [2, 3, 10, 11]))\n"
+       "example": "local = [(2, \"train\"), (8, \"bus\")]\nexpress = [(3, \"tram\"), (7, \"ferry\")]\n# Compare the first item of each sorted timetable before taking either one.\na, b = local[0], express[0]\nfirst, remaining = (a, local[1:]) if a < b else (b, express[1:])\nprint(\"First departure:\", first)\nprint(\"Next from that timetable:\", remaining[0])\n"
       },
       {
        "id": "quick-sort",
@@ -15259,7 +15259,7 @@
          "when a value range is bounded"
         ]
        },
-       "example": "scores = [3, 1, 4, 1, 5, 2, 3]\ncounts = [0] * 6\nfor s in scores:\n    counts[s] += 1\nprint(counts)\nout = []\nfor value, c in enumerate(counts):\n    out.extend([value] * c)\nprint(out)\n"
+       "example": "levels = [2, 0, 2, 1, 0]\ncounts = [0, 0, 0]\nfor level in levels:\n    counts[level] += 1\nposition = 0\nfor level, count in enumerate(counts):\n    print(\"Level\", level, \"occupies output indexes\", list(range(position, position + count)))\n    position += count\n"
       },
       {
        "id": "custom-keys",
@@ -17714,7 +17714,7 @@
          "Read and write indexes"
         ]
        },
-       "example": "values = [1, 3, 6, 9]\nleft, right = 0, len(values) - 1\nwhile left < right:\n    total = values[left] + values[right]\n    if total == 9:\n        print(values[left], values[right])\n        break\n    if total < 9:\n        left += 1\n    else:\n        right -= 1\n"
+       "example": "letters = list(\"stressed\")\nleft, right = 0, len(letters) - 1\nwhile left < right:\n    letters[left], letters[right] = letters[right], letters[left]\n    left += 1\n    right -= 1\nprint(\"\".join(letters))\n"
       },
       {
        "id": "eliminate-candidates",
@@ -19388,7 +19388,7 @@
          "Insertion indexes"
         ]
        },
-       "example": "values = [2, 5, 5, 9]\nlo, hi = 0, len(values)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if values[mid] < 5:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)\n"
+       "example": "speeds = [5, 10, 20, 40]\nlimit = 24\nlo, hi = 0, len(speeds)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if speeds[mid] <= limit:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(\"Speeds at or below the limit:\", lo)\n"
       },
       {
        "id": "search-a-boundary-or-answer",
@@ -19401,7 +19401,7 @@
          "Rotated arrays"
         ]
        },
-       "example": "lo, hi = 1, 19\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if 4 * mid >= 19:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)\n"
+       "example": "prices = [3, 5, 6, 8, 10]\nbudget = 15\nlo, hi = 0, len(prices) + 1\nwhile hi - lo > 1:\n    mid = (lo + hi) // 2\n    if sum(prices[:mid]) <= budget:\n        lo = mid\n    else:\n        hi = mid\nprint(\"Affordable prefix length:\", lo)\n"
       }
      ],
      "questions": [
@@ -20412,7 +20412,7 @@
          "Constraint state"
         ]
        },
-       "example": "def build(text, opened, closed):\n    if closed == 2:\n        print(text)\n        return\n    if opened < 2:\n        build(text + \"(\", opened + 1, closed)\n    if closed < opened:\n        build(text + \")\", opened, closed + 1)\nbuild(\"\", 0, 0)\n"
+       "example": "def make_badges(badge):\n    if len(badge) == 3:\n        print(badge)\n        return\n    for color in \"RGB\":\n        if not badge or color != badge[-1]:\n            make_badges(badge + color)\n\nmake_badges(\"\")\n"
       }
      ],
      "questions": [
@@ -21948,7 +21948,7 @@
          "advance only the list you popped from"
         ]
        },
-       "example": "import heapq\nlists = [[1, 4, 9], [2, 3], [5]]\nh = [(lst[0], i, 0) for i, lst in enumerate(lists)]\nheapq.heapify(h)\nout = []\nwhile h:\n    v, i, j = heapq.heappop(h)\n    out.append(v)\n    if j + 1 < len(lists[i]):\n        heapq.heappush(h, (lists[i][j + 1], i, j + 1))\nprint(out)\n"
+       "example": "from heapq import heapify, heappop\nnext_events = [(12, \"garden\"), (3, \"lobby\"), (8, \"roof\")]\nheapify(next_events)\nwhile next_events:\n    minute, location = heappop(next_events)\n    print(minute, location)\n"
       },
       {
        "id": "heap-two-heaps",
@@ -21967,7 +21967,7 @@
          "size balance between the halves"
         ]
        },
-       "example": "import heapq\nlow, high = [], []   # low holds negatives\nfor x in [5, 2, 8, 1]:\n    heapq.heappush(high, -heapq.heappushpop(low, -x))\n    if len(high) > len(low):\n        heapq.heappush(low, -heapq.heappop(high))\n    if len(low) > len(high):\n        print(x, \"->\", -low[0])\n    else:\n        print(x, \"->\", (-low[0] + high[0]) / 2)\n"
+       "example": "from heapq import heappush, heappop\n# Store distances below a cutoff in a max-heap and the rest in a min-heap.\nnearby, distant = [], []\nfor distance in [12, 4, 9, 3, 15]:\n    if distance < 10:\n        heappush(nearby, -distance)\n    else:\n        heappush(distant, distance)\nprint(\"Closest values to the cutoff:\", -heappop(nearby), heappop(distant))\n"
       },
       {
        "id": "heap-scheduling",
@@ -23510,7 +23510,7 @@
          "mark visited when you push"
         ]
        },
-       "example": "n, edges = 5, [[0, 1], [1, 2], [3, 4]]\nadj = [[] for _ in range(n)]\nfor u, v in edges:\n    adj[u].append(v)\n    adj[v].append(u)\nprint(adj)\nseen, stack = {0}, [0]\nwhile stack:\n    node = stack.pop()\n    for nxt in adj[node]:\n        if nxt not in seen:\n            seen.add(nxt)\n            stack.append(nxt)\nprint(\"reachable from 0:\", sorted(seen))\n"
+       "example": "links = [(\"studio\", \"hall\"), (\"hall\", \"store\"), (\"hall\", \"garden\")]\nrooms = {}\nfor a, b in links:\n    rooms.setdefault(a, []).append(b)\n    rooms.setdefault(b, []).append(a)\nprint(\"Neighbors of the hall:\", rooms[\"hall\"])\n"
       },
       {
        "id": "graph-grids",
@@ -23531,7 +23531,7 @@
          "marking visited by overwriting the cell"
         ]
        },
-       "example": "grid = [[1, 1, 0],\n        [0, 1, 0],\n        [1, 0, 1]]\nrows, cols = len(grid), len(grid[0])\nstack, size = [(0, 0)], 0\ngrid[0][0] = 0\nwhile stack:\n    r, c = stack.pop()\n    size += 1\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:\n            grid[nr][nc] = 0\n            stack.append((nr, nc))\nprint(\"region size:\", size)\n"
+       "example": "field = [[0, 1, 0], [1, 0, 0], [0, 1, 1]]\nr, c = 1, 1\nfor dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:\n    nr, nc = r + dr, c + dc\n    if 0 <= nr < len(field) and 0 <= nc < len(field[0]):\n        print((nr, nc), \"plant\" if field[nr][nc] else \"empty\")\n"
       },
       {
        "id": "graph-bfs-shortest",
@@ -23577,7 +23577,7 @@
          "heap of ready nodes for the smallest order"
         ]
        },
-       "example": "from collections import deque\nn, edges = 4, [(0, 1), (0, 2), (1, 3), (2, 3)]   # u must come before v\nafter = [[] for _ in range(n)]\nindeg = [0] * n\nfor u, v in edges:\n    after[u].append(v)\n    indeg[v] += 1\nqueue = deque(i for i in range(n) if indeg[i] == 0)\norder = []\nwhile queue:\n    u = queue.popleft()\n    order.append(u)\n    for v in after[u]:\n        indeg[v] -= 1\n        if indeg[v] == 0:\n            queue.append(v)\nprint(order, \"has cycle:\", len(order) < n)\n"
+       "example": "steps = [(\"mix\", \"bake\"), (\"preheat\", \"bake\"), (\"bake\", \"cool\")]\nremaining = {step: 0 for edge in steps for step in edge}\nfor _, dependent in steps:\n    remaining[dependent] += 1\nprint(\"Available first:\", sorted(step for step in remaining if remaining[step] == 0))\nremaining[\"bake\"] -= 1  # Finished mixing.\nprint(\"Unfinished prerequisites for baking:\", remaining[\"bake\"])\n"
       }
      ],
      "questions": [
@@ -25951,7 +25951,7 @@
          "spending the most specific resource first"
         ]
        },
-       "example": "# Give each child the smallest cookie that satisfies them\ngreed, cookies = sorted([1, 3, 2]), sorted([1, 2])\nchild = 0\nfor size in cookies:\n    if child < len(greed) and size >= greed[child]:\n        child += 1\nprint(\"happy children:\", child)\n"
+       "example": "budget = 10\nbought = []\nfor price in sorted([7, 2, 5, 4]):\n    if price > budget:\n        break\n    bought.append(price)\n    budget -= price\nprint(\"Most items within the budget:\", bought)\n"
       },
       {
        "id": "greedy-merge",
@@ -25971,7 +25971,7 @@
          "touching vs overlapping"
         ]
        },
-       "example": "intervals = sorted([[8, 10], [1, 3], [2, 6]])\nmerged = [intervals[0]]\nfor start, end in intervals[1:]:\n    if start <= merged[-1][1]:\n        merged[-1][1] = max(merged[-1][1], end)\n    else:\n        merged.append([start, end])\nprint(merged)\n"
+       "example": "bookings = sorted([(12, 14), (8, 10), (9, 11)])\nfurthest_end = -1\nfor start, end in bookings:\n    print((start, end), \"conflict\" if start < furthest_end else \"clear\")\n    furthest_end = max(furthest_end, end)\n"
       },
       {
        "id": "greedy-scheduling",
@@ -26013,7 +26013,7 @@
          "extending the current window to a known end"
         ]
        },
-       "example": "nums = [2, 3, 1, 1, 4]\nreach = 0\nfor i, jump in enumerate(nums):\n    if i > reach:\n        print(\"stuck at\", i)\n        break\n    reach = max(reach, i + jump)\nprint(\"farthest reach:\", reach)\n"
+       "example": "supplies = [3, 1, 4]\nrequired = [2, 2, 3]\nreserve = 0\nfor day, (received, needed) in enumerate(zip(supplies, required), 1):\n    reserve += received - needed\n    if reserve < 0:\n        print(\"Run out on day\", day)\n        break\nelse:\n    print(\"Reserve after the final day:\", reserve)\n"
       }
      ],
      "questions": [
@@ -27706,7 +27706,7 @@
          "O(n^2) look-back over earlier indices"
         ]
        },
-       "example": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\nbest = current = nums[0]\nfor x in nums[1:]:\n    current = max(x, current + x)   # extend or restart\n    best = max(best, current)\nprint(\"max subarray sum:\", best)\n"
+       "example": "prices = [3, 8, 5, 7, 2]\n# Track the cheapest earlier price and best profit at each step.\ncheapest, best = prices[0], 0\nfor price in prices[1:]:\n    best = max(best, price - cheapest)\n    cheapest = min(cheapest, price)\n    print(\"Best so far:\", best)\n"
       },
       {
        "id": "dp-partition",
@@ -29259,7 +29259,7 @@
          "empty-prefix base row and column"
         ]
        },
-       "example": "a, b = \"kitten\", \"sitting\"\ndp = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\nfor i in range(1, len(a) + 1):\n    for j in range(1, len(b) + 1):\n        if a[i - 1] == b[j - 1]:\n            dp[i][j] = dp[i - 1][j - 1] + 1\n        else:\n            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\nprint(\"LCS length:\", dp[-1][-1])\n"
+       "example": "a, b = \"rain\", \"train\"\n# Each cell records how many characters match consecutively at these positions.\nruns = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\nfor i, x in enumerate(a, 1):\n    for j, y in enumerate(b, 1):\n        if x == y:\n            runs[i][j] = 1 + runs[i - 1][j - 1]\nprint(\"Longest contiguous match:\", max(map(max, runs)))\n"
       },
       {
        "id": "dp2-knapsack",
@@ -29326,7 +29326,7 @@
          "subsequence vs substring"
         ]
        },
-       "example": "s = \"abacaba\"\ncount = 0\nfor center in range(2 * len(s) - 1):\n    lo, hi = center // 2, (center + 1) // 2\n    while lo >= 0 and hi < len(s) and s[lo] == s[hi]:\n        count += 1\n        lo, hi = lo - 1, hi + 1\nprint(\"palindromic substrings:\", count)\n"
+       "example": "text = \"abracadabra\"\npairs = [[0] * len(text) for _ in text]\n# Count matching pairs of letters inside progressively longer ranges.\nfor i in range(len(text) - 1, -1, -1):\n    for j in range(i + 1, len(text)):\n        pairs[i][j] = pairs[i + 1][j] + pairs[i][j - 1] - pairs[i + 1][j - 1]\n        pairs[i][j] += int(text[i] == text[j])\nprint(\"Equal-letter pairs:\", pairs[0][-1])\n"
       }
      ],
      "questions": [
@@ -52413,7 +52413,7 @@
          "diversity"
         ]
        },
-       "example": "bm25 = [\"d1\", \"d2\", \"d3\"]\ndense = [\"d3\", \"d1\", \"d4\"]\nscores = {}\nfor ranking in (bm25, dense):\n    for rank, doc in enumerate(ranking, start=1):\n        scores[doc] = scores.get(doc, 0) + 1 / (60 + rank)\nprint(sorted(scores, key=lambda d: (-scores[d], d)))\n"
+       "example": "keyword_results = [\"guide\", \"glossary\", \"manual\"]\nsemantic_results = [\"manual\", \"guide\", \"appendix\"]\n# Compare ranks for one document. A missing rank contributes zero.\ndoc = \"guide\"\nrank_a = keyword_results.index(doc) + 1\nrank_b = semantic_results.index(doc) + 1\nprint(\"Ranks:\", rank_a, rank_b)\nprint(\"Combined score:\", round(1 / (60 + rank_a) + 1 / (60 + rank_b), 4))\n"
       },
       {
        "id": "retrieval-metrics",
