@@ -141,6 +141,18 @@ questions:
       **Input format:** one line of space-separated integers (1 to 10^5 of them).
 
       **Output format:** one line.
+
+      **Efficiency target.** Aim for a single pass if possible.
+
+      **Before you code.** Trace what happens when the largest value arrives near
+      the end. Should a repeat of that value displace the runner-up?
+    debrief: |
+      The result depends on distinct scores. Sorting the distinct values works.
+      A single pass can also maintain the two best distinct scores in constant
+      extra space.
+
+      **Try the variation.** Return the three best distinct scores without
+      sorting.
     topics:
       syntax: ["max()", "list comprehension with a condition"]
       concepts: ["\"distinct\" means duplicates of the maximum do not count", "check for an empty list before calling max()"]
@@ -174,6 +186,9 @@ questions:
       - input: "10 9"
         output: "9"
         hidden: true
+      - input: "9 2 9 7 10 10 6"
+        output: "9"
+        hidden: true
 
   - id: dedupe-keep-order
     topic: reorder-and-combine-lists
@@ -187,6 +202,16 @@ questions:
       **Input format:** one line of space-separated integers (1 to 1000 of them).
 
       **Output format:** the remaining values separated by single spaces.
+
+      **Before you code.** Write a test where sorted order and first-seen order
+      differ. Which order does the question require?
+    debrief: |
+      Separate the membership decision from the ordering decision. A set can
+      answer whether a value is new, while the result list preserves when it
+      appeared.
+
+      **Try the variation.** Keep only last occurrences, in the order of those
+      last occurrences.
     topics:
       syntax: ["x not in lst", ".append()"]
       concepts: ["building a new list instead of deleting from the one you are looping over", "sorting would destroy the original order"]
@@ -217,6 +242,9 @@ questions:
       hidden: true
     - input: -1 0 -1 0 2
       output: -1 0 2
+      hidden: true
+    - input: "8 3 8 -2 3 7 -2 8"
+      output: "8 3 -2 7"
       hidden: true
 
   - id: rotate-list

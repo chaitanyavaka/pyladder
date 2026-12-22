@@ -309,8 +309,18 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 3000`, values may be negative.
 
-      **Goal:** O(n^2): sort first, then for each element run the two-pointer
-      search from *Two Sum on a Sorted List* on the rest.
+      **Efficiency target.** Aim for O(n²) time.
+
+      **Before you code.** Separate the rules about positions and values. When can
+      repeated values belong in a valid triplet, and when do they repeat an
+      answer?
+    debrief: |
+      In sorted order, fixing one value leaves a two-value target. Moving the
+      smaller or larger pointer changes the sum predictably. Skip repeated
+      values only when they would produce the same triplet again.
+
+      **Try the variation.** Count distinct index triplets instead of returning
+      distinct value triplets.
     topics:
       syntax: ["nums.sort()", "continue to skip duplicates"]
       concepts: ["fix one element, two-pointer the rest", "skipping equal neighbours to avoid duplicate answers"]
@@ -363,6 +373,9 @@ questions:
         hidden: true
       - args: [[3, -2, 1, 0, -1, 2, -3]]
         expected: [[-3, 0, 3], [-3, 1, 2], [-2, -1, 3], [-2, 0, 2], [-1, 0, 1]]
+        hidden: true
+      - args: [[-4, -4, 2, 2, 2, 0, 4]]
+        expected: [[-4, 0, 4], [-4, 2, 2]]
         hidden: true
     practice:
       - name: "LeetCode 15 · 3Sum"

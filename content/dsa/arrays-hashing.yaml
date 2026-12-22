@@ -166,7 +166,18 @@ questions:
 
       **Constraints:** `2 <= len(nums) <= 10**4`, values and target may be negative.
 
-      **Goal:** one pass, O(n), with a dictionary that maps value -> index.
+      **Efficiency target.** Aim for O(n) time. Start with the direct pair search if you need a baseline.
+
+      **Before you code.** For a valid pair of equal values, what would
+      distinguish the two positions? Trace what happens when you read the second
+      value.
+    debrief: |
+      Ask whether the needed partner has already appeared, then record the
+      current value. Checking in this order prevents using the same index
+      twice. A dictionary brings the search to O(n) time with O(n) extra space.
+
+      **Try the variation.** If more than one pair is possible, count all valid
+      pairs of different positions.
     topics:
       syntax: ["enumerate(nums)", "dict: value -> index"]
       concepts: ["Complement lookup", "Keeping earlier positions accessible", "Avoiding reuse of the same position"]
@@ -199,6 +210,9 @@ questions:
         hidden: true
       - args: [[1, 5, 9, 14, 20], 34]
         expected: [3, 4]
+        hidden: true
+      - args: [[4, 1, 8, 3], 12]
+        expected: [0, 2]
         hidden: true
     practice:
       - name: "LeetCode 1 · Two Sum"
@@ -330,8 +344,18 @@ questions:
 
       **Constraints:** `2 <= len(nums) <= 10**5`, `-30 <= nums[i] <= 30`.
 
-      **Goal:** O(n) time. Compute, for every position, the product of everything
-      to its left and the product of everything to its right.
+      **Efficiency target.** Aim for O(n) time. As a follow-up, try O(1) extra space beyond the returned list.
+
+      **Before you code.** Choose one index and split the values it needs into two
+      groups. What should an empty group contribute?
+    debrief: |
+      The product before each index and the product after it are independent.
+      Store one side in the output and multiply in the other in a second pass.
+      The empty product is 1.
+
+      **Try the variation.** If division were allowed, would it be enough to
+      compute the total product when the input contains one zero? What about
+      two?
     topics:
       syntax: ["[1] * n", "range(n - 1, -1, -1) for a backwards loop"]
       math: ["product of left part * product of right part"]
@@ -368,6 +392,9 @@ questions:
         hidden: true
       - args: [[2, 2, 2, 2, 2]]
         expected: [16, 16, 16, 16, 16]
+        hidden: true
+      - args: [[-2, 3, -4, 1]]
+        expected: [-12, 8, -6, 24]
         hidden: true
     practice:
       - name: "LeetCode 238 · Product of Array Except Self"

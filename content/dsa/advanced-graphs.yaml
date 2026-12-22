@@ -26,9 +26,19 @@ questions:
   mode: function
   function: job_order
   statement: |
-    Jobs are numbered 0 through n-1. Each edge [a,b] requires a before b. Return the lexicographically smallest valid order or an empty list if there is a cycle. Edges are distinct.
+    Implement `job_order(n, edges)`. Job IDs run from 0 through n − 1. Each distinct pair `[a, b]` requires job a to come before job b.
 
-    Implement `job_order(n, edges)`.
+    Return the lexicographically smallest valid order of **all** jobs, including jobs with no dependencies. Compare orders at their first differing position and choose the smaller job ID there. Return an empty list if a cycle prevents a full order or if there are no jobs.
+
+    **Before you code.** Suppose finishing a job makes a smaller ID available. How
+    should that new job compete with jobs that were already available?
+  debrief: |
+    Every job's incoming dependencies determine when it becomes eligible.
+    Choosing the smallest eligible ID gives the smallest feasible next
+    position. Any jobs left after eligibility runs out were blocked by a cycle.
+
+    **Try the variation.** Group jobs into rounds in which every job can run at
+    once.
   topics:
     concepts: ["Dependency graphs", "In-degree and ready jobs", "Smallest-first tie-breaking"]
     syntax: ["Priority queue basics with heapq"]
@@ -86,6 +96,9 @@ questions:
     - 2
     - 0
     hidden: true
+  - args: [5, [[1, 0], [0, 2], [3, 2]]]
+    expected: [1, 0, 3, 2, 4]
+    hidden: true
 - id: graph-courier-distance
   topic: graph-order-and-shortest-paths
   title: Cheapest Courier Route
@@ -93,9 +106,19 @@ questions:
   mode: function
   function: courier_cost
   statement: |
-    Each directed edge is [source,destination,cost] with a nonnegative cost. Return the minimum total cost from start to end, or -1 if unreachable.
+    Implement `courier_cost(n, edges, start, end)`. Location IDs run from 0 through n − 1. Each edge has the form `[source, destination, cost]` and is directed. Costs are nonnegative integers.
 
-    Implement `courier_cost(n, edges, start, end)`.
+    Return the minimum total cost from `start` to `end`, or `-1` if no route exists. A route from a location to itself costs zero.
+
+    **Before you code.** Can a route with fewer stops cost more than a longer
+    route? When is a discovered cost safe to treat as final?
+  debrief: |
+    A nonnegative edge cannot reduce a route's cost. Take the smallest
+    tentative cost first. A location may enter the queue again when you find a
+    cheaper way to reach it.
+
+    **Try the variation.** Return both the minimum cost and one path that
+    achieves it.
   topics:
     concepts: ["Tentative distances in a weighted graph", "When a queued distance becomes outdated"]
     syntax: ["Min-heaps for cost and node pairs"]
@@ -154,4 +177,7 @@ questions:
     - 0
     - 0
     expected: 0
+    hidden: true
+  - args: [4, [[0, 1, 4], [0, 2, 0], [2, 3, 0], [3, 1, 1], [1, 0, 1]], 0, 1]
+    expected: 1
     hidden: true

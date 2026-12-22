@@ -1548,7 +1548,7 @@
        "title": "Cinema Ticket Price",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "A cinema prices tickets by age:\n\n| age | ticket |\n|---|---|\n| 0–2 | `Free` |\n| 3–12 | `Child: $5` |\n| 13–64 | `Adult: $12` |\n| 65 and over | `Senior: $7` |\n\nA negative age prints `Invalid age`.\n\n**Input format:** one integer age (-100 ≤ age ≤ 150).\n\n**Output format:** one line from the table (or `Invalid age`).",
+       "statement": "A cinema prices tickets by age:\n\n| age | ticket |\n|---|---|\n| 0–2 | `Free` |\n| 3–12 | `Child: $5` |\n| 13–64 | `Adult: $12` |\n| 65 and over | `Senior: $7` |\n\nA negative age prints `Invalid age`.\n\n**Input format:** one integer age (-100 ≤ age ≤ 150).\n\n**Output format:** one line from the table (or `Invalid age`).\n\n**Before you code.** Before coding, list the last age in each band and the\nfirst age in the next. Which side owns each cutoff?",
        "topics": {
         "syntax": [
          "if / elif / elif / elif / else"
@@ -1597,8 +1597,14 @@
          "input": "-1",
          "output": "Invalid age",
          "hidden": true
+        },
+        {
+         "input": "64",
+         "output": "Adult: $12",
+         "hidden": true
         }
        ],
+       "debrief": "An ordered chain of conditions lets earlier tests rule out the lower age\nbands. Check that each cutoff belongs to exactly one band.\n\n**Try the variation.** Add a teen band. Which tests need to change?",
        "topic": "elif-chains"
       },
       {
@@ -2633,7 +2639,7 @@
        "title": "Stop at Zero",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "Read integers one per line until you read `0`. The `0` is only a stop signal: it is\nnot part of the data. Report how many numbers came before it, their sum, and the\nlargest of them.\n\n**Input format:** one integer per line; the last line is `0` (at most 10^4 numbers\nbefore it, each between -10^6 and 10^6 and not 0).\n\n**Output format:** three lines:\n```\nCount: <count>\nSum: <sum>\nMax: <largest, or none if there were no numbers>\n```",
+       "statement": "Read integers one per line until you read `0`. The `0` is only a stop signal: it is\nnot part of the data. Report how many numbers came before it, their sum, and the\nlargest of them.\n\n**Input format:** one integer per line; the last line is `0` (at most 10^4 numbers\nbefore it, each between -10^6 and 10^6 and not 0).\n\n**Output format:** three lines:\n```\nCount: <count>\nSum: <sum>\nMax: <largest, or none if there were no numbers>\n```\n\n**Before you code.** Trace the program with an empty stream and with only\nnegative values. What should be true about what you have counted after each\nline?",
        "topics": {
         "syntax": [
          "while True:",
@@ -2676,8 +2682,14 @@
          "input": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n0",
          "output": "Count: 10\nSum: 55\nMax: 10",
          "hidden": true
+        },
+        {
+         "input": "-8\n8\n0",
+         "output": "Count: 2\nSum: 0\nMax: 8",
+         "hidden": true
         }
        ],
+       "debrief": "The count distinguishes an empty stream from one whose sum is zero. A\nmaximum initialized to zero incorrectly beats every negative value.\n\n**Try the variation.** Track both the smallest and largest values in\nconstant extra space.",
        "topic": "break-continue"
       },
       {
@@ -3973,7 +3985,7 @@
        "title": "Runner-Up Score",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "Given a list of scores, print the **second largest distinct** value: the biggest\nscore that is strictly smaller than the maximum.\n\nIf every score is the same (so there is no runner-up), print `none`.\n\n**Input format:** one line of space-separated integers (1 to 10^5 of them).\n\n**Output format:** one line.",
+       "statement": "Given a list of scores, print the **second largest distinct** value: the biggest\nscore that is strictly smaller than the maximum.\n\nIf every score is the same (so there is no runner-up), print `none`.\n\n**Input format:** one line of space-separated integers (1 to 10^5 of them).\n\n**Output format:** one line.\n\n**Efficiency target.** Aim for a single pass if possible.\n\n**Before you code.** Trace what happens when the largest value arrives near\nthe end. Should a repeat of that value displace the runner-up?",
        "topics": {
         "syntax": [
          "max()",
@@ -4015,8 +4027,14 @@
          "input": "10 9",
          "output": "9",
          "hidden": true
+        },
+        {
+         "input": "9 2 9 7 10 10 6",
+         "output": "9",
+         "hidden": true
         }
        ],
+       "debrief": "The result depends on distinct scores. Sorting the distinct values works.\nA single pass can also maintain the two best distinct scores in constant\nextra space.\n\n**Try the variation.** Return the three best distinct scores without\nsorting.",
        "topic": "filter-and-summarize-lists"
       },
       {
@@ -4024,7 +4042,7 @@
        "title": "Remove Duplicates, Keep Order",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "Remove repeated values from a list, keeping only the **first** time each value\nappears and preserving the original order.\n\n**Input format:** one line of space-separated integers (1 to 1000 of them).\n\n**Output format:** the remaining values separated by single spaces.",
+       "statement": "Remove repeated values from a list, keeping only the **first** time each value\nappears and preserving the original order.\n\n**Input format:** one line of space-separated integers (1 to 1000 of them).\n\n**Output format:** the remaining values separated by single spaces.\n\n**Before you code.** Write a test where sorted order and first-seen order\ndiffer. Which order does the question require?",
        "topics": {
         "syntax": [
          "x not in lst",
@@ -4065,8 +4083,14 @@
          "input": "-1 0 -1 0 2",
          "output": "-1 0 2",
          "hidden": true
+        },
+        {
+         "input": "8 3 8 -2 3 7 -2 8",
+         "output": "8 3 -2 7",
+         "hidden": true
         }
        ],
+       "debrief": "Separate the membership decision from the ordering decision. A set can\nanswer whether a value is new, while the result list preserves when it\nappeared.\n\n**Try the variation.** Keep only last occurrences, in the order of those\nlast occurrences.",
        "topic": "reorder-and-combine-lists"
       },
       {
@@ -4374,7 +4398,7 @@
        "title": "First Non-Repeating Character",
        "difficulty": "easy",
        "mode": "stdout",
-       "statement": "Find the first character in a string that appears **exactly once**. Print its\nindex (0-based). If every character repeats, print `-1`.\n\n**Input format:** one line of lowercase letters (length 1–10^5).\n\n**Output format:** one integer.\n\nAim for two passes over the string (one to count, one to find), not a nested loop.",
+       "statement": "Find the first character in a string that appears **exactly once**. Print its\nindex (0-based). If every character repeats, print `-1`.\n\n**Input format:** one line of lowercase letters (length 1–10^5).\n\n**Output format:** one integer.\n\n**Efficiency target.** Aim for O(n) time.\n\n**Before you code.** An early character can look unique until the last\ncharacter is read. When can you know that it really is unique?",
        "topics": {
         "syntax": [
          "dict counting",
@@ -4411,8 +4435,14 @@
          "input": "aabbccd",
          "output": "6",
          "hidden": true
+        },
+        {
+         "input": "abccad",
+         "output": "1",
+         "hidden": true
         }
        ],
+       "debrief": "A count answers whether a character is unique in the whole string. A pass\nin input order finds the first character with that property.\n\n**Try the variation.** Return the first three unique indices in order.",
        "topic": "membership-and-frequencies"
       },
       {
@@ -6518,7 +6548,7 @@
        "title": "Leaderboard",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Write `leaderboard(scores, top=3)` where `scores` is a dict mapping player names to\npoints. Return a list of the names of the best `top` players, highest points first.\nWhen two players have the same points, the name that comes first alphabetically wins.\n\nIf there are fewer players than `top`, return all of them.",
+       "statement": "Write `leaderboard(scores, top=3)` where `scores` is a dict mapping player names to\npoints. Return a list of the names of the best `top` players, highest points first.\nWhen two players have the same points, the name that comes first alphabetically wins.\n\nIf there are fewer players than `top`, return all of them.\n\n**Before you code.** Trace a tie across the cutoff for the last spot. Which\nrule decides who makes the list?",
        "topics": {
         "syntax": [
          "sorted(d, key=lambda name: ...)",
@@ -6603,8 +6633,25 @@
           "a"
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          {
+           "zoe": 10,
+           "amy": 10,
+           "max": 11,
+           "bea": 9
+          },
+          2
+         ],
+         "expected": [
+          "max",
+          "amy"
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Sorting uses two independent rules. Score decreases, but alphabetical\norder increases within each tied score.\n\n**Try the variation.** Include everyone tied at the cutoff, even if this\nproduces more than the requested number of players.",
        "function": "leaderboard",
        "topic": "lambda-sort"
       },
@@ -17196,7 +17243,7 @@
        "title": "Two Sum",
        "difficulty": "easy",
        "mode": "function",
-       "statement": "Find the two **different positions** `i` and `j` in `nums` whose values add\nup to `target`, and return them as a list `[i, j]` (any order).\n\nEvery input has **exactly one** valid answer, and you may not use the same\nposition twice.\n\n**Constraints:** `2 <= len(nums) <= 10**4`, values and target may be negative.\n\n**Goal:** one pass, O(n), with a dictionary that maps value -> index.",
+       "statement": "Find the two **different positions** `i` and `j` in `nums` whose values add\nup to `target`, and return them as a list `[i, j]` (any order).\n\nEvery input has **exactly one** valid answer, and you may not use the same\nposition twice.\n\n**Constraints:** `2 <= len(nums) <= 10**4`, values and target may be negative.\n\n**Efficiency target.** Aim for O(n) time. Start with the direct pair search if you need a baseline.\n\n**Before you code.** For a valid pair of equal values, what would\ndistinguish the two positions? Trace what happens when you read the second\nvalue.",
        "topics": {
         "syntax": [
          "enumerate(nums)",
@@ -17291,8 +17338,25 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           4,
+           1,
+           8,
+           3
+          ],
+          12
+         ],
+         "expected": [
+          0,
+          2
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Ask whether the needed partner has already appeared, then record the\ncurrent value. Checking in this order prevents using the same index\ntwice. A dictionary brings the search to O(n) time with O(n) extra space.\n\n**Try the variation.** If more than one pair is possible, count all valid\npairs of different positions.",
        "function": "two_sum",
        "compare": "unordered",
        "practice": [
@@ -17568,7 +17632,7 @@
        "title": "Product of Everything Else",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Return a list `answer` where `answer[i]` is the product of **every element\nof `nums` except `nums[i]`**.\n\nYou may **not** use division (the input can contain zeros).\n\n**Constraints:** `2 <= len(nums) <= 10**5`, `-30 <= nums[i] <= 30`.\n\n**Goal:** O(n) time. Compute, for every position, the product of everything\nto its left and the product of everything to its right.",
+       "statement": "Return a list `answer` where `answer[i]` is the product of **every element\nof `nums` except `nums[i]`**.\n\nYou may **not** use division (the input can contain zeros).\n\n**Constraints:** `2 <= len(nums) <= 10**5`, `-30 <= nums[i] <= 30`.\n\n**Efficiency target.** Aim for O(n) time. As a follow-up, try O(1) extra space beyond the returned list.\n\n**Before you code.** Choose one index and split the values it needs into two\ngroups. What should an empty group contribute?",
        "topics": {
         "syntax": [
          "[1] * n",
@@ -17669,8 +17733,26 @@
           16
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           -2,
+           3,
+           -4,
+           1
+          ]
+         ],
+         "expected": [
+          -12,
+          8,
+          -6,
+          24
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "The product before each index and the product after it are independent.\nStore one side in the output and multiply in the other in a second pass.\nThe empty product is 1.\n\n**Try the variation.** If division were allowed, would it be enough to\ncompute the total product when the input contains one zero? What about\ntwo?",
        "function": "product_except_self",
        "practice": [
         {
@@ -18198,7 +18280,7 @@
        "title": "Three Sum to Zero",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Return every **distinct triplet** of values `[a, b, c]` from `nums` (taken\nfrom three different positions) with `a + b + c == 0`.\n\nNo triplet may appear twice in your answer (`[-1, 0, 1]` and `[0, -1, 1]`\nare the same triplet). The order of triplets, and of values inside a\ntriplet, does not matter.\n\n**Constraints:** `0 <= len(nums) <= 3000`, values may be negative.\n\n**Goal:** O(n^2): sort first, then for each element run the two-pointer\nsearch from *Two Sum on a Sorted List* on the rest.",
+       "statement": "Return every **distinct triplet** of values `[a, b, c]` from `nums` (taken\nfrom three different positions) with `a + b + c == 0`.\n\nNo triplet may appear twice in your answer (`[-1, 0, 1]` and `[0, -1, 1]`\nare the same triplet). The order of triplets, and of values inside a\ntriplet, does not matter.\n\n**Constraints:** `0 <= len(nums) <= 3000`, values may be negative.\n\n**Efficiency target.** Aim for O(n²) time.\n\n**Before you code.** Separate the rules about positions and values. When can\nrepeated values belong in a valid triplet, and when do they repeat an\nanswer?",
        "topics": {
         "syntax": [
          "nums.sort()",
@@ -18356,8 +18438,35 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           -4,
+           -4,
+           2,
+           2,
+           2,
+           0,
+           4
+          ]
+         ],
+         "expected": [
+          [
+           -4,
+           0,
+           4
+          ],
+          [
+           -4,
+           2,
+           2
+          ]
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "In sorted order, fixing one value leaves a two-value target. Moving the\nsmaller or larger pointer changes the sum predictably. Skip repeated\nvalues only when they would produce the same triplet again.\n\n**Try the variation.** Count distinct index triplets instead of returning\ndistinct value triplets.",
        "function": "three_sum",
        "compare": "unordered_nested",
        "practice": [
@@ -18623,7 +18732,7 @@
        "title": "Longest Substring Without Repeats",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Return the length of the longest **substring** (contiguous characters) of\n`s` in which no character appears twice.\n\n**Constraints:** `0 <= len(s) <= 5 * 10**4`; letters, digits, symbols and spaces.\n\n**Goal:** O(n) with a variable-size window.",
+       "statement": "Return the length of the longest **substring** (contiguous characters) of\n`s` in which no character appears twice.\n\n**Constraints:** `0 <= len(s) <= 5 * 10**4`; letters, digits, symbols and spaces.\n\n**Efficiency target.** Aim for O(n) time.\n\n**Before you code.** Trace a repeated character whose previous occurrence is\nalready outside the current substring. Should that earlier position affect\nthe result?",
        "topics": {
         "syntax": [
          "dict: character -> last index seen",
@@ -18681,8 +18790,16 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "args": [
+          "dvdf"
+         ],
+         "expected": 3,
+         "hidden": true
         }
        ],
+       "debrief": "The current window must stay contiguous and contain no repeated\ncharacters. A last-seen index lets the left edge move forward without\nmoving back across an older occurrence.\n\n**Try the variation.** Return the substring itself, choosing the earliest\none on ties.",
        "function": "longest_unique",
        "practice": [
         {
@@ -18697,7 +18814,7 @@
        "title": "Shortest Subarray Reaching a Target",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "All values in `nums` are **positive**. Return the length of the shortest\ncontiguous subarray whose sum is **at least** `target`. If no subarray\nreaches it, return `0`.\n\n**Constraints:** `1 <= target <= 10**9`, `0 <= len(nums) <= 10**5`, `1 <= nums[i] <= 10**4`\n\n**Goal:** O(n). Because every value is positive, growing the window\nalways raises the sum and shrinking always lowers it.",
+       "statement": "All values in `nums` are **positive**. Return the length of the shortest\ncontiguous subarray whose sum is **at least** `target`. If no subarray\nreaches it, return `0`.\n\n**Constraints:** `1 <= target <= 10**9`, `0 <= len(nums) <= 10**5`, `1 <= nums[i] <= 10**4`\n\n**Efficiency target.** Aim for O(n) time.\n\n**Before you code.** Once a subarray meets the target, what may still make a\nshorter answer possible? Why does the contract exclude negative values?",
        "topics": {
         "syntax": [
          "float('inf')"
@@ -18788,8 +18905,24 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "args": [
+          8,
+          [
+           1,
+           1,
+           1,
+           9,
+           1,
+           1
+          ]
+         ],
+         "expected": 1,
+         "hidden": true
         }
        ],
+       "debrief": "Positive values make the running sum increase as the right edge moves and\ndecrease as the left edge moves. Keep shrinking a qualifying window while\nit still qualifies.\n\n**Try the variation.** Find an input with a negative value for which this\nwindow rule fails.",
        "function": "min_subarray_len",
        "practice": [
         {
@@ -19243,7 +19376,7 @@
        "title": "Days Until Warmer",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`temps[i]` is the temperature on day `i`. Return a list `wait` where\n`wait[i]` is how many days you have to wait after day `i` for a\n**strictly warmer** day. If there is none, `wait[i]` is `0`.\n\n**Constraints:** `1 <= len(temps) <= 10**5`, `30 <= temps[i] <= 100`\n\n**Goal:** O(n) with a **monotonic stack** of indexes whose warmer day has\nnot been found yet.",
+       "statement": "`temps[i]` is the temperature on day `i`. Return a list `wait` where\n`wait[i]` is how many days you have to wait after day `i` for a\n**strictly warmer** day. If there is none, `wait[i]` is `0`.\n\n**Constraints:** `1 <= len(temps) <= 10**5`, `30 <= temps[i] <= 100`\n\n**Efficiency target.** Aim for O(n) time.\n\n**Before you code.** When a new day arrives, which earlier days can receive\nan answer? What happens when two temperatures are equal?",
        "topics": {
         "syntax": [
          "Keep indexes on a stack",
@@ -19339,8 +19472,32 @@
           0
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           60,
+           58,
+           58,
+           59,
+           61,
+           61,
+           62
+          ]
+         ],
+         "expected": [
+          4,
+          2,
+          1,
+          1,
+          2,
+          1,
+          0
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Keep unresolved indices in nonincreasing temperature order. A strictly\nwarmer arrival can resolve several indices. Each index enters and leaves\nthe stack at most once.\n\n**Try the variation.** Return the wait for a day that is at least as\nwarm.",
        "function": "daily_temperatures",
        "practice": [
         {
@@ -19784,7 +19941,7 @@
        "title": "First and Last Position",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`nums` is sorted and **may contain duplicates**. Return `[first, last]`:\nthe first and last index of `target`. If `target` is missing, return\n`[-1, -1]`.\n\n**Constraints:** `0 <= len(nums) <= 10**5`\n\n**Goal:** O(log n) even if the whole list is the target (scanning\noutwards from one match would be O(n)). Run two binary searches.",
+       "statement": "`nums` is sorted and **may contain duplicates**. Return `[first, last]`:\nthe first and last index of `target`. If `target` is missing, return\n`[-1, -1]`.\n\n**Constraints:** `0 <= len(nums) <= 10**5`\n\n**Efficiency target.** Aim for O(log n), even when every value equals the target.\n\n**Before you code.** After finding one match, what do you still need to\nprove about each endpoint? Trace a match at index 0.",
        "topics": {
         "syntax": [
          "writing a helper function used twice"
@@ -19890,8 +20047,26 @@
           -1
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           -3,
+           -3,
+           -3,
+           -1,
+           5
+          ],
+          -3
+         ],
+         "expected": [
+          0,
+          2
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "One search finds the first value at least as large as the target. Another\nfinds the first strictly larger value. These boundaries also let you\nrecognize when the target is absent.\n\n**Try the variation.** Use two boundaries to count the entries in an\ninclusive value range.",
        "function": "search_range",
        "practice": [
         {
@@ -20025,7 +20200,7 @@
        "title": "Slowest Speed That Still Finishes",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "There are piles of bananas, `piles[i]` in pile `i`. A monkey picks an\neating speed `k` (bananas per hour). Each hour it chooses one pile and eats\n`k` bananas from it; if the pile has fewer than `k`, it eats that pile and\nwaits for the rest of the hour.\n\nReturn the **smallest integer speed `k`** that lets the monkey finish all\npiles within `h` hours.\n\n**Constraints:** `1 <= len(piles) <= 10**4`, `len(piles) <= h <= 10**9`,\n`1 <= piles[i] <= 10**9`\n\n**Goal:** O(n log(max pile)). The hours needed only go down as `k` goes up,\nso binary search over `k` from 1 to `max(piles)`.",
+       "statement": "A team needs to back up several folders. `piles[i]` is the number of files\nin folder `i`. Choose an integer transfer limit `k` files per hour. In one\nhour the backup can copy up to `k` files from one folder. If a folder\nfinishes early, the backup waits until the next hour to switch folders.\n\nReturn the **smallest transfer limit `k`** that copies every file within\n`h` hours.\n\n**Constraints:** `1 <= len(piles) <= 10**4`, `len(piles) <= h <= 10**9`,\n`1 <= piles[i] <= 10**9`\n\n**Efficiency target.** Aim for O(n log M) time, where M is the largest folder.\n\n**Before you code.** Decide whether one proposed speed works. How does that\nyes-or-no answer change as the speed increases?",
        "topics": {
         "syntax": [
          "ceiling division: (p + k - 1) // k or -(-p // k)",
@@ -20117,8 +20292,21 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           9,
+           9,
+           9
+          ],
+          5
+         ],
+         "expected": 9,
+         "hidden": true
         }
        ],
+       "debrief": "Round each folder's transfer time up independently. Feasibility moves in only one\ndirection as speed rises, so a boundary search finds the first feasible\nspeed.\n\n**Try the variation.** How does adding one available hour change the\nrange of feasible speeds?",
        "function": "min_eating_speed",
        "practice": [
         {
@@ -20354,7 +20542,7 @@
        "title": "Does the List Loop?",
        "difficulty": "medium",
        "mode": "assert",
-       "statement": "Write `has_cycle(head)` that returns `True` if following `next` pointers\nfrom `head` eventually comes back to a node already visited (a cycle), and\n`False` if it reaches `None`.\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`\n\n**Goal:** O(n) time and **O(1) extra memory** with Floyd's tortoise and\nhare. (A set of visited nodes works too, but uses O(n) memory.)",
+       "statement": "Write `has_cycle(head)` that returns `True` if following `next` pointers\nfrom `head` eventually comes back to a node already visited (a cycle), and\n`False` if it reaches `None`.\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`\n\n**Efficiency target.** Aim for O(n) time and O(1) extra memory.\n\n**Before you code.** A list can contain the same value in two different\nnodes. What would prove you have actually returned to a node?",
        "topics": {
         "math": [
          "inside a loop, the fast pointer closes the gap by 1 each step, so it must land on slow"
@@ -20398,8 +20586,13 @@
          "label": "long list looping back to the start -> True",
          "hidden": true,
          "code": "assert has_cycle(build_cycle(list(range(1000)), 0)) is True\n"
+        },
+        {
+         "code": "assert has_cycle(build_cycle([3, 3, 3, 3], -1)) is False\n",
+         "hidden": true
         }
        ],
+       "debrief": "A cycle is about node identity. Pointers moving at different speeds meet\nin a cycle because their relative distance changes by one per step. In an\nacyclic list, the faster pointer reaches the end.\n\n**Try the variation.** Count how many nodes are in the cycle.",
        "setup": "def build_cycle(values, pos):\n    \"\"\"Build a list; the last node points back to index pos (-1 = no cycle).\"\"\"\n    nodes = [ListNode(v) for v in values]\n    for i in range(len(nodes) - 1):\n        nodes[i].next = nodes[i + 1]\n    if pos >= 0 and nodes:\n        nodes[-1].next = nodes[pos]\n    return nodes[0] if nodes else None\n",
        "practice": [
         {
@@ -21112,7 +21305,7 @@
        "title": "Combinations Adding Up to a Target",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`candidates` holds **distinct positive** integers. Return every unique\ncombination of candidates that adds up to `target`. **Each candidate may\nbe used any number of times.**\n\nTwo combinations are the same if they use the same numbers the same number\nof times (`[2, 2, 3]` and `[3, 2, 2]` are one combination). Any order.\n\n**Constraints:** `1 <= len(candidates) <= 30`, `2 <= candidates[i] <= 40`,\n`1 <= target <= 40`\n\n**Goal:** backtracking with a **start index** so that you only pick\ncandidates at or after the last one used. That stops duplicates. Stop\nearly when the remaining target goes below zero.",
+       "statement": "`candidates` holds **distinct positive** integers. Return every unique\ncombination of candidates that adds up to `target`. **Each candidate may\nbe used any number of times.**\n\nTwo combinations are the same if they use the same numbers the same number\nof times (`[2, 2, 3]` and `[3, 2, 2]` are one combination). Any order.\n\n**Constraints:** `1 <= len(candidates) <= 30`, `2 <= candidates[i] <= 40`,\n`1 <= target <= 40`\n\n**Efficiency target.** Generate each valid combination once.\n\n**Before you code.** Trace two paths that choose the same values in\ndifferent orders. What choice rule could allow only one path?",
        "topics": {
         "syntax": [
          "Write a recursive helper with parameters for the current search state",
@@ -21274,8 +21467,31 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           8,
+           5,
+           3
+          ],
+          13
+         ],
+         "expected": [
+          [
+           5,
+           8
+          ],
+          [
+           3,
+           5,
+           5
+          ]
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Consistent candidate order gives each combination one path through the\nsearch. Reusing an index permits repetition, and positive candidates make\na negative remainder a dead end.\n\n**Try the variation.** Allow each candidate to be picked at most once.",
        "function": "combination_sum",
        "compare": "unordered_nested",
        "practice": [
@@ -21642,7 +21858,7 @@
        "title": "Is It a Binary Search Tree?",
        "difficulty": "medium",
        "mode": "assert",
-       "statement": "A **binary search tree** (BST) requires that for **every** node, all values\nin its left subtree are **strictly smaller** and all values in its right\nsubtree are **strictly larger**. Write `is_valid_bst(root)` that checks\nthis. An empty tree is a valid BST.\n\nCareful: checking only each node against its direct children is not\nenough. A value deep in the left subtree must still be smaller than the\nroot.\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`, values may be negative.\n\n**Goal:** O(n). Pass down the allowed range `(low, high)` for each subtree.",
+       "statement": "A **binary search tree** (BST) requires that for **every** node, all values\nin its left subtree are **strictly smaller** and all values in its right\nsubtree are **strictly larger**. Write `is_valid_bst(root)` that checks\nthis. An empty tree is a valid BST.\n\nCareful: checking only each node against its direct children is not\nenough. A value deep in the left subtree must still be smaller than the\nroot.\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`, values may be negative.\n\n**Efficiency target.** Aim to visit each node at most once.\n\n**Before you code.** Imagine a grandchild that fits under its direct parent\nbut violates the root's rule. What restrictions must still hold as you move\ndown the tree?",
        "topics": {
         "syntax": [
          "default arguments: low=float('-inf'), high=float('inf')"
@@ -21653,7 +21869,7 @@
         ]
        },
        "starter": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef is_valid_bst(root):\n    pass\n",
-       "solution": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef is_valid_bst(root, low=float(\"-inf\"), high=float(\"inf\")):\n    if root is None:\n        return True\n    if not (low < root.val < high):\n        return False\n    return (is_valid_bst(root.left, low, root.val)\n            and is_valid_bst(root.right, root.val, high))\n",
+       "solution": "class TreeNode:\n    def __init__(self, val=0, left=None, right=None):\n        self.val = val\n        self.left = left\n        self.right = right\n\n\ndef is_valid_bst(root):\n    pending = [(root, float(\"-inf\"), float(\"inf\"))]\n    while pending:\n        node, low, high = pending.pop()\n        if node is None:\n            continue\n        if not low < node.val < high:\n            return False\n        pending.append((node.left, low, node.val))\n        pending.append((node.right, node.val, high))\n    return True\n",
        "hints": [
         "A node may violate a restriction set by an ancestor even if it satisfies its parent.",
         "Track which allowed interval each child inherits, including its endpoint rules."
@@ -21686,8 +21902,17 @@
          "label": "[8, 4, 12, 2, 6, 10, 14, -1] -> True",
          "hidden": true,
          "code": "assert is_valid_bst(build_tree([8, 4, 12, 2, 6, 10, 14, -1])) is True\n"
+        },
+        {
+         "code": "assert is_valid_bst(build_tree([10, 4, 15, None, 10])) is False\n",
+         "hidden": true
+        },
+        {
+         "hidden": true,
+         "code": "root = None\nfor value in reversed(range(1500)):\n    root = TreeNode(value, None, root)\nassert is_valid_bst(root) is True\n"
         }
        ],
+       "debrief": "Every ancestor can tighten the range of values a node can hold. Checking\nonly against a parent loses those older restrictions. An explicit stack\nalso avoids recursion depth limits.\n\n**Try the variation.** Allow duplicate values in the right subtree only.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
         {
@@ -22303,7 +22528,7 @@
        "title": "K-th Largest Element",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Return the `k`-th largest value in `nums` (counting duplicates: in\n`[3, 3, 2]` the 1st and 2nd largest are both 3).\n\n**Constraints:** `1 <= k <= len(nums) <= 10**5`\n\n**Goal:** O(n log k). Sorting is O(n log n); instead keep a **min-heap of the\nk largest values seen so far**. Its top is then the answer.",
+       "statement": "Return the `k`-th largest value in `nums` (counting duplicates: in\n`[3, 3, 2]` the 1st and 2nd largest are both 3).\n\n**Constraints:** `1 <= k <= len(nums) <= 10**5`\n\n**Efficiency target.** Aim for O(n log(k + 1)) time.\n\n**Before you code.** After reading several numbers, how many could still\nmatter for the answer? Consider what happens when values tie.",
        "topics": {
         "syntax": [
          "heapq.heappush",
@@ -22387,8 +22612,24 @@
          ],
          "expected": 7,
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           5,
+           1,
+           5,
+           9,
+           9,
+           3
+          ],
+          3
+         ],
+         "expected": 5,
+         "hidden": true
         }
        ],
+       "debrief": "A min-heap retains the k largest values seen so far, including\nduplicates. Its smallest element is the cutoff. This uses O(k) extra\nspace.\n\n**Try the variation.** Report a kth-largest value after each new input,\nonce k values have arrived.",
        "function": "find_kth_largest",
        "practice": [
         {
@@ -25911,7 +26152,7 @@
        "title": "Order a Set of Jobs",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Jobs are numbered 0 through n-1. Each edge [a,b] requires a before b. Return the lexicographically smallest valid order or an empty list if there is a cycle. Edges are distinct.\n\nImplement `job_order(n, edges)`.",
+       "statement": "Implement `job_order(n, edges)`. Job IDs run from 0 through n − 1. Each distinct pair `[a, b]` requires job a to come before job b.\n\nReturn the lexicographically smallest valid order of **all** jobs, including jobs with no dependencies. Compare orders at their first differing position and choose the smaller job ID there. Return an empty list if a cycle prevents a full order or if there are no jobs.\n\n**Before you code.** Suppose finishing a job makes a smaller ID available. How\nshould that new job compete with jobs that were already available?",
        "topics": {
         "concepts": [
          "Dependency graphs",
@@ -25983,8 +26224,36 @@
           0
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          5,
+          [
+           [
+            1,
+            0
+           ],
+           [
+            0,
+            2
+           ],
+           [
+            3,
+            2
+           ]
+          ]
+         ],
+         "expected": [
+          1,
+          0,
+          3,
+          2,
+          4
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Every job's incoming dependencies determine when it becomes eligible.\nChoosing the smallest eligible ID gives the smallest feasible next\nposition. Any jobs left after eligibility runs out were blocked by a cycle.\n\n**Try the variation.** Group jobs into rounds in which every job can run at\nonce.",
        "function": "job_order",
        "topic": "graph-order-and-shortest-paths"
       },
@@ -25993,7 +26262,7 @@
        "title": "Cheapest Courier Route",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Each directed edge is [source,destination,cost] with a nonnegative cost. Return the minimum total cost from start to end, or -1 if unreachable.\n\nImplement `courier_cost(n, edges, start, end)`.",
+       "statement": "Implement `courier_cost(n, edges, start, end)`. Location IDs run from 0 through n − 1. Each edge has the form `[source, destination, cost]` and is directed. Costs are nonnegative integers.\n\nReturn the minimum total cost from `start` to `end`, or `-1` if no route exists. A route from a location to itself costs zero.\n\n**Before you code.** Can a route with fewer stops cost more than a longer\nroute? When is a discovered cost safe to treat as final?",
        "topics": {
         "concepts": [
          "Tentative distances in a weighted graph",
@@ -26054,8 +26323,45 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "args": [
+          4,
+          [
+           [
+            0,
+            1,
+            4
+           ],
+           [
+            0,
+            2,
+            0
+           ],
+           [
+            2,
+            3,
+            0
+           ],
+           [
+            3,
+            1,
+            1
+           ],
+           [
+            1,
+            0,
+            1
+           ]
+          ],
+          0,
+          1
+         ],
+         "expected": 1,
+         "hidden": true
         }
        ],
+       "debrief": "A nonnegative edge cannot reduce a route's cost. Take the smallest\ntentative cost first. A location may enter the queue again when you find a\ncheaper way to reach it.\n\n**Try the variation.** Return both the minimum cost and one path that\nachieves it.",
        "function": "courier_cost",
        "topic": "graph-order-and-shortest-paths"
       }
@@ -27297,7 +27603,7 @@
        "title": "How Many Rooms?",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Each item of `intervals` is a meeting `[start, end]`. Return the **minimum\nnumber of rooms** needed so that every meeting gets a room. A room freed\nat time `t` can host a meeting starting at `t`.\n\n**Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`\n\n**Goal:** O(n log n). Two good approaches:\n\n* **Sweep line:** sort all start times and all end times separately and\n  walk through them like a timeline, counting rooms in use.\n* **Heap:** sort by start; keep a min-heap of end times of rooms in use.",
+       "statement": "Each item of `intervals` is a meeting `[start, end]`. Return the **minimum\nnumber of rooms** needed so that every meeting gets a room. A room freed\nat time `t` can host a meeting starting at `t`.\n\n**Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`\n\n**Efficiency target.** Aim for O(n log n) time.\n\n**Before you code.** Draw one meeting ending at the same moment two others\nstart. How many rooms are in use after those three events?",
        "topics": {
         "syntax": [
          "Sort start and finish times independently",
@@ -27427,8 +27733,37 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           [
+            11,
+            12
+           ],
+           [
+            8,
+            11
+           ],
+           [
+            8,
+            11
+           ],
+           [
+            11,
+            14
+           ],
+           [
+            11,
+            13
+           ]
+          ]
+         ],
+         "expected": 3,
+         "hidden": true
         }
        ],
+       "debrief": "The maximum number of simultaneous meetings is a lower bound. Reusing\nrooms when they free up achieves it. At the same time, count endings\nbefore starts.\n\n**Try the variation.** Return the earliest time peak room usage begins.",
        "function": "min_meeting_rooms",
        "topic": "greedy-scheduling"
       },
@@ -28438,7 +28773,7 @@
        "title": "Fewest Coins",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "`coins` lists the coin values you have (unlimited supply of each). Return\nthe **fewest coins** that add up exactly to `amount`, or `-1` if it cannot\nbe done. An amount of `0` needs `0` coins.\n\nWatch out: always grabbing the biggest coin (greedy) fails, e.g. coins\n`[1, 3, 4]` and amount `6` (greedy gives 4+1+1, but 3+3 is better).\n\n**Constraints:** `1 <= len(coins) <= 12`, `1 <= coins[i] <= 10**4`,\n`0 <= amount <= 10**4`\n\n**Goal:** O(amount * len(coins)).",
+       "statement": "`coins` lists the coin values you have (unlimited supply of each). Return\nthe **fewest coins** that add up exactly to `amount`, or `-1` if it cannot\nbe done. An amount of `0` needs `0` coins.\n\n**Constraints:** `1 <= len(coins) <= 12`, `1 <= coins[i] <= 10**4`,\n`0 <= amount <= 10**4`\n\n**Efficiency target.** Aim for O(amount × number of coin values) time.\n\n**Before you code.** Try to find an amount where taking the largest coin\nfirst gives a worse answer. Which smaller totals might help you find the\ntrue minimum?",
        "topics": {
         "syntax": [
          "Initialize a table for amounts",
@@ -28521,8 +28856,21 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           4,
+           6,
+           9
+          ],
+          13
+         ],
+         "expected": 2,
+         "hidden": true
         }
        ],
+       "debrief": "Consider each coin as the last one used. Only a reachable smaller total\ncan contribute a candidate, and the best such candidate gives the minimum\ncount.\n\n**Try the variation.** Return one shortest list of coins instead of the\ncount.",
        "function": "coin_change",
        "practice": [
         {
@@ -30007,7 +30355,7 @@
        "title": "Edit Distance",
        "difficulty": "hard",
        "mode": "function",
-       "statement": "Return the **minimum number of single-character edits** needed to turn\nstring `a` into string `b`. An edit is one of: **insert** a character,\n**delete** a character, or **replace** a character.\n\n**Constraints:** `0 <= len(a), len(b) <= 500`\n\n**Goal:** O(len(a) * len(b)). `dp[i][j]` = edits to turn the first `i`\ncharacters of `a` into the first `j` characters of `b`.",
+       "statement": "Return the **minimum number of single-character edits** needed to turn\nstring `a` into string `b`. An edit is one of: **insert** a character,\n**delete** a character, or **replace** a character.\n\n**Constraints:** `0 <= len(a), len(b) <= 500`\n\n**Efficiency target.** Aim for O((len(a) + 1) × (len(b) + 1)) time.\n\n**Before you code.** Work out what happens when one input is empty. Then\ntrace a case where both strings end in the same character.",
        "topics": {
         "math": [
          "Levenshtein distance"
@@ -30070,8 +30418,17 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "args": [
+          "aaaa",
+          "aaab"
+         ],
+         "expected": 1,
+         "hidden": true
         }
        ],
+       "debrief": "A state compares two prefixes. Matching final characters cost nothing.\nOtherwise insertion, deletion, and replacement each reduce the prefixes\nin a different way.\n\n**Try the variation.** Give replacement a cost of 2 and identify a case\nwhere inserting and deleting now ties with replacing.",
        "function": "edit_distance",
        "practice": [
         {
@@ -30199,7 +30556,7 @@
        "title": "0/1 Knapsack",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Item `i` weighs `weights[i]` and is worth `values[i]`. Your bag holds at\nmost `capacity` total weight. Each item can be taken **at most once**.\nReturn the **largest total value** that fits.\n\n**Constraints:** `0 <= len(weights) == len(values) <= 100`,\n`1 <= weights[i] <= 1000`, `0 <= values[i] <= 1000`, `0 <= capacity <= 1000`\n\n**Goal:** O(n * capacity). `dp[c]` = best value using capacity `c` with the\nitems considered so far. Loop capacities **downward** so each item is used\nat most once.",
+       "statement": "Item `i` weighs `weights[i]` and is worth `values[i]`. Your bag holds at\nmost `capacity` total weight. Each item can be taken **at most once**.\nReturn the **largest total value** that fits.\n\n**Constraints:** `0 <= len(weights) == len(values) <= 100`,\n`1 <= weights[i] <= 1000`, `0 <= values[i] <= 1000`, `0 <= capacity <= 1000`\n\n**Efficiency target.** Aim for O(n × (capacity + 1)) time.\n\n**Before you code.** Suppose there is one high-value item and the bag can\nfit it twice. What prevents your bookkeeping from counting it twice?",
        "topics": {
         "syntax": [
          "range(capacity, w - 1, -1) for a backwards loop",
@@ -30305,8 +30662,26 @@
          "expected": 3,
          "explain": "each item at most once",
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           4,
+           6,
+           5
+          ],
+          [
+           9,
+           10,
+           10
+          ],
+          10
+         ],
+         "expected": 19,
+         "hidden": true
         }
        ],
+       "debrief": "Taking an item must read values from before that item was processed. With\none table, scanning capacity downward preserves those earlier states.\n\n**Try the variation.** Compare the update order with coin change, where\nthe same coin can be reused.",
        "function": "knapsack",
        "topic": "dp2-knapsack"
       },
@@ -40552,7 +40927,7 @@
        "title": "Join Two Tables",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "customers is a list of records with customer_id and name. orders contains customer_id and amount and may be empty. Customer names are unique.\n\nReturn [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.",
+       "statement": "Each customer record contains a unique `customer_id` and a unique `name`. Each order contains `customer_id` and `amount`. Either list may be empty.\n\nReturn `[name, total_spent]` pairs for every listed customer. Use zero for customers without orders and ignore orders for IDs absent from the customer list. Sort by decreasing spend and then by name from A to Z.\n\n**Before you code.** Sketch the output when one customer has two orders and\nanother has none. How many rows should each customer have?",
        "topics": {
         "syntax": [
          "Join tables using a shared key",
@@ -40775,8 +41150,40 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           {
+            "customer_id": 8,
+            "name": "Zed"
+           },
+           {
+            "customer_id": 3,
+            "name": "Ada"
+           }
+          ],
+          [
+           {
+            "customer_id": 99,
+            "amount": 100
+           }
+          ]
+         ],
+         "expected": [
+          [
+           "Ada",
+           0
+          ],
+          [
+           "Zed",
+           0
+          ]
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Aggregate at the customer-ID level, then keep all customers when\ncombining the tables. This preserves zero-spend customers and excludes\norders with no listed customer.\n\n**Try the variation.** Include the order count alongside total spending.",
        "function": "customer_spend",
        "packages": [
         "numpy",
@@ -42513,7 +42920,7 @@
        "title": "Report Threshold Outcomes",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.\n\nImplement `threshold_counts(scores, labels, threshold)`.",
+       "statement": "Implement `threshold_counts(scores, labels, threshold)`. The `scores` and `labels` lists have equal length and may be empty. Actual labels are 0 or 1. Predict 1 when the score is at least `threshold`, including equality. Predict 0 otherwise.\n\nReturn `[true_positives, false_positives, true_negatives, false_negatives]` in that order.\n\n**Before you code.** Draw a four-cell table using the actual and predicted\nlabels as the axes. Where does a score equal to the threshold go?",
        "topics": {
         "concepts": [
          "Turning scores into predictions with a threshold",
@@ -42585,8 +42992,35 @@
           0
          ],
          "hidden": true
+        },
+        {
+         "args": [
+          [
+           0.5,
+           0.5,
+           0.49,
+           0.49,
+           0.1
+          ],
+          [
+           0,
+           1,
+           0,
+           0,
+           1
+          ],
+          0.5
+         ],
+         "expected": [
+          1,
+          1,
+          2,
+          1
+         ],
+         "hidden": true
         }
        ],
+       "debrief": "Every score and label pair enters exactly one cell. The four counts add up\nto the input length. A threshold change can move a case only to a cell with\nthe same actual label.\n\n**Try the variation.** Compute precision and decide what to return when\nnothing is predicted positive.",
        "function": "threshold_counts",
        "topic": "classification-thresholds-and-folds"
       },
@@ -53618,7 +54052,7 @@
        "title": "Retrieve the Top-k Chunks",
        "difficulty": "medium",
        "mode": "function",
-       "statement": "The \"R\" in RAG: embed the user's question, compare it with every chunk\nembedding and keep the most similar chunks. Similarity is the **cosine\nsimilarity** `(q · c) / (‖q‖ ‖c‖)` (a chunk with an all-zero embedding\nhas similarity 0).\n\nWrite `retrieve_top_k(query, chunk_vectors, k)` that returns the\n**indices** of the `k` most similar chunks, most similar first. Equal\nsimilarities are ordered by smaller index. If `k` is larger than the\nnumber of chunks, return all of them. The query is never all zeros.\nTry to score every chunk with one matrix-vector product.",
+       "statement": "Implement `retrieve_top_k(query, chunk_vectors, k)`. The query is nonzero. Every chunk has the same dimension as the query and may be a zero vector. Score each chunk by cosine similarity to the query, assigning zero similarity to a zero vector.\n\nReturn up to `k` chunk indices in descending score order. Break equal-score ties by smaller index. Here `k` is nonnegative. If it exceeds the number of chunks, return all indices. Return an empty list if `k` is zero or the chunk list is empty.\n\n**Before you code.** Compare vectors pointing in the same direction with\ndifferent magnitudes. Where should a score of zero rank if another score is\nnegative?",
        "topics": {
         "syntax": [
          "Calculate norms for rows",
@@ -53635,7 +54069,7 @@
         ]
        },
        "starter": "import numpy as np\n\ndef retrieve_top_k(query, chunk_vectors, k):\n    q = np.array(query, dtype=float)\n    C = np.array(chunk_vectors, dtype=float)\n    pass\n",
-       "solution": "import numpy as np\n\ndef retrieve_top_k(query, chunk_vectors, k):\n    q = np.array(query, dtype=float)\n    C = np.array(chunk_vectors, dtype=float)\n    norms = np.linalg.norm(C, axis=1) * np.linalg.norm(q)\n    dots = C @ q\n    scores = np.divide(dots, norms, out=np.zeros_like(dots), where=norms > 0)\n    order = np.argsort(-scores, kind=\"stable\")\n    return order[:k].tolist()\n",
+       "solution": "import numpy as np\n\ndef retrieve_top_k(query, chunk_vectors, k):\n    q = np.array(query, dtype=float)\n    if len(chunk_vectors) == 0 or k == 0:\n        return []\n    C = np.array(chunk_vectors, dtype=float)\n    norms = np.linalg.norm(C, axis=1) * np.linalg.norm(q)\n    dots = C @ q\n    scores = np.divide(dots, norms, out=np.zeros_like(dots), where=norms > 0)\n    order = np.argsort(-scores, kind=\"stable\")\n    return order[:k].tolist()\n",
        "hints": [
         "Score each candidate before applying the ranking and truncation rules.",
         "Check a tied score and a request for more results than there are candidates."
@@ -53795,8 +54229,21 @@
          ],
          "hidden": true,
          "explain": "The zero chunk scores 0, which still beats -1."
+        },
+        {
+         "args": [
+          [
+           1,
+           0
+          ],
+          [],
+          5
+         ],
+         "expected": [],
+         "hidden": true
         }
        ],
+       "debrief": "Scaling a nonzero vector by a positive factor preserves its cosine\nsimilarity. A zero vector uses the specified score of zero. Keep the\nscore separate from the tie-breaking index.\n\n**Try the variation.** Add a minimum similarity threshold and decide what\nhappens at equality.",
        "function": "retrieve_top_k",
        "packages": [
         "numpy"

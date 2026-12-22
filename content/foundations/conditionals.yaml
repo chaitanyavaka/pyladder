@@ -390,6 +390,14 @@ questions:
       **Input format:** one integer age (-100 ≤ age ≤ 150).
 
       **Output format:** one line from the table (or `Invalid age`).
+
+      **Before you code.** Before coding, list the last age in each band and the
+      first age in the next. Which side owns each cutoff?
+    debrief: |
+      An ordered chain of conditions lets earlier tests rule out the lower age
+      bands. Check that each cutoff belongs to exactly one band.
+
+      **Try the variation.** Add a teen band. Which tests need to change?
     topics:
       syntax: ["if / elif / elif / elif / else"]
       concepts: ["check the invalid case first", "boundaries: is 12 a child? is 13?"]
@@ -431,6 +439,9 @@ questions:
         hidden: true
       - input: "-1"
         output: "Invalid age"
+        hidden: true
+      - input: "64"
+        output: "Adult: $12"
         hidden: true
 
   - id: vowel-or-consonant

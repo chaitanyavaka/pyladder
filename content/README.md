@@ -19,6 +19,11 @@ Write hints in reveal order. Start with a question or observation that helps
 the learner get started. Follow with a narrower check, trade-off, or edge case.
 Leave the final expression, code, and expected answer for the learner to work out.
 
+For interview-style tasks, state the efficiency target and let learners choose
+an approach. Add a short problem-specific prompt that asks them to trace a
+boundary case, compare approaches, or explain what their program must remember.
+Use hidden tests that distinguish plausible mistakes from correct solutions.
+
 Study lists name techniques, tools, rules, or ideas worth reviewing. Leave complete
 expressions and recurrences that solve the challenge for learners to work out.
 
@@ -62,6 +67,7 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `mode` | yes | `stdout`, `function` or `assert` (see below) |
 | `statement` | yes | Markdown. Do **not** repeat examples: visible tests are shown as examples automatically. Include constraints. |
 | `topics` | yes | At least one skill to study in `syntax`, `math`, or `concepts` |
+| `debrief` | no | Markdown shown after solving. Explain why the approach works and include a follow-up that changes one rule. |
 | `starter` | yes | code shown in the editor at first |
 | `solution` | yes | reference solution, shown after the learner solves it |
 | `hints` | yes | Progressive hints, revealed one at a time |

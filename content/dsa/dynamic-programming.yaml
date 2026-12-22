@@ -452,13 +452,21 @@ questions:
       the **fewest coins** that add up exactly to `amount`, or `-1` if it cannot
       be done. An amount of `0` needs `0` coins.
 
-      Watch out: always grabbing the biggest coin (greedy) fails, e.g. coins
-      `[1, 3, 4]` and amount `6` (greedy gives 4+1+1, but 3+3 is better).
-
       **Constraints:** `1 <= len(coins) <= 12`, `1 <= coins[i] <= 10**4`,
       `0 <= amount <= 10**4`
 
-      **Goal:** O(amount * len(coins)).
+      **Efficiency target.** Aim for O(amount × number of coin values) time.
+
+      **Before you code.** Try to find an amount where taking the largest coin
+      first gives a worse answer. Which smaller totals might help you find the
+      true minimum?
+    debrief: |
+      Consider each coin as the last one used. Only a reachable smaller total
+      can contribute a candidate, and the best such candidate gives the minimum
+      count.
+
+      **Try the variation.** Return one shortest list of coins instead of the
+      count.
     topics:
       syntax: ["Initialize a table for amounts", "Use an unreachable-state marker"]
       concepts: ["Forming a target from a smaller amount", "Separating impossible cases from valid coin counts"]
@@ -494,6 +502,9 @@ questions:
         hidden: true
       - args: [[7], 7]
         expected: 1
+        hidden: true
+      - args: [[4, 6, 9], 13]
+        expected: 2
         hidden: true
     practice:
       - name: "LeetCode 322 · Coin Change"

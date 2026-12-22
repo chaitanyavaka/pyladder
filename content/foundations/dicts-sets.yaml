@@ -133,7 +133,15 @@ questions:
 
       **Output format:** one integer.
 
-      Aim for two passes over the string (one to count, one to find), not a nested loop.
+      **Efficiency target.** Aim for O(n) time.
+
+      **Before you code.** An early character can look unique until the last
+      character is read. When can you know that it really is unique?
+    debrief: |
+      A count answers whether a character is unique in the whole string. A pass
+      in input order finds the first character with that property.
+
+      **Try the variation.** Return the first three unique indices in order.
     topics:
       syntax: ["dict counting", "for i in range(len(s))"]
       concepts: ["two-pass technique: count first, then search", "why s.count(ch) inside a loop is slow (O(n²))"]
@@ -166,6 +174,9 @@ questions:
         hidden: true
       - input: "aabbccd"
         output: "6"
+        hidden: true
+      - input: "abccad"
+        output: "1"
         hidden: true
 
   - id: anagram-check

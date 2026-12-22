@@ -227,6 +227,10 @@ def validate_question(q, where, p, seen_ids):
     else:
         p.error(where, "starter code already passes every test; tests are too weak")
 
+    debrief = q.get("debrief")
+    if debrief is not None and (not isinstance(debrief, str) or not debrief.strip()):
+        p.error(where, "'debrief' must be nonblank Markdown text")
+
     hints = q.get("hints") or []
     if not hints:
         p.warn(where, "no hints")
@@ -243,6 +247,8 @@ def validate_question(q, where, p, seen_ids):
         "hints": hints,
         "tests": tests,
     }
+    if isinstance(debrief, str) and debrief.strip():
+        out["debrief"] = debrief.strip()
     for key in ("function", "compare", "setup", "packages", "practice", "topic"):
         if q.get(key):
             out[key] = q[key]

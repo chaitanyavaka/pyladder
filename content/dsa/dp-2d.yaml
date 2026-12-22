@@ -412,8 +412,17 @@ questions:
 
       **Constraints:** `0 <= len(a), len(b) <= 500`
 
-      **Goal:** O(len(a) * len(b)). `dp[i][j]` = edits to turn the first `i`
-      characters of `a` into the first `j` characters of `b`.
+      **Efficiency target.** Aim for O((len(a) + 1) × (len(b) + 1)) time.
+
+      **Before you code.** Work out what happens when one input is empty. Then
+      trace a case where both strings end in the same character.
+    debrief: |
+      A state compares two prefixes. Matching final characters cost nothing.
+      Otherwise insertion, deletion, and replacement each reduce the prefixes
+      in a different way.
+
+      **Try the variation.** Give replacement a cost of 2 and identify a case
+      where inserting and deleting now ties with replacing.
     topics:
       math: ["Levenshtein distance"]
       concepts: ["base cases: turning a prefix into the empty string takes i deletions", "three moves map to three neighbouring cells: left (insert), up (delete), diagonal (replace or match)"]
@@ -455,6 +464,9 @@ questions:
         hidden: true
       - args: ["kitten", "sitting"]
         expected: 3
+        hidden: true
+      - args: ["aaaa", "aaab"]
+        expected: 1
         hidden: true
     practice:
       - name: "LeetCode 72 · Edit Distance"
@@ -526,9 +538,16 @@ questions:
       **Constraints:** `0 <= len(weights) == len(values) <= 100`,
       `1 <= weights[i] <= 1000`, `0 <= values[i] <= 1000`, `0 <= capacity <= 1000`
 
-      **Goal:** O(n * capacity). `dp[c]` = best value using capacity `c` with the
-      items considered so far. Loop capacities **downward** so each item is used
-      at most once.
+      **Efficiency target.** Aim for O(n × (capacity + 1)) time.
+
+      **Before you code.** Suppose there is one high-value item and the bag can
+      fit it twice. What prevents your bookkeeping from counting it twice?
+    debrief: |
+      Taking an item must read values from before that item was processed. With
+      one table, scanning capacity downward preserves those earlier states.
+
+      **Try the variation.** Compare the update order with coin change, where
+      the same coin can be reused.
     topics:
       syntax: ["range(capacity, w - 1, -1) for a backwards loop", "zip(weights, values)"]
       concepts: ["take-or-skip decision per item", "1-D table updated right to left (0/1) vs left to right (unlimited)"]
@@ -564,6 +583,9 @@ questions:
       - args: [[2], [3], 10]
         expected: 3
         explain: "each item at most once"
+        hidden: true
+      - args: [[4, 6, 5], [9, 10, 10], 10]
+        expected: 19
         hidden: true
 
   - id: d2-partition-equal

@@ -399,7 +399,17 @@ questions:
 
       **Constraints:** `0 <=` number of nodes `<= 10**4`, values may be negative.
 
-      **Goal:** O(n). Pass down the allowed range `(low, high)` for each subtree.
+      **Efficiency target.** Aim to visit each node at most once.
+
+      **Before you code.** Imagine a grandchild that fits under its direct parent
+      but violates the root's rule. What restrictions must still hold as you move
+      down the tree?
+    debrief: |
+      Every ancestor can tighten the range of values a node can hold. Checking
+      only against a parent loses those older restrictions. An explicit stack
+      also avoids recursion depth limits.
+
+      **Try the variation.** Allow duplicate values in the right subtree only.
     topics:
       syntax: ["default arguments: low=float('-inf'), high=float('inf')"]
       concepts: ["passing bounds down the recursion", "alternative: an in-order traversal of a BST is strictly increasing"]
@@ -421,13 +431,17 @@ questions:
               self.right = right
 
 
-      def is_valid_bst(root, low=float("-inf"), high=float("inf")):
-          if root is None:
-              return True
-          if not (low < root.val < high):
-              return False
-          return (is_valid_bst(root.left, low, root.val)
-                  and is_valid_bst(root.right, root.val, high))
+      def is_valid_bst(root):
+          pending = [(root, float("-inf"), float("inf"))]
+          while pending:
+              node, low, high = pending.pop()
+              if node is None:
+                  continue
+              if not low < node.val < high:
+                  return False
+              pending.append((node.left, low, node.val))
+              pending.append((node.right, node.val, high))
+          return True
     hints:
       - "A node may violate a restriction set by an ancestor even if it satisfies its parent."
       - "Track which allowed interval each child inherits, including its endpoint rules."
@@ -455,6 +469,14 @@ questions:
         hidden: true
         code: |
           assert is_valid_bst(build_tree([8, 4, 12, 2, 6, 10, 14, -1])) is True
+      - code: "assert is_valid_bst(build_tree([10, 4, 15, None, 10])) is False\n"
+        hidden: true
+      - hidden: true
+        code: |
+          root = None
+          for value in reversed(range(1500)):
+              root = TreeNode(value, None, root)
+          assert is_valid_bst(root) is True
     practice:
       - name: "LeetCode 98 · Validate Binary Search Tree"
         url: "https://leetcode.com/problems/validate-binary-search-tree/"

@@ -23,9 +23,19 @@ questions:
   mode: function
   function: threshold_counts
   statement: |
-    Classify each score at least threshold as positive. Return true positive, false positive, true negative and false negative counts in that order. Labels are 0 or 1.
+    Implement `threshold_counts(scores, labels, threshold)`. The `scores` and `labels` lists have equal length and may be empty. Actual labels are 0 or 1. Predict 1 when the score is at least `threshold`, including equality. Predict 0 otherwise.
 
-    Implement `threshold_counts(scores, labels, threshold)`.
+    Return `[true_positives, false_positives, true_negatives, false_negatives]` in that order.
+
+    **Before you code.** Draw a four-cell table using the actual and predicted
+    labels as the axes. Where does a score equal to the threshold go?
+  debrief: |
+    Every score and label pair enters exactly one cell. The four counts add up
+    to the input length. A threshold change can move a case only to a cell with
+    the same actual label.
+
+    **Try the variation.** Compute precision and decide what to return when
+    nothing is predicted positive.
   topics:
     concepts: ["Turning scores into predictions with a threshold", "Distinguishing false positives and false negatives"]
     syntax: ["Pairing scores with actual labels", "Counting outcomes by category"]
@@ -79,6 +89,9 @@ questions:
     - 0
     - 0
     - 0
+    hidden: true
+  - args: [[0.5, 0.5, 0.49, 0.49, 0.1], [0, 1, 0, 0, 1], 0.5]
+    expected: [1, 1, 2, 1]
     hidden: true
 - id: eval-round-robin-folds
   topic: classification-thresholds-and-folds

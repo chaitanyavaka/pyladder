@@ -241,9 +241,16 @@ questions:
       **Constraints:** `1 <= len(candidates) <= 30`, `2 <= candidates[i] <= 40`,
       `1 <= target <= 40`
 
-      **Goal:** backtracking with a **start index** so that you only pick
-      candidates at or after the last one used. That stops duplicates. Stop
-      early when the remaining target goes below zero.
+      **Efficiency target.** Generate each valid combination once.
+
+      **Before you code.** Trace two paths that choose the same values in
+      different orders. What choice rule could allow only one path?
+    debrief: |
+      Consistent candidate order gives each combination one path through the
+      search. Reusing an index permits repetition, and positive candidates make
+      a negative remainder a dead end.
+
+      **Try the variation.** Allow each candidate to be picked at most once.
     topics:
       syntax: ["Write a recursive helper with parameters for the current search state", "Append and remove items when backtracking"]
       concepts: ["start index to avoid duplicate combinations", "reuse allowed: recurse with the same index", "pruning when remaining < 0"]
@@ -286,6 +293,9 @@ questions:
         hidden: true
       - args: [[5], 5]
         expected: [[5]]
+        hidden: true
+      - args: [[8, 5, 3], 13]
+        expected: [[5, 8], [3, 5, 5]]
         hidden: true
     practice:
       - name: "LeetCode 39 · Combination Sum"

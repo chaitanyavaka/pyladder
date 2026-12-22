@@ -155,7 +155,18 @@ questions:
 
       **Constraints:** `0 <= len(s) <= 5 * 10**4`; letters, digits, symbols and spaces.
 
-      **Goal:** O(n) with a variable-size window.
+      **Efficiency target.** Aim for O(n) time.
+
+      **Before you code.** Trace a repeated character whose previous occurrence is
+      already outside the current substring. Should that earlier position affect
+      the result?
+    debrief: |
+      The current window must stay contiguous and contain no repeated
+      characters. A last-seen index lets the left edge move forward without
+      moving back across an older occurrence.
+
+      **Try the variation.** Return the substring itself, choosing the earliest
+      one on ties.
     topics:
       syntax: ["dict: character -> last index seen", "max()"]
       concepts: ["variable-size window", "jump the left edge past the previous copy of a repeated character"]
@@ -194,6 +205,9 @@ questions:
       - args: ["a b c!"]
         expected: 4
         hidden: true
+      - args: ["dvdf"]
+        expected: 3
+        hidden: true
     practice:
       - name: "LeetCode 3 · Longest Substring Without Repeating Characters"
         url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/"
@@ -211,8 +225,17 @@ questions:
 
       **Constraints:** `1 <= target <= 10**9`, `0 <= len(nums) <= 10**5`, `1 <= nums[i] <= 10**4`
 
-      **Goal:** O(n). Because every value is positive, growing the window
-      always raises the sum and shrinking always lowers it.
+      **Efficiency target.** Aim for O(n) time.
+
+      **Before you code.** Once a subarray meets the target, what may still make a
+      shorter answer possible? Why does the contract exclude negative values?
+    debrief: |
+      Positive values make the running sum increase as the right edge moves and
+      decrease as the left edge moves. Keep shrinking a qualifying window while
+      it still qualifies.
+
+      **Try the variation.** Find an input with a negative value for which this
+      window rule fails.
     topics:
       syntax: ["float('inf')"]
       concepts: ["expand right until valid, then shrink left while still valid", "why positive values make the window monotonic"]
@@ -251,6 +274,9 @@ questions:
         hidden: true
       - args: [11, [1, 2, 3, 4, 5]]
         expected: 3
+        hidden: true
+      - args: [8, [1, 1, 1, 9, 1, 1]]
+        expected: 1
         hidden: true
     practice:
       - name: "LeetCode 209 · Minimum Size Subarray Sum"

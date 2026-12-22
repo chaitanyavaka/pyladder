@@ -669,6 +669,16 @@ questions:
       Sum: <sum>
       Max: <largest, or none if there were no numbers>
       ```
+
+      **Before you code.** Trace the program with an empty stream and with only
+      negative values. What should be true about what you have counted after each
+      line?
+    debrief: |
+      The count distinguishes an empty stream from one whose sum is zero. A
+      maximum initialized to zero incorrectly beats every negative value.
+
+      **Try the variation.** Track both the smallest and largest values in
+      constant extra space.
     topics:
       syntax: ["while True:", "break"]
       concepts: ["sentinel value", "the first value must initialise the maximum", "handle the no-data case (count == 0)"]
@@ -716,6 +726,9 @@ questions:
         hidden: true
       - input: "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n0"
         output: "Count: 10\nSum: 55\nMax: 10"
+        hidden: true
+      - input: "-8\n8\n0"
+        output: "Count: 2\nSum: 0\nMax: 8"
         hidden: true
 
   - id: prime-check

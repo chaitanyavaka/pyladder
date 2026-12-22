@@ -24,6 +24,7 @@ export interface Question {
   difficulty: Difficulty
   mode: Mode
   statement: string
+  debrief?: string
   topics: Topics
   starter: string
   solution: string

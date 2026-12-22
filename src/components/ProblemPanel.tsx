@@ -199,6 +199,12 @@ export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }
           <section className="solution">
             <p>One clean way to solve it. Yours may be different and still correct.</p>
             <pre className="code-block">{q.solution}</pre>
+            {q.debrief && (
+              <section className="solution-debrief" aria-labelledby="solution-debrief-title">
+                <h3 id="solution-debrief-title">Explain your approach</h3>
+                <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(q.debrief) }} />
+              </section>
+            )}
           </section>
         ) : (
           <section className="solution-locked">

@@ -600,11 +600,16 @@ questions:
 
       **Constraints:** `0 <= len(intervals) <= 10**4`, `0 <= start < end <= 10**6`
 
-      **Goal:** O(n log n). Two good approaches:
+      **Efficiency target.** Aim for O(n log n) time.
 
-      * **Sweep line:** sort all start times and all end times separately and
-        walk through them like a timeline, counting rooms in use.
-      * **Heap:** sort by start; keep a min-heap of end times of rooms in use.
+      **Before you code.** Draw one meeting ending at the same moment two others
+      start. How many rooms are in use after those three events?
+    debrief: |
+      The maximum number of simultaneous meetings is a lower bound. Reusing
+      rooms when they free up achieves it. At the same time, count endings
+      before starts.
+
+      **Try the variation.** Return the earliest time peak room usage begins.
     topics:
       syntax: ["Sort start and finish times independently", "Keep track of active intervals"]
       concepts: ["sweep line over events", "the answer is the maximum number of meetings happening at once"]
@@ -642,6 +647,9 @@ questions:
         expected: 4
         hidden: true
       - args: [[[1, 4], [2, 5], [6, 8], [7, 9], [3, 6]]]
+        expected: 3
+        hidden: true
+      - args: [[[11, 12], [8, 11], [8, 11], [11, 14], [11, 13]]]
         expected: 3
         hidden: true
 

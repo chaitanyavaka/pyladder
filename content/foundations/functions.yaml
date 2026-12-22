@@ -763,6 +763,15 @@ questions:
       When two players have the same points, the name that comes first alphabetically wins.
 
       If there are fewer players than `top`, return all of them.
+
+      **Before you code.** Trace a tie across the cutoff for the last spot. Which
+      rule decides who makes the list?
+    debrief: |
+      Sorting uses two independent rules. Score decreases, but alphabetical
+      order increases within each tied score.
+
+      **Try the variation.** Include everyone tied at the cutoff, even if this
+      produces more than the requested number of players.
     topics:
       syntax: ["sorted(d, key=lambda name: ...)", "returning a tuple from a key function", "slicing [:top]", "default arguments"]
       concepts: ["a key that returns (-points, name) sorts by points descending, then name ascending"]
@@ -790,6 +799,9 @@ questions:
         hidden: true
       - args: [{"a": 1, "b": 2, "c": 3, "d": 4}, 4]
         expected: ["d", "c", "b", "a"]
+        hidden: true
+      - args: [{"zoe": 10, "amy": 10, "max": 11, "bea": 9}, 2]
+        expected: ["max", "amy"]
         hidden: true
 
   # ---------------------------------------------------------- map-filter

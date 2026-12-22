@@ -979,9 +979,18 @@ questions:
     function: customer_spend
     packages: [numpy, pandas]
     statement: |
-      customers is a list of records with customer_id and name. orders contains customer_id and amount and may be empty. Customer names are unique.
+      Each customer record contains a unique `customer_id` and a unique `name`. Each order contains `customer_id` and `amount`. Either list may be empty.
 
-      Return [name, total_spent] pairs for every customer. Customers without orders have a total of zero. Sort by spending from highest to lowest, then by name from A to Z when amounts tie.
+      Return `[name, total_spent]` pairs for every listed customer. Use zero for customers without orders and ignore orders for IDs absent from the customer list. Sort by decreasing spend and then by name from A to Z.
+
+      **Before you code.** Sketch the output when one customer has two orders and
+      another has none. How many rows should each customer have?
+    debrief: |
+      Aggregate at the customer-ID level, then keep all customers when
+      combining the tables. This preserves zero-spend customers and excludes
+      orders with no listed customer.
+
+      **Try the variation.** Include the order count alongside total spending.
     topics:
       syntax: ["Join tables using a shared key", "Aggregate numeric values per group", "Fill missing totals"]
       concepts: ["primary and foreign keys", "inner vs left join", "why a left join produces NaN"]
@@ -1096,6 +1105,9 @@ questions:
         - 2.0
       - - B
         - 0.0
+      hidden: true
+    - args: [[{"customer_id": 8, "name": "Zed"}, {"customer_id": 3, "name": "Ada"}], [{"customer_id": 99, "amount": 100}]]
+      expected: [["Ada", 0], ["Zed", 0]]
       hidden: true
 
   - id: pd-pivot-table

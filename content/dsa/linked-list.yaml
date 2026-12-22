@@ -331,8 +331,16 @@ questions:
 
       **Constraints:** `0 <=` number of nodes `<= 10**4`
 
-      **Goal:** O(n) time and **O(1) extra memory** with Floyd's tortoise and
-      hare. (A set of visited nodes works too, but uses O(n) memory.)
+      **Efficiency target.** Aim for O(n) time and O(1) extra memory.
+
+      **Before you code.** A list can contain the same value in two different
+      nodes. What would prove you have actually returned to a node?
+    debrief: |
+      A cycle is about node identity. Pointers moving at different speeds meet
+      in a cycle because their relative distance changes by one per step. In an
+      acyclic list, the faster pointer reaches the end.
+
+      **Try the variation.** Count how many nodes are in the cycle.
     topics:
       math: ["inside a loop, the fast pointer closes the gap by 1 each step, so it must land on slow"]
       concepts: ["Floyd's cycle detection", "comparing nodes by identity with is"]
@@ -395,6 +403,8 @@ questions:
         hidden: true
         code: |
           assert has_cycle(build_cycle(list(range(1000)), 0)) is True
+      - code: "assert has_cycle(build_cycle([3, 3, 3, 3], -1)) is False\n"
+        hidden: true
     practice:
       - name: "LeetCode 141 · Linked List Cycle"
         url: "https://leetcode.com/problems/linked-list-cycle/"

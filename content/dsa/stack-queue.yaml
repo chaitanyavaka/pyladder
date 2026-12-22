@@ -383,8 +383,17 @@ questions:
 
       **Constraints:** `1 <= len(temps) <= 10**5`, `30 <= temps[i] <= 100`
 
-      **Goal:** O(n) with a **monotonic stack** of indexes whose warmer day has
-      not been found yet.
+      **Efficiency target.** Aim for O(n) time.
+
+      **Before you code.** When a new day arrives, which earlier days can receive
+      an answer? What happens when two temperatures are equal?
+    debrief: |
+      Keep unresolved indices in nonincreasing temperature order. A strictly
+      warmer arrival can resolve several indices. Each index enters and leaves
+      the stack at most once.
+
+      **Try the variation.** Return the wait for a day that is at least as
+      warm.
     topics:
       syntax: ["Keep indexes on a stack", "Compare a new value with unresolved entries"]
       concepts: ["monotonic decreasing stack", "resolving many waiting items when a bigger value arrives"]
@@ -417,6 +426,9 @@ questions:
         hidden: true
       - args: [[55, 55, 56]]
         expected: [2, 1, 0]
+        hidden: true
+      - args: [[60, 58, 58, 59, 61, 61, 62]]
+        expected: [4, 2, 1, 1, 2, 1, 0]
         hidden: true
     practice:
       - name: "LeetCode 739 · Daily Temperatures"

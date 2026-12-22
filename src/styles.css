@@ -363,6 +363,8 @@ kbd {
 .practice a:hover { color: var(--text); }
 
 .solution p { color: var(--text-2); margin-top: 0; }
+.solution-debrief { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+.solution-debrief h3 { margin: 0 0 9px; font-size: 16px; }
 .code-block { font-size: 13px; }
 .solution-locked { display: grid; place-items: center; text-align: center; gap: 6px; padding: 60px 20px; color: var(--muted); }
 .solution-locked h3 { margin: 8px 0 0; color: var(--text); }

@@ -223,8 +223,17 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 10**5`
 
-      **Goal:** O(log n) even if the whole list is the target (scanning
-      outwards from one match would be O(n)). Run two binary searches.
+      **Efficiency target.** Aim for O(log n), even when every value equals the target.
+
+      **Before you code.** After finding one match, what do you still need to
+      prove about each endpoint? Trace a match at index 0.
+    debrief: |
+      One search finds the first value at least as large as the target. Another
+      finds the first strictly larger value. These boundaries also let you
+      recognize when the target is absent.
+
+      **Try the variation.** Use two boundaries to count the entries in an
+      inclusive value range.
     topics:
       syntax: ["writing a helper function used twice"]
       concepts: ["lower bound (first index >= target)", "upper bound (first index > target)"]
@@ -266,6 +275,9 @@ questions:
         hidden: true
       - args: [[1, 2, 3], 4]
         expected: [-1, -1]
+        hidden: true
+      - args: [[-3, -3, -3, -1, 5], -3]
+        expected: [0, 2]
         hidden: true
     practice:
       - name: "LeetCode 34 · Find First and Last Position of Element in Sorted Array"
@@ -344,19 +356,28 @@ questions:
     mode: function
     function: min_eating_speed
     statement: |
-      There are piles of bananas, `piles[i]` in pile `i`. A monkey picks an
-      eating speed `k` (bananas per hour). Each hour it chooses one pile and eats
-      `k` bananas from it; if the pile has fewer than `k`, it eats that pile and
-      waits for the rest of the hour.
+      A team needs to back up several folders. `piles[i]` is the number of files
+      in folder `i`. Choose an integer transfer limit `k` files per hour. In one
+      hour the backup can copy up to `k` files from one folder. If a folder
+      finishes early, the backup waits until the next hour to switch folders.
 
-      Return the **smallest integer speed `k`** that lets the monkey finish all
-      piles within `h` hours.
+      Return the **smallest transfer limit `k`** that copies every file within
+      `h` hours.
 
       **Constraints:** `1 <= len(piles) <= 10**4`, `len(piles) <= h <= 10**9`,
       `1 <= piles[i] <= 10**9`
 
-      **Goal:** O(n log(max pile)). The hours needed only go down as `k` goes up,
-      so binary search over `k` from 1 to `max(piles)`.
+      **Efficiency target.** Aim for O(n log M) time, where M is the largest folder.
+
+      **Before you code.** Decide whether one proposed speed works. How does that
+      yes-or-no answer change as the speed increases?
+    debrief: |
+      Round each folder's transfer time up independently. Feasibility moves in only one
+      direction as speed rises, so a boundary search finds the first feasible
+      speed.
+
+      **Try the variation.** How does adding one available hour change the
+      range of feasible speeds?
     topics:
       syntax: ["ceiling division: (p + k - 1) // k or -(-p // k)", "sum() with a generator expression"]
       math: ["monotonic feasibility: if speed k works, every faster speed works too"]
@@ -397,6 +418,9 @@ questions:
         hidden: true
       - args: [[5, 5, 5], 100]
         expected: 1
+        hidden: true
+      - args: [[9, 9, 9], 5]
+        expected: 9
         hidden: true
     practice:
       - name: "LeetCode 875 · Koko Eating Bananas"

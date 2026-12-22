@@ -602,16 +602,20 @@ questions:
     function: retrieve_top_k
     packages: [numpy]
     statement: |
-      The "R" in RAG: embed the user's question, compare it with every chunk
-      embedding and keep the most similar chunks. Similarity is the **cosine
-      similarity** `(q · c) / (‖q‖ ‖c‖)` (a chunk with an all-zero embedding
-      has similarity 0).
+      Implement `retrieve_top_k(query, chunk_vectors, k)`. The query is nonzero. Every chunk has the same dimension as the query and may be a zero vector. Score each chunk by cosine similarity to the query, assigning zero similarity to a zero vector.
 
-      Write `retrieve_top_k(query, chunk_vectors, k)` that returns the
-      **indices** of the `k` most similar chunks, most similar first. Equal
-      similarities are ordered by smaller index. If `k` is larger than the
-      number of chunks, return all of them. The query is never all zeros.
-      Try to score every chunk with one matrix-vector product.
+      Return up to `k` chunk indices in descending score order. Break equal-score ties by smaller index. Here `k` is nonnegative. If it exceeds the number of chunks, return all indices. Return an empty list if `k` is zero or the chunk list is empty.
+
+      **Before you code.** Compare vectors pointing in the same direction with
+      different magnitudes. Where should a score of zero rank if another score is
+      negative?
+    debrief: |
+      Scaling a nonzero vector by a positive factor preserves its cosine
+      similarity. A zero vector uses the specified score of zero. Keep the
+      score separate from the tie-breaking index.
+
+      **Try the variation.** Add a minimum similarity threshold and decide what
+      happens at equality.
     topics:
       syntax: ["Calculate norms for rows", "Sort scores while preserving the original indexes"]
       math: ["cosine similarity", "norm of each row"]
@@ -628,6 +632,8 @@ questions:
 
       def retrieve_top_k(query, chunk_vectors, k):
           q = np.array(query, dtype=float)
+          if len(chunk_vectors) == 0 or k == 0:
+              return []
           C = np.array(chunk_vectors, dtype=float)
           norms = np.linalg.norm(C, axis=1) * np.linalg.norm(q)
           dots = C @ q
@@ -654,6 +660,9 @@ questions:
         expected: [0, 1]
         hidden: true
         explain: "The zero chunk scores 0, which still beats -1."
+      - args: [[1, 0], [], 5]
+        expected: []
+        hidden: true
 
 
   - id: rag-threshold-search
