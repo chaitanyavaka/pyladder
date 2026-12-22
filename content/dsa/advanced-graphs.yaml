@@ -107,6 +107,13 @@ questions:
   - args: [5, [[1, 0], [0, 2], [3, 2]]]
     expected: [1, 0, 3, 2, 4]
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      n = 6500
+      args = [n,[[i+1,i] for i in range(n-1)]]
+      expected = list(range(n-1,-1,-1))
 - id: graph-courier-distance
   topic: graph-order-and-shortest-paths
   title: Cheapest Courier Route
@@ -198,3 +205,10 @@ questions:
   - args: [4, [[0, 1, 4], [0, 2, 0], [2, 3, 0], [3, 1, 1], [1, 0, 1]], 0, 1]
     expected: 1
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      n = 12000
+      args = [n,[[i,i+1,1] for i in range(n-1)]+[[0,i,i+2] for i in range(1,n)],0,n-1]
+      expected = n-1

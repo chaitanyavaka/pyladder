@@ -56,6 +56,15 @@ questions:
 
 The validator sorts questions by lesson order (keeping your order inside a lesson).
 
+Each DSA question also needs at least one `hidden: true` test marked `stress: true`.
+Use large inputs within the stated constraints. For a function stress test, a
+`fixture` block may build `args` and `expected` in a separate Python namespace.
+Use an independently known result or oracle. Assertion stress tests can construct
+large inputs in their `code` block. Fixed-size tasks should exercise their largest
+valid sizes or challenging values. The browser profiles DSA submissions with
+Python's wall clock and traced allocation peak. Fixture creation, input copying,
+and result comparison are outside those measurements.
+
 ## Question
 
 | field | required | notes |

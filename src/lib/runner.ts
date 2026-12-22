@@ -16,6 +16,7 @@ interface TestJob {
   mode: Question['mode']
   code: string
   tests: TestCase[]
+  profile?: boolean
   function?: string
   compare: string
   setup?: string
@@ -98,7 +99,7 @@ class PythonRunner {
     this.setState({ status: 'loading', text: 'Starting Python…' })
 
     try {
-      const worker = new Worker(new URL('py-worker.js', document.baseURI), { type: 'module' })
+      const worker = new Worker(new URL('py-worker.js?v=2', document.baseURI), { type: 'module' })
       this.worker = worker
       worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
         if (this.worker === worker) this.handleMessage(event.data)
@@ -200,7 +201,7 @@ class PythonRunner {
     })
   }
 
-  async runTests(question: Question, code: string, tests: TestCase[]): Promise<RunReport> {
+  async runTests(question: Question, code: string, tests: TestCase[], profile = false): Promise<RunReport> {
     const result = await this.execute({
       kind: 'tests',
       code,
@@ -209,6 +210,7 @@ class PythonRunner {
         mode: question.mode,
         code,
         tests,
+        profile,
         function: question.function,
         compare: question.compare ?? 'exact',
         setup: question.setup,

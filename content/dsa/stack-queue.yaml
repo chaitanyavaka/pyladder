@@ -118,6 +118,12 @@ questions:
         args: ["])"]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['({['*1600+']}'+']})'*1599+']']
+          expected = False
     practice:
       - name: "LeetCode 20 · Valid Parentheses"
         url: "https://leetcode.com/problems/valid-parentheses/"
@@ -235,6 +241,18 @@ questions:
       - code: "def check_0():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ndef check_1():\n    a = MinStack(); b = MinStack()\n    a.push(1); b.push(7)\n    assert a.get_min() == 1 and b.get_min() == 7\n\ndef check_2():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          s = MinStack()
+          n = 10000
+          for i in range(n):
+              s.push(-i)
+              assert s.get_min() == -i
+          for i in range(n-1,-1,-1):
+              assert s.top() == -i and s.get_min() == -i
+              s.pop()
     practice:
       - name: "LeetCode 155 · Min Stack"
         url: "https://leetcode.com/problems/min-stack/"
@@ -360,6 +378,17 @@ questions:
       - code: "def check_0():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ndef check_1():\n    q = MyQueue()\n    q.push(1)\n    import collections\n    assert not any(isinstance(v, collections.deque) for v in vars(q).values()), \"use two lists, not a deque\"\n\ndef check_2():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          q = MyQueue()
+          n = 15000
+          for i in range(n):
+              q.push(i)
+          for i in range(n):
+              assert q.peek() == i and q.pop() == i
+          assert q.empty()
     practice:
       - name: "LeetCode 232 · Implement Queue using Stacks"
         url: "https://leetcode.com/problems/implement-queue-using-stacks/"
@@ -449,6 +478,13 @@ questions:
       - args: [["-7", "3", "/"]]
         expected: -2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 4800
+          args = [['1']*n+['+']*(n-1)]
+          expected = n
     practice:
       - name: "LeetCode 150 · Evaluate Reverse Polish Notation"
         url: "https://leetcode.com/problems/evaluate-reverse-polish-notation/"
@@ -521,6 +557,13 @@ questions:
       - args: [[60, 58, 58, 59, 61, 61, 62]]
         expected: [4, 2, 1, 1, 2, 1, 0]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 60000
+          args = [[60]*(n-1)+[61]]
+          expected = list(range(n-1,-1,-1))
     practice:
       - name: "LeetCode 739 · Daily Temperatures"
         url: "https://leetcode.com/problems/daily-temperatures/"
@@ -602,6 +645,13 @@ questions:
       - args: [[2, 2, 2, 1, 2]]
         expected: 6
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 65000
+          args = [[3]*n]
+          expected = 3*n
     practice:
       - name: "LeetCode 84 · Largest Rectangle in Histogram"
         url: "https://leetcode.com/problems/largest-rectangle-in-histogram/"

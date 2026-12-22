@@ -121,6 +121,14 @@ questions:
       - args: [[-2, 0, 4]]
         expected: [[-2, 0, 4], [-2, 0], [-2, 4], [-2], [0, 4], [0], [4], []]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from itertools import combinations
+          values = list(range(10))
+          args = [values]
+          expected = [list(c) for k in range(11) for c in combinations(values,k)]
     practice:
       - name: "LeetCode 78 · Subsets"
         url: "https://leetcode.com/problems/subsets/"
@@ -205,6 +213,14 @@ questions:
       - args: [[9, 0, -2]]
         expected: [[9, 0, -2], [9, -2, 0], [0, 9, -2], [0, -2, 9], [-2, 9, 0], [-2, 0, 9]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from itertools import permutations
+          values = list(range(7))
+          args = [values]
+          expected = list(map(list,permutations(values)))
     practice:
       - name: "LeetCode 46 · Permutations"
         url: "https://leetcode.com/problems/permutations/"
@@ -283,6 +299,19 @@ questions:
         args: [4]
         expected: ["(((())))", "((()()))", "((())())", "((()))()", "(()(()))", "(()()())", "(()())()", "(())(())", "(())()()", "()((()))", "()(()())", "()(())()", "()()(())", "()()()()"]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from itertools import combinations
+          n = 8
+          args = [n]
+          expected = []
+          for opens in combinations(range(2*n),n):
+              chosen = set(opens)
+              steps = [1 if i in chosen else -1 for i in range(2*n)]
+              if all(sum(steps[:i]) >= 0 for i in range(1,2*n+1)):
+                  expected.append(''.join('(' if step == 1 else ')' for step in steps))
     practice:
       - name: "LeetCode 22 · Generate Parentheses"
         url: "https://leetcode.com/problems/generate-parentheses/"
@@ -372,6 +401,18 @@ questions:
       - args: [[8, 5, 3], 13]
         expected: [[5, 8], [3, 5, 5]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          candidates = list(range(2,17))
+          target = 40
+          args = [candidates,target]
+          paths = [[[]]]+[[] for _ in range(target)]
+          for c in candidates:
+              for total in range(c,target+1):
+                  paths[total].extend(path+[c] for path in paths[total-c])
+          expected = paths[-1]
     practice:
       - name: "LeetCode 39 · Combination Sum"
         url: "https://leetcode.com/problems/combination-sum/"
@@ -458,6 +499,12 @@ questions:
       - args: [5]
         expected: 10
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [9]
+          expected = 352
     practice:
       - name: "LeetCode 52 · N-Queens II"
         url: "https://leetcode.com/problems/n-queens-ii/"

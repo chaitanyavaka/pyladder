@@ -120,6 +120,12 @@ questions:
       - args: ["9, A, 9"]
         expected: true
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a!'*49999 + 'Z' + '!A'*49999]
+          expected = True
     practice:
       - name: "LeetCode 125 · Valid Palindrome"
         url: "https://leetcode.com/problems/valid-palindrome/"
@@ -192,6 +198,13 @@ questions:
       - args: [[-3, 5, 5, 9], 10]
         expected: [1, 2]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 30000
+          args = [list(range(n)),2*n-3]
+          expected = [n-2,n-1]
     practice:
       - name: "LeetCode 167 · Two Sum II - Input Array Is Sorted"
         url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
@@ -287,6 +300,13 @@ questions:
       - code: "def check_0():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ndef check_1():\n    nums = [1, 1, 1, 2, 3, 3]\n    same = nums\n    k = remove_duplicates(nums)\n    assert k == 3 and same[:3] == [1, 2, 3]\n\ndef check_2():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          nums = [i//3 for i in range(30000)]
+          count = remove_duplicates(nums)
+          assert count == 10000 and nums[:count] == list(range(count))
     practice:
       - name: "LeetCode 26 · Remove Duplicates from Sorted Array"
         url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
@@ -367,6 +387,13 @@ questions:
       - args: [[4, 1, 1, 1, 4]]
         expected: 16
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 80000
+          args = [[10000]+[0]*(n-2)+[10000]]
+          expected = (n-1)*10000
     practice:
       - name: "LeetCode 11 · Container With Most Water"
         url: "https://leetcode.com/problems/container-with-most-water/"
@@ -464,6 +491,11 @@ questions:
       - args: [[-4, -4, 2, 2, 2, 0, 4]]
         expected: [[-4, 0, 4], [-4, 2, 2]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[-10]*1700+[0]*100+[10]*700]; expected = [[-10,0,10],[0,0,0]]
     practice:
       - name: "LeetCode 15 · 3Sum"
         url: "https://leetcode.com/problems/3sum/"

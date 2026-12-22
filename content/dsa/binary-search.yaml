@@ -120,6 +120,12 @@ questions:
       - args: [[-7, -4, 0, 2], -7]
         expected: 0
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(0,20000,2)),19999]
+          expected = -1
     practice:
       - name: "LeetCode 704 · Binary Search"
         url: "https://leetcode.com/problems/binary-search/"
@@ -192,6 +198,12 @@ questions:
       - args: [[2, 4, 6, 8], 3]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(0,20000,2)),19997]
+          expected = 9999
     practice:
       - name: "LeetCode 35 · Search Insert Position"
         url: "https://leetcode.com/problems/search-insert-position/"
@@ -266,6 +278,12 @@ questions:
       - args: [48]
         expected: 6
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [2**31-1]
+          expected = 46340
     practice:
       - name: "LeetCode 69 · Sqrt(x)"
         url: "https://leetcode.com/problems/sqrtx/"
@@ -347,6 +365,13 @@ questions:
       - args: [[-3, -3, -3, -1, 5], -3]
         expected: [0, 2]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 95000
+          args = [[-1]+[4]*(n-2)+[8],4]
+          expected = [1,n-2]
     practice:
       - name: "LeetCode 34 · Find First and Last Position of Element in Sorted Array"
         url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
@@ -433,6 +458,12 @@ questions:
       - args: [[2, 3, 5, 8, 11, -4, 0], 11]
         expected: 4
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(2200,5000))+list(range(2200)),2199]
+          expected = 4999
     practice:
       - name: "LeetCode 33 · Search in Rotated Sorted Array"
         url: "https://leetcode.com/problems/search-in-rotated-sorted-array/"
@@ -518,6 +549,11 @@ questions:
       - args: [[9, 9, 9], 5]
         expected: 9
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[30000001]*5000,5001]; expected = 30000001
     practice:
       - name: "LeetCode 875 · Koko Eating Bananas"
         url: "https://leetcode.com/problems/koko-eating-bananas/"

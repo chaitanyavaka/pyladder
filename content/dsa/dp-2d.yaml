@@ -189,6 +189,13 @@ questions:
       - args: [1, 6]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from math import comb
+          args = [100,100]
+          expected = comb(198,99)
     practice:
       - name: "LeetCode 62 · Unique Paths"
         url: "https://leetcode.com/problems/unique-paths/"
@@ -270,6 +277,13 @@ questions:
       - args: [[[0, 1, 0]]]
         expected: 0
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n=100
+          args = [[([0]*n if r==0 else [1]*(n-1)+[0]) for r in range(n)]]
+          expected = 1
     practice:
       - name: "LeetCode 63 · Unique Paths II"
         url: "https://leetcode.com/problems/unique-paths-ii/"
@@ -343,6 +357,12 @@ questions:
       - args: [[[3, 0, 4]]]
         expected: 7
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[[2]*200 for _ in range(200)]]
+          expected = 798
     practice:
       - name: "LeetCode 64 · Minimum Path Sum"
         url: "https://leetcode.com/problems/minimum-path-sum/"
@@ -418,6 +438,11 @@ questions:
       - args: ["ababa", "baaab"]
         expected: 3
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*380+'b'*40, 'b'*40+'a'*380]; expected = 380
     practice:
       - name: "LeetCode 1143 · Longest Common Subsequence"
         url: "https://leetcode.com/problems/longest-common-subsequence/"
@@ -494,6 +519,11 @@ questions:
       - args: ["cat", "act"]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*240+'b'*100, 'c'*100+'a'*240]; expected = 200
     practice:
       - name: "LeetCode 583 · Delete Operation for Two Strings"
         url: "https://leetcode.com/problems/delete-operation-for-two-strings/"
@@ -576,6 +606,11 @@ questions:
       - args: ["aaaa", "aaab"]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*330, 'b'*220+'a'*110]; expected = 220
     practice:
       - name: "LeetCode 72 · Edit Distance"
         url: "https://leetcode.com/problems/edit-distance/"
@@ -651,7 +686,11 @@ questions:
       - args: [[4, 4, 7], 8]
         expected: true
         hidden: true
-
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[2]*120,4499]; expected = False
   - id: knapsack-01
     topic: dp2-knapsack
     title: 0/1 Knapsack
@@ -723,6 +762,12 @@ questions:
       - args: [[4, 6, 5], [9, 10, 10], 10]
         expected: 19
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[10]*100,list(range(1,101)),500]
+          expected = sum(range(51,101))
 
   - id: d2-partition-equal
     topic: dp2-knapsack
@@ -797,6 +842,12 @@ questions:
       - args: [[2, 2, 2, 2, 4]]
         expected: true
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[2]*199+[4]]
+          expected = False
     practice:
       - name: "LeetCode 416 · Partition Equal Subset Sum"
         url: "https://leetcode.com/problems/partition-equal-subset-sum/"
@@ -903,6 +954,12 @@ questions:
     - args: [[0, 1, 0], 1]
       expected: 4
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        args = [[0]*19+[2],2]
+        expected = 2**19
     practice:
       - name: "LeetCode 494 · Target Sum"
         url: "https://leetcode.com/problems/target-sum/"
@@ -1010,6 +1067,12 @@ questions:
     - args: [[8, 2, 3]]
       expected: 48
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        args = [[3]*100]
+        expected = 98*27
 
   - id: d2-min-cost-cuts
     topic: dp2-interval
@@ -1086,6 +1149,12 @@ questions:
       - args: [10, [2, 8, 4]]
         expected: 20
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [128,list(range(2,128,2))]
+          expected = 128*6
     practice:
       - name: "LeetCode 1547 · Minimum Cost to Cut a Stick"
         url: "https://leetcode.com/problems/minimum-cost-to-cut-a-stick/"
@@ -1166,6 +1235,12 @@ questions:
       - args: [[2, 2, 2]]
         expected: 14
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[1]*175]
+          expected = 175
     practice:
       - name: "LeetCode 312 · Burst Balloons"
         url: "https://leetcode.com/problems/burst-balloons/"
@@ -1243,6 +1318,11 @@ questions:
         args: ["abacaba"]
         expected: 12
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 625; args = ['q'*n]; expected = n*(n+1)//2
     practice:
       - name: "LeetCode 647 · Palindromic Substrings"
         url: "https://leetcode.com/problems/palindromic-substrings/"
@@ -1323,6 +1403,12 @@ questions:
       - args: ["cbbdxyyx"]
         expected: "xyyx"
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*480+'b'*30+'a'*480+'c']
+          expected = 'a'*480+'b'*30+'a'*480
     practice:
       - name: "LeetCode 5 · Longest Palindromic Substring"
         url: "https://leetcode.com/problems/longest-palindromic-substring/"
@@ -1401,6 +1487,11 @@ questions:
         args: ["agbdba"]
         expected: 5
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*290+'b'*70+'a'*290+'x'*20]; expected = 650
     practice:
       - name: "LeetCode 516 · Longest Palindromic Subsequence"
         url: "https://leetcode.com/problems/longest-palindromic-subsequence/"

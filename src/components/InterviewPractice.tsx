@@ -6,6 +6,7 @@ import { interviewResult, interviewStatement, loadInterview, saveInterview, star
 import type { Located } from '../types'
 import ComplexityCheck from './ComplexityCheck'
 import EditorArea from './EditorArea'
+import ExecutionStats from './ExecutionStats'
 import { ChevronLeft, ChevronRight, Play } from './Icons'
 import { ChallengeExamples } from './ProblemPanel'
 import WorkspaceLayout from './WorkspaceLayout'
@@ -29,6 +30,7 @@ function Feedback({ round, onNewRound }: { round: InterviewRound; onNewRound: ()
             <p className="interview-result">{result
               ? result.status + ' · ' + result.passed + '/' + result.total + ' tests passed · ' + result.attempts + (result.attempts === 1 ? ' submission' : ' submissions')
               : 'No submission'}</p>
+            {result && <ExecutionStats metrics={result.metrics} />}
             <p><strong>Topic</strong> {module.title} · {lesson.title}</p>
             {question.debrief && (
               <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(question.debrief) }} />

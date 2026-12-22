@@ -1,4 +1,5 @@
 import { locate } from './curriculum'
+import { summarizeExecution, type ExecutionMetrics } from './executionMetrics'
 import type { RunReport } from '../types'
 
 export interface InterviewResult {
@@ -6,6 +7,7 @@ export interface InterviewResult {
   passed: number
   total: number
   attempts: number
+  metrics?: ExecutionMetrics
 }
 
 export interface InterviewRound {
@@ -83,7 +85,7 @@ export function interviewResult(report: RunReport, total: number, attempts: numb
   else if (report.syntaxError) status = 'Syntax error'
   else if (report.results.some((test) => test.error)) status = 'Runtime error'
   else if (total > 0 && passed === total) status = 'Passed'
-  return { status, passed, total, attempts }
+  return { status, passed, total, attempts, metrics: summarizeExecution(report.results) }
 }
 
 export function interviewStatement(statement: string) {

@@ -169,6 +169,13 @@ questions:
     - args: [6]
       expected: 15
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        n = 10**9 - 1
+        args = [n]
+        expected = n*(n-1)//2
 
   - id: halving-steps
     topic: big-o
@@ -244,6 +251,12 @@ questions:
       - args: [17]
         expected: 4
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [(1 << 59) - 1]
+          expected = 58
 
   - id: gauss-range-sum
     topic: big-o
@@ -310,6 +323,12 @@ questions:
       - args: [-2, 3]
         expected: 3
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [-10**12, 10**12 - 1]
+          expected = -10**12
 
   - id: palindrome-number-math
     topic: digits-bases
@@ -386,6 +405,12 @@ questions:
       - args: [100001]
         expected: true
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [2147447412]
+          expected = True
     practice:
       - name: "LeetCode 9 · Palindrome Number"
         url: "https://leetcode.com/problems/palindrome-number/"
@@ -471,6 +496,12 @@ questions:
         args: [2147483647]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [2147483647]
+          expected = False
     practice:
       - name: "LeetCode 202 · Happy Number"
         url: "https://leetcode.com/problems/happy-number/"
@@ -555,6 +586,12 @@ questions:
         args: [1000000000, 16]
         expected: "3B9ACA00"
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [-2**29, 2]
+          expected = '-1' + '0'*29
     practice:
       - name: "LeetCode 504 · Base 7"
         url: "https://leetcode.com/problems/base-7/"
@@ -638,7 +675,11 @@ questions:
       - args: [121]
         expected: false
         hidden: true
-
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [10000000019]; expected = True
   - id: gcd-and-lcm
     topic: primes-gcd
     title: GCD and LCM
@@ -707,6 +748,13 @@ questions:
       - args: [21, 49]
         expected: [7, 147]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          a, b = 956722026041, 591286729879
+          args = [a, b]
+          expected = [1, a*b]
     practice:
       - name: "LeetCode 1979 · Find Greatest Common Divisor of Array"
         url: "https://leetcode.com/problems/find-greatest-common-divisor-of-array/"
@@ -789,7 +837,11 @@ questions:
       - args: [98]
         expected: [2, 7, 7]
         hidden: true
-
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [99991**2]; expected = [99991,99991]
   - id: sieve-count-primes
     topic: primes-gcd
     title: Count Primes with a Sieve
@@ -869,6 +921,11 @@ questions:
       - args: [49]
         expected: 15
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [500000]; expected = 41538
     practice:
       - name: "LeetCode 204 · Count Primes"
         url: "https://leetcode.com/problems/count-primes/"
@@ -944,6 +1001,12 @@ questions:
       - args: ["Sun", 14]
         expected: "Sun"
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['Mon', -10**18]
+          expected = 'Sun'
 
   - id: fast-power-mod
     topic: modular-power
@@ -1023,6 +1086,12 @@ questions:
       - args: [5, 0, 7]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [1000000006, 10**18-1, 1000000007]
+          expected = 1000000006
     practice:
       - name: "LeetCode 50 · Pow(x, n)"
         url: "https://leetcode.com/problems/powx-n/"
@@ -1112,6 +1181,13 @@ questions:
     - args: [2, 9]
       expected: 2
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        p = 10**9+7
+        args = [987654320*p + 2, p]
+        expected = (p+1)//2
 
   - id: range-sum-queries
     topic: prefix-sums
@@ -1183,6 +1259,13 @@ questions:
       - args: [[8, -8, 0, 3], [[0, 3], [2, 2], [1, 3]]]
         expected: [3, 0, -5]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 40000
+          args = [[2]*n, [[0, i] for i in range(n)]]
+          expected = [2*i for i in range(1,n+1)]
     practice:
       - name: "LeetCode 303 · Range Sum Query - Immutable"
         url: "https://leetcode.com/problems/range-sum-query-immutable/"
@@ -1281,6 +1364,13 @@ questions:
     - args: [[0, 2, -2]]
       expected: 0
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        n = 9999
+        args = [[1]*n]
+        expected = n//2
     practice:
       - name: "LeetCode 724 · Find Pivot Index"
         url: "https://leetcode.com/problems/find-pivot-index/"
@@ -1366,6 +1456,13 @@ questions:
       - args: [[0, 0, 0, 0], 0]
         expected: 10
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 20000
+          args = [[0]*n, 0]
+          expected = n*(n+1)//2
     practice:
       - name: "LeetCode 560 · Subarray Sum Equals K"
         url: "https://leetcode.com/problems/subarray-sum-equals-k/"

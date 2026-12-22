@@ -182,8 +182,28 @@ def validate_question(q, where, p, seen_ids, *, require_complexity=False):
         return None
     if all(t.get("hidden") for t in tests):
         p.error(where, "at least one test must be visible (not hidden) to act as an example")
+    if require_complexity and not any(t.get("stress") for t in tests):
+        p.error(where, "DSA questions need a large hidden test marked stress")
+
     for i, t in enumerate(tests):
         tw = f"{where} test {i + 1}"
+        if "stress" in t and (t["stress"] is not True or t.get("hidden") is not True):
+            p.error(tw, "stress cases must be hidden")
+        fixture = t.get("fixture")
+        if fixture is not None:
+            if q["mode"] != "function" or not t.get("stress") or not isinstance(fixture, str) or not fixture.strip():
+                p.error(tw, "fixture must contain Python on a hidden function stress case")
+                continue
+            if any(key in t for key in ("args", "expected", "before")):
+                p.error(tw, "set args and expected inside the fixture")
+            try:
+                namespace = {}
+                exec(compile(fixture, "<stress fixture>", "exec"), namespace)
+                if not isinstance(namespace.get("args"), list) or "expected" not in namespace:
+                    raise ValueError("set args to a list and supply expected")
+            except Exception as exc:
+                p.error(tw, f"invalid stress fixture: {exc}")
+            continue
         if q["mode"] == "stdout":
             if "output" not in t:
                 p.error(tw, "stdout test needs 'output'")

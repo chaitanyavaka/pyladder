@@ -19,7 +19,9 @@ async function startPython() {
   const { loadPyodide } = await import(PYODIDE_URL + 'pyodide.mjs')
   const python = await loadPyodide({ indexURL: PYODIDE_URL })
 
-  const response = await fetch(new URL('harness.py', self.location.href))
+  const harnessUrl = new URL('harness.py', self.location.href)
+  harnessUrl.search = self.location.search
+  const response = await fetch(harnessUrl)
   if (!response.ok) throw new Error('Could not load the test harness (HTTP ' + response.status + ').')
 
   python.FS.writeFile('/home/pyodide/harness.py', await response.text())

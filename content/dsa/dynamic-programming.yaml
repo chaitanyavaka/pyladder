@@ -172,6 +172,12 @@ questions:
       - args: [7]
         expected: 21
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [45]
+          expected = 1836311903
     practice:
       - name: "LeetCode 70 · Climbing Stairs"
         url: "https://leetcode.com/problems/climbing-stairs/"
@@ -241,6 +247,12 @@ questions:
       - args: [[3, 1, 3, 1, 3]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[1,999]*500]
+          expected = 500
     practice:
       - name: "LeetCode 746 · Min Cost Climbing Stairs"
         url: "https://leetcode.com/problems/min-cost-climbing-stairs/"
@@ -316,6 +328,14 @@ questions:
       - args: [5, [2, 3]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from math import comb
+          n = 60
+          args = [n,[1,2]]
+          expected = sum(comb(n-k,k) for k in range(n//2+1))
 
   - id: house-robber
     topic: dp-choices
@@ -384,6 +404,12 @@ questions:
       - args: [[7, 1, 7, 1, 7]]
         expected: 21
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[400,0]*50]
+          expected = 20000
     practice:
       - name: "LeetCode 198 · House Robber"
         url: "https://leetcode.com/problems/house-robber/"
@@ -486,6 +512,12 @@ questions:
     - args: [[7, 1, 1, 7]]
       expected: 8
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        args = [[400]+[0]*97+[0,400]]
+        expected = 400
     practice:
       - name: "LeetCode 213 · House Robber II"
         url: "https://leetcode.com/problems/house-robber-ii/"
@@ -559,6 +591,12 @@ questions:
       - args: [[2, 2, 3, 3, 3, 4, 4]]
         expected: 12
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[9999,10000]*10000]
+          expected = 10**8
     practice:
       - name: "LeetCode 740 · Delete and Earn"
         url: "https://leetcode.com/problems/delete-and-earn/"
@@ -637,6 +675,12 @@ questions:
       - args: [[4, 6, 9], 13]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[25,50,100],9999]
+          expected = -1
     practice:
       - name: "LeetCode 322 · Coin Change"
         url: "https://leetcode.com/problems/coin-change/"
@@ -711,6 +755,11 @@ questions:
       - args: [3, [2, 4]]
         expected: 0
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [3500,list(range(3,301,3))]; expected = 0
     practice:
       - name: "LeetCode 518 · Coin Change II"
         url: "https://leetcode.com/problems/coin-change-ii/"
@@ -792,6 +841,11 @@ questions:
       - args: [17]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [4095]; expected = 4
     practice:
       - name: "LeetCode 279 · Perfect Squares"
         url: "https://leetcode.com/problems/perfect-squares/"
@@ -897,6 +951,12 @@ questions:
     - args: [[-3, -2, -2, -9]]
       expected: -2
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        args = [[-10000]*45000+[2]*10000+[-10000]*44999]
+        expected = 20000
     practice:
       - name: "LeetCode 53 · Maximum Subarray"
         url: "https://leetcode.com/problems/maximum-subarray/"
@@ -976,6 +1036,12 @@ questions:
       - args: [[2, 2, 1, 1, 3, 3]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(1250))+list(range(1249,-1,-1))]
+          expected = 1250
     practice:
       - name: "LeetCode 300 · Longest Increasing Subsequence"
         url: "https://leetcode.com/problems/longest-increasing-subsequence/"
@@ -1055,6 +1121,12 @@ questions:
       - args: [[-2, 0, -2, -3, 0]]
         expected: 6
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[-1,2,0]*6500+[-8,-9]]
+          expected = 72
     practice:
       - name: "LeetCode 152 · Maximum Product Subarray"
         url: "https://leetcode.com/problems/maximum-product-subarray/"
@@ -1132,6 +1204,12 @@ questions:
       - args: ["aaaaab", ["a", "aa", "aaa"]]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*299+'b',['a'*i for i in range(1,30)]]
+          expected = False
     practice:
       - name: "LeetCode 139 · Word Break"
         url: "https://leetcode.com/problems/word-break/"
@@ -1208,6 +1286,14 @@ questions:
         args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          from math import comb
+          n = 200
+          args = ['a'*n,['a','aa']]
+          expected = sum(comb(n-k,k) for k in range(n//2+1))
 
   - id: dp-decode-ways
     topic: dp-partition
@@ -1285,6 +1371,12 @@ questions:
       - args: ["10101"]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['10'*50]
+          expected = 1
     practice:
       - name: "LeetCode 91 · Decode Ways"
         url: "https://leetcode.com/problems/decode-ways/"

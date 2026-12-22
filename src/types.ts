@@ -12,6 +12,8 @@ export interface TestCase {
   output?: string
   args?: unknown[]
   before?: unknown[]
+  stress?: boolean
+  fixture?: string
   expected?: unknown
   code?: string
   label?: string
@@ -83,6 +85,8 @@ export interface Curriculum {
 }
 
 export interface TestResult {
+  runtimeMs?: number
+  peakPythonBytes?: number
   passed: boolean
   input: string
   expected: string

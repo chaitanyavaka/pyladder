@@ -15752,6 +15752,12 @@
          ],
          "expected": 15,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10**9 - 1\nargs = [n]\nexpected = n*(n-1)//2\n"
         }
        ],
        "complexity": {
@@ -15844,6 +15850,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [(1 << 59) - 1]\nexpected = 58\n"
         }
        ],
        "complexity": {
@@ -15929,6 +15941,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [-10**12, 10**12 - 1]\nexpected = -10**12\n"
         }
        ],
        "complexity": {
@@ -16018,6 +16036,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [2147447412]\nexpected = True\n"
         }
        ],
        "complexity": {
@@ -16119,6 +16143,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [2147483647]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -16226,6 +16256,12 @@
          ],
          "expected": "3B9ACA00",
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [-2**29, 2]\nexpected = '-1' + '0'*29\n"
         }
        ],
        "complexity": {
@@ -16328,6 +16364,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [10000000019]; expected = True\n"
         }
        ],
        "complexity": {
@@ -16445,6 +16487,12 @@
           147
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "a, b = 956722026041, 591286729879\nargs = [a, b]\nexpected = [1, a*b]\n"
         }
        ],
        "complexity": {
@@ -16582,6 +16630,12 @@
           7
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [99991**2]; expected = [99991,99991]\n"
         }
        ],
        "complexity": {
@@ -16677,6 +16731,12 @@
          ],
          "expected": 15,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [500000]; expected = 41538\n"
         }
        ],
        "complexity": {
@@ -16781,6 +16841,12 @@
          ],
          "expected": "Sun",
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['Mon', -10**18]\nexpected = 'Sun'\n"
         }
        ],
        "complexity": {
@@ -16889,6 +16955,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [1000000006, 10**18-1, 1000000007]\nexpected = 1000000006\n"
         }
        ],
        "complexity": {
@@ -16990,6 +17062,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "p = 10**9+7\nargs = [987654320*p + 2, p]\nexpected = (p+1)//2\n"
         }
        ],
        "complexity": {
@@ -17190,6 +17268,12 @@
           -5
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 40000\nargs = [[2]*n, [[0, i] for i in range(n)]]\nexpected = [2*i for i in range(1,n+1)]\n"
         }
        ],
        "complexity": {
@@ -17311,6 +17395,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 9999\nargs = [[1]*n]\nexpected = n//2\n"
         }
        ],
        "complexity": {
@@ -17448,6 +17538,12 @@
          ],
          "expected": 10,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 20000\nargs = [[0]*n, 0]\nexpected = n*(n+1)//2\n"
         }
        ],
        "complexity": {
@@ -17753,6 +17849,12 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 500\nargs = [list(range(n,0,-1))]\nexpected = [list(range(1,n+1)), n*(n-1)//2]\n"
         }
        ],
        "complexity": {
@@ -17920,6 +18022,12 @@
           3
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 500\nargs = [list(range(n,0,-1))]\nexpected = [list(range(1,n+1)), n//2]\n"
         }
        ],
        "complexity": {
@@ -18113,6 +18221,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 200\nvalues = list(range(n,0,-1))\nargs = [values]\nexpected = [sorted(values[:i])+values[i:] for i in range(2,n+1)]\n"
         }
        ],
        "complexity": {
@@ -18280,6 +18394,12 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 18000\nargs = [list(range(0,n,2)), list(range(1,n,2))]\nexpected = list(range(n))\n"
         }
        ],
        "complexity": {
@@ -18433,6 +18553,12 @@
           3
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [[(i*127)%n for i in range(n)]]\nexpected = list(range(n))\n"
         }
        ],
        "complexity": {
@@ -18562,6 +18688,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 16000; args = [list(range(n,-1,-1))]; expected = n*(n+1)//2\n"
         }
        ],
        "complexity": {
@@ -18637,6 +18769,12 @@
          "code": "def check_0():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ndef check_1():\n    nums = [9, 4, 1]\n    assert check(nums, 1, 1) == 1\n\ndef check_2():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nums = list(range(9999,-1,-1))\nassert check(nums,0,9999) == 0\n"
         }
        ],
        "complexity": {
@@ -18707,6 +18845,12 @@
          "code": "def check_0():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ndef check_1():\n    nums = [1, 2, 0, 2, 0, 1, 0, 2, 1, 1]\n    same = nums\n    sort_colors(nums)\n    assert same == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], f\"got {same}\"\n\ndef check_2():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nums = [2,0,1]*3300\nsort_colors(nums)\nassert nums == [0]*3300+[1]*3300+[2]*3300\n"
         }
        ],
        "complexity": {
@@ -18784,6 +18928,12 @@
          "code": "def check_0():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ndef check_1():\n    nums = [9, 7, 5, 3, 1, 2, 4, 6, 8]\n    same = nums\n    result = quick_sort(nums)\n    assert same == [1, 2, 3, 4, 5, 6, 7, 8, 9], f\"got {same}\"\n\ndef check_2():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nums = [(i*137)%2000 for i in range(2000)]\nquick_sort(nums)\nassert nums == list(range(2000))\n"
         }
        ],
        "complexity": {
@@ -18924,6 +19074,12 @@
           5
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(1000,-1,-1))*96, 1000]\nexpected = [v for v in range(1001) for _ in range(96)]\n"
         }
        ],
        "complexity": {
@@ -19084,6 +19240,12 @@
           3
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(999,-1,-1))*10, [999, 300, 0]]\nexpected = [v for v in [999,300,0]+[i for i in range(1,999) if i!=300] for _ in range(10)]\n"
         }
        ],
        "complexity": {
@@ -19206,6 +19368,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[900]*1500 + [800]*1500 + [0]*2000]\nexpected = 900\n"
         }
        ],
        "complexity": {
@@ -19379,6 +19547,12 @@
           "d"
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [[[f's{i}', i%101] for i in range(n)]]\nexpected = [f's{i}' for score in range(100,-1,-1) for i in range(score,n,101)]\n"
         }
        ],
        "complexity": {
@@ -19517,6 +19691,12 @@
           1
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(99,-1,-1))*99 + [500]*100]\nexpected = [500]*100 + [v for v in range(100) for _ in range(99)]\n"
         }
        ],
        "complexity": {
@@ -19642,6 +19822,12 @@
          ],
          "expected": "121210",
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[12,121,9,0]*20]\nexpected = '9'*20 + '12'*20 + '121'*20 + '0'*20\n"
         }
        ],
        "complexity": {
@@ -19823,6 +20009,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(75000))]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -19925,6 +20117,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*24999 + 'b'*25001, 'b'*25000 + 'a'*25000]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -20067,6 +20265,12 @@
           2
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [list(range(n)), 2*n-3]\nexpected = [n-2,n-1]\n"
         }
        ],
        "complexity": {
@@ -20239,6 +20443,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [['act','rat','tac','tar']*2500]\nexpected = [['act','tac']*2500,['rat','tar']*2500]\n"
         }
        ],
        "complexity": {
@@ -20395,6 +20605,12 @@
           0
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(1,50000)) + [0]*50000,1]\nexpected = [0]\n"
         }
        ],
        "complexity": {
@@ -20545,6 +20761,12 @@
           24
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 60000\nargs = [[-1]*(n-1)+[0]]\nexpected = [0]*(n-1)+[-1]\n"
         }
        ],
        "complexity": {
@@ -20679,6 +20901,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 50000\nargs = [list(range(0,2*n,2))+list(range(1,n,2))]\nexpected = n+1\n"
         }
        ],
        "complexity": {
@@ -20827,6 +21055,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a!'*49999 + 'Z' + '!A'*49999]\nexpected = True\n"
         }
        ],
        "complexity": {
@@ -20970,6 +21204,12 @@
           2
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 30000\nargs = [list(range(n)),2*n-3]\nexpected = [n-2,n-1]\n"
         }
        ],
        "complexity": {
@@ -21050,6 +21290,12 @@
          "code": "def check_0():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ndef check_1():\n    nums = [1, 1, 1, 2, 3, 3]\n    same = nums\n    k = remove_duplicates(nums)\n    assert k == 3 and same[:3] == [1, 2, 3]\n\ndef check_2():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nums = [i//3 for i in range(30000)]\ncount = remove_duplicates(nums)\nassert count == 10000 and nums[:count] == list(range(count))\n"
         }
        ],
        "complexity": {
@@ -21188,6 +21434,12 @@
          ],
          "expected": 16,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 80000\nargs = [[10000]+[0]*(n-2)+[10000]]\nexpected = (n-1)*10000\n"
         }
        ],
        "complexity": {
@@ -21403,6 +21655,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[-10]*1700+[0]*100+[10]*700]; expected = [[-10,0,10],[0,0,0]]\n"
         }
        ],
        "complexity": {
@@ -21583,6 +21841,12 @@
          ],
          "expected": -4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[-2]*49999+[5]*50000, 40000]\nexpected = 200000\n"
         }
        ],
        "complexity": {
@@ -21710,6 +21974,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[10000]*30000+[0]+[9998]*39999+[10000]]\nexpected = 10000\n"
         }
        ],
        "complexity": {
@@ -21806,6 +22076,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['abcdefghijklmnopqrstuvwxy'*1999+'z']\nexpected = 26\n"
         }
        ],
        "complexity": {
@@ -21943,6 +22219,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [15001,[1]*80000]\nexpected = 15001\n"
         }
        ],
        "complexity": {
@@ -22047,6 +22329,12 @@
          ],
          "expected": 5,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['AB'*20000, 7001]; expected = 14003\n"
         }
        ],
        "complexity": {
@@ -22205,6 +22493,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['({['*1600+']}'+']})'*1599+']']\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -22280,6 +22574,12 @@
          "code": "def check_0():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ndef check_1():\n    a = MinStack(); b = MinStack()\n    a.push(1); b.push(7)\n    assert a.get_min() == 1 and b.get_min() == 7\n\ndef check_2():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "s = MinStack()\nn = 10000\nfor i in range(n):\n    s.push(-i)\n    assert s.get_min() == -i\nfor i in range(n-1,-1,-1):\n    assert s.top() == -i and s.get_min() == -i\n    s.pop()\n"
         }
        ],
        "complexity": {
@@ -22356,6 +22656,12 @@
          "code": "def check_0():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ndef check_1():\n    q = MyQueue()\n    q.push(1)\n    import collections\n    assert not any(isinstance(v, collections.deque) for v in vars(q).values()), \"use two lists, not a deque\"\n\ndef check_2():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "q = MyQueue()\nn = 15000\nfor i in range(n):\n    q.push(i)\nfor i in range(n):\n    assert q.peek() == i and q.pop() == i\nassert q.empty()\n"
         }
        ],
        "complexity": {
@@ -22496,6 +22802,12 @@
          ],
          "expected": -2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 4800\nargs = [['1']*n+['+']*(n-1)]\nexpected = n\n"
         }
        ],
        "complexity": {
@@ -22646,6 +22958,12 @@
           0
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 60000\nargs = [[60]*(n-1)+[61]]\nexpected = list(range(n-1,-1,-1))\n"
         }
        ],
        "complexity": {
@@ -22780,6 +23098,12 @@
          ],
          "expected": 6,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 65000\nargs = [[3]*n]\nexpected = 3*n\n"
         }
        ],
        "complexity": {
@@ -22971,6 +23295,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(0,20000,2)),19999]\nexpected = -1\n"
         }
        ],
        "complexity": {
@@ -23086,6 +23416,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(0,20000,2)),19997]\nexpected = 9999\n"
         }
        ],
        "complexity": {
@@ -23181,6 +23517,12 @@
          ],
          "expected": 6,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [2**31-1]\nexpected = 46340\n"
         }
        ],
        "complexity": {
@@ -23335,6 +23677,12 @@
           2
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 95000\nargs = [[-1]+[4]*(n-2)+[8],4]\nexpected = [1,n-2]\n"
         }
        ],
        "complexity": {
@@ -23485,6 +23833,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(2200,5000))+list(range(2200)),2199]\nexpected = 4999\n"
         }
        ],
        "complexity": {
@@ -23620,6 +23974,12 @@
          ],
          "expected": 9,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[30000001]*5000,5001]; expected = 30000001\n"
         }
        ],
        "complexity": {
@@ -23748,6 +24108,12 @@
          "code": "def check_0():\n    got = to_list(reverse_list(build([1, 2, 3, 4, 5])))\n    assert got == [5, 4, 3, 2, 1], f\"got {got}\"\n\ndef check_1():\n    head = build([1, 2, 3])\n    last = head.next.next\n    assert reverse_list(head) is last, \"the old last node should become the new head\"\n    assert head.next is None, \"the old head should now be the tail\"\n\ndef check_2():\n    got = to_list(reverse_list(build([1, 2, 3, 4, 5])))\n    assert got == [5, 4, 3, 2, 1], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nodes = [ListNode(i) for i in range(5000)]\nfor node, nxt in zip(nodes, nodes[1:]):\n    node.next = nxt\ntry:\n    assert to_list(reverse_list(nodes[0])) == list(range(4999,-1,-1))\nfinally:\n    for node in nodes:\n        node.next = None\n"
         }
        ],
        "complexity": {
@@ -23819,6 +24185,12 @@
          "code": "def check_0():\n    got = to_list(middle_node(build([1, 2, 3, 4, 5])))\n    assert got == [3, 4, 5], f\"got {got}\"\n\ndef check_1():\n    head = build([10, 20, 30])\n    assert middle_node(head) is head.next\n\ndef check_2():\n    got = to_list(middle_node(build([1, 2, 3, 4, 5])))\n    assert got == [3, 4, 5], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "assert to_list(middle_node(build(list(range(100))))) == list(range(50,100))\n"
         }
        ],
        "complexity": {
@@ -23901,6 +24273,12 @@
          "code": "def check_0():\n    got = to_list(merge_two(build([1, 2, 4]), build([1, 3, 4])))\n    assert got == [1, 1, 2, 3, 4, 4], f\"got {got}\"\n\ndef check_1():\n    a = build([1, 4]); b = build([2])\n    originals = {id(a), id(a.next), id(b)}\n    head = merge_two(a, b)\n    seen = set()\n    while head:\n        seen.add(id(head)); head = head.next\n    assert seen == originals, \"build the result from the original nodes\"\n\ndef check_2():\n    got = to_list(merge_two(build([1, 2, 4]), build([1, 3, 4])))\n    assert got == [1, 1, 2, 3, 4, 4], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "assert to_list(merge_two(build(list(range(0,100,2))),build(list(range(1,100,2))))) == list(range(100))\n"
         }
        ],
        "complexity": {
@@ -23980,6 +24358,12 @@
         {
          "code": "assert has_cycle(build_cycle([3, 3, 3, 3], -1)) is False\n",
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nodes = [ListNode(i) for i in range(9000)]\nfor node, nxt in zip(nodes, nodes[1:]):\n    node.next = nxt\nnodes[-1].next = nodes[4500]\ntry:\n    assert has_cycle(nodes[0]) is True\nfinally:\n    for node in nodes:\n        node.next = None\n"
         }
        ],
        "complexity": {
@@ -24055,6 +24439,12 @@
          "code": "def check_0():\n    got = to_list(remove_nth_from_end(build([1, 2, 3, 4, 5]), 2))\n    assert got == [1, 2, 3, 5], f\"got {got}\"\n\ndef check_1():\n    got = to_list(remove_nth_from_end(build([10, 20, 30, 40]), 4))\n    assert got == [20, 30, 40], f\"got {got}\"\n\ndef check_2():\n    got = to_list(remove_nth_from_end(build([1, 2, 3, 4, 5]), 2))\n    assert got == [1, 2, 3, 5], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "assert to_list(remove_nth_from_end(build(list(range(30))),30)) == list(range(1,30))\n"
         }
        ],
        "complexity": {
@@ -24356,6 +24746,12 @@
           []
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import combinations\nvalues = list(range(10))\nargs = [values]\nexpected = [list(c) for k in range(11) for c in combinations(values,k)]\n"
         }
        ],
        "complexity": {
@@ -24720,6 +25116,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import permutations\nvalues = list(range(7))\nargs = [values]\nexpected = list(map(list,permutations(values)))\n"
         }
        ],
        "complexity": {
@@ -24848,6 +25250,12 @@
           "()()()()"
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import combinations\nn = 8\nargs = [n]\nexpected = []\nfor opens in combinations(range(2*n),n):\n    chosen = set(opens)\n    steps = [1 if i in chosen else -1 for i in range(2*n)]\n    if all(sum(steps[:i]) >= 0 for i in range(1,2*n+1)):\n        expected.append(''.join('(' if step == 1 else ')' for step in steps))\n"
         }
        ],
        "complexity": {
@@ -25064,6 +25472,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "candidates = list(range(2,17))\ntarget = 40\nargs = [candidates,target]\npaths = [[[]]]+[[] for _ in range(target)]\nfor c in candidates:\n    for total in range(c,target+1):\n        paths[total].extend(path+[c] for path in paths[total-c])\nexpected = paths[-1]\n"
         }
        ],
        "complexity": {
@@ -25164,6 +25578,12 @@
          ],
          "expected": 10,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [9]\nexpected = 352\n"
         }
        ],
        "complexity": {
@@ -25291,6 +25711,12 @@
          "code": "def check_0():\n    got = max_depth(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == 3, f\"got {got}\"\n\ndef check_1():\n    got = max_depth(build_tree([1, 2, None, 3, None, 4, None, 5]))\n    assert got == 5, f\"got {got}\"\n\ndef check_2():\n    got = max_depth(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == 3, f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "assert max_depth(build_tree([1]*8191)) == 13\n"
         }
        ],
        "complexity": {
@@ -25365,6 +25791,12 @@
          "code": "def check_0():\n    got = tree_to_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))\n    assert got == [4, 7, 2, 9, 6, 3, 1], f\"got {got}\"\n\ndef check_1():\n    root = build_tree([1, 2, 3, 4])\n    assert invert_tree(root) is root\n    assert tree_to_list(root) == [1, 3, 2, None, None, None, 4]\n\ndef check_2():\n    got = tree_to_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))\n    assert got == [4, 7, 2, 9, 6, 3, 1], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "values = list(range(63))\nassert tree_to_list(invert_tree(build_tree(values))) == [v for level in range(6) for v in range(2**(level+1)-2,2**level-2,-1)]\n"
         }
        ],
        "complexity": {
@@ -25442,6 +25874,12 @@
          "code": "def check_0():\n    assert is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 3])) is True\n\ndef check_1():\n    vals = [5, 3, 8, 1, 4, None, 9, None, 2]\n    assert is_same_tree(build_tree(vals), build_tree(vals)) is True\n\ndef check_2():\n    assert is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 3])) is True\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "a = [0]*100\nb = a[:-1]+[1]\nassert is_same_tree(build_tree(a),build_tree(b)) is False\n"
         }
        ],
        "complexity": {
@@ -25518,6 +25956,12 @@
          "code": "def check_0():\n    got = level_order(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == [[3], [9, 20], [15, 7]], f\"got {got}\"\n\ndef check_1():\n    got = level_order(build_tree([1, None, 2, None, 3]))\n    assert got == [[1], [2], [3]], f\"got {got}\"\n\ndef check_2():\n    got = level_order(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == [[3], [9, 20], [15, 7]], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "n = 2000\ngot = level_order(build_tree(list(range(n))))\nassert got == [list(range(2**i-1,min(n,2**(i+1)-1))) for i in range(11)]\n"
         }
        ],
        "complexity": {
@@ -25601,6 +26045,12 @@
         {
          "hidden": true,
          "code": "root = None\nfor value in reversed(range(1500)):\n    root = TreeNode(value, None, root)\nassert is_valid_bst(root) is True\n"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nodes = [TreeNode(i) for i in range(10000)]\nfor node, nxt in zip(nodes,nodes[1:]):\n    node.right = nxt\ntry:\n    assert is_valid_bst(nodes[0]) is True\nfinally:\n    for node in nodes:\n        node.right = None\n"
         }
        ],
        "complexity": {
@@ -25673,6 +26123,12 @@
          "code": "def check_0():\n    root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 8))\n    assert got is find(root, 6), f\"got {getattr(got, 'val', got)}\"\n\ndef check_1():\n    root = build_tree([2, 1])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 1))\n    assert got is root, f\"got {getattr(got, 'val', got)}\"\n\ndef check_2():\n    root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 8))\n    assert got is find(root, 6), f\"got {getattr(got, 'val', got)}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "nodes = [TreeNode(i) for i in range(30000)]\nfor node, nxt in zip(nodes,nodes[1:]):\n    node.right = nxt\ntry:\n    assert lowest_common_ancestor(nodes[0],nodes[-2],nodes[-1]) is nodes[-2]\nfinally:\n    for node in nodes:\n        node.right = None\n"
         }
        ],
        "complexity": {
@@ -25750,6 +26206,12 @@
          "code": "def check_0():\n    got = max_path_sum(build_tree([1, 2, 3]))\n    assert got == 6, f\"got {got}\"\n\ndef check_1():\n    got = max_path_sum(build_tree([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1]))\n    assert got == 48, f\"got {got}\"\n\ndef check_2():\n    got = max_path_sum(build_tree([1, 2, 3]))\n    assert got == 6, f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "assert max_path_sum(build_tree([1]*16383)) == 27\n"
         }
        ],
        "complexity": {
@@ -25890,6 +26352,12 @@
           "missing"
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import product\nwords = [''.join(p) for p in product('abcde',repeat=6)]\nargs = [words,words[::3]+[w[:-1] for w in words[::3]]+['z']*2000]\nexpected = ['word']*len(words[::3])+['prefix']*len(words[::3])+['missing']*2000\n"
         }
        ],
        "complexity": {
@@ -26005,6 +26473,12 @@
           1
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import product\nwords = [''.join(p) for p in product('abcd',repeat=6)]*2\nqs = ['a','ab','abc','abcd','abcda','abcdab','z']*1000\nargs = [words,qs]\nexpected = [2048,512,128,32,8,2,0]*1000\n"
         }
        ],
        "complexity": {
@@ -26245,6 +26719,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[922]*29+[921]]\nexpected = 1\n"
         }
        ],
        "complexity": {
@@ -26380,6 +26860,12 @@
          ],
          "expected": 58,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 8192\nargs = [[1]*n]\nexpected = n*13\n"
         }
        ],
        "complexity": {
@@ -26510,6 +26996,12 @@
          ],
          "expected": 5,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 60000\nargs = [list(range(n)),101]\nexpected = n-101\n"
         }
        ],
        "complexity": {
@@ -26719,6 +27211,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[i,0] for i in range(10000,0,-1)],5000]\nexpected = [[i,0] for i in range(1,5001)]\n"
         }
        ],
        "complexity": {
@@ -26801,6 +27299,12 @@
          "code": "def check_0():\n    s = KthLargest(3, [4, 5, 8, 2])\n    got = [s.add(x) for x in [3, 5, 10, 9, 4]]\n    assert got == [4, 5, 5, 8, 8], f\"got {got}\"\n\ndef check_1():\n    a = KthLargest(1, [1]); b = KthLargest(1, [100])\n    assert a.add(0) == 1 and b.add(0) == 100\n\ndef check_2():\n    s = KthLargest(3, [4, 5, 8, 2])\n    got = [s.add(x) for x in [3, 5, 10, 9, 4]]\n    assert got == [4, 5, 5, 8, 8], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "s = KthLargest(1000,[])\nfor i in range(9000):\n    got = s.add(i)\nassert got == 8000\n"
         }
        ],
        "complexity": {
@@ -26968,6 +27472,12 @@
           3
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "k = 250\nargs = [[list(range(i,50000,k)) for i in range(k)]]\nexpected = list(range(50000))\n"
         }
        ],
        "complexity": {
@@ -27158,6 +27668,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 200\nargs = [[list(range(i*n,(i+1)*n)) for i in range(n)], 39001]\nexpected = 39000\n"
         }
        ],
        "complexity": {
@@ -27350,6 +27866,12 @@
           -2
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[0]*8000,[2,3,4],10000]\nexpected = [2]*8000+[3]*2000\n"
         }
        ],
        "complexity": {
@@ -27434,6 +27956,12 @@
          "code": "def check_0():\n    m = MedianFinder()\n    m.add_num(1); m.add_num(2)\n    assert m.find_median() == 1.5, f\"got {m.find_median()}\"\n    m.add_num(3)\n    assert m.find_median() == 2, f\"got {m.find_median()}\"\n\ndef check_1():\n    a = MedianFinder(); b = MedianFinder()\n    a.add_num(1); b.add_num(100)\n    assert a.find_median() == 1 and b.find_median() == 100\n\ndef check_2():\n    m = MedianFinder()\n    m.add_num(1); m.add_num(2)\n    assert m.find_median() == 1.5, f\"got {m.find_median()}\"\n    m.add_num(3)\n    assert m.find_median() == 2, f\"got {m.find_median()}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "m = MedianFinder()\nfor i in range(15000):\n    m.add_num(i)\n    assert m.find_median() == i/2\n"
         }
        ],
        "complexity": {
@@ -27592,6 +28120,12 @@
           1.0
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [list(range(n))]\nexpected = [i/2 for i in range(n)]\n"
         }
        ],
        "complexity": {
@@ -27670,6 +28204,12 @@
          "code": "def check_0():\n    check(\"aab\", reorganize(\"aab\"))\n\ndef check_1():\n    s = \"aaaaabbbbcccdde\" * 3\n    check(s, reorganize(s))\n\ndef check_2():\n    check(\"aab\", reorganize(\"aab\"))\n\ncheck_0()\ncheck_1()\ncheck_2()\n",
          "hidden": true,
          "label": "Independent checks in the same session"
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "code": "s = 'a'*250+'b'*249+'c'\ncheck(s,reorganize(s))\n"
         }
        ],
        "complexity": {
@@ -27821,6 +28361,12 @@
          ],
          "expected": 5,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [['A']*5000+['B']*5000,3]\nexpected = 19998\n"
         }
        ],
        "complexity": {
@@ -27990,6 +28536,12 @@
          ],
          "expected": 15,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 30000\nargs = [n,0,[1]*n,list(range(n-1,-1,-1))]\nexpected = n\n"
         }
        ],
        "complexity": {
@@ -28328,6 +28880,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 1000\nargs = [n,[[i+1,i] for i in range(n-2,-1,-1)]]\nexpected = [[1]]+[[i-1,i+1] for i in range(1,n-1)]+[[n-2]]\n"
         }
        ],
        "complexity": {
@@ -28477,6 +29035,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 2000\nargs = [n, [[i,i+1] for i in range(0,n,2)]]\nexpected = n//2\n"
         }
        ],
        "complexity": {
@@ -28662,6 +29226,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 45000\nargs = [n,[[i,i+1] for i in range(n-1)],0,n-1]\nexpected = True\n"
         }
        ],
        "complexity": {
@@ -28851,6 +29421,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 999\nargs = [n,[[i,i+1] for i in range(n-1)]+[[n-1,0]]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -29095,6 +29671,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 200\nargs = [[[(r+c)%2 for c in range(n)] for r in range(n)]]\nexpected = n*n//2\n"
         }
        ],
        "complexity": {
@@ -29361,6 +29943,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[3]*49+[0] for _ in range(50)],49,0,7]\nexpected = [[7]*49+[0] for _ in range(50)]\n"
         }
        ],
        "complexity": {
@@ -29536,6 +30124,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[1]*49+[0] for _ in range(50)]]\nexpected = 2450\n"
         }
        ],
        "complexity": {
@@ -29729,6 +30323,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[0]*100 for _ in range(100)]]\nexpected = 198\n"
         }
        ],
        "complexity": {
@@ -29954,6 +30554,12 @@
           -1
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [n,[[i,i+1] for i in range(n-2)],0]\nexpected = list(range(n-1))+[-1]\n"
         }
        ],
        "complexity": {
@@ -30124,6 +30730,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[2]+[1]*9]+[[1]*10 for _ in range(9)]]\nexpected = 18\n"
         }
        ],
        "complexity": {
@@ -30260,6 +30872,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from itertools import product\nwords = [''.join(p) for p in product('abc',repeat=6)]\nargs = ['aaaaaa','cccccc',words]\nexpected = 7\n"
         }
        ],
        "complexity": {
@@ -30444,6 +31062,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 5000\nargs = [n,[[i+1,i] for i in range(n-1)]+[[0,n-1]]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -30648,6 +31272,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [n,[[i,i+1] for i in range(n-1)]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -30874,6 +31504,12 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 6000\nargs = [n,[[i,i+1] for i in range(n-1)]]\nexpected = list(range(n-1,-1,-1))\n"
         }
        ],
        "complexity": {
@@ -31027,6 +31663,12 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 6500\nargs = [n,[[i+1,i] for i in range(n-1)]]\nexpected = list(range(n-1,-1,-1))\n"
         }
        ],
        "complexity": {
@@ -31149,6 +31791,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 12000\nargs = [n,[[i,i+1,1] for i in range(n-1)]+[[0,i,i+2] for i in range(1,n)],0,n-1]\nexpected = n-1\n"
         }
        ],
        "complexity": {
@@ -31403,6 +32051,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 30000\nargs = [list(range(n,0,-1)),list(range(1,n,2))]\nexpected = n//2\n"
         }
        ],
        "complexity": {
@@ -31545,6 +32199,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[5,5,10,20]*24999+[20]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -31701,6 +32361,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 70000\nargs = [[2]*(n//2)+[0]*(n//2), [1]*n]\nexpected = 0\n"
         }
        ],
        "complexity": {
@@ -31846,6 +32512,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [[[i,i+1] for i in range(n-1,-1,-1)]]\nexpected = True\n"
         }
        ],
        "complexity": {
@@ -32066,6 +32738,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[i,i+1] for i in range(9999,-1,-1)]]\nexpected = [[0,10000]]\n"
         }
        ],
        "complexity": {
@@ -32306,6 +32984,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 9000\nargs = [[[2*i,2*i+1] for i in range(n)],[1,2*n-3]]\nexpected = [[0,2*n-3],[2*n-2,2*n-1]]\n"
         }
        ],
        "complexity": {
@@ -32488,6 +33172,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 60000\nargs = [[[2*i,2*i+1] for i in range(n-1,-1,-1)]]\nexpected = n\n"
         }
        ],
        "complexity": {
@@ -32665,6 +33355,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 25000\nargs = [[[i,i+1] for i in range(n)]*2]\nexpected = n\n"
         }
        ],
        "complexity": {
@@ -32854,6 +33550,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 10000\nargs = [[[i,2*n] for i in range(n-1,-1,-1)]]\nexpected = n\n"
         }
        ],
        "complexity": {
@@ -32980,6 +33682,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[1]*9998+[0,1]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -33113,6 +33821,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[1]*9999+[0]]\nexpected = 9999\n"
         }
        ],
        "complexity": {
@@ -33242,6 +33956,12 @@
           4
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['abcd'*125]\nexpected = [500]\n"
         }
        ],
        "complexity": {
@@ -33464,6 +34184,12 @@
          ],
          "expected": 21,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [45]\nexpected = 1836311903\n"
         }
        ],
        "complexity": {
@@ -33581,6 +34307,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[1,999]*500]\nexpected = 500\n"
         }
        ],
        "complexity": {
@@ -33706,6 +34438,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from math import comb\nn = 60\nargs = [n,[1,2]]\nexpected = sum(comb(n-k,k) for k in range(n//2+1))\n"
         }
        ],
        "complexity": {
@@ -33820,6 +34558,12 @@
          ],
          "expected": 21,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[400,0]*50]\nexpected = 20000\n"
         }
        ],
        "complexity": {
@@ -33959,6 +34703,12 @@
          ],
          "expected": 8,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[400]+[0]*97+[0,400]]\nexpected = 400\n"
         }
        ],
        "complexity": {
@@ -34091,6 +34841,12 @@
          ],
          "expected": 12,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[9999,10000]*10000]\nexpected = 10**8\n"
         }
        ],
        "complexity": {
@@ -34217,6 +34973,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[25,50,100],9999]\nexpected = -1\n"
         }
        ],
        "complexity": {
@@ -34345,6 +35107,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [3500,list(range(3,301,3))]; expected = 0\n"
         }
        ],
        "complexity": {
@@ -34454,6 +35222,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [4095]; expected = 4\n"
         }
        ],
        "complexity": {
@@ -34600,6 +35374,12 @@
          ],
          "expected": -2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[-10000]*45000+[2]*10000+[-10000]*44999]\nexpected = 20000\n"
         }
        ],
        "complexity": {
@@ -34739,6 +35519,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(1250))+list(range(1249,-1,-1))]\nexpected = 1250\n"
         }
        ],
        "complexity": {
@@ -34880,6 +35666,12 @@
          ],
          "expected": 6,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[-1,2,0]*6500+[-8,-9]]\nexpected = 72\n"
         }
        ],
        "complexity": {
@@ -35012,6 +35804,12 @@
          ],
          "expected": false,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*299+'b',['a'*i for i in range(1,30)]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -35159,6 +35957,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from math import comb\nn = 200\nargs = ['a'*n,['a','aa']]\nexpected = sum(comb(n-k,k) for k in range(n//2+1))\n"
         }
        ],
        "complexity": {
@@ -35256,6 +36060,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['10'*50]\nexpected = 1\n"
         }
        ],
        "complexity": {
@@ -35493,6 +36303,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "from math import comb\nargs = [100,100]\nexpected = comb(198,99)\n"
         }
        ],
        "complexity": {
@@ -35677,6 +36493,12 @@
          ],
          "expected": 0,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n=100\nargs = [[([0]*n if r==0 else [1]*(n-1)+[0]) for r in range(n)]]\nexpected = 1\n"
         }
        ],
        "complexity": {
@@ -35827,6 +36649,12 @@
          ],
          "expected": 7,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[2]*200 for _ in range(200)]]\nexpected = 798\n"
         }
        ],
        "complexity": {
@@ -35931,6 +36759,12 @@
          ],
          "expected": 3,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*380+'b'*40, 'b'*40+'a'*380]; expected = 380\n"
         }
        ],
        "complexity": {
@@ -36033,6 +36867,12 @@
          ],
          "expected": 2,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*240+'b'*100, 'c'*100+'a'*240]; expected = 200\n"
         }
        ],
        "complexity": {
@@ -36135,6 +36975,12 @@
          ],
          "expected": 1,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*330, 'b'*220+'a'*110]; expected = 220\n"
         }
        ],
        "complexity": {
@@ -36281,6 +37127,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[2]*120,4499]; expected = False\n"
         }
        ],
        "complexity": {
@@ -36429,6 +37281,12 @@
          ],
          "expected": 19,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[10]*100,list(range(1,101)),500]\nexpected = sum(range(51,101))\n"
         }
        ],
        "complexity": {
@@ -36551,6 +37409,12 @@
          ],
          "expected": true,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[2]*199+[4]]\nexpected = False\n"
         }
        ],
        "complexity": {
@@ -36694,6 +37558,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[0]*19+[2],2]\nexpected = 2**19\n"
         }
        ],
        "complexity": {
@@ -36829,6 +37699,12 @@
          ],
          "expected": 48,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[3]*100]\nexpected = 98*27\n"
         }
        ],
        "complexity": {
@@ -36953,6 +37829,12 @@
          ],
          "expected": 20,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [128,list(range(2,128,2))]\nexpected = 128*6\n"
         }
        ],
        "complexity": {
@@ -37072,6 +37954,12 @@
          ],
          "expected": 14,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[1]*175]\nexpected = 175\n"
         }
        ],
        "complexity": {
@@ -37171,6 +38059,12 @@
          ],
          "expected": 12,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "n = 625; args = ['q'*n]; expected = n*(n+1)//2\n"
         }
        ],
        "complexity": {
@@ -37274,6 +38168,12 @@
          ],
          "expected": "xyyx",
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*480+'b'*30+'a'*480+'c']\nexpected = 'a'*480+'b'*30+'a'*480\n"
         }
        ],
        "complexity": {
@@ -37375,6 +38275,12 @@
          ],
          "expected": 5,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = ['a'*290+'b'*70+'a'*290+'x'*20]; expected = 650\n"
         }
        ],
        "complexity": {
@@ -37483,6 +38389,12 @@
          ],
          "expected": 21,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [list(range(64))*1000]\nexpected = (1<<64)-1\n"
         }
        ],
        "complexity": {
@@ -37564,6 +38476,12 @@
          ],
          "expected": 4,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [0,list(range(64))*999+[1]]\nexpected = (1<<64)-3\n"
         }
        ],
        "complexity": {
@@ -37708,6 +38626,12 @@
           ]
          ],
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[r*250+c for c in range(250)] for r in range(180)]]\nexpected = [[r*250+c for r in range(179,-1,-1)] for c in range(250)]\n"
         }
        ],
        "complexity": {
@@ -37830,6 +38754,12 @@
          ],
          "expected": 16,
          "hidden": true
+        },
+        {
+         "hidden": true,
+         "stress": true,
+         "label": "Large hidden case",
+         "fixture": "args = [[[(r+c)%2 for c in range(220)] for r in range(180)]]\nexpected = 180*220*2\n"
         }
        ],
        "complexity": {

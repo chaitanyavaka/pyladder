@@ -85,6 +85,12 @@ questions:
   - args: [[[3], [0], [-2]]]
     expected: [[-2, 0, 3]]
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      args = [[[r*250+c for c in range(250)] for r in range(180)]]
+      expected = [[r*250+c for r in range(179,-1,-1)] for c in range(250)]
 - id: matrix-grid-exposure
   topic: coordinate-transformations
   title: Count Exposed Plot Edges
@@ -160,3 +166,9 @@ questions:
   - args: [[[1, 1, 1], [1, 0, 1], [1, 1, 1]]]
     expected: 16
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      args = [[[(r+c)%2 for c in range(220)] for r in range(180)]]
+      expected = 180*220*2

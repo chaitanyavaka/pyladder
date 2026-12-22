@@ -12,7 +12,14 @@ import json
 import linecache
 import math
 import sys
+import time
 import traceback
+from contextlib import nullcontext
+
+try:
+    import tracemalloc
+except ImportError:
+    tracemalloc = None
 
 FILENAME = "<your code>"
 MAX_TEXT = 20_000
@@ -156,6 +163,35 @@ def _exec_user(code, sandbox):
     return ns
 
 
+class _CaseProfile:
+    """Measurements of Python execution, separate from fixture generation."""
+
+    def __init__(self):
+        self.metrics = {}
+
+    def __enter__(self):
+        self.started_tracing = tracemalloc is not None and not tracemalloc.is_tracing()
+        if self.started_tracing:
+            tracemalloc.start()
+        if tracemalloc is not None:
+            self.baseline = tracemalloc.get_traced_memory()[0]
+            tracemalloc.reset_peak()
+        self.started_at = time.perf_counter()
+
+    def __exit__(self, *_exc):
+        elapsed_ms = (time.perf_counter() - self.started_at) * 1000
+        self.metrics["runtimeMs"] = elapsed_ms
+        if tracemalloc is not None and tracemalloc.is_tracing():
+            peak = tracemalloc.get_traced_memory()[1]
+            self.metrics["peakPythonBytes"] = max(0, peak - self.baseline)
+        if self.started_tracing:
+            tracemalloc.stop()
+
+
+def _case_profile(job):
+    return _CaseProfile() if job.get("profile") else None
+
+
 # ---------------------------------------------------------------- runners
 
 def _run_stdout_test(code, test):
@@ -186,25 +222,36 @@ def _run_function_test(code, test, job):
     error = None
     got_repr = None
     passed = False
-    args = test.get("args", [])
+    profile = _case_profile(job)
+    if "fixture" in test:
+        fixture = {}
+        exec(compile(test["fixture"], "<hidden fixture>", "exec"), fixture)
+        args, expected = fixture["args"], fixture["expected"]
+    else:
+        args, expected = test.get("args", []), test.get("expected")
     with sandbox:
         try:
             ns = _exec_user(code, sandbox)
             fn = ns.get(name)
             if not callable(fn):
                 raise NameError(f"Function '{name}' was not found. Keep the function name from the starter code.")
+            call_args = copy.deepcopy(args)
             if "before" in test:
                 fn(*copy.deepcopy(test["before"]))
-            got = fn(*copy.deepcopy(args))
-            got_repr = _show(got)
-            passed = _compare(got, test.get("expected"), job.get("compare", "exact"))
+            with profile or nullcontext():
+                got = fn(*call_args)
+            if not test.get("hidden"):
+                got_repr = _show(got)
+            passed = _compare(got, expected, job.get("compare", "exact"))
         except BaseException as exc:  # noqa: BLE001
             error = _format_error(exc)
-    call = f"{name}({', '.join(_show(a) for a in args)})"
+    hidden = test.get("hidden", False)
+    call = test.get("label", "Hidden test") if hidden else f"{name}({', '.join(_show(a) for a in args)})"
     return {
         "passed": passed and error is None,
         "input": call,
-        "expected": _show(test.get("expected")),
+        "expected": "" if hidden else _show(expected),
+        **(profile.metrics if profile else {}),
         "got": _clip(got_repr),
         "stdout": _clip(_clean_stdout(sandbox.out.getvalue())) or None,
         "error": error,
@@ -215,6 +262,7 @@ def _run_assert_test(code, test, job):
     sandbox = _Sandbox()
     error = None
     test_code = test["code"]
+    profile = _case_profile(job)
     with sandbox:
         try:
             ns = _exec_user(code, sandbox)
@@ -224,7 +272,9 @@ def _run_assert_test(code, test, job):
             try:
                 if job.get("setup"):
                     exec(compile(job["setup"], "<test setup>", "exec"), ns)
-                exec(compile(test_code, "<test>", "exec"), ns)
+                check = compile(test_code, "<test>", "exec")
+                with profile or nullcontext():
+                    exec(check, ns)
             except AssertionError as exc:
                 msg = str(exc).strip()
                 error = "AssertionError" + (f": {msg}" if msg else ": the check above was False")
@@ -238,6 +288,7 @@ def _run_assert_test(code, test, job):
         "passed": error is None,
         "input": test.get("label") or test_code,
         "expected": "check passes",
+        **(profile.metrics if profile else {}),
         "got": "check passes" if error is None else "check failed",
         "stdout": _clip(_clean_stdout(sandbox.out.getvalue())) or None,
         "error": error,

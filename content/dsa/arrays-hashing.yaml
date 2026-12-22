@@ -108,6 +108,12 @@ questions:
       - args: [[0, 1, 2, 3, 0]]
         expected: true
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(75000))]
+          expected = False
     practice:
       - name: "LeetCode 217 · Contains Duplicate"
         url: "https://leetcode.com/problems/contains-duplicate/"
@@ -186,6 +192,12 @@ questions:
       - args: ["aabb", "aaab"]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['a'*24999 + 'b'*25001, 'b'*25000 + 'a'*25000]
+          expected = False
     practice:
       - name: "LeetCode 242 · Valid Anagram"
         url: "https://leetcode.com/problems/valid-anagram/"
@@ -261,6 +273,13 @@ questions:
       - args: [[4, 1, 8, 3], 12]
         expected: [0, 2]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 10000
+          args = [list(range(n)), 2*n-3]
+          expected = [n-2,n-1]
     practice:
       - name: "LeetCode 1 · Two Sum"
         url: "https://leetcode.com/problems/two-sum/"
@@ -336,6 +355,12 @@ questions:
       - args: [["tab", "bat", "tab", "cab"]]
         expected: [["tab", "bat", "tab"], ["cab"]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [['act','rat','tac','tar']*2500]
+          expected = [['act','tac']*2500,['rat','tar']*2500]
     practice:
       - name: "LeetCode 49 · Group Anagrams"
         url: "https://leetcode.com/problems/group-anagrams/"
@@ -414,6 +439,12 @@ questions:
       - args: [[0, 0, 0, -1, -1, 2], 1]
         expected: [0]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(1,50000)) + [0]*50000,1]
+          expected = [0]
     practice:
       - name: "LeetCode 347 · Top K Frequent Elements"
         url: "https://leetcode.com/problems/top-k-frequent-elements/"
@@ -493,6 +524,13 @@ questions:
       - args: [[-2, 3, -4, 1]]
         expected: [-12, 8, -6, 24]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 60000
+          args = [[-1]*(n-1)+[0]]
+          expected = [0]*(n-1)+[-1]
     practice:
       - name: "LeetCode 238 · Product of Array Except Self"
         url: "https://leetcode.com/problems/product-of-array-except-self/"
@@ -569,6 +607,13 @@ questions:
       - args: [[0, -1, 1, 1, 2, 99]]
         expected: 4
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 50000
+          args = [list(range(0,2*n,2))+list(range(1,n,2))]
+          expected = n+1
     practice:
       - name: "LeetCode 128 · Longest Consecutive Sequence"
         url: "https://leetcode.com/problems/longest-consecutive-sequence/"

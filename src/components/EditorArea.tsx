@@ -7,6 +7,8 @@ import { formatSample } from '../lib/testPresentation'
 import { go, type Theme } from '../lib/hooks'
 import { progress, savedCode } from '../lib/progress'
 import { runner } from '../lib/runner'
+import ExecutionStats from './ExecutionStats'
+import { summarizeExecution } from '../lib/executionMetrics'
 import TestCaseDetails from './TestCaseDetails'
 import type { Located, RunReport, TestCase } from '../types'
 import { Bolt, Check, ChevronRight, Lock, Minus, Play, Plus, Reset, Send, Sparkle, Spinner, Stop, Terminal, Trophy, X } from './Icons'
@@ -120,7 +122,7 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
     setTab('result')
     const tests = kind === 'run' ? visible : q.tests
     const t0 = performance.now()
-    const report = await runner.runTests(q, code, tests)
+    const report = await runner.runTests(q, code, tests, kind === 'submit' && loc.track.id === 'dsa')
     const o: Outcome = { kind, tests, report, ms: Math.round(performance.now() - t0) }
     setOutcome(o)
     const bad = report.results.findIndex((r) => !r.passed)
@@ -188,6 +190,7 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
   }
 
   const consoleTab = tab === 'edit' ? 'cases' : tab
+  const showExecution = loc.track.id === 'dsa' && outcome?.kind === 'submit'
   const waitForFeedback = interview && outcome?.kind === 'submit'
   const v = outcome && !waitForFeedback ? verdict(outcome) : null
   const accepted = outcome?.kind === 'submit' && v?.tone === 'good'
@@ -362,6 +365,7 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
                 </div>
               )}
 
+              {showExecution && <ExecutionStats metrics={summarizeExecution(outcome.report.results)} />}
               {outcome.report.results.length > 0 && (
                 <>
                   <div className="case-pills" role="tablist">
@@ -370,13 +374,18 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
                       return (
                         <button key={i} role="tab" aria-selected={i === caseIdx} className={`case-pill ${r.passed ? 'pass' : 'fail'}${i === caseIdx ? ' active' : ''}`} onClick={() => setCaseIdx(i)}>
                           {r.passed ? <Check size={12} /> : <X size={12} />}
-                          {hidden ? <><Lock size={10} /> Hidden {i + 1}</> : `Case ${i + 1}`}
+                          {hidden ? <><Lock size={10} /> {outcome.tests[i].stress ? 'Stress test' : 'Hidden ' + (i + 1)}</> : `Case ${i + 1}`}
                         </button>
                       )
                     })}
                   </div>
                   {selected && selectedTest && (
-                    <TestCaseDetails mode={q.mode} result={selected} hidden={!!selectedTest.hidden} />
+                    <>
+                      {showExecution && selected.runtimeMs !== undefined && (
+                        <ExecutionStats caseOnly metrics={{ runtimeMs: selected.runtimeMs, peakPythonBytes: selected.peakPythonBytes }} />
+                      )}
+                      <TestCaseDetails mode={q.mode} result={selected} hidden={!!selectedTest.hidden} />
+                    </>
                   )}
                 </>
               )}

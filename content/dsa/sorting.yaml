@@ -184,6 +184,13 @@ questions:
       - args: [[2, 2, 1, 1]]
         expected: [[1, 1, 2, 2], 4]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 500
+          args = [list(range(n,0,-1))]
+          expected = [list(range(1,n+1)), n*(n-1)//2]
 
   - id: selection-sort-swaps
     topic: simple-sorts
@@ -266,6 +273,13 @@ questions:
       - args: [[4, 2, 2, 1, 1]]
         expected: [[1, 1, 2, 2, 4], 3]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 500
+          args = [list(range(n,0,-1))]
+          expected = [list(range(1,n+1)), n//2]
 
   - id: insertion-sort-trace
     topic: simple-sorts
@@ -348,6 +362,14 @@ questions:
       - args: [[2, 2, 1, 1]]
         expected: [[2, 2, 1, 1], [1, 2, 2, 1], [1, 1, 2, 2]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 200
+          values = list(range(n,0,-1))
+          args = [values]
+          expected = [sorted(values[:i])+values[i:] for i in range(2,n+1)]
 
   - id: merge-step
     topic: merge-sort
@@ -426,6 +448,13 @@ questions:
       - args: [[1, 1, 4], [1, 2, 2]]
         expected: [1, 1, 1, 2, 2, 4]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 18000
+          args = [list(range(0,n,2)), list(range(1,n,2))]
+          expected = list(range(n))
 
   - id: merge-sort-impl
     topic: merge-sort
@@ -520,6 +549,13 @@ questions:
       - args: [[3, -3, 0, -3, 3]]
         expected: [-3, -3, 0, 3, 3]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 10000
+          args = [[(i*127)%n for i in range(n)]]
+          expected = list(range(n))
     practice:
       - name: "LeetCode 912 · Sort an Array"
         url: "https://leetcode.com/problems/sort-an-array/"
@@ -620,7 +656,11 @@ questions:
       - args: [[2, 2, 1, 1]]
         expected: 4
         hidden: true
-
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 16000; args = [list(range(n,-1,-1))]; expected = n*(n+1)//2
   - id: lomuto-partition
     topic: quick-sort
     title: Partition Around a Pivot
@@ -723,6 +763,12 @@ questions:
       - code: "def check_0():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ndef check_1():\n    nums = [9, 4, 1]\n    assert check(nums, 1, 1) == 1\n\ndef check_2():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          nums = list(range(9999,-1,-1))
+          assert check(nums,0,9999) == 0
   - id: sort-colors-flag
     topic: quick-sort
     title: Three-Way Partition (0s, 1s and 2s)
@@ -814,6 +860,13 @@ questions:
       - code: "def check_0():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ndef check_1():\n    nums = [1, 2, 0, 2, 0, 1, 0, 2, 1, 1]\n    same = nums\n    sort_colors(nums)\n    assert same == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], f\"got {same}\"\n\ndef check_2():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          nums = [2,0,1]*3300
+          sort_colors(nums)
+          assert nums == [0]*3300+[1]*3300+[2]*3300
     practice:
       - name: "LeetCode 75 · Sort Colors"
         url: "https://leetcode.com/problems/sort-colors/"
@@ -925,6 +978,13 @@ questions:
       - code: "def check_0():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ndef check_1():\n    nums = [9, 7, 5, 3, 1, 2, 4, 6, 8]\n    same = nums\n    result = quick_sort(nums)\n    assert same == [1, 2, 3, 4, 5, 6, 7, 8, 9], f\"got {same}\"\n\ndef check_2():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
         hidden: true
         label: "Independent checks in the same session"
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        code: |
+          nums = [(i*137)%2000 for i in range(2000)]
+          quick_sort(nums)
+          assert nums == list(range(2000))
     practice:
       - name: "LeetCode 912 · Sort an Array"
         url: "https://leetcode.com/problems/sort-an-array/"
@@ -999,6 +1059,12 @@ questions:
       - args: [[0, 5, 5, 0, 2], 5]
         expected: [0, 0, 2, 5, 5]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(1000,-1,-1))*96, 1000]
+          expected = [v for v in range(1001) for _ in range(96)]
 
   - id: relative-sort-order
     topic: counting-sort
@@ -1077,6 +1143,12 @@ questions:
       - args: [[4, 2, 0, 4, 3], [4]]
         expected: [4, 4, 0, 2, 3]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(999,-1,-1))*10, [999, 300, 0]]
+          expected = [v for v in [999,300,0]+[i for i in range(1,999) if i!=300] for _ in range(10)]
     practice:
       - name: "LeetCode 1122 · Relative Sort Array"
         url: "https://leetcode.com/problems/relative-sort-array/"
@@ -1161,6 +1233,12 @@ questions:
       - args: [[3, 3, 3, 0]]
         expected: 3
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[900]*1500 + [800]*1500 + [0]*2000]
+          expected = 900
     practice:
       - name: "LeetCode 274 · H-Index"
         url: "https://leetcode.com/problems/h-index/"
@@ -1229,6 +1307,13 @@ questions:
       - args: [[["z", 90], ["a", 90], ["b", 91], ["d", 90]]]
         expected: ["b", "z", "a", "d"]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 10000
+          args = [[[f's{i}', i%101] for i in range(n)]]
+          expected = [f's{i}' for score in range(100,-1,-1) for i in range(score,n,101)]
 
   - id: frequency-sort-values
     topic: custom-keys
@@ -1295,6 +1380,12 @@ questions:
       - args: [[2, -3, 2, -3, 4, 4, 1]]
         expected: [-3, -3, 2, 2, 4, 4, 1]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [list(range(99,-1,-1))*99 + [500]*100]
+          expected = [500]*100 + [v for v in range(100) for _ in range(99)]
 
   - id: largest-number-concat
     topic: custom-keys
@@ -1394,6 +1485,12 @@ questions:
     - args: [[12, 121, 0]]
       expected: "121210"
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        args = [[12,121,9,0]*20]
+        expected = '9'*20 + '12'*20 + '121'*20 + '0'*20
     practice:
       - name: "LeetCode 179 · Largest Number"
         url: "https://leetcode.com/problems/largest-number/"

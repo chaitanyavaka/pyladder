@@ -78,6 +78,12 @@ questions:
   - args: [[0, 2, 4]]
     expected: 21
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      args = [list(range(64))*1000]
+      expected = (1<<64)-1
 - id: bits-toggle-switches
   topic: bit-masks-and-parity
   title: Toggle a Bank of Switches
@@ -140,3 +146,9 @@ questions:
   - args: [0, [0, 2, 0]]
     expected: 4
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      args = [0,list(range(64))*999+[1]]
+      expected = (1<<64)-3

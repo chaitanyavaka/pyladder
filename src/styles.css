@@ -1016,3 +1016,10 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 }
 .complexity-check .btn { justify-self: start; min-height: 44px; }
 .complexity-feedback { display: grid; gap: 6px; }
+
+.execution-stats { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; }
+.execution-stats dl { display: flex; gap: 8px 24px; flex-wrap: wrap; margin: 0; }
+.execution-stats dt { font-size: 12px; color: var(--text-2); }
+.execution-stats dd { margin: 3px 0 0; font-weight: 650; }
+.execution-stats p { margin: 7px 0 0; font-size: 12px; color: var(--text-2); }
+.execution-stats dl + p { line-height: 1.45; }

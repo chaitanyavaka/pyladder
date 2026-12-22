@@ -103,6 +103,14 @@ questions:
   - args: [["art", "artist", "arc"], ["ar", "art", "arti", "arch"]]
     expected: ["prefix", "word", "prefix", "missing"]
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      from itertools import product
+      words = [''.join(p) for p in product('abcde',repeat=6)]
+      args = [words,words[::3]+[w[:-1] for w in words[::3]]+['z']*2000]
+      expected = ['word']*len(words[::3])+['prefix']*len(words[::3])+['missing']*2000
 - id: trie-prefix-frequency
   topic: prefix-indexes
   title: Count Prefix Matches
@@ -192,3 +200,12 @@ questions:
   - args: [["pen", "pen", "pencil", "pea"], ["pe", "pen", "penc", "pea"]]
     expected: [4, 3, 1, 1]
     hidden: true
+  - hidden: true
+    stress: true
+    label: Large hidden case
+    fixture: |
+      from itertools import product
+      words = [''.join(p) for p in product('abcd',repeat=6)]*2
+      qs = ['a','ab','abc','abcd','abcda','abcdab','z']*1000
+      args = [words,qs]
+      expected = [2048,512,128,32,8,2,0]*1000

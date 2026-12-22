@@ -166,6 +166,13 @@ questions:
       - args: [[3, 1, 3], [3, 1, 2]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 30000
+          args = [list(range(n,0,-1)),list(range(1,n,2))]
+          expected = n//2
     practice:
       - name: "LeetCode 455 · Assign Cookies"
         url: "https://leetcode.com/problems/assign-cookies/"
@@ -257,6 +264,12 @@ questions:
         args: [[5, 5, 5, 5, 20, 20]]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[5,5,10,20]*24999+[20]]
+          expected = False
     practice:
       - name: "LeetCode 860 · Lemonade Change"
         url: "https://leetcode.com/problems/lemonade-change/"
@@ -337,6 +350,13 @@ questions:
       - args: [[2, 0, 0], [0, 1, 1]]
         expected: 0
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 70000
+          args = [[2]*(n//2)+[0]*(n//2), [1]*n]
+          expected = 0
     practice:
       - name: "LeetCode 134 · Gas Station"
         url: "https://leetcode.com/problems/gas-station/"
@@ -406,6 +426,13 @@ questions:
       - args: [[[6, 9], [0, 6], [3, 5]]]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 10000
+          args = [[[i,i+1] for i in range(n-1,-1,-1)]]
+          expected = True
 
   - id: merge-intervals
     topic: greedy-merge
@@ -476,6 +503,12 @@ questions:
       - args: [[[6, 9], [1, 2], [2, 6]]]
         expected: [[1, 9]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[[i,i+1] for i in range(9999,-1,-1)]]
+          expected = [[0,10000]]
     practice:
       - name: "LeetCode 56 · Merge Intervals"
         url: "https://leetcode.com/problems/merge-intervals/"
@@ -557,6 +590,13 @@ questions:
       - args: [[[0, 2], [4, 6], [8, 9]], [2, 8]]
         expected: [[0, 9]]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 9000
+          args = [[[2*i,2*i+1] for i in range(n)],[1,2*n-3]]
+          expected = [[0,2*n-3],[2*n-2,2*n-1]]
     practice:
       - name: "LeetCode 57 · Insert Interval"
         url: "https://leetcode.com/problems/insert-interval/"
@@ -666,6 +706,13 @@ questions:
     - args: [[[1, 3], [3, 5], [5, 7]]]
       expected: 2
       hidden: true
+    - hidden: true
+      stress: true
+      label: Large hidden case
+      fixture: |
+        n = 60000
+        args = [[[2*i,2*i+1] for i in range(n-1,-1,-1)]]
+        expected = n
     practice:
       - name: "LeetCode 452 · Minimum Number of Arrows to Burst Balloons"
         url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
@@ -741,6 +788,13 @@ questions:
       - args: [[[1, 3], [1, 3], [3, 5]]]
         expected: 1
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 25000
+          args = [[[i,i+1] for i in range(n)]*2]
+          expected = n
     practice:
       - name: "LeetCode 435 · Non-overlapping Intervals"
         url: "https://leetcode.com/problems/non-overlapping-intervals/"
@@ -818,6 +872,13 @@ questions:
       - args: [[[11, 12], [8, 11], [8, 11], [11, 14], [11, 13]]]
         expected: 3
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          n = 10000
+          args = [[[i,2*n] for i in range(n-1,-1,-1)]]
+          expected = n
 
   - id: jump-game
     topic: greedy-reach
@@ -888,6 +949,12 @@ questions:
       - args: [[1, 0, 0, 9]]
         expected: false
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[1]*9998+[0,1]]
+          expected = False
     practice:
       - name: "LeetCode 55 · Jump Game"
         url: "https://leetcode.com/problems/jump-game/"
@@ -964,6 +1031,12 @@ questions:
       - args: [[3, 1, 0, 1, 0]]
         expected: 2
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = [[1]*9999+[0]]
+          expected = 9999
     practice:
       - name: "LeetCode 45 · Jump Game II"
         url: "https://leetcode.com/problems/jump-game-ii/"
@@ -1044,6 +1117,12 @@ questions:
       - args: ["abaccdeed"]
         expected: [3, 2, 4]
         hidden: true
+      - hidden: true
+        stress: true
+        label: Large hidden case
+        fixture: |
+          args = ['abcd'*125]
+          expected = [500]
     practice:
       - name: "LeetCode 763 · Partition Labels"
         url: "https://leetcode.com/problems/partition-labels/"
