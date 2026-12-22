@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Home from './components/Home'
+import InterviewPractice from './components/InterviewPractice'
 import ProgressTransfer from './components/ProgressTransfer'
 import ReviewQueue from './components/ReviewQueue'
 import Roadmap from './components/Roadmap'
@@ -31,6 +32,7 @@ export default function App() {
     const backHref = route.from && locate(route.from.id) ? challengeHref({ ...route.from, showCode: true }) : undefined
     page = <Roadmap key={key} track={track} progress={p} lesson={route.lesson} backHref={backHref} />
   } else if (route.name === 'home') page = <Home progress={p} tracks={curriculum.tracks} />
+  else if (route.name === 'interview') page = <InterviewPractice theme={theme} />
   else if (route.name === 'review') page = <ReviewQueue progress={p} />
   else if (route.name === 'progress') page = <ProgressTransfer />
   else

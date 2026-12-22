@@ -74,14 +74,22 @@ function verdict(outcome: Outcome) {
   }
 }
 
-export default function EditorArea({ loc, theme, narrow, review }: {
+interface InterviewEditor {
+  draft?: string
+  onDraft: (value: string) => void
+  onSubmit: (report: RunReport) => void
+  onActivity: (busy: boolean) => void
+}
+
+export default function EditorArea({ loc, theme, narrow, review = false, interview }: {
   loc: Located
   theme: Theme
   narrow: boolean
-  review: boolean
+  review?: boolean
+  interview?: InterviewEditor
 }) {
   const q = loc.question
-  const [code, setCode] = useState(() => savedCode.get(q.id, review) ?? q.starter)
+  const [code, setCode] = useState(() => (interview ? interview.draft : savedCode.get(q.id, review)) ?? q.starter)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [busy, setBusy] = useState<TestAction | 'play' | null>(null)
   const [tab, setTab] = useState<'edit' | 'cases' | 'result' | 'play'>(narrow ? 'edit' : 'cases')
@@ -97,7 +105,8 @@ export default function EditorArea({ loc, theme, narrow, review }: {
 
   function updateCode(value: string) {
     setCode(value)
-    savedCode.set(q.id, value, review)
+    if (interview) interview.onDraft(value)
+    else savedCode.set(q.id, value, review)
   }
 
   useEffect(() => {
@@ -107,6 +116,7 @@ export default function EditorArea({ loc, theme, narrow, review }: {
   async function run(kind: TestAction) {
     if (busy) return
     setBusy(kind)
+    interview?.onActivity(true)
     setTab('result')
     const tests = kind === 'run' ? visible : q.tests
     const t0 = performance.now()
@@ -116,6 +126,11 @@ export default function EditorArea({ loc, theme, narrow, review }: {
     const bad = report.results.findIndex((r) => !r.passed)
     setCaseIdx(bad === -1 ? 0 : bad)
     setBusy(null)
+    interview?.onActivity(false)
+    if (interview) {
+      if (kind === 'submit' && !report.crashed) interview.onSubmit(report)
+      return
+    }
     const allPassed = !report.timedOut && !report.crashed && report.results.length > 0 && report.results.every((r) => r.passed)
     if (kind === 'submit' && !report.crashed && !review) progress.recordSubmit(q.id, allPassed)
 
@@ -141,6 +156,7 @@ export default function EditorArea({ loc, theme, narrow, review }: {
   async function runPlayground() {
     if (busy) return
     setBusy('play')
+    interview?.onActivity(true)
     setTab('play')
     const r = await runner.runPlayground(code, stdin, q.packages)
     setPlay({
@@ -149,6 +165,7 @@ export default function EditorArea({ loc, theme, narrow, review }: {
       note: r.timedOut ? 'Stopped: your code ran for more than 8 seconds.' : r.crashed,
     })
     setBusy(null)
+    interview?.onActivity(false)
   }
 
   const runRef = useRef(run)
@@ -171,7 +188,8 @@ export default function EditorArea({ loc, theme, narrow, review }: {
   }
 
   const consoleTab = tab === 'edit' ? 'cases' : tab
-  const v = outcome ? verdict(outcome) : null
+  const waitForFeedback = interview && outcome?.kind === 'submit'
+  const v = outcome && !waitForFeedback ? verdict(outcome) : null
   const accepted = outcome?.kind === 'submit' && v?.tone === 'good'
   const selected = outcome?.report.results[caseIdx]
   const selectedTest = outcome?.tests[caseIdx]
@@ -179,7 +197,8 @@ export default function EditorArea({ loc, theme, narrow, review }: {
   function resetCode() {
     if (code !== q.starter && !window.confirm('Replace your code with the starter code?')) return
     setCode(q.starter)
-    savedCode.clear(q.id, review)
+    if (interview) interview.onDraft(q.starter)
+    else savedCode.clear(q.id, review)
   }
 
   function indentSelection() {
@@ -296,6 +315,11 @@ export default function EditorArea({ loc, theme, narrow, review }: {
         <div className="result">
           {busy === 'run' || busy === 'submit' ? (
             <div className="running"><Spinner size={18} /> {busy === 'submit' ? 'Running all tests…' : 'Running examples…'}</div>
+          ) : waitForFeedback && outcome ? (
+            <div className="verdict" role="status">
+              <h3>{outcome.report.crashed ? 'Submission stopped' : 'Submission saved'}</h3>
+              <p>{outcome.report.crashed ? outcome.report.crashed : 'Finish the round to see your results.'}</p>
+            </div>
           ) : !outcome || !v ? (
             <div className="empty-console">
               <Play size={18} />
@@ -334,7 +358,7 @@ export default function EditorArea({ loc, theme, narrow, review }: {
               ) : (
                 <div className={`verdict ${v.tone}`}>
                   <h3>{v.title}</h3>
-                  <p>{v.sub}</p>
+                  <p>{interview && outcome.kind === 'run' && v.tone === 'good' ? 'Sample tests passed. Submit to check all tests.' : v.sub}</p>
                 </div>
               )}
 

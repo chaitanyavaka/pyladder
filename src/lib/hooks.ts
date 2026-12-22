@@ -4,6 +4,7 @@ import type { LessonAddress } from '../types'
 export type Route =
   | { name: 'home' }
   | { name: 'review' }
+  | { name: 'interview' }
   | { name: 'progress' }
   | { name: 'question'; id: string; review: boolean; showCode: boolean }
   | { name: 'track'; id: string; lesson?: LessonAddress; from?: ChallengeLink }
@@ -41,6 +42,7 @@ function parse(hash: string): Route {
   }
   const [page, id, moduleId, lessonId] = parts
   if (page === 'review') return { name: 'review' }
+  if (page === 'interview') return { name: 'interview' }
   if (page === 'progress') return { name: 'progress' }
   if (page === 'q' && id) return { name: 'question', id, review, showCode: params.get('view') === 'code' }
   if (page === 'track' && id) {

@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Panel, PanelGroup, PanelResizeHandle } from 'react-resizable-panels'
 import { frontier, isUnlocked, missingRequirements } from '../lib/curriculum'
 import { go, useMedia, type Theme } from '../lib/hooks'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located } from '../types'
 import EditorArea from './EditorArea'
-import { Book, Code, Lock, Play } from './Icons'
+import { Lock, Play } from './Icons'
 import ProblemPanel from './ProblemPanel'
 import Sidebar from './Sidebar'
+import WorkspaceLayout from './WorkspaceLayout'
 
 interface WorkspaceProps {
   loc: Located
@@ -19,7 +19,6 @@ interface WorkspaceProps {
 
 export default function Workspace({ loc, progress, theme, review, showCode }: WorkspaceProps) {
   const [drawer, setDrawer] = useState(false)
-  const [mobileView, setMobileView] = useState<'problem' | 'code'>(showCode ? 'code' : 'problem')
   const narrow = useMedia('(max-width: 900px)')
   const unlocked = isUnlocked(loc, progress)
   const reviewing = review && Boolean(progress.solved[loc.question.id])
@@ -67,28 +66,9 @@ export default function Workspace({ loc, progress, theme, review, showCode }: Wo
   const editor = <EditorArea key={loc.question.id} loc={loc} theme={theme} narrow={narrow} review={reviewing} />
 
   return (
-    <div className={`workspace${narrow ? ' workspace-mobile' : ''}`}>
+    <>
       <Sidebar loc={loc} progress={progress} open={drawer} onClose={closeDrawer} />
-      {narrow ? (
-        <>
-          <div className="mobile-workspace-switch" role="group" aria-label="Workspace view">
-            <button aria-pressed={mobileView === 'problem'} onClick={() => setMobileView('problem')}>
-              <Book size={15} /> Problem
-            </button>
-            <button aria-pressed={mobileView === 'code'} onClick={() => setMobileView('code')}>
-              <Code size={15} /> Code
-            </button>
-          </div>
-          <section className="mobile-workspace-pane" aria-label="Problem" hidden={mobileView !== 'problem'}>{problem}</section>
-          <section className="mobile-workspace-pane" aria-label="Code workspace" hidden={mobileView !== 'code'}>{editor}</section>
-        </>
-      ) : (
-        <PanelGroup direction="horizontal" autoSaveId="pyladder-main" className="split">
-          <Panel defaultSize={42} minSize={20}>{problem}</Panel>
-          <PanelResizeHandle className="resize-handle vertical" />
-          <Panel minSize={30}>{editor}</Panel>
-        </PanelGroup>
-      )}
-    </div>
+      <WorkspaceLayout problem={problem} editor={editor} narrow={narrow} showCode={showCode} panelId="pyladder-main" />
+    </>
   )
 }

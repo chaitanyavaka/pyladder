@@ -44,7 +44,7 @@ function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
   )
 }
 
-function Examples({ loc }: { loc: Located }) {
+export function ChallengeExamples({ loc, explain = true }: { loc: Located; explain?: boolean }) {
   const q = loc.question
   const visible = q.tests.filter((t) => !t.hidden)
   if (!visible.length) return null
@@ -70,7 +70,7 @@ function Examples({ loc }: { loc: Located }) {
                 </div>
               )}
             </div>
-            {test.explain && <p className="explain">{test.explain}</p>}
+            {explain && test.explain && <p className="explain">{test.explain}</p>}
           </div>
         )
       })}
@@ -177,7 +177,7 @@ export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }
               <strong>What to submit</strong>
               <span>{submission}</span>
             </aside>
-            <Examples loc={loc} />
+            <ChallengeExamples loc={loc} />
             {hiddenCount > 0 && (
               <p className="hidden-note">
                 {hiddenCount === 1 ? '+ 1 hidden test also runs when you submit.' : `+ ${hiddenCount} hidden tests check edge cases when you submit.`}
