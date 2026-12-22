@@ -124,6 +124,16 @@ questions:
     topics:
       syntax: ["Create one independent neighbor list per vertex", "Unpack edges into endpoints"]
       concepts: ["an undirected edge appears in both endpoints' lists"]
+    complexity:
+      time: ["O(V + E log(E + 1))", "O(V + E²)", "O(V·E²)"]
+      space: ["O(E)", "O(1)", "O(V·E²)"]
+      variables: >-
+        V is vertex count and E is edge count. Exclude the returned adjacency lists,
+        and count worst-case Python sort workspace.
+      explanation: >-
+        Edges are inserted in both directions. Sorting each neighbor list takes at
+        most O(E log(E + 1)) total, with temporary workspace bounded by the largest
+        list.
     starter: |
       def build_adjacency(n, edges):
           pass
@@ -184,6 +194,14 @@ questions:
     topics:
       syntax: ["visited = [False] * n", "iterative DFS with a list as a stack"]
       concepts: ["connected components", "every traversal from an unvisited node discovers one whole component", "union-find (disjoint set union), optional"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is the vertex count and E the edge count.
+      explanation: >-
+        Traversal visits every vertex and scans each undirected edge twice.
+        Adjacency lists, visited flags and the traversal stack dominate space.
     starter: |
       def count_components(n, edges):
           pass
@@ -259,6 +277,14 @@ questions:
     topics:
       syntax: ["Scan rows and columns", "Generate adjacent grid coordinates"]
       concepts: ["a grid is a graph whose neighbours are up/down/left/right", "flood fill", "marking cells as visited by overwriting them"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(RC)", "O(1)", "O(R²C²)"]
+      variables: >-
+        R and C are the grid dimensions. Count the traversal stack.
+      explanation: >-
+        The outer scan and visits cover the grid a constant number of times. Marking
+        cells in place does not remove the worst-case stack cost.
     starter: |
       def num_islands(grid):
           pass
@@ -343,6 +369,14 @@ questions:
     topics:
       syntax: ["deque([(0, 0, 0)]) holding (row, col, distance)", "queue.popleft()"]
       concepts: ["BFS gives shortest paths when every step costs the same", "mark a cell visited when you push it, not when you pop it"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(RC)", "O(1)", "O(R²C²)"]
+      variables: >-
+        R and C are the grid dimensions.
+      explanation: >-
+        Bounded-degree grid cells are visited at most once. The visited set and
+        queue use space bounded by the number of cells.
     starter: |
       from collections import deque
 
@@ -422,6 +456,14 @@ questions:
       syntax: ["Count incoming edges", "Use adjacency lists and a queue"]
       math: ["directed acyclic graphs (DAGs)"]
       concepts: ["topological sort (Kahn's algorithm)", "cycle detection in a directed graph"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is the course count and E the prerequisite count.
+      explanation: >-
+        Each course is queued at most once and each dependency is removed once.
+        Adjacencies and indegrees are stored.
     starter: |
       from collections import deque
 
@@ -540,6 +582,14 @@ questions:
     topics:
       syntax: ["Use a stack and a set of visited nodes"]
       concepts: ["reachability", "iterative DFS"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is the vertex count and E the edge count.
+      explanation: >-
+        The reference builds adjacency lists and may traverse every reachable vertex
+        and edge before returning.
     starter: |
       def valid_path(n, edges, source, destination):
           adj = [[] for _ in range(n)]
@@ -617,6 +667,14 @@ questions:
       syntax: ["Store a color or an unseen marker per node", "Traverse neighbors"]
       math: ["a graph is bipartite iff it has no cycle of odd length"]
       concepts: ["two-colouring with DFS/BFS", "restart from every uncoloured node (several components)"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is the vertex count and E the edge count.
+      explanation: >-
+        Each vertex receives a color at most once. Checking all edges and storing
+        the adjacency lists account for the bounds.
     starter: |
       def is_bipartite(n, edges):
           pass
@@ -700,6 +758,15 @@ questions:
     topics:
       syntax: ["Read and update a grid cell", "Compare the original and replacement values"]
       concepts: ["flood fill", "only spread into cells with the original colour", "early return when nothing would change"]
+    complexity:
+      time: ["O(S)", "O(S²)", "O(log S)"]
+      space: ["O(S)", "O(1)", "O(S²)"]
+      variables: >-
+        S is the size of the connected region that is recolored. Exclude the input
+        image, which the function returns.
+      explanation: >-
+        Recoloring a cell marks it visited. Each changed cell generates four
+        neighbor checks and may occupy one stack entry.
     starter: |
       def flood_fill(image, sr, sc, color):
           old = image[sr][sc]
@@ -772,6 +839,14 @@ questions:
     topics:
       syntax: ["Count visited cells in one component", "Track a maximum across components"]
       concepts: ["flood fill that also counts", "visit every cell at most once"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(RC)", "O(1)", "O(R²C²)"]
+      variables: >-
+        R and C are the grid dimensions.
+      explanation: >-
+        Each cell is scanned and each land cell is visited at most once. The stack
+        can still grow with the land area.
     starter: |
       def max_island_area(grid):
           best = 0
@@ -848,6 +923,14 @@ questions:
     topics:
       syntax: ["Initialize distance markers", "Use a deque for a breadth-first queue"]
       concepts: ["BFS layers give shortest distances", "dist == -1 doubles as 'not visited'"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is the vertex count and E the edge count. Exclude the returned distances.
+      explanation: >-
+        Breadth-first traversal scans each vertex and incident edge at most once.
+        The adjacency representation and queue remain extra.
     starter: |
       from collections import deque
 
@@ -922,6 +1005,14 @@ questions:
     topics:
       syntax: ["queue of (row, col, minute)", "count fresh oranges up front"]
       concepts: ["Breadth-first layers as time steps", "Starting a search from several cells"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(RC)", "O(1)", "O(R²C²)"]
+      variables: >-
+        R and C are the grid dimensions.
+      explanation: >-
+        The initial scan finds sources. Each orange can enter the queue once, and
+        the initial queue can already contain most of the grid.
     starter: |
       from collections import deque
 
@@ -1012,6 +1103,16 @@ questions:
     topics:
       syntax: ["Replace a single character using slices", "Check membership in a set"]
       concepts: ["implicit graph of words", "BFS shortest path counting nodes, not edges"]
+    complexity:
+      time: ["O(NA L²)", "O(NA L)", "O(N²A L²)"]
+      space: ["O(NL)", "O(1)", "O(N²L)"]
+      variables: >-
+        N is the number of words, L the word length, and A the alphabet size. Count
+        construction and hashing of generated strings.
+      explanation: >-
+        Each visited word tries A replacements at each of L positions. Constructing
+        and hashing a candidate costs O(L). Seen words and the queue can retain
+        O(NL) characters.
     starter: |
       from collections import deque
 
@@ -1091,6 +1192,14 @@ questions:
       syntax: ["stack of (node, parent)", "visited = [False] * n"]
       math: ["a forest (no cycles) with V nodes and C components has exactly V - C edges"]
       concepts: ["the parent edge is not a cycle", "check every component"]
+    complexity:
+      time: ["O(V + E)", "O(V·E)", "O((V + E)²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E)"]
+      variables: >-
+        V is vertex count and E is edge count.
+      explanation: >-
+        DFS scans neighbor lists while tracking the parent edge. The adjacency
+        lists, visited flags and stack account for extra memory.
     starter: |
       def has_cycle(n, edges):
           pass
@@ -1168,6 +1277,15 @@ questions:
     topics:
       syntax: ["heapq.heappush / heappop for ready courses"]
       concepts: ["Kahn's algorithm", "lexicographically smallest topological order", "fewer than n courses taken means a cycle"]
+    complexity:
+      time: ["O(E + V log(V + 1))", "O(V + E)", "O(V·E + V²)"]
+      space: ["O(V + E)", "O(1)", "O(V·E + V²)"]
+      variables: >-
+        V is the course count and E the prerequisite count. Exclude the returned
+        order.
+      explanation: >-
+        Edges are handled once. Ready vertices enter and leave a priority queue once
+        each, adding logarithmic work per vertex.
     starter: |
       import heapq
 

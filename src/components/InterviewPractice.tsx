@@ -4,6 +4,7 @@ import { difficultyLabel, markdown } from '../lib/format'
 import { useMedia, type Theme } from '../lib/hooks'
 import { interviewResult, interviewStatement, loadInterview, saveInterview, startInterview, type InterviewRound } from '../lib/interview'
 import type { Located } from '../types'
+import ComplexityCheck from './ComplexityCheck'
 import EditorArea from './EditorArea'
 import { ChevronLeft, ChevronRight, Play } from './Icons'
 import { ChallengeExamples } from './ProblemPanel'
@@ -46,6 +47,7 @@ function Feedback({ round, onNewRound }: { round: InterviewRound; onNewRound: ()
               <summary>Reference solution</summary>
               <pre className="code-block">{question.solution}</pre>
             </details>
+            {question.complexity && <ComplexityCheck id={id} complexity={question.complexity} />}
             {round.drafts[id] !== undefined && (
               <details>
                 <summary>Your draft</summary>

@@ -39,6 +39,14 @@ questions:
   topics:
     concepts: ["Clockwise coordinate rotation", "Rows and columns of a rectangular matrix"]
     syntax: ["Indexing rows and columns", "Reordering lists"]
+  complexity:
+    time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+    space: ["O(R)", "O(1)", "O(RC)"]
+    variables: >-
+      R and C are the positive input dimensions. Exclude the returned matrix.
+    explanation: >-
+      Transposing the reversed rows writes one output per cell. The reversed row
+      list and zip argument storage hold O(R) row references.
   starter: |
     def rotate_board(board):
         pass
@@ -99,6 +107,14 @@ questions:
   topics:
     concepts: ["Grid boundaries and shared edges", "Four-way neighbors"]
     syntax: ["Nested loops over coordinates", "Checking row and column bounds"]
+  complexity:
+    time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+    space: ["O(1)", "O(R)", "O(C)"]
+    variables: >-
+      R and C are the grid dimensions.
+    explanation: >-
+      Every cell performs at most four neighbor checks and the reference stores only
+      a running edge count.
   starter: |
     def exposed_edges(grid):
         pass

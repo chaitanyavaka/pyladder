@@ -146,6 +146,14 @@ questions:
     topics:
       syntax: ["Build a heap from a list", "Use negated priorities with a min-heap"]
       concepts: ["simulating a max-heap with negated values"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of stones.
+      explanation: >-
+        Heap initialization is linear. Each round removes at least one stone and
+        makes a bounded number of logarithmic heap operations.
     starter: |
       import heapq
 
@@ -213,6 +221,14 @@ questions:
     topics:
       syntax: ["heapq.heappush", "heapq.heappop", "len(heap) > k"]
       concepts: ["Rank by value when duplicate values count separately", "Keep a shortlist with a heap"]
+    complexity:
+      time: ["O(n log(k + 1))", "O(n²)", "O(k)"]
+      space: ["O(k)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the input length and k is the requested rank.
+      explanation: >-
+        The heap performs at most two operations per value and keeps at most k
+        entries between iterations.
     starter: |
       import heapq
 
@@ -281,6 +297,15 @@ questions:
       syntax: ["heapq.nsmallest(k, points, key=...)", "or a size-k max-heap of (-dist, x, y) tuples"]
       math: ["Euclidean distance", "comparing squared distances keeps the same order"]
       concepts: ["top-k selection with a heap"]
+    complexity:
+      time: ["O(n log(k + 1))", "O(n²)", "O(k)"]
+      space: ["O(k)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of points and k is the requested count. Exclude returned
+        points.
+      explanation: >-
+        Each point takes one distance calculation and up to two heap operations. The
+        heap retains k points.
     starter: |
       import heapq
 
@@ -350,6 +375,15 @@ questions:
       syntax: ["heap entries as (value, list_index, item_index) tuples"]
       math: ["each of the N values is pushed and popped once, each costing O(log k)"]
       concepts: ["k-way merge", "using tuple order to break ties"]
+    complexity:
+      time: ["O(k + N log(k + 1))", "O(Nk + k)", "O(N + k)"]
+      space: ["O(k)", "O(1)", "O(Nk + k)"]
+      variables: >-
+        k is the number of lists and N their total length. Exclude the merged
+        output.
+      explanation: >-
+        Initialization inspects all k lists. Each output value performs heap work
+        while at most one item per list is pending.
     starter: |
       import heapq
 
@@ -422,6 +456,15 @@ questions:
       syntax: ["two heaps as attributes: self.low (negated) and self.high", "heapq.heappushpop"]
       math: ["median of an even count = average of the two middle values"]
       concepts: ["two heaps balanced around the middle", "invariant: every value in low <= every value in high"]
+    complexity:
+      time: ["O(log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of stored values. Give insertion time. Finding the median
+        itself reads the heap tops.
+      explanation: >-
+        An insertion rebalances two heaps with a bounded number of logarithmic
+        operations. The heaps together retain every value.
     starter: |
       import heapq
 
@@ -538,6 +581,14 @@ questions:
     topics:
       syntax: ["heapq.heapify(list(ropes))", "two heappop calls, one heappush"]
       concepts: ["greedy: the shortest ropes should be paid for the most times", "min-heap gives the two smallest quickly"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of ropes.
+      explanation: >-
+        There are n minus one joins, each with two removals and one insertion in the
+        heap copy.
     starter: |
       import heapq
 
@@ -617,6 +668,15 @@ questions:
     topics:
       syntax: ["self.heap as an attribute", "heapq.heappush then heapq.heappop when too big"]
       concepts: ["Retain state across calls", "Maintain a heap's size and priority order"]
+    complexity:
+      time: ["O(log(k + 1))", "O(k)", "O(k²)"]
+      space: ["O(k)", "O(k²)", "O(1)"]
+      variables: >-
+        k is the rank. Analyze one add after initialization, including persistent
+        heap storage.
+      explanation: >-
+        An add does at most two heap operations with at most k plus one entries.
+        Initialization calls add once per starting value.
     starter: |
       import heapq
 
@@ -720,6 +780,14 @@ questions:
     topics:
       syntax: ["heap of (value, row, col)", "loop k - 1 times, then peek"]
       concepts: ["each row is a sorted list", "k-way merge stopped early"]
+    complexity:
+      time: ["O(n + k log(n + 1))", "O(k)", "O(nk)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of rows and k is the requested rank.
+      explanation: >-
+        Heap initialization inserts one front entry per row. Each later pop advances
+        one front with a logarithmic update.
     starter: |
       import heapq
 
@@ -791,6 +859,15 @@ questions:
       syntax: ["heap of (sum, i, j)"]
       math: ["a[i] + b[j] <= a[i] + b[j + 1] when b is sorted"]
       concepts: ["implicit sorted lists (rows that are never built)", "only the first k rows can matter"]
+    complexity:
+      time: ["O(h + k log(h + 1))", "O(h + k)", "O(kh + k)"]
+      space: ["O(h)", "O(1)", "O(kh + h)"]
+      variables: >-
+        h is the smaller of k and the length of a. Analyze the worst case with at
+        least k available pairs. Exclude returned sums.
+      explanation: >-
+        There are h initial entries and up to k emitted sums. Only the current front
+        of each seeded row is pending.
     starter: |
       import heapq
 
@@ -864,6 +941,14 @@ questions:
     topics:
       syntax: ["heapq.heappushpop", "negated values for the max-heap"]
       concepts: ["low half in a max-heap, high half in a min-heap", "re-balance after each insert"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the input length. Exclude the returned medians.
+      explanation: >-
+        Each number takes logarithmic heap work and remains stored in one of the
+        heaps.
     starter: |
       import heapq
 
@@ -938,6 +1023,15 @@ questions:
       syntax: ["collections.Counter(s)", "heap of (-count, letter)", "''.join(list)"]
       math: ["impossible exactly when some letter appears more than (n + 1) // 2 times"]
       concepts: ["hold back the letter you just used for one step"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the string length. The alphabet is fixed. Exclude the returned string
+        but count working buffers.
+      explanation: >-
+        With a fixed alphabet the heap operations are bounded. A separate list holds
+        all output characters before joining.
     starter: |
       import heapq
       from collections import Counter
@@ -1035,6 +1129,17 @@ questions:
     topics:
       syntax: ["Counter(tasks).values()", "collections.deque for the cool-down queue"]
       concepts: ["greedy: run the task with the most copies left", "cool-down queue releases tasks back into the heap"]
+    complexity:
+      time: ["O(T + I log(A + 1))", "O(I log(A + 1))", "O(T² + I)"]
+      space: ["O(A)", "O(1)", "O(T² + A)"]
+      variables: >-
+        I is the input length, A the number of distinct task labels, and T the
+        number of simulated intervals including idle ones. Give a worst-case bound
+        with alphabet size treated as a parameter.
+      explanation: >-
+        Counting scans the input. The clock advances through idle intervals too, and
+        there are at most a constant number of heap operations per executed task.
+        The queues hold counts by task type.
     starter: |
       import heapq
       from collections import Counter, deque
@@ -1117,6 +1222,14 @@ questions:
     topics:
       syntax: ["Pair projects with their required capital and profit", "Use a heap for available projects"]
       concepts: ["greedy: the biggest affordable profit is always the best next step", "unlocking options as capital grows"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the project count. The loop stops when no project remains.
+      explanation: >-
+        Sorting and moving each project through the heap dominate. The sorted
+        project list and the available heap are linear in n.
     starter: |
       import heapq
 

@@ -123,6 +123,14 @@ questions:
     topics:
       syntax: ["sorted()", "two indices i, j"]
       concepts: ["never waste a big cookie on a child a small cookie would satisfy"]
+    complexity:
+      time: ["O(a log(a + 1) + b log(b + 1))", "O(a + b)", "O(ab + a + b)"]
+      space: ["O(a + b)", "O(1)", "O(ab + a + b)"]
+      variables: >-
+        a is the child count and b the cookie count.
+      explanation: >-
+        The reference sorts both collections into new lists, then makes a linear
+        matching pass.
     starter: |
       def max_content(greed, cookies):
           pass
@@ -191,6 +199,13 @@ questions:
     topics:
       syntax: ["if / elif chains", "two counters"]
       concepts: ["fives are the most flexible note, so keep them when you can"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of payments.
+      explanation: >-
+        Each payment updates two counters with a fixed number of decisions.
     starter: |
       def can_give_change(bills):
           fives = tens = 0
@@ -277,6 +292,14 @@ questions:
     topics:
       math: ["a full circle is possible only if sum(gas) >= sum(cost)"]
       concepts: ["if you run dry between start and i, no station in that stretch can be the start either"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the station count.
+      explanation: >-
+        Total sums take one scan each. A third pass updates the candidate starting
+        station and its running balance.
     starter: |
       def start_station(gas, cost):
           pass
@@ -344,6 +367,14 @@ questions:
     topics:
       syntax: ["sorted(intervals)", "zip(a, a[1:]) to look at neighbours (optional)"]
       concepts: ["after sorting, only adjacent meetings can clash first"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the meeting count.
+      explanation: >-
+        Sorting creates a copy, after which a single adjacent comparison per meeting
+        suffices.
     starter: |
       def can_attend(intervals):
           pass
@@ -402,6 +433,14 @@ questions:
     topics:
       syntax: ["Sort intervals by their start", "Update the endpoint of the current merged interval"]
       concepts: ["sort by start, then sweep once"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the interval count. Exclude the returned intervals.
+      explanation: >-
+        The reference sorts a copy and processes each ordered interval once. The
+        copy makes extra space linear.
     starter: |
       def merge_intervals(intervals):
           pass
@@ -468,6 +507,15 @@ questions:
     topics:
       syntax: ["Scan sorted intervals", "Collect results in a new list", "Update the endpoints of a span"]
       concepts: ["intervals fully left, overlapping, fully right"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of existing intervals. Exclude the returned list, but count
+        temporary slices.
+      explanation: >-
+        The reference scans the sorted input and appends the remaining suffix. The
+        final Python slice can copy almost the entire input temporarily.
     starter: |
       def insert_interval(intervals, new):
           pass
@@ -539,6 +587,14 @@ questions:
     topics:
       syntax: ["Sort intervals by endpoint", "Compare positions with interval boundaries"]
       concepts: ["shoot at the end of the balloon that finishes first", "one arrow covers every balloon starting at or before it"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of intervals.
+      explanation: >-
+        Python sorts a copy by right endpoints. The following greedy scan keeps a
+        fixed amount of state.
     starter: |
       def min_arrows(points):
           pass
@@ -642,6 +698,14 @@ questions:
     topics:
       syntax: ["Sort intervals by their finish times", "Track the last endpoint chosen"]
       concepts: ["Compare feasible sets of nonoverlapping intervals", "Relate keeping intervals to removing them"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of intervals.
+      explanation: >-
+        Sorting a copy by end time dominates, with linear temporary storage. Only
+        the last end and a count are needed in the scan.
     starter: |
       def erase_overlap(intervals):
           pass
@@ -707,6 +771,14 @@ questions:
     topics:
       syntax: ["Sort start and finish times independently", "Keep track of active intervals"]
       concepts: ["sweep line over events", "the answer is the maximum number of meetings happening at once"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the meeting count.
+      explanation: >-
+        The start and end lists are independently sorted and then scanned without
+        rewinding. Both lists occupy linear space.
     starter: |
       def min_meeting_rooms(intervals):
           pass
@@ -773,6 +845,14 @@ questions:
     topics:
       syntax: ["max()", "enumerate(nums)"]
       concepts: ["farthest-reach greedy", "why you never need to try individual jump lengths"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the array length.
+      explanation: >-
+        Each index is considered at most once while retaining only the farthest
+        reachable index.
     starter: |
       def can_jump(nums):
           pass
@@ -838,6 +918,14 @@ questions:
     topics:
       syntax: ["Track bounds and counts while scanning the list"]
       concepts: ["layers of reachability (BFS without a queue)", "jump only when you reach the end of the current window"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the array length.
+      explanation: >-
+        One pass extends the current reach and closes a jump window when its
+        boundary is reached.
     starter: |
       def min_jumps(nums):
           pass
@@ -906,6 +994,15 @@ questions:
     topics:
       syntax: ["Record the last position of a symbol", "Track a changing boundary during a scan"]
       concepts: ["a piece must reach the last occurrence of every letter inside it", "same 'extend the reach' idea as jump game"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the string length. The alphabet is fixed to 26 lowercase letters.
+        Exclude the returned partition sizes.
+      explanation: >-
+        One pass records the last index of each letter and another closes
+        partitions. The dictionary has a fixed maximum size.
     starter: |
       def partition_labels(s):
           pass

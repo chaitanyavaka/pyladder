@@ -133,6 +133,14 @@ questions:
     topics:
       math: ["Fibonacci-style recurrence"]
       concepts: ["the last move was either 1 step or 2 steps", "keeping only the last two values"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the stair count. Count arithmetic operations and stored integer values.
+      explanation: >-
+        The loop uses one addition per new stair and keeps only the two previous
+        counts.
     starter: |
       def climb_stairs(n):
           pass
@@ -195,6 +203,13 @@ questions:
       computed result, where several decisions are possible.
     topics:
       concepts: ["Distinguish the cost of reaching a stair from the cost of stepping off it"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of stair costs.
+      explanation: >-
+        Each iteration updates two running states. No table grows with n.
     starter: |
       def min_cost_climb(cost):
           pass
@@ -259,6 +274,14 @@ questions:
     topics:
       syntax: ["Read earlier entries from a dynamic programming table", "Filter steps that would go below the starting position"]
       concepts: ["Count routes to an exact landing spot", "Choose a starting state for no moves"]
+    complexity:
+      time: ["O(n·s)", "O(n+s)", "O(n²s)"]
+      space: ["O(n)", "O(1)", "O(n·s)"]
+      variables: >-
+        n is the stair count and s the number of allowed step sizes.
+      explanation: >-
+        Each stair checks every allowed step. The reference stores one count per
+        stair.
     starter: |
       def count_climbs(n, steps):
           pass
@@ -320,6 +343,14 @@ questions:
       computed result, where several decisions are possible.
     topics:
       concepts: ["Take-or-skip decisions", "How a choice changes the range available for the next choice"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of houses.
+      explanation: >-
+        The loop processes each house once and keeps two prior decisions rather than
+        a full table.
     starter: |
       def rob(nums):
           pass
@@ -382,6 +413,14 @@ questions:
     topics:
       syntax: ["nums[1:] and nums[:-1]", "a helper function inside the solution"]
       concepts: ["Circular adjacency", "Comparing cases with different endpoints excluded"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of houses. Count the Python slices.
+      explanation: >-
+        The two linear subproblems exclude opposite endpoints. The slices allocate
+        lists that can each be almost as long as the input.
     starter: |
       def rob_circle(nums):
           pass
@@ -478,6 +517,14 @@ questions:
     topics:
       syntax: ["Accumulate points by number", "Process distinct values in sorted order"]
       concepts: ["turning a new problem into a solved one", "neighbouring values act like neighbouring houses"]
+    complexity:
+      time: ["O(n + M)", "O(nM)", "O(M² + n)"]
+      space: ["O(M + 1)", "O(1)", "O(nM + 1)"]
+      variables: >-
+        n is the input length and M its largest value.
+      explanation: >-
+        One scan fills a points table which has one slot per value up to M. A second
+        scan processes that table.
     starter: |
       def delete_and_earn(nums):
           pass
@@ -545,6 +592,15 @@ questions:
     topics:
       syntax: ["Initialize a table for amounts", "Use an unreachable-state marker"]
       concepts: ["Forming a target from a smaller amount", "Separating impossible cases from valid coin counts"]
+    complexity:
+      time: ["O(c(A + 1))", "O(c + A²)", "O(log(A + 1))"]
+      space: ["O(A + 1)", "O(1)", "O(c(A + 1))"]
+      variables: >-
+        A is the amount and c the number of coin denominations. Give the worst-case
+        bound.
+      explanation: >-
+        The table has one entry per amount including zero, and each positive amount
+        tries all coin values.
     starter: |
       def coin_change(coins, amount):
           pass
@@ -613,6 +669,14 @@ questions:
       syntax: ["Visit denominations and amounts with nested loops", "Initialize a counting table"]
       math: ["combinations vs permutations"]
       concepts: ["Combinations versus orderings", "What the empty choice contributes"]
+    complexity:
+      time: ["O(c(A + 1))", "O(c + A²)", "O(log(A + 1))"]
+      space: ["O(A + 1)", "O(1)", "O(c(A + 1))"]
+      variables: >-
+        A is the amount and c the denomination count. Count arithmetic operations.
+      explanation: >-
+        Each denomination can update all reachable amount positions. The
+        one-dimensional table is reused between denominations.
     starter: |
       def coin_ways(amount, coins):
           pass
@@ -678,6 +742,14 @@ questions:
       syntax: ["while j * j <= i", "[0] + [float('inf')] * n"]
       math: ["perfect squares", "every number is a sum of at most four squares (Lagrange)"]
       concepts: ["Possible square values", "Subproblem states for smaller totals"]
+    complexity:
+      time: ["O(n√n)", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(√n)", "O(n²)"]
+      variables: >-
+        n is the input value.
+      explanation: >-
+        Each total considers up to √n perfect squares. The table stores one answer
+        per total.
     starter: |
       def num_squares(n):
           pass
@@ -749,6 +821,14 @@ questions:
     topics:
       syntax: ["Compare two candidate totals with max()", "Track a current and a best value separately"]
       concepts: ["best sum ending exactly here: extend or restart", "the answer is the best over all end positions"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the array length. Count the Python slice in the reference code.
+      explanation: >-
+        The running optimum requires only two scalar states, but the reference loops
+        over a copy of all items after the first.
     starter: |
       def max_subarray(nums):
           pass
@@ -848,6 +928,14 @@ questions:
     topics:
       syntax: ["max(dp, default=0)", "bisect.bisect_left (stretch goal)"]
       concepts: ["state: best answer ending exactly at index i", "look back at every earlier smaller element"]
+    complexity:
+      time: ["O(n log(n + 1))", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the array length.
+      explanation: >-
+        The reference binary searches the tail candidates once per number. An
+        increasing input can retain one tail per item.
     starter: |
       def length_of_lis(nums):
           pass
@@ -920,6 +1008,15 @@ questions:
       syntax: ["Update related values without losing their previous values"]
       math: ["How multiplying by a negative number reverses the ordering of two products"]
       concepts: ["two states per index: max and min ending here"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the array length. Count the Python slice and treat arithmetic
+        operations as units.
+      explanation: >-
+        The running minimum and maximum update in constant scalar work per step. The
+        input slice adds linear memory.
     starter: |
       def max_product(nums):
           pass
@@ -988,6 +1085,16 @@ questions:
     topics:
       syntax: ["Slice a candidate word", "Check membership in a set"]
       concepts: ["Test valid splits of a prefix", "Decide what an empty prefix represents"]
+    complexity:
+      time: ["O(n³ + S)", "O(n² + S)", "O(n + S)"]
+      space: ["O(n + k)", "O(1)", "O(n³ + S)"]
+      variables: >-
+        n is the string length, k the number of dictionary entries, and S their
+        total length. Count substring creation and hashing.
+      explanation: >-
+        The code examines up to quadratic many candidate substrings, whose copies
+        and hashes cost up to linear time each. The set holds references to
+        dictionary entries plus a linear prefix table.
     starter: |
       def word_break(s, words):
           pass
@@ -1056,6 +1163,15 @@ questions:
     topics:
       syntax: ["s.startswith(w, j) or s[i - len(w):i] == w"]
       concepts: ["Count valid segmentations of prefixes", "Avoid recounting the same final split"]
+    complexity:
+      time: ["O(nkL)", "O(n + kL)", "O(n²kL)"]
+      space: ["O(n)", "O(1)", "O(nkL)"]
+      variables: >-
+        n is the string length, k the number of words, and L their maximum length.
+        Count substring comparisons.
+      explanation: >-
+        Each prefix checks every word. A comparison can copy up to L characters from
+        the input, bounded by n, and the counts table stores n plus one entries.
     starter: |
       def count_splits(s, words):
           pass
@@ -1122,6 +1238,14 @@ questions:
     topics:
       syntax: ["int(s[i - 2:i])", "s[i - 1] != '0'"]
       concepts: ["prefix counting DP with two possible last pieces", "zeros can only appear as the second digit of 10 or 20"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the digit string length. Count arithmetic operations.
+      explanation: >-
+        The loop examines one- and two-digit endings at each position. The ways
+        array stores one count per prefix.
     starter: |
       def num_decodings(s):
           pass

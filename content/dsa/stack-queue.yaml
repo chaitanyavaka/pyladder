@@ -69,6 +69,14 @@ questions:
     topics:
       syntax: ["stack.append / stack.pop", "dict lookup: pairs[')'] == '('"]
       concepts: ["the most recent unclosed bracket must be closed first (LIFO)"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the string length.
+      explanation: >-
+        Each character is processed once. A long run of opening brackets can fill
+        the stack linearly.
     starter: |
       def is_valid(s):
           pass
@@ -142,6 +150,15 @@ questions:
     topics:
       syntax: ["class with __init__ and methods", "storing tuples (value, min_so_far)"]
       concepts: ["each stack entry remembers the minimum of everything below it"]
+    complexity:
+      time: ["O(1)", "O(n)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of stored values. Use amortized time for push and pop,
+        and worst-case time for top and get_min.
+      explanation: >-
+        Each entry stores its value and the minimum at that depth. A query reads the
+        final entry immediately.
     starter: |
       class MinStack:
           def __init__(self):
@@ -251,6 +268,14 @@ questions:
       syntax: ["two lists: self.inbox and self.outbox"]
       math: ["amortized analysis: each item moves between stacks at most once"]
       concepts: ["pouring one stack into another reverses the order"]
+    complexity:
+      time: ["O(1)", "O(n)", "O(log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of queued values. Give amortized time per operation.
+      explanation: >-
+        A single transfer can cost linear time, but each item crosses between stacks
+        at most once over a sequence of operations.
     starter: |
       class MyQueue:
           def __init__(self):
@@ -370,6 +395,14 @@ questions:
       syntax: ["int(token)", "int(a / b) truncates toward zero", "the order of popping: the second pop is the left operand"]
       math: ["postfix notation", "truncation vs floor division for negatives"]
       concepts: ["stack-based expression evaluation"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of tokens. Count arithmetic operations.
+      explanation: >-
+        Each token is handled once. The pending operand stack can grow when many
+        numbers arrive before an operator.
     starter: |
       def eval_rpn(tokens):
           pass
@@ -447,6 +480,14 @@ questions:
     topics:
       syntax: ["Keep indexes on a stack", "Compare a new value with unresolved entries"]
       concepts: ["monotonic decreasing stack", "resolving many waiting items when a bigger value arrives"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of temperatures. Exclude the returned waits.
+      explanation: >-
+        Every day's index is pushed once and popped at most once. A long unresolved
+        run can leave all indexes on the stack.
     starter: |
       def daily_temperatures(temps):
           pass
@@ -514,6 +555,14 @@ questions:
       syntax: ["appending a sentinel 0 to flush the stack", "stack of (start_index, height) pairs"]
       math: ["area = height * width"]
       concepts: ["How the nearest shorter bars bound a rectangle", "Why a decreasing height can settle earlier candidates"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of bars.
+      explanation: >-
+        Each bar enters and leaves the stack at most once. The stack and the copy
+        with a sentinel are linear-size.
     starter: |
       def largest_rectangle(heights):
           pass

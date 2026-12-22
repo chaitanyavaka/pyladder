@@ -134,6 +134,14 @@ questions:
     topics:
       syntax: ["Compare neighboring items", "Swap two list positions", "Count changes"]
       math: ["the number of swaps equals the number of out-of-order pairs"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the list length. Exclude the sorted list that the function returns.
+      explanation: >-
+        The reference makes repeated full sweeps. Its copy of the input is the
+        returned list, and counters need constant extra memory.
     starter: |
       def bubble_sort(nums):
           nums = list(nums)   # work on a copy
@@ -205,6 +213,14 @@ questions:
     topics:
       syntax: ["Scan a suffix of a list", "Keep the position of the smallest candidate", "Swap two list entries"]
       math: ["at most n - 1 swaps, but always about n^2 / 2 comparisons"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the list length. Exclude the sorted list that the function returns.
+      explanation: >-
+        Each position scans a shrinking suffix. The reference swaps inside the
+        returned list and keeps just a few indices.
     starter: |
       def selection_sort(nums):
           nums = list(nums)
@@ -279,6 +295,14 @@ questions:
     topics:
       syntax: ["Shift items in a list", "Copy intermediate snapshots"]
       concepts: ["sorted prefix grows by one each step", "append a copy, not the list itself"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the list length. Exclude the returned snapshots.
+      explanation: >-
+        Copying each snapshot alone takes linear time per insertion. The mutable
+        list used to build the snapshots occupies linear extra space.
     starter: |
       def insertion_trace(nums):
           nums = list(nums)
@@ -352,6 +376,14 @@ questions:
     topics:
       syntax: ["Advance two indexes independently", "Append a remaining slice"]
       concepts: ["two pointers over two lists", "leftovers after one list runs out"]
+    complexity:
+      time: ["O(a + b)", "O(ab)", "O((a + b) log(a + b))"]
+      space: ["O(a + b)", "O(1)", "O(ab)"]
+      variables: >-
+        a and b are the lengths of the sorted lists. Exclude the returned list.
+      explanation: >-
+        The merge advances through each input once. Python slices for the leftovers
+        can make a temporary copy as long as one input.
     starter: |
       def merge(a, b):
           i = j = 0
@@ -427,6 +459,15 @@ questions:
       syntax: ["recursion", "nums[:mid], nums[mid:]"]
       math: ["log2(n) levels, O(n) work per level"]
       concepts: ["divide and conquer", "base case"]
+    complexity:
+      time: ["O(n log n)", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(log n)", "O(n log n)"]
+      variables: >-
+        n is the list length. Exclude the returned list.
+      explanation: >-
+        There are logarithmically many levels of linear merge work. Slices and
+        temporary lists coexist along recursive calls but their sizes form a
+        geometric series.
     starter: |
       def merge(a, b):
           # your merge from the previous question
@@ -515,6 +556,14 @@ questions:
       syntax: ["a recursive helper that returns (sorted_list, count)"]
       math: ["Count ordered pairs within a half and across a split"]
       concepts: ["augmenting a known algorithm to count while it works"]
+    complexity:
+      time: ["O(n log n)", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(log n)", "O(n²)"]
+      variables: >-
+        n is the list length.
+      explanation: >-
+        Each merge counts cross inversions while copying elements. Live working
+        lists across levels take linear memory.
     starter: |
       def count_inversions(nums):
           def sort_count(arr):
@@ -602,6 +651,14 @@ questions:
     topics:
       syntax: ["Keep read and write indexes", "Move array values with swaps"]
       concepts: ["partition invariant: nums[lo:write] < pivot", "move the pivot into the gap at the end"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the size of the partitioned interval.
+      explanation: >-
+        The scan considers each element once and swaps in place using a constant
+        number of indices.
     starter: |
       def partition(nums, lo, hi):
           pivot = nums[hi]
@@ -695,6 +752,14 @@ questions:
     topics:
       syntax: ["Advance or retreat the boundaries of a scan", "Swap two list positions"]
       concepts: ["three-way partition (Dutch national flag)", "do not advance mid after swapping with high"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the list length.
+      explanation: >-
+        Each iteration shrinks the unclassified region. The reference uses index
+        variables and in-place swaps.
     starter: |
       def sort_colors(nums):
           low, mid, high = 0, 0, len(nums) - 1
@@ -781,6 +846,15 @@ questions:
       syntax: ["nested helper function", "recursion with lo and hi"]
       math: ["average O(n log n)"]
       concepts: ["the pivot is in its final place after partitioning"]
+    complexity:
+      time: ["O(n²)", "O(n log n)", "O(n)"]
+      space: ["O(n)", "O(log n)", "O(1)"]
+      variables: >-
+        n is the list length. Analyze the worst case, including the recursive call
+        stack.
+      explanation: >-
+        Choosing the final element as pivot can leave all but one element on one
+        side repeatedly. That gives quadratic work and linear recursion depth.
     starter: |
       def partition(nums, lo, hi):
           # your partition from the previous question
@@ -882,6 +956,15 @@ questions:
     topics:
       syntax: ["Use a position in a list to hold the count for a score", "Repeat a value when constructing output"]
       math: ["O(n + k)"]
+    complexity:
+      time: ["O(n + k)", "O(nk)", "O(n log n)"]
+      space: ["O(n + k)", "O(1)", "O(k)"]
+      variables: >-
+        n is the number of scores and k is the number of possible values. Exclude
+        the returned list but count temporary lists.
+      explanation: >-
+        The reference visits the scores and all buckets. It stores k counters and
+        can allocate a temporary repetition list as long as n.
     starter: |
       def counting_sort(scores, max_value):
           counts = [0] * (max_value + 1)
@@ -947,6 +1030,15 @@ questions:
     topics:
       syntax: ["collections.Counter or a dict of counts", "counts.pop(value, 0)"]
       concepts: ["counting instead of comparing", "leftover keys sorted at the end"]
+    complexity:
+      time: ["O(n + m + d log(d + 1))", "O(nm)", "O(n + m)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the item count, m is the priority-list length, and d is the number of
+        unlisted distinct values. Exclude the output.
+      explanation: >-
+        It counts the items, scans the priority list and sorts the remaining keys.
+        Counts and temporary repetition lists use linear space in n.
     starter: |
       def relative_sort(items, order):
           counts = {}
@@ -1020,6 +1112,14 @@ questions:
     topics:
       syntax: ["Group citation counts into numeric buckets", "Scan possible thresholds in descending order"]
       concepts: ["buckets indexed by value", "running total from the top"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the number of citation counts.
+      explanation: >-
+        One pass fills buckets and another scans them. Counts above n share a
+        bucket, so n plus one entries suffice.
     starter: |
       def h_index(citations):
           n = len(citations)
@@ -1093,6 +1193,14 @@ questions:
     topics:
       syntax: ["Sort by a selected field", "Keep input order among tied values"]
       concepts: ["stability keeps ties in input order"]
+    complexity:
+      time: ["O(n log n)", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of records.
+      explanation: >-
+        Python sorts a new list with a key, then reads the names. The sorted copy
+        and sort workspace are linear in n.
     starter: |
       def rank_students(records):
           return [name for name, grade in records]
@@ -1146,6 +1254,14 @@ questions:
     topics:
       syntax: ["collections.Counter", "tuple key: (-count[x], x)"]
       concepts: ["sorting by several criteria with one tuple key"]
+    complexity:
+      time: ["O(n log n)", "O(n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(log n)"]
+      variables: >-
+        n is the number of values. Exclude the sorted output list.
+      explanation: >-
+        Counting is linear and sorting dominates in the worst case. Counts and sort
+        keys occupy linear memory.
     starter: |
       from collections import Counter
 
@@ -1204,6 +1320,14 @@ questions:
     topics:
       syntax: ["functools.cmp_to_key", "comparator returning -1, 0 or 1", "''.join(...)"]
       concepts: ["custom comparison rule", "edge case: all zeros"]
+    complexity:
+      time: ["O(nd log(n + 1))", "O(n + d)", "O(n²d)"]
+      space: ["O(nd)", "O(n)", "O(d)"]
+      variables: >-
+        n is the number of values and d is their maximum decimal length.
+      explanation: >-
+        Comparisons concatenate and compare strings of length up to twice d. The
+        converted strings occupy up to nd characters.
     starter: |
       from functools import cmp_to_key
 

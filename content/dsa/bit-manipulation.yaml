@@ -40,6 +40,14 @@ questions:
   topics:
     syntax: ["Left shifts to build a single-bit mask", "Bitwise OR to set flags"]
     concepts: ["Repeated requests to set one flag"]
+  complexity:
+    time: ["O(n)", "O(n²)", "O(log n)"]
+    space: ["O(1)", "O(n)", "O(n²)"]
+    variables: >-
+      n is the number of input positions. Treat fixed-width bit operations as
+      constant time.
+    explanation: >-
+      Each position sets exactly one bit in a single mask, with no position table.
   starter: |
     def active_mask(positions):
         pass
@@ -92,6 +100,15 @@ questions:
   topics:
     syntax: ["Left shifts and bitwise XOR"]
     concepts: ["Toggling a flag twice"]
+  complexity:
+    time: ["O(n)", "O(n²)", "O(log n)"]
+    space: ["O(1)", "O(n)", "O(n²)"]
+    variables: >-
+      n is the number of toggle requests. Treat fixed-width bit operations as
+      constant time.
+    explanation: >-
+      Every request applies one exclusive OR to the same working mask. Duplicate
+      requests still have to be processed.
   starter: |
     def toggle_switches(mask, positions):
         pass

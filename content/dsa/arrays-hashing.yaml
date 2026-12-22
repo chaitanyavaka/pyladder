@@ -67,6 +67,13 @@ questions:
     topics:
       syntax: ["set()", "x in seen", "seen.add(x)"]
       concepts: ["hash set membership"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the list length. Assume average-case hash lookups.
+      explanation: >-
+        The all-distinct case checks and stores every entry once.
     starter: |
       def contains_duplicate(nums):
           pass
@@ -132,6 +139,15 @@ questions:
     topics:
       syntax: ["dict.get(ch, 0) + 1", "collections.Counter(s)", "comparing two dicts with =="]
       concepts: ["frequency counting"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the length of either string when the lengths match. The input alphabet
+        is fixed to 26 letters.
+      explanation: >-
+        Both strings are scanned once, and the frequency table never holds more than
+        26 keys.
     starter: |
       def is_anagram(s, t):
           pass
@@ -205,6 +221,13 @@ questions:
     topics:
       syntax: ["enumerate(nums)", "dict: value -> index"]
       concepts: ["Complement lookup", "Keeping earlier positions accessible", "Avoiding reuse of the same position"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the list length. Assume average-case dictionary lookups.
+      explanation: >-
+        One scan uses a dictionary that can store every earlier value and index.
     starter: |
       def two_sum(nums, target):
           pass
@@ -270,6 +293,15 @@ questions:
     topics:
       syntax: ["collections.defaultdict(list)", "''.join(sorted(word)) or tuple(counts) as a key", "list(d.values())"]
       concepts: ["a canonical key: every anagram maps to the same key"]
+    complexity:
+      time: ["O(nL log(L + 1))", "O(n + L)", "O(n²L)"]
+      space: ["O(nL)", "O(n²L)", "O(1)"]
+      variables: >-
+        n is the number of words and L is their maximum length. Include canonical
+        keys, exclude returned groups.
+      explanation: >-
+        Each word is sorted to produce its key. In the worst case every key is
+        distinct and must be stored.
     starter: |
       def group_anagrams(words):
           pass
@@ -336,6 +368,14 @@ questions:
     topics:
       syntax: ["collections.Counter(nums)", "[[] for _ in range(n + 1)]", "Counter.most_common(k) (to check your idea)"]
       concepts: ["bucket sort by frequency", "frequency can never exceed len(nums)"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(n)", "O(k)", "O(1)"]
+      variables: >-
+        n is the list length and k is the requested result size.
+      explanation: >-
+        The frequency array has one bucket per possible count, even when only a
+        small number of results is requested.
     starter: |
       def top_k_frequent(nums, k):
           pass
@@ -408,6 +448,15 @@ questions:
       syntax: ["[1] * n", "range(n - 1, -1, -1) for a backwards loop"]
       math: ["product of left part * product of right part"]
       concepts: ["prefix products and suffix products", "two passes instead of nested loops"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the list length. Exclude the returned array and count arithmetic
+        operations and stored integer values.
+      explanation: >-
+        Two passes fill and update the output. Only the two running products and
+        indices are extra.
     starter: |
       def product_except_self(nums):
           pass
@@ -474,6 +523,14 @@ questions:
     topics:
       syntax: ["set(nums)", "while x + 1 in s"]
       concepts: ["only start counting at the beginning of a run (x - 1 not in the set)", "amortized analysis: each number is visited a constant number of times"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the input length. Assume average-case set operations.
+      explanation: >-
+        The set stores all distinct input values. Only the first value in each run
+        starts a scan, so the scans together visit each distinct value once.
     starter: |
       def longest_consecutive(nums):
           pass

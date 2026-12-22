@@ -68,6 +68,7 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `statement` | yes | Markdown. Do **not** repeat examples: visible tests are shown as examples automatically. Include constraints. |
 | `topics` | yes | At least one skill to study in `syntax`, `math`, or `concepts` |
 | `debrief` | no | Markdown shown after solving. Explain why the approach works and include a follow-up that changes one rule. |
+| `complexity` | DSA | Two graded Big-O questions about the reference code. Supply `time` and `space` lists with three formulas each (correct first), `variables` to define the inputs and cost model, and `explanation` to justify both bounds. |
 | `starter` | yes | code shown in the editor at first |
 | `solution` | yes | reference solution, shown after the learner solves it |
 | `hints` | yes | Progressive hints, revealed one at a time |

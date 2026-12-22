@@ -42,6 +42,14 @@ questions:
   topics:
     concepts: ["Dependency graphs", "In-degree and ready jobs", "Smallest-first tie-breaking"]
     syntax: ["Priority queue basics with heapq"]
+  complexity:
+    time: ["O(E + V log(V + 1))", "O(V + E)", "O(V·E + V²)"]
+    space: ["O(V + E)", "O(1)", "O(V·E + V²)"]
+    variables: >-
+      V is the job count and E the dependency count. Exclude the returned order.
+    explanation: >-
+      Every dependency is visited once. Each job's ready-queue insert and removal
+      cost logarithmic time.
   starter: |
     def job_order(n, edges):
         pass
@@ -122,6 +130,15 @@ questions:
   topics:
     concepts: ["Tentative distances in a weighted graph", "When a queued distance becomes outdated"]
     syntax: ["Min-heaps for cost and node pairs"]
+  complexity:
+    time: ["O(V + E log(E + 1))", "O(V + E)", "O(V·E + V²)"]
+    space: ["O(V + E)", "O(V)", "O(1)"]
+    variables: >-
+      V is the location count and E is the route count. Count stale heap entries.
+    explanation: >-
+      Adjacency and distance initialization costs V plus E. A relaxation can add a
+      new heap entry even while an older one is pending, giving up to E such
+      entries.
   starter: |
     def courier_cost(n, edges, start, end):
         pass

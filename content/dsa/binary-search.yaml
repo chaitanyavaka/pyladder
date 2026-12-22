@@ -75,6 +75,13 @@ questions:
     topics:
       syntax: ["Choose a midpoint using integer division", "Update an interval's bounds"]
       concepts: ["discard the half that cannot contain the target"]
+    complexity:
+      time: ["O(log n)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(log n)", "O(n)"]
+      variables: >-
+        n is the number of sorted items.
+      explanation: >-
+        The search halves its range with each step and uses no recursion.
     starter: |
       def search(nums, target):
           pass
@@ -144,6 +151,14 @@ questions:
       distinguish.
     topics:
       concepts: ["lower bound", "when the loop ends, lo is the insertion point"]
+    complexity:
+      time: ["O(log n)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(log n)", "O(n)"]
+      variables: >-
+        n is the number of sorted items.
+      explanation: >-
+        A half-open interval shrinks by about half per iteration. Only interval
+        bounds and a midpoint are needed.
     starter: |
       def search_insert(nums, target):
           pass
@@ -206,6 +221,14 @@ questions:
     topics:
       math: ["the function m -> m * m is increasing, so binary search works"]
       concepts: ["binary search on the answer (not on a list)", "finding the last value that satisfies a condition"]
+    complexity:
+      time: ["O(log(x + 1))", "O(√x)", "O(x + 1)"]
+      space: ["O(1)", "O(log(x + 1))", "O(x + 1)"]
+      variables: >-
+        x is the input integer. Count arithmetic operations.
+      explanation: >-
+        The interval starts at zero through x and halves. No list or recursive call
+        stack is built.
     starter: |
       def int_sqrt(x):
           pass
@@ -274,6 +297,14 @@ questions:
     topics:
       syntax: ["writing a helper function used twice"]
       concepts: ["lower bound (first index >= target)", "upper bound (first index > target)"]
+    complexity:
+      time: ["O(log n)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(log n)", "O(n)"]
+      variables: >-
+        n is the sorted list length.
+      explanation: >-
+        Two boundary searches still take logarithmic work in total. Each uses only
+        indices.
     starter: |
       def search_range(nums, target):
           pass
@@ -347,6 +378,14 @@ questions:
       original result. Explain what you would have to remember.
     topics:
       concepts: ["identifying the sorted half", "range checks: nums[lo] <= target < nums[mid]"]
+    complexity:
+      time: ["O(log n)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(log n)", "O(n)"]
+      variables: >-
+        n is the list length.
+      explanation: >-
+        One sorted half can always be identified, allowing a half to be discarded at
+        every step.
     starter: |
       def search_rotated(nums, target):
           pass
@@ -431,6 +470,14 @@ questions:
       syntax: ["ceiling division: (p + k - 1) // k or -(-p // k)", "sum() with a generator expression"]
       math: ["monotonic feasibility: if speed k works, every faster speed works too"]
       concepts: ["binary search on the answer", "writing a feasible(k) check"]
+    complexity:
+      time: ["O(n log(M + 1))", "O(nM)", "O(n + M)"]
+      space: ["O(1)", "O(n)", "O(M)"]
+      variables: >-
+        n is the folder count and M is the maximum folder size.
+      explanation: >-
+        Each feasibility check scans the folders and the trial capacity is chosen by
+        a boundary search. The scan accumulates only a total.
     starter: |
       def min_eating_speed(piles, h):
           pass

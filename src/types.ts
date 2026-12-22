@@ -19,6 +19,13 @@ export interface TestCase {
   explain?: string
 }
 
+export interface Complexity {
+  time: [string, string, string]
+  space: [string, string, string]
+  variables: string
+  explanation: string
+}
+
 export interface Question {
   id: string
   title: string
@@ -26,6 +33,7 @@ export interface Question {
   mode: Mode
   statement: string
   debrief?: string
+  complexity?: Complexity
   topics: Topics
   starter: string
   solution: string

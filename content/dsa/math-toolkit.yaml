@@ -126,6 +126,14 @@ questions:
     topics:
       math: ["Triangular numbers", "Counting ordered index pairs with a smaller first index"]
       concepts: ["replace a loop with a formula"]
+    complexity:
+      time: ["O(1)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of items.
+      explanation: >-
+        A fixed arithmetic expression counts the pairs using a fixed number of
+        variables.
     starter: |
       def pair_steps(n):
           # the nested loop would be O(n^2): far too slow for n = 10**9
@@ -192,6 +200,14 @@ questions:
       syntax: ["while n > 1:", "n //= 2"]
       math: ["logarithm base 2"]
       concepts: ["O(log n) loops"]
+    complexity:
+      time: ["O(log n)", "O(n)", "O(√n)"]
+      space: ["O(1)", "O(log n)", "O(n)"]
+      variables: >-
+        n is the starting value.
+      explanation: >-
+        Each division halves the value. The loop keeps a counter and the current
+        value.
     starter: |
       def halving_steps(n):
           steps = 0
@@ -258,6 +274,14 @@ questions:
       same mathematical result and use it to cross-check your reasoning.
     topics:
       math: ["arithmetic series: (first + last) * count / 2", "count of integers in a..b is b - a + 1"]
+    complexity:
+      time: ["O(1)", "O(n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of integers in the range.
+      explanation: >-
+        The arithmetic series formula uses a fixed number of operations and no
+        array.
     starter: |
       def range_total(a, b):
           # sum(range(a, b + 1)) is correct but O(n): too slow here
@@ -315,6 +339,15 @@ questions:
     topics:
       syntax: ["Extract or remove a digit with arithmetic", "Build a number one place at a time"]
       math: ["reversing a number's digits"]
+    complexity:
+      time: ["O(d)", "O(d²)", "O(1)"]
+      space: ["O(1)", "O(d)", "O(d²)"]
+      variables: >-
+        d is the number of digits. Count integer operations and number of stored
+        integer values.
+      explanation: >-
+        The loop inspects each digit once and keeps only the input, remainder and
+        digit reversal.
     starter: |
       def is_number_palindrome(n):
           rev = 0
@@ -389,6 +422,16 @@ questions:
       syntax: ["n % 10 and n // 10 to peel digits", "set() membership with in"]
       math: ["digit manipulation"]
       concepts: ["cycle detection with a seen-set"]
+    complexity:
+      time: ["O(d + s)", "O(ds)", "O(d² + s)"]
+      space: ["O(s)", "O(d + s)", "O(ds)"]
+      variables: >-
+        d is the input digit count and s is the number of distinct values visited
+        after the first transform. With the stated input limit, each transformed
+        value has at most three digits.
+      explanation: >-
+        The first transform scans the input digits. Subsequent steps do bounded-size
+        transforms under the input limits and store the encountered values.
     starter: |
       def is_happy(n):
           pass
@@ -464,6 +507,14 @@ questions:
     topics:
       syntax: ["divmod(n, b)", "indexing a string of digits: '0123456789ABCDEF'[d]", "''.join(reversed(list))"]
       math: ["positional number systems", "repeated division gives digits from least significant to most significant"]
+    complexity:
+      time: ["O(d)", "O(d²)", "O(log d)"]
+      space: ["O(d)", "O(1)", "O(d²)"]
+      variables: >-
+        d is the number of output digits. Exclude the returned string itself.
+      explanation: >-
+        Each division emits one digit. The temporary list of digits still occupies
+        memory before joining.
     starter: |
       def to_base(n, b):
           pass
@@ -537,6 +588,14 @@ questions:
     topics:
       syntax: ["while d * d <= n:"]
       math: ["divisors come in pairs d and n / d", "0 and 1 are not prime"]
+    complexity:
+      time: ["O(√n)", "O(n)", "O(log n)"]
+      space: ["O(1)", "O(√n)", "O(n)"]
+      variables: >-
+        n is the tested integer.
+      explanation: >-
+        The worst case checks every candidate up to the square root and keeps one
+        divisor at a time.
     starter: |
       def is_prime(n):
           d = 2
@@ -605,6 +664,14 @@ questions:
     topics:
       syntax: ["Use remainder and simultaneous assignment"]
       math: ["Euclid's algorithm", "gcd(a, b) * lcm(a, b) == a * b"]
+    complexity:
+      time: ["O(log min(a, b))", "O(min(a, b))", "O(a + b)"]
+      space: ["O(1)", "O(min(a, b))", "O(a + b)"]
+      variables: >-
+        a and b are the positive input integers.
+      explanation: >-
+        Euclid's loop reduces remainders geometrically across pairs of steps. It
+        keeps a fixed number of scalars.
     starter: |
       def gcd_lcm(a, b):
           # return [gcd, lcm]
@@ -675,6 +742,14 @@ questions:
     topics:
       syntax: ["while n % d == 0: n //= d"]
       math: ["fundamental theorem of arithmetic", "the leftover after trial division is prime"]
+    complexity:
+      time: ["O(√n)", "O(n)", "O(log n)"]
+      space: ["O(1)", "O(√n)", "O(n)"]
+      variables: >-
+        n is the value to factor. Exclude the returned list of factors.
+      explanation: >-
+        Trial division checks up to the square root in the worst case. The output
+        list is the only growing collection.
     starter: |
       def prime_factors(n):
           factors = []
@@ -746,6 +821,14 @@ questions:
       syntax: ["[True] * n", "range(start, stop, step)", "slice assignment: arr[a:b:p] = [False] * k (optional)"]
       math: ["prime numbers", "why you can stop at sqrt(n)", "why crossing out can start at p * p"]
       concepts: ["boolean marker arrays"]
+    complexity:
+      time: ["O(n log log n)", "O(n log n)", "O(n²)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the exclusive upper bound.
+      explanation: >-
+        The sieve marks multiples of each prime and stores a flag for every
+        candidate below n.
     starter: |
       def count_primes(n):
           pass
@@ -820,6 +903,14 @@ questions:
       syntax: ["list.index(value)", "(i + k) % 7"]
       math: ["Python's % result has the sign of the divisor, so -1 % 7 == 6"]
       concepts: ["wrap-around indexing"]
+    complexity:
+      time: ["O(1)", "O(k)", "O(log k)"]
+      space: ["O(1)", "O(k)", "O(log k)"]
+      variables: >-
+        k is the number of days to advance.
+      explanation: >-
+        The lookup table always contains seven entries, and a remainder wraps the
+        result into that table.
     starter: |
       DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
@@ -887,6 +978,14 @@ questions:
       syntax: ["exp & 1 or exp % 2 to test the lowest bit", "exp >>= 1 or exp //= 2"]
       math: ["binary representation of the exponent", "modular arithmetic", "a^(2k) = (a^k)^2"]
       concepts: ["halving the problem each step gives O(log n)"]
+    complexity:
+      time: ["O(log(e + 1))", "O(e + 1)", "O((e + 1)²)"]
+      space: ["O(1)", "O(e + 1)", "O(log(e + 1))"]
+      variables: >-
+        e is the exponent. Count modular arithmetic operations and stored residues.
+      explanation: >-
+        The exponent loses one binary digit per iteration, and only a fixed number
+        of residues are retained.
     starter: |
       def power_mod(base, exp, mod):
           pass
@@ -959,6 +1058,16 @@ questions:
     topics:
       syntax: ["pow(base, exp, mod)"]
       math: ["Fermat's little theorem", "modular inverse: a * x = 1 (mod p)"]
+    complexity:
+      time: ["O(log p)", "O(p)", "O(√p)"]
+      space: ["O(1)", "O(p)", "O(√p)"]
+      variables: >-
+        p is the prime modulus. Count modular arithmetic operations and stored
+        modular values.
+      explanation: >-
+        Modular exponentiation uses a number of modular multiplications proportional
+        to the exponent's bit length. Its working set has a bounded number of
+        residues.
     starter: |
       def mod_inverse(a, p):
           # try every x: far too slow when p is about a billion
@@ -1036,6 +1145,15 @@ questions:
       syntax: ["building a list with append in a loop", "itertools.accumulate (optional)"]
       math: ["Cumulative sums", "A range sum as the difference of two prefix totals"]
       concepts: ["precompute once, answer many queries in O(1)"]
+    complexity:
+      time: ["O(n + q)", "O(nq)", "O(n² + q)"]
+      space: ["O(n)", "O(1)", "O(nq)"]
+      variables: >-
+        n is the array length and q is the number of queries. Exclude the returned
+        answers.
+      explanation: >-
+        The prefix array costs one pass and linear memory. Each query then uses a
+        constant number of lookups.
     starter: |
       def range_sums(nums, queries):
           pass
@@ -1097,6 +1215,14 @@ questions:
     topics:
       math: ["Relate two partial sums to the whole array"]
       concepts: ["running (prefix) sum"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the array length.
+      explanation: >-
+        One pass finds the total and a second tracks the left sum with constant
+        memory.
     starter: |
       def pivot_index(nums):
           for i in range(len(nums)):
@@ -1192,6 +1318,14 @@ questions:
       syntax: ["counts.get(key, 0)", "counts = {0: 1}"]
       math: ["sum(l..r) = prefix[r + 1] - prefix[l]"]
       concepts: ["prefix sum + hash map", "count before you insert"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the array length. Assume average-case hash lookups.
+      explanation: >-
+        Each prefix total is handled once and the dictionary can hold a distinct
+        entry for each position.
     starter: |
       def count_subarrays_sum(nums, k):
           counts = {0: 1}   # prefix sum 0 has been seen once (the empty prefix)

@@ -11,18 +11,18 @@ export function formatSample(question: Question, test: TestCase) {
         expected: test.output || '(no output)',
       }
     case 'function': {
-      const argumentsText = (test.args ?? []).map(pyRepr).join(', ')
+      const argumentsText = (test.args ?? []).map(pyRepr).join('\n')
       return {
-        inputLabel: 'Function call',
-        input: question.function + '(' + argumentsText + ')',
+        inputLabel: 'Arguments in order',
+        input: argumentsText || '(no arguments)',
         expectedLabel: 'Expected return value',
         expected: pyRepr(test.expected),
       }
     }
     case 'assert':
       return {
-        inputLabel: 'Expected behavior checked by Python',
-        input: test.code ?? '',
+        inputLabel: 'Expected behavior',
+        input: test.label ?? 'See the requirements in the problem description.',
       }
   }
 }

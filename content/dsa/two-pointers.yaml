@@ -72,6 +72,14 @@ questions:
     topics:
       syntax: ["str.isalnum()", "str.lower()", "while left < right"]
       concepts: ["opposite-end pointers that skip characters"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the string length.
+      explanation: >-
+        Both pointers only move inward, even when skipping punctuation. The
+        reference makes no cleaned copy.
     starter: |
       def is_palindrome(s):
           pass
@@ -141,6 +149,14 @@ questions:
       Decide what bookkeeping the same search would require.
     topics:
       concepts: ["if the sum is too small, only moving left can increase it", "if it is too big, only moving right can decrease it"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the length of the sorted list.
+      explanation: >-
+        Every step moves one boundary inward and stores only the current positions
+        and sum.
     starter: |
       def two_sum_sorted(nums, target):
           pass
@@ -209,6 +225,13 @@ questions:
     topics:
       syntax: ["modifying a list passed into a function (lists are mutable)"]
       concepts: ["read/write pointers", "in-place algorithms"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the original length of the sorted list.
+      explanation: >-
+        Each item is read once and distinct items are copied inside the same list.
     starter: |
       def remove_duplicates(nums):
           # modify nums in place and return k
@@ -297,6 +320,14 @@ questions:
       syntax: ["min() and max()"]
       math: ["Rectangle area", "How the shorter side limits height"]
       concepts: ["greedy pointer move: always move the shorter wall, because keeping it can never give a bigger area"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of walls.
+      explanation: >-
+        One boundary moves inward after each comparison, so only linear work and a
+        few working values are needed.
     starter: |
       def max_area(heights):
           pass
@@ -372,6 +403,14 @@ questions:
     topics:
       syntax: ["nums.sort()", "continue to skip duplicates"]
       concepts: ["fix one element, two-pointer the rest", "skipping equal neighbours to avoid duplicate answers"]
+    complexity:
+      time: ["O(n²)", "O(n log n)", "O(n³)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the array length. Exclude returned triplets.
+      explanation: >-
+        Each fixed first value can require an inward scan. Sorting builds a working
+        list, with linear space.
     starter: |
       def three_sum(nums):
           pass

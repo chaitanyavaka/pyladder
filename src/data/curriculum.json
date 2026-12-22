@@ -15754,6 +15754,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of items.",
+        "explanation": "A fixed arithmetic expression counts the pairs using a fixed number of variables."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "pair_steps",
        "topic": "big-o"
@@ -15832,6 +15846,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log n)",
+         "O(n)",
+         "O(√n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log n)",
+         "O(n)"
+        ],
+        "variables": "n is the starting value.",
+        "explanation": "Each division halves the value. The loop keeps a counter and the current value."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "halving_steps",
        "topic": "big-o"
@@ -15903,6 +15931,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of integers in the range.",
+        "explanation": "The arithmetic series formula uses a fixed number of operations and no array."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "range_total",
        "topic": "big-o"
@@ -15978,6 +16020,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(d)",
+         "O(d²)",
+         "O(1)"
+        ],
+        "space": [
+         "O(1)",
+         "O(d)",
+         "O(d²)"
+        ],
+        "variables": "d is the number of digits. Count integer operations and number of stored integer values.",
+        "explanation": "The loop inspects each digit once and keeps only the input, remainder and digit reversal."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "is_number_palindrome",
        "practice": [
@@ -16065,6 +16121,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(d + s)",
+         "O(ds)",
+         "O(d² + s)"
+        ],
+        "space": [
+         "O(s)",
+         "O(d + s)",
+         "O(ds)"
+        ],
+        "variables": "d is the input digit count and s is the number of distinct values visited after the first transform. With the stated input limit, each transformed value has at most three digits.",
+        "explanation": "The first transform scans the input digits. Subsequent steps do bounded-size transforms under the input limits and store the encountered values."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "is_happy",
        "practice": [
@@ -16158,6 +16228,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(d)",
+         "O(d²)",
+         "O(log d)"
+        ],
+        "space": [
+         "O(d)",
+         "O(1)",
+         "O(d²)"
+        ],
+        "variables": "d is the number of output digits. Exclude the returned string itself.",
+        "explanation": "Each division emits one digit. The temporary list of digits still occupies memory before joining."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "to_base",
        "practice": [
@@ -16246,6 +16330,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(√n)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(√n)",
+         "O(n)"
+        ],
+        "variables": "n is the tested integer.",
+        "explanation": "The worst case checks every candidate up to the square root and keeps one divisor at a time."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "is_prime",
        "topic": "primes-gcd"
@@ -16349,6 +16447,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log min(a, b))",
+         "O(min(a, b))",
+         "O(a + b)"
+        ],
+        "space": [
+         "O(1)",
+         "O(min(a, b))",
+         "O(a + b)"
+        ],
+        "variables": "a and b are the positive input integers.",
+        "explanation": "Euclid's loop reduces remainders geometrically across pairs of steps. It keeps a fixed number of scalars."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "gcd_lcm",
        "practice": [
@@ -16472,6 +16584,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(√n)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(√n)",
+         "O(n)"
+        ],
+        "variables": "n is the value to factor. Exclude the returned list of factors.",
+        "explanation": "Trial division checks up to the square root in the worst case. The output list is the only growing collection."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "prime_factors",
        "topic": "primes-gcd"
@@ -16553,6 +16679,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log log n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the exclusive upper bound.",
+        "explanation": "The sieve marks multiples of each prime and stores a flag for every candidate below n."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "count_primes",
        "practice": [
@@ -16643,6 +16783,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(1)",
+         "O(k)",
+         "O(log k)"
+        ],
+        "space": [
+         "O(1)",
+         "O(k)",
+         "O(log k)"
+        ],
+        "variables": "k is the number of days to advance.",
+        "explanation": "The lookup table always contains seven entries, and a remainder wraps the result into that table."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "weekday_after",
        "topic": "modular-power"
@@ -16737,6 +16891,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log(e + 1))",
+         "O(e + 1)",
+         "O((e + 1)²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(e + 1)",
+         "O(log(e + 1))"
+        ],
+        "variables": "e is the exponent. Count modular arithmetic operations and stored residues.",
+        "explanation": "The exponent loses one binary digit per iteration, and only a fixed number of residues are retained."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "power_mod",
        "practice": [
@@ -16824,6 +16992,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log p)",
+         "O(p)",
+         "O(√p)"
+        ],
+        "space": [
+         "O(1)",
+         "O(p)",
+         "O(√p)"
+        ],
+        "variables": "p is the prime modulus. Count modular arithmetic operations and stored modular values.",
+        "explanation": "Modular exponentiation uses a number of modular multiplications proportional to the exponent's bit length. Its working set has a bounded number of residues."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "mod_inverse",
        "topic": "modular-power"
@@ -17010,6 +17192,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n + q)",
+         "O(nq)",
+         "O(n² + q)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(nq)"
+        ],
+        "variables": "n is the array length and q is the number of queries. Exclude the returned answers.",
+        "explanation": "The prefix array costs one pass and linear memory. Each query then uses a constant number of lookups."
+       },
        "debrief": "Equality is its own case when the contract sets a boundary. Check it\nindependently of both neighboring values.\n\n**Try the variation.** Switch the boundary from inclusive to exclusive, or\nthe reverse, and write the first test that would need to change.",
        "function": "range_sums",
        "practice": [
@@ -17117,6 +17313,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the array length.",
+        "explanation": "One pass finds the total and a second tracks the left sum with constant memory."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "pivot_index",
        "practice": [
@@ -17240,6 +17450,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the array length. Assume average-case hash lookups.",
+        "explanation": "Each prefix total is handled once and the dictionary can hold a distinct entry for each position."
+       },
        "debrief": "A small hand-computed case checks the arithmetic independently. An adjacent\ncase helps check the boundary or stopping rule.\n\n**Try the variation.** Identify an equivalent input that should produce the\nsame mathematical result and use it to cross-check your reasoning.",
        "function": "count_subarrays_sum",
        "practice": [
@@ -17531,6 +17755,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Exclude the sorted list that the function returns.",
+        "explanation": "The reference makes repeated full sweeps. Its copy of the input is the returned list, and counters need constant extra memory."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "bubble_sort",
        "topic": "simple-sorts"
@@ -17684,6 +17922,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Exclude the sorted list that the function returns.",
+        "explanation": "Each position scans a shrinking suffix. The reference swaps inside the returned list and keeps just a few indices."
+       },
        "debrief": "Separate the primary comparison from the rule used when those values are\nequal.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "selection_sort",
        "topic": "simple-sorts"
@@ -17863,6 +18115,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Exclude the returned snapshots.",
+        "explanation": "Copying each snapshot alone takes linear time per insertion. The mutable list used to build the snapshots occupies linear extra space."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return only the first few items under the same order\nrules. Identify a case where an early cutoff would give the wrong answer.",
        "function": "insertion_trace",
        "topic": "simple-sorts"
@@ -18016,6 +18282,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(a + b)",
+         "O(ab)",
+         "O((a + b) log(a + b))"
+        ],
+        "space": [
+         "O(a + b)",
+         "O(1)",
+         "O(ab)"
+        ],
+        "variables": "a and b are the lengths of the sorted lists. Exclude the returned list.",
+        "explanation": "The merge advances through each input once. Python slices for the leftovers can make a temporary copy as long as one input."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "function": "merge",
        "topic": "merge-sort"
@@ -18155,6 +18435,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(log n)",
+         "O(n log n)"
+        ],
+        "variables": "n is the list length. Exclude the returned list.",
+        "explanation": "There are logarithmically many levels of linear merge work. Slices and temporary lists coexist along recursive calls but their sizes form a geometric series."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "function": "merge_sort",
        "practice": [
@@ -18270,6 +18564,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length.",
+        "explanation": "Each merge counts cross inversions while copying elements. Live working lists across levels take linear memory."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "count_inversions",
        "topic": "merge-sort"
@@ -18331,6 +18639,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the size of the partitioned interval.",
+        "explanation": "The scan considers each element once and swaps in place using a constant number of indices."
+       },
        "debrief": "Equality is its own case when the contract sets a boundary. Check it\nindependently of both neighboring values.\n\n**Try the variation.** Switch the boundary from inclusive to exclusive, or\nthe reverse, and write the first test that would need to change.",
        "setup": "def check(nums, lo, hi):\n    before = list(nums)\n    pivot = nums[hi]\n    p = partition(nums, lo, hi)\n    assert isinstance(p, int) and lo <= p <= hi, f\"returned index {p} is outside {lo}..{hi}\"\n    assert nums[p] == pivot, f\"nums[{p}] should be the pivot {pivot}, list is {nums}\"\n    assert all(x < pivot for x in nums[lo:p]), f\"left part {nums[lo:p]} has an item >= {pivot}\"\n    assert all(x >= pivot for x in nums[p + 1:hi + 1]), f\"right part {nums[p + 1:hi + 1]} has an item < {pivot}\"\n    assert sorted(nums[lo:hi + 1]) == sorted(before[lo:hi + 1]), \"items were lost or duplicated\"\n    assert nums[:lo] == before[:lo] and nums[hi + 1:] == before[hi + 1:], \"items outside lo..hi moved\"\n    return p\n",
        "topic": "quick-sort"
@@ -18387,6 +18709,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length.",
+        "explanation": "Each iteration shrinks the unclassified region. The reference uses index variables and in-place swaps."
+       },
        "debrief": "Treat the returned result and changes to the original object as separate\nobligations. Verify both.\n\n**Try the variation.** Return a new result while leaving the original input\nintact. Identify the extra memory you would need.",
        "practice": [
         {
@@ -18450,6 +18786,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n log n)",
+         "O(n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(log n)",
+         "O(1)"
+        ],
+        "variables": "n is the list length. Analyze the worst case, including the recursive call stack.",
+        "explanation": "Choosing the final element as pivot can leave all but one element on one side repeatedly. That gives quadratic work and linear recursion depth."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "practice": [
         {
@@ -18576,6 +18926,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n + k)",
+         "O(nk)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n + k)",
+         "O(1)",
+         "O(k)"
+        ],
+        "variables": "n is the number of scores and k is the number of possible values. Exclude the returned list but count temporary lists.",
+        "explanation": "The reference visits the scores and all buckets. It stores k counters and can allocate a temporary repetition list as long as n."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "counting_sort",
        "topic": "counting-sort"
@@ -18722,6 +19086,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n + m + d log(d + 1))",
+         "O(nm)",
+         "O(n + m)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the item count, m is the priority-list length, and d is the number of unlisted distinct values. Exclude the output.",
+        "explanation": "It counts the items, scans the priority list and sorts the remaining keys. Counts and temporary repetition lists use linear space in n."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return only the first few items under the same order\nrules. Identify a case where an early cutoff would give the wrong answer.",
        "function": "relative_sort",
        "practice": [
@@ -18830,6 +19208,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of citation counts.",
+        "explanation": "One pass fills buckets and another scans them. Counts above n share a bucket, so n plus one entries suffice."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "function": "h_index",
        "practice": [
@@ -18989,6 +19381,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of records.",
+        "explanation": "Python sorts a new list with a key, then reads the names. The sorted copy and sort workspace are linear in n."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "function": "rank_students",
        "topic": "custom-keys"
@@ -19113,6 +19519,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of values. Exclude the sorted output list.",
+        "explanation": "Counting is linear and sorting dominates in the worst case. Counts and sort keys occupy linear memory."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "frequency_sort",
        "topic": "custom-keys"
@@ -19224,6 +19644,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(nd log(n + 1))",
+         "O(n + d)",
+         "O(n²d)"
+        ],
+        "space": [
+         "O(nd)",
+         "O(n)",
+         "O(d)"
+        ],
+        "variables": "n is the number of values and d is their maximum decimal length.",
+        "explanation": "Comparisons concatenate and compare strings of length up to twice d. The converted strings occupy up to nd characters."
+       },
        "debrief": "Separate the ordering of the final values from any required trace or count of\nthe steps taken to reach it.\n\n**Try the variation.** Return the original positions alongside the ordered\nvalues. Decide how equal keys should be handled.",
        "function": "largest_number",
        "practice": [
@@ -19391,6 +19825,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Assume average-case hash lookups.",
+        "explanation": "The all-distinct case checks and stores every entry once."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "contains_duplicate",
        "practice": [
@@ -19479,6 +19927,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the length of either string when the lengths match. The input alphabet is fixed to 26 letters.",
+        "explanation": "Both strings are scanned once, and the frequency table never holds more than 26 keys."
+       },
        "debrief": "Check both how values are recognized and what information the next item needs\nabout items already processed.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "is_anagram",
        "practice": [
@@ -19607,6 +20069,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Assume average-case dictionary lookups.",
+        "explanation": "One scan uses a dictionary that can store every earlier value and index."
+       },
        "debrief": "Ask whether the needed partner has already appeared, then record the\ncurrent value. Checking in this order prevents using the same index\ntwice. A dictionary brings the search to O(n) time with O(n) extra space.\n\n**Try the variation.** If more than one pair is possible, count all valid\npairs of different positions.",
        "function": "two_sum",
        "compare": "unordered",
@@ -19765,6 +20241,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(nL log(L + 1))",
+         "O(n + L)",
+         "O(n²L)"
+        ],
+        "space": [
+         "O(nL)",
+         "O(n²L)",
+         "O(1)"
+        ],
+        "variables": "n is the number of words and L is their maximum length. Include canonical keys, exclude returned groups.",
+        "explanation": "Each word is sorted to produce its key. In the worst case every key is distinct and must be stored."
+       },
        "debrief": "Check both how values are recognized and what information the next item needs\nabout items already processed.\n\n**Try the variation.** Extend the result to include the position of a witness\nfor each reported match.",
        "function": "group_anagrams",
        "compare": "unordered_nested",
@@ -19907,6 +20397,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(k)",
+         "O(1)"
+        ],
+        "variables": "n is the list length and k is the requested result size.",
+        "explanation": "The frequency array has one bucket per possible count, even when only a small number of results is requested."
+       },
        "debrief": "Separate the primary comparison from the rule used when those values are\nequal.\n\n**Try the variation.** Reverse the secondary ordering rule and work out which\nparts of your approach can stay the same.",
        "function": "top_k_frequent",
        "compare": "unordered",
@@ -20043,6 +20547,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length. Exclude the returned array and count arithmetic operations and stored integer values.",
+        "explanation": "Two passes fill and update the output. Only the two running products and indices are extra."
+       },
        "debrief": "The product before each index and the product after it are independent.\nStore one side in the output and multiply in the other in a second pass.\nThe empty product is 1.\n\n**Try the variation.** If division were allowed, would it be enough to\ncompute the total product when the input contains one zero? What about\ntwo?",
        "function": "product_except_self",
        "practice": [
@@ -20163,6 +20681,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the input length. Assume average-case set operations.",
+        "explanation": "The set stores all distinct input values. Only the first value in each run starts a scan, so the scans together visit each distinct value once."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "longest_consecutive",
        "practice": [
@@ -20297,6 +20829,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length.",
+        "explanation": "Both pointers only move inward, even when skipping punctuation. The reference makes no cleaned copy."
+       },
        "debrief": "A candidate can only be discarded when the ordering or another invariant\nrules it out. Explain that rule for one concrete step.\n\n**Try the variation.** Change the result to include original positions.\nDecide what bookkeeping the same search would require.",
        "function": "is_palindrome",
        "practice": [
@@ -20426,6 +20972,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the length of the sorted list.",
+        "explanation": "Every step moves one boundary inward and stores only the current positions and sum."
+       },
        "debrief": "A candidate can only be discarded when the ordering or another invariant\nrules it out. Explain that rule for one concrete step.\n\n**Try the variation.** Change the result to include original positions.\nDecide what bookkeeping the same search would require.",
        "function": "two_sum_sorted",
        "practice": [
@@ -20492,6 +21052,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the original length of the sorted list.",
+        "explanation": "Each item is read once and distinct items are copied inside the same list."
+       },
        "debrief": "A candidate can only be discarded when the ordering or another invariant\nrules it out. Explain that rule for one concrete step.\n\n**Try the variation.** Change the result to include original positions.\nDecide what bookkeeping the same search would require.",
        "practice": [
         {
@@ -20616,6 +21190,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of walls.",
+        "explanation": "One boundary moves inward after each comparison, so only linear work and a few working values are needed."
+       },
        "debrief": "A candidate can only be discarded when the ordering or another invariant\nrules it out. Explain that rule for one concrete step.\n\n**Try the variation.** Change the result to include original positions.\nDecide what bookkeeping the same search would require.",
        "function": "max_area",
        "practice": [
@@ -20817,6 +21405,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n log n)",
+         "O(n³)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the array length. Exclude returned triplets.",
+        "explanation": "Each fixed first value can require an inward scan. Sorting builds a working list, with linear space."
+       },
        "debrief": "In sorted order, fixing one value leaves a two-value target. Moving the\nsmaller or larger pointer changes the sum predictably. Skip repeated\nvalues only when they would produce the same triplet again.\n\n**Try the variation.** Count distinct index triplets instead of returning\ndistinct value triplets.",
        "function": "three_sum",
        "compare": "unordered_nested",
@@ -20983,6 +21585,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(nk)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(k)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length and k is the window width. Count Python slices.",
+        "explanation": "Updating each window is constant work. The initial slice copies k entries temporarily."
+       },
        "debrief": "A window represents only the current contiguous range. Check how its summary\nchanges when an item enters or leaves.\n\n**Try the variation.** Return the endpoints of the best window and define\nwhat to do when two windows tie.",
        "function": "max_window_sum",
        "practice": [
@@ -21096,6 +21712,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of prices.",
+        "explanation": "A single pass maintains the lowest earlier price and the best profit in two variables."
+       },
        "debrief": "A window represents only the current contiguous range. Check how its summary\nchanges when an item enters or leaves.\n\n**Try the variation.** Return the endpoints of the best window and define\nwhat to do when two windows tie.",
        "function": "max_profit",
        "practice": [
@@ -21178,6 +21808,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(min(n, A))",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length and A is the available alphabet size.",
+        "explanation": "The left boundary never moves backward and the dictionary remembers at most one index per distinct character."
+       },
        "debrief": "The current window must stay contiguous and contain no repeated\ncharacters. A last-seen index lets the left edge move forward without\nmoving back across an older occurrence.\n\n**Try the variation.** Return the substring itself, choosing the earliest\none on ties.",
        "function": "longest_unique",
        "practice": [
@@ -21301,6 +21945,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the list length.",
+        "explanation": "Each position enters and leaves the range at most once. Only indices, the total and the best length are stored."
+       },
        "debrief": "Positive values make the running sum increase as the right edge moves and\ndecrease as the left edge moves. Keep shrinking a qualifying window while\nit still qualifies.\n\n**Try the variation.** Find an input with a negative value for which this\nwindow rule fails.",
        "function": "min_subarray_len",
        "practice": [
@@ -21391,6 +22049,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length. The alphabet is fixed to 26 uppercase letters.",
+        "explanation": "The boundaries advance at most n times each. The counts table has a fixed maximum size."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "character_replacement",
        "practice": [
@@ -21535,6 +22207,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the string length.",
+        "explanation": "Each character is processed once. A long run of opening brackets can fill the stack linearly."
+       },
        "debrief": "The order of pending work is part of the problem. Trace items with the same\nvalue as well as different values so they remain distinguishable.\n\n**Try the variation.** Expose the largest number of pending items seen during\nprocessing.",
        "function": "is_valid",
        "practice": [
@@ -21596,6 +22282,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of stored values. Use amortized time for push and pop, and worst-case time for top and get_min.",
+        "explanation": "Each entry stores its value and the minimum at that depth. A query reads the final entry immediately."
+       },
        "debrief": "An operation can return a value and change state. Trace those effects\nseparately and check them with an independent object.\n\n**Try the variation.** Add a way to inspect the state without changing it,\nand explain why the next operation should behave as before.",
        "practice": [
         {
@@ -21658,6 +22358,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of queued values. Give amortized time per operation.",
+        "explanation": "A single transfer can cost linear time, but each item crosses between stacks at most once over a sequence of operations."
+       },
        "debrief": "The order of pending work is part of the problem. Trace items with the same\nvalue as well as different values so they remain distinguishable.\n\n**Try the variation.** Expose the largest number of pending items seen during\nprocessing.",
        "practice": [
         {
@@ -21784,6 +22498,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of tokens. Count arithmetic operations.",
+        "explanation": "Each token is handled once. The pending operand stack can grow when many numbers arrive before an operator."
+       },
        "debrief": "The order of pending work is part of the problem. Trace items with the same\nvalue as well as different values so they remain distinguishable.\n\n**Try the variation.** Expose the largest number of pending items seen during\nprocessing.",
        "function": "eval_rpn",
        "practice": [
@@ -21920,6 +22648,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of temperatures. Exclude the returned waits.",
+        "explanation": "Every day's index is pushed once and popped at most once. A long unresolved run can leave all indexes on the stack."
+       },
        "debrief": "Keep unresolved indices in nonincreasing temperature order. A strictly\nwarmer arrival can resolve several indices. Each index enters and leaves\nthe stack at most once.\n\n**Try the variation.** Return the wait for a day that is at least as\nwarm.",
        "function": "daily_temperatures",
        "practice": [
@@ -22040,6 +22782,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of bars.",
+        "explanation": "Each bar enters and leaves the stack at most once. The stack and the copy with a sentinel are linear-size."
+       },
        "debrief": "The order of pending work is part of the problem. Trace items with the same\nvalue as well as different values so they remain distinguishable.\n\n**Try the variation.** Expose the largest number of pending items seen during\nprocessing.",
        "function": "largest_rectangle",
        "practice": [
@@ -22217,6 +22973,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log n)",
+         "O(n)"
+        ],
+        "variables": "n is the number of sorted items.",
+        "explanation": "The search halves its range with each step and uses no recursion."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "search",
        "practice": [
@@ -22318,6 +23088,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log n)",
+         "O(n)"
+        ],
+        "variables": "n is the number of sorted items.",
+        "explanation": "A half-open interval shrinks by about half per iteration. Only interval bounds and a midpoint are needed."
+       },
        "debrief": "Distinguish a legitimate empty or zero result from the result specified when\nthe requested item cannot be found.\n\n**Try the variation.** Return the reason for an unsuccessful result alongside\nthe original result. Decide which kinds of failure the caller needs to\ndistinguish.",
        "function": "search_insert",
        "practice": [
@@ -22399,6 +23183,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log(x + 1))",
+         "O(√x)",
+         "O(x + 1)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log(x + 1))",
+         "O(x + 1)"
+        ],
+        "variables": "x is the input integer. Count arithmetic operations.",
+        "explanation": "The interval starts at zero through x and halves. No list or recursive call stack is built."
+       },
        "debrief": "Each comparison has to shrink the set of possible answers while retaining the\none the contract asks for. Check the final one-element range.\n\n**Try the variation.** Return the boundary immediately before the requested\nposition as well and define what happens at either end.",
        "function": "int_sqrt",
        "practice": [
@@ -22539,6 +23337,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log n)",
+         "O(n)"
+        ],
+        "variables": "n is the sorted list length.",
+        "explanation": "Two boundary searches still take logarithmic work in total. Each uses only indices."
+       },
        "debrief": "One search finds the first value at least as large as the target. Another\nfinds the first strictly larger value. These boundaries also let you\nrecognize when the target is absent.\n\n**Try the variation.** Use two boundaries to count the entries in an\ninclusive value range.",
        "function": "search_range",
        "practice": [
@@ -22675,6 +23487,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(log n)",
+         "O(n)"
+        ],
+        "variables": "n is the list length.",
+        "explanation": "One sorted half can always be identified, allowing a half to be discarded at every step."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "search_rotated",
        "practice": [
@@ -22796,6 +23622,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(M + 1))",
+         "O(nM)",
+         "O(n + M)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(M)"
+        ],
+        "variables": "n is the folder count and M is the maximum folder size.",
+        "explanation": "Each feasibility check scans the folders and the trial capacity is chosen by a boundary search. The scan accumulates only a total."
+       },
        "debrief": "Round each folder's transfer time up independently. Feasibility moves in only one\ndirection as speed rises, so a boundary search finds the first feasible\nspeed.\n\n**Try the variation.** How does adding one available hour change the\nrange of feasible speeds?",
        "function": "min_eating_speed",
        "practice": [
@@ -22910,6 +23750,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of linked nodes.",
+        "explanation": "Each link is flipped once, while a few pointers preserve the rest of the chain."
+       },
        "debrief": "Treat the returned result and changes to the original object as separate\nobligations. Verify both.\n\n**Try the variation.** Return a new result while leaving the original input\nintact. Identify the extra memory you would need.",
        "setup": "def build(values):\n    head = None\n    for v in reversed(values):\n        head = ListNode(v, head)\n    return head\n\ndef to_list(head):\n    out = []\n    while head is not None:\n        out.append(head.val)\n        head = head.next\n        if len(out) > 10000:\n            raise AssertionError(\"the list seems to loop forever (a cycle)\")\n    return out\n",
        "practice": [
@@ -22967,6 +23821,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of nodes.",
+        "explanation": "Fast and slow pointers traverse the chain together and allocate no node collections."
+       },
        "debrief": "A node is distinct from its stored value. Trace pointer updates with a\ndiagram, then check the head and the final link.\n\n**Try the variation.** Return a new list with the same intended values and\nleave every original link intact.",
        "setup": "def build(values):\n    head = None\n    for v in reversed(values):\n        head = ListNode(v, head)\n    return head\n\ndef to_list(head):\n    out = []\n    while head is not None:\n        out.append(head.val)\n        head = head.next\n        if len(out) > 10000:\n            raise AssertionError(\"the list seems to loop forever (a cycle)\")\n    return out\n",
        "practice": [
@@ -23035,6 +23903,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(a + b)",
+         "O(ab)",
+         "O(log(a + b))"
+        ],
+        "space": [
+         "O(1)",
+         "O(a + b)",
+         "O(ab)"
+        ],
+        "variables": "a and b are the two list lengths.",
+        "explanation": "Each picked node is relinked once. The old nodes are reused with a dummy node and working pointers."
+       },
        "debrief": "A node is distinct from its stored value. Trace pointer updates with a\ndiagram, then check the head and the final link.\n\n**Try the variation.** Return a new list with the same intended values and\nleave every original link intact.",
        "setup": "def build(values):\n    head = None\n    for v in reversed(values):\n        head = ListNode(v, head)\n    return head\n\ndef to_list(head):\n    out = []\n    while head is not None:\n        out.append(head.val)\n        head = head.next\n        if len(out) > 10000:\n            raise AssertionError(\"the list seems to loop forever (a cycle)\")\n    return out\n",
        "practice": [
@@ -23100,6 +23982,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of distinct reachable nodes.",
+        "explanation": "The two pointers either reach the end or meet in at most a linear number of moves."
+       },
        "debrief": "A cycle is about node identity. Pointers moving at different speeds meet\nin a cycle because their relative distance changes by one per step. In an\nacyclic list, the faster pointer reaches the end.\n\n**Try the variation.** Count how many nodes are in the cycle.",
        "setup": "def build_cycle(values, pos):\n    \"\"\"Build a list; the last node points back to index pos (-1 = no cycle).\"\"\"\n    nodes = [ListNode(v) for v in values]\n    for i in range(len(nodes) - 1):\n        nodes[i].next = nodes[i + 1]\n    if pos >= 0 and nodes:\n        nodes[-1].next = nodes[pos]\n    return nodes[0] if nodes else None\n",
        "practice": [
@@ -23161,6 +24057,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of nodes, not the input's distance from the end.",
+        "explanation": "The pointers travel the list with a fixed gap. Relinking around one node needs constant working memory."
+       },
        "debrief": "A node is distinct from its stored value. Trace pointer updates with a\ndiagram, then check the head and the final link.\n\n**Try the variation.** Return a new list with the same intended values and\nleave every original link intact.",
        "setup": "def build(values):\n    head = None\n    for v in reversed(values):\n        head = ListNode(v, head)\n    return head\n\ndef to_list(head):\n    out = []\n    while head is not None:\n        out.append(head.val)\n        head = head.next\n        if len(out) > 10000:\n            raise AssertionError(\"the list seems to loop forever (a cycle)\")\n    return out\n",
        "practice": [
@@ -23448,6 +24358,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n·2ⁿ)",
+         "O(2ⁿ)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(2ⁿ)",
+         "O(n·2ⁿ)"
+        ],
+        "variables": "n is the number of input items. Exclude the returned subsets.",
+        "explanation": "There are two choices per item, and copying all the successful paths writes n·2ⁿ elements up to a constant factor. The active path and recursion stack are linear."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "subsets",
        "compare": "unordered_nested",
@@ -23798,6 +24722,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n·n!)",
+         "O(n!)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(n!)",
+         "O(n·n!)"
+        ],
+        "variables": "n is the number of input items. Exclude the returned permutations.",
+        "explanation": "The reference generates n! results of length n. The used flags, active path and recursion stack are linear in n."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "permute",
        "compare": "unordered",
@@ -23912,6 +24850,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(nC)",
+         "O(C)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n²)",
+         "O(n)",
+         "O(nC)"
+        ],
+        "variables": "n is the pair count and C is Catalan(n), the number of valid strings. Exclude the returned strings.",
+        "explanation": "The search builds valid prefixes and output strings of length up to 2n. In Python, each recursive level holds its own prefix copy, so the active copies can take quadratic space."
+       },
        "debrief": "One branch should not leak its choices into another. Check termination and\nduplicate choices separately.\n\n**Try the variation.** Count the valid results without constructing all the\nreturned objects. Decide what information the search still needs.",
        "function": "generate_parentheses",
        "compare": "unordered",
@@ -24114,6 +25066,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1) + nV + DL)",
+         "O(n + V)",
+         "O(DL)"
+        ],
+        "space": [
+         "O(n + D)",
+         "O(D²)",
+         "O(V)"
+        ],
+        "variables": "n is the number of candidates, D is maximum depth, V is the number of visited choice states, and L is the number of emitted combinations. Exclude the output.",
+        "explanation": "Sorting costs n log n. Each state can examine up to n candidates and each saved result can copy D values. The sorted candidates, path and call stack are the main extra storage."
+       },
        "debrief": "Consistent candidate order gives each combination one path through the\nsearch. Reusing an index permits repetition, and positive candidates make\na negative remainder a dead end.\n\n**Try the variation.** Allow each candidate to be picked at most once.",
        "function": "combination_sum",
        "compare": "unordered_nested",
@@ -24200,6 +25166,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n·n!)",
+         "O(n²)",
+         "O(n³)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the board side length. Give a worst-case upper bound for this implementation.",
+        "explanation": "The search has at most factorially many partial placements and tries n columns at each state. The sets and recursion track one placement per active row."
+       },
        "debrief": "One branch should not leak its choices into another. Check termination and\nduplicate choices separately.\n\n**Try the variation.** Count the valid results without constructing all the\nreturned objects. Decide what information the search still needs.",
        "function": "total_n_queens",
        "practice": [
@@ -24313,6 +25293,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the node count and h is the tree height.",
+        "explanation": "Every node contributes once and the deepest recursive path determines stack space."
+       },
        "debrief": "An operation can return a value and change state. Trace those effects\nseparately and check them with an independent object.\n\n**Try the variation.** Add a way to inspect the state without changing it,\nand explain why the next operation should behave as before.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24373,6 +25367,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the node count and h is the tree height.",
+        "explanation": "Each node swaps its links once. The original nodes are reused, with a recursive frame per active level."
+       },
        "debrief": "Trace the empty subtree separately and check how the parent combines\ninformation from children that are present.\n\n**Try the variation.** Return a node or path that witnesses the result as\nwell as the result itself.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24436,6 +25444,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the maximum node count of the two trees and h their maximum height.",
+        "explanation": "In the worst case the reference compares every matching position. The recursion only holds one path of comparisons at a time."
+       },
        "debrief": "Trace the empty subtree separately and check how the parent combines\ninformation from children that are present.\n\n**Try the variation.** Return a node or path that witnesses the result as\nwell as the result itself.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24498,6 +25520,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(w)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the node count and w is the maximum width. Exclude returned levels.",
+        "explanation": "Each node is queued and read once. The queue can briefly hold parts of two levels, each bounded by w."
+       },
        "debrief": "Trace the empty subtree separately and check how the parent combines\ninformation from children that are present.\n\n**Try the variation.** Return a node or path that witnesses the result as\nwell as the result itself.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24567,6 +25603,20 @@
          "code": "root = None\nfor value in reversed(range(1500)):\n    root = TreeNode(value, None, root)\nassert is_valid_bst(root) is True\n"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the node count and h is the tree height.",
+        "explanation": "The explicit depth-first stack stores at most a bounded number of pending nodes per active level."
+       },
        "debrief": "Every ancestor can tighten the range of values a node can hold. Checking\nonly against a parent loses those older restrictions. An explicit stack\nalso avoids recursion depth limits.\n\n**Try the variation.** Allow duplicate values in the right subtree only.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24625,6 +25675,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(h)",
+         "O(n²)",
+         "O(2ʰ)"
+        ],
+        "space": [
+         "O(1)",
+         "O(h)",
+         "O(n²)"
+        ],
+        "variables": "h is the height of the search tree.",
+        "explanation": "One comparison step follows only one branch. The reference stores a current node and no search history."
+       },
        "debrief": "Trace the empty subtree separately and check how the parent combines\ninformation from children that are present.\n\n**Try the variation.** Return a node or path that witnesses the result as\nwell as the result itself.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24688,6 +25752,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the node count and h is the tree height.",
+        "explanation": "Each node contributes its downward gain once. Combining gains uses constant work per node and stack depth h."
+       },
        "debrief": "Trace the empty subtree separately and check how the parent combines\ninformation from children that are present.\n\n**Try the variation.** Return a node or path that witnesses the result as\nwell as the result itself.",
        "setup": "from collections import deque as _deque\n\ndef build_tree(values):\n    \"\"\"Level-order list (None = missing child) -> root TreeNode.\"\"\"\n    if not values or values[0] is None:\n        return None\n    root = TreeNode(values[0])\n    queue = _deque([root])\n    i = 1\n    while queue and i < len(values):\n        node = queue.popleft()\n        if i < len(values) and values[i] is not None:\n            node.left = TreeNode(values[i])\n            queue.append(node.left)\n        i += 1\n        if i < len(values) and values[i] is not None:\n            node.right = TreeNode(values[i])\n            queue.append(node.right)\n        i += 1\n    return root\n\ndef tree_to_list(root):\n    \"\"\"Root TreeNode -> level-order list, trailing None values removed.\"\"\"\n    out = []\n    queue = _deque([root])\n    while queue:\n        node = queue.popleft()\n        if node is None:\n            out.append(None)\n            continue\n        out.append(node.val)\n        queue.append(node.left)\n        queue.append(node.right)\n        if len(out) > 100000:\n            raise AssertionError(\"the tree seems to contain a loop\")\n    while out and out[-1] is None:\n        out.pop()\n    return out\n\ndef find(root, val):\n    \"\"\"Return the node holding val (or None).\"\"\"\n    if root is None or root.val == val:\n        return root\n    return find(root.left, val) or find(root.right, val)\n",
        "practice": [
@@ -24814,6 +25892,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(S + Q)",
+         "O(SQ)",
+         "O((S + Q)²)"
+        ],
+        "space": [
+         "O(S)",
+         "O(1)",
+         "O(SQ)"
+        ],
+        "variables": "S is the total length of stored words and Q is the total length of queries. Exclude the returned labels.",
+        "explanation": "Each letter insertion or lookup takes expected constant time. The trie can allocate an edge per stored letter."
+       },
        "debrief": "Distinguish a legitimate empty or zero result from the result specified when\nthe requested item cannot be found.\n\n**Try the variation.** Return the reason for an unsuccessful result alongside\nthe original result. Decide which kinds of failure the caller needs to\ndistinguish.",
        "function": "classify_queries",
        "topic": "prefix-indexes"
@@ -24915,6 +26007,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(S + Q)",
+         "O(SQ)",
+         "O((S + Q)²)"
+        ],
+        "space": [
+         "O(S)",
+         "O(1)",
+         "O(SQ)"
+        ],
+        "variables": "S is total stored word length and Q is total queried prefix length. Exclude returned counts.",
+        "explanation": "The trie adds one count update per inserted character and scans only the queried prefix. Stored edges determine working memory."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "prefix_counts",
        "topic": "prefix-indexes"
@@ -25141,6 +26247,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of stones.",
+        "explanation": "Heap initialization is linear. Each round removes at least one stone and makes a bounded number of logarithmic heap operations."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "function": "last_stone_weight",
        "practice": [
@@ -25262,6 +26382,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of ropes.",
+        "explanation": "There are n minus one joins, each with two removals and one insertion in the heap copy."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "min_rope_cost",
        "practice": [
@@ -25378,6 +26512,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(k + 1))",
+         "O(n²)",
+         "O(k)"
+        ],
+        "space": [
+         "O(k)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the input length and k is the requested rank.",
+        "explanation": "The heap performs at most two operations per value and keeps at most k entries between iterations."
+       },
        "debrief": "A min-heap retains the k largest values seen so far, including\nduplicates. Its smallest element is the cutoff. This uses O(k) extra\nspace.\n\n**Try the variation.** Report a kth-largest value after each new input,\nonce k values have arrived.",
        "function": "find_kth_largest",
        "practice": [
@@ -25573,6 +26721,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(k + 1))",
+         "O(n²)",
+         "O(k)"
+        ],
+        "space": [
+         "O(k)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of points and k is the requested count. Exclude returned points.",
+        "explanation": "Each point takes one distance calculation and up to two heap operations. The heap retains k points."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return only the first few items under the same order\nrules. Identify a case where an early cutoff would give the wrong answer.",
        "function": "k_closest",
        "compare": "unordered",
@@ -25641,6 +26803,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log(k + 1))",
+         "O(k)",
+         "O(k²)"
+        ],
+        "space": [
+         "O(k)",
+         "O(k²)",
+         "O(1)"
+        ],
+        "variables": "k is the rank. Analyze one add after initialization, including persistent heap storage.",
+        "explanation": "An add does at most two heap operations with at most k plus one entries. Initialization calls add once per starting value."
+       },
        "debrief": "An operation can return a value and change state. Trace those effects\nseparately and check them with an independent object.\n\n**Try the variation.** Add a way to inspect the state without changing it,\nand explain why the next operation should behave as before.",
        "practice": [
         {
@@ -25794,6 +26970,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(k + N log(k + 1))",
+         "O(Nk + k)",
+         "O(N + k)"
+        ],
+        "space": [
+         "O(k)",
+         "O(1)",
+         "O(Nk + k)"
+        ],
+        "variables": "k is the number of lists and N their total length. Exclude the merged output.",
+        "explanation": "Initialization inspects all k lists. Each output value performs heap work while at most one item per list is pending."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "function": "merge_k_sorted",
        "practice": [
@@ -25970,6 +27160,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n + k log(n + 1))",
+         "O(k)",
+         "O(nk)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of rows and k is the requested rank.",
+        "explanation": "Heap initialization inserts one front entry per row. Each later pop advances one front with a logarithmic update."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "kth_smallest",
        "practice": [
@@ -26148,6 +27352,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(h + k log(h + 1))",
+         "O(h + k)",
+         "O(kh + k)"
+        ],
+        "space": [
+         "O(h)",
+         "O(1)",
+         "O(kh + h)"
+        ],
+        "variables": "h is the smaller of k and the length of a. Analyze the worst case with at least k available pairs. Exclude returned sums.",
+        "explanation": "There are h initial entries and up to k emitted sums. Only the current front of each seeded row is pending."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "function": "k_smallest_sums",
        "practice": [
@@ -26218,6 +27436,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of stored values. Give insertion time. Finding the median itself reads the heap tops.",
+        "explanation": "An insertion rebalances two heaps with a bounded number of logarithmic operations. The heaps together retain every value."
+       },
        "debrief": "An operation can return a value and change state. Trace those effects\nseparately and check them with an independent object.\n\n**Try the variation.** Add a way to inspect the state without changing it,\nand explain why the next operation should behave as before.",
        "practice": [
         {
@@ -26362,6 +27594,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the input length. Exclude the returned medians.",
+        "explanation": "Each number takes logarithmic heap work and remains stored in one of the heaps."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "running_medians",
        "topic": "heap-two-heaps"
@@ -26426,6 +27672,20 @@
          "label": "Independent checks in the same session"
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length. The alphabet is fixed. Exclude the returned string but count working buffers.",
+        "explanation": "With a fixed alphabet the heap operations are bounded. A separate list holds all output characters before joining."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "setup": "from collections import Counter as _Counter\n\ndef check(s, got, possible=True):\n    if not possible:\n        assert got == \"\", f\"expected \\\"\\\" (impossible), got {got!r}\"\n        return\n    assert isinstance(got, str) and got != \"\", f\"expected a rearrangement of {s!r}, got {got!r}\"\n    assert _Counter(got) == _Counter(s), f\"{got!r} does not use exactly the letters of {s!r}\"\n    for i in range(1, len(got)):\n        assert got[i] != got[i - 1], f\"{got!r} has two {got[i]!r} side by side\"\n",
        "practice": [
@@ -26563,6 +27823,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(T + I log(A + 1))",
+         "O(I log(A + 1))",
+         "O(T² + I)"
+        ],
+        "space": [
+         "O(A)",
+         "O(1)",
+         "O(T² + A)"
+        ],
+        "variables": "I is the input length, A the number of distinct task labels, and T the number of simulated intervals including idle ones. Give a worst-case bound with alphabet size treated as a parameter.",
+        "explanation": "Counting scans the input. The clock advances through idle intervals too, and there are at most a constant number of heap operations per executed task. The queues hold counts by task type."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "function": "least_interval",
        "practice": [
@@ -26718,6 +27992,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the project count. The loop stops when no project remains.",
+        "explanation": "Sorting and moving each project through the heap dominate. The sorted project list and the available heap are linear in n."
+       },
        "debrief": "Separate the rule for who is processed next from whether a candidate should\nbe included at all.\n\n**Try the variation.** Return the original arrival index along with each\nreported value and define a stable tie rule.",
        "function": "max_capital",
        "practice": [
@@ -27042,6 +28330,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E log(E + 1))",
+         "O(V + E²)",
+         "O(V·E²)"
+        ],
+        "space": [
+         "O(E)",
+         "O(1)",
+         "O(V·E²)"
+        ],
+        "variables": "V is vertex count and E is edge count. Exclude the returned adjacency lists, and count worst-case Python sort workspace.",
+        "explanation": "Edges are inserted in both directions. Sorting each neighbor list takes at most O(E log(E + 1)) total, with temporary workspace bounded by the largest list."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "build_adjacency",
        "topic": "graph-adjacency"
@@ -27177,6 +28479,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is the vertex count and E the edge count.",
+        "explanation": "Traversal visits every vertex and scans each undirected edge twice. Adjacency lists, visited flags and the traversal stack dominate space."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "count_components",
        "practice": [
@@ -27348,6 +28664,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is the vertex count and E the edge count.",
+        "explanation": "The reference builds adjacency lists and may traverse every reachable vertex and edge before returning."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "valid_path",
        "practice": [
@@ -27523,6 +28853,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is the vertex count and E the edge count.",
+        "explanation": "Each vertex receives a color at most once. Checking all edges and storing the adjacency lists account for the bounds."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "is_bipartite",
        "practice": [
@@ -27753,6 +29097,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(RC)",
+         "O(1)",
+         "O(R²C²)"
+        ],
+        "variables": "R and C are the grid dimensions. Count the traversal stack.",
+        "explanation": "The outer scan and visits cover the grid a constant number of times. Marking cells in place does not remove the worst-case stack cost."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "num_islands",
        "practice": [
@@ -28005,6 +29363,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(S)",
+         "O(S²)",
+         "O(log S)"
+        ],
+        "space": [
+         "O(S)",
+         "O(1)",
+         "O(S²)"
+        ],
+        "variables": "S is the size of the connected region that is recolored. Exclude the input image, which the function returns.",
+        "explanation": "Recoloring a cell marks it visited. Each changed cell generates four neighbor checks and may occupy one stack entry."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "flood_fill",
        "practice": [
@@ -28166,6 +29538,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(RC)",
+         "O(1)",
+         "O(R²C²)"
+        ],
+        "variables": "R and C are the grid dimensions.",
+        "explanation": "Each cell is scanned and each land cell is visited at most once. The stack can still grow with the land area."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "max_island_area",
        "practice": [
@@ -28345,6 +29731,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(RC)",
+         "O(1)",
+         "O(R²C²)"
+        ],
+        "variables": "R and C are the grid dimensions.",
+        "explanation": "Bounded-degree grid cells are visited at most once. The visited set and queue use space bounded by the number of cells."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "shortest_path",
        "practice": [
@@ -28556,6 +29956,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is the vertex count and E the edge count. Exclude the returned distances.",
+        "explanation": "Breadth-first traversal scans each vertex and incident edge at most once. The adjacency representation and queue remain extra."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "bfs_distances",
        "topic": "graph-bfs-shortest"
@@ -28712,6 +30126,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(RC)",
+         "O(1)",
+         "O(R²C²)"
+        ],
+        "variables": "R and C are the grid dimensions.",
+        "explanation": "The initial scan finds sources. Each orange can enter the queue once, and the initial queue can already contain most of the grid."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "minutes_to_rot",
        "practice": [
@@ -28834,6 +30262,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(NA L²)",
+         "O(NA L)",
+         "O(N²A L²)"
+        ],
+        "space": [
+         "O(NL)",
+         "O(1)",
+         "O(N²L)"
+        ],
+        "variables": "N is the number of words, L the word length, and A the alphabet size. Count construction and hashing of generated strings.",
+        "explanation": "Each visited word tries A replacements at each of L positions. Constructing and hashing a candidate costs O(L). Seen words and the queue can retain O(NL) characters."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "ladder_length",
        "practice": [
@@ -29004,6 +30446,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is the course count and E the prerequisite count.",
+        "explanation": "Each course is queued at most once and each dependency is removed once. Adjacencies and indegrees are stored."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Return one witness path or component membership along\nwith the current result, where it makes sense.",
        "function": "can_finish",
        "practice": [
@@ -29194,6 +30650,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E)",
+         "O(V·E)",
+         "O((V + E)²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E)"
+        ],
+        "variables": "V is vertex count and E is edge count.",
+        "explanation": "DFS scans neighbor lists while tracking the parent edge. The adjacency lists, visited flags and stack account for extra memory."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "has_cycle",
        "topic": "graph-topo"
@@ -29406,6 +30876,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(E + V log(V + 1))",
+         "O(V + E)",
+         "O(V·E + V²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E + V²)"
+        ],
+        "variables": "V is the course count and E the prerequisite count. Exclude the returned order.",
+        "explanation": "Edges are handled once. Ready vertices enter and leave a priority queue once each, adding logarithmic work per vertex."
+       },
        "debrief": "The order in which nodes are noticed matters, and an edge does not always\nmean a node must be processed again.\n\n**Try the variation.** Describe what would change if the input arrived in\nbatches and the program could not reread an earlier batch.",
        "function": "course_order",
        "practice": [
@@ -29545,6 +31029,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(E + V log(V + 1))",
+         "O(V + E)",
+         "O(V·E + V²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(1)",
+         "O(V·E + V²)"
+        ],
+        "variables": "V is the job count and E the dependency count. Exclude the returned order.",
+        "explanation": "Every dependency is visited once. Each job's ready-queue insert and removal cost logarithmic time."
+       },
        "debrief": "Every job's incoming dependencies determine when it becomes eligible.\nChoosing the smallest eligible ID gives the smallest feasible next\nposition. Any jobs left after eligibility runs out were blocked by a cycle.\n\n**Try the variation.** Group jobs into rounds in which every job can run at\nonce.",
        "function": "job_order",
        "topic": "graph-order-and-shortest-paths"
@@ -29653,6 +31151,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(V + E log(E + 1))",
+         "O(V + E)",
+         "O(V·E + V²)"
+        ],
+        "space": [
+         "O(V + E)",
+         "O(V)",
+         "O(1)"
+        ],
+        "variables": "V is the location count and E is the route count. Count stale heap entries.",
+        "explanation": "Adjacency and distance initialization costs V plus E. A relaxation can add a new heap entry even while an older one is pending, giving up to E such entries."
+       },
        "debrief": "A nonnegative edge cannot reduce a route's cost. Take the smallest\ntentative cost first. A location may enter the queue again when you find a\ncheaper way to reach it.\n\n**Try the variation.** Return both the minimum cost and one path that\nachieves it.",
        "function": "courier_cost",
        "topic": "graph-order-and-shortest-paths"
@@ -29893,6 +31405,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(a log(a + 1) + b log(b + 1))",
+         "O(a + b)",
+         "O(ab + a + b)"
+        ],
+        "space": [
+         "O(a + b)",
+         "O(1)",
+         "O(ab + a + b)"
+        ],
+        "variables": "a is the child count and b the cookie count.",
+        "explanation": "The reference sorts both collections into new lists, then makes a linear matching pass."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "max_content",
        "practice": [
@@ -30021,6 +31547,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of payments.",
+        "explanation": "Each payment updates two counters with a fixed number of decisions."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "can_give_change",
        "practice": [
@@ -30163,6 +31703,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the station count.",
+        "explanation": "Total sums take one scan each. A third pass updates the candidate starting station and its running balance."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "start_station",
        "practice": [
@@ -30294,6 +31848,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the meeting count.",
+        "explanation": "Sorting creates a copy, after which a single adjacent comparison per meeting suffices."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "can_attend",
        "topic": "greedy-merge"
@@ -30500,6 +32068,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the interval count. Exclude the returned intervals.",
+        "explanation": "The reference sorts a copy and processes each ordered interval once. The copy makes extra space linear."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "merge_intervals",
        "practice": [
@@ -30726,6 +32308,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of existing intervals. Exclude the returned list, but count temporary slices.",
+        "explanation": "The reference scans the sorted input and appends the remaining suffix. The final Python slice can copy almost the entire input temporarily."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "insert_interval",
        "practice": [
@@ -30894,6 +32490,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of intervals.",
+        "explanation": "Python sorts a copy by right endpoints. The following greedy scan keeps a fixed amount of state."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "min_arrows",
        "practice": [
@@ -31057,6 +32667,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the number of intervals.",
+        "explanation": "Sorting a copy by end time dominates, with linear temporary storage. Only the last end and a count are needed in the scan."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "erase_overlap",
        "practice": [
@@ -31232,6 +32856,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the meeting count.",
+        "explanation": "The start and end lists are independently sorted and then scanned without rewinding. Both lists occupy linear space."
+       },
        "debrief": "The maximum number of simultaneous meetings is a lower bound. Reusing\nrooms when they free up achieves it. At the same time, count endings\nbefore starts.\n\n**Try the variation.** Return the earliest time peak room usage begins.",
        "function": "min_meeting_rooms",
        "topic": "greedy-scheduling"
@@ -31344,6 +32982,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the array length.",
+        "explanation": "Each index is considered at most once while retaining only the farthest reachable index."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "can_jump",
        "practice": [
@@ -31463,6 +33115,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(log n)"
+        ],
+        "variables": "n is the array length.",
+        "explanation": "One pass extends the current reach and closes a jump window when its boundary is reached."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "min_jumps",
        "practice": [
@@ -31578,6 +33244,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length. The alphabet is fixed to 26 lowercase letters. Exclude the returned partition sizes.",
+        "explanation": "One pass records the last index of each letter and another closes partitions. The dictionary has a fixed maximum size."
+       },
        "debrief": "A local choice needs a reason it cannot make the rest of the problem worse.\nTrace the smallest case where two choices compete.\n\n**Try the variation.** Return the chosen positions or intervals as well as\nthe result, then check that the choices satisfy the original rules.",
        "function": "partition_labels",
        "practice": [
@@ -31786,6 +33466,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the stair count. Count arithmetic operations and stored integer values.",
+        "explanation": "The loop uses one addition per new stair and keeps only the two previous counts."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "climb_stairs",
        "practice": [
@@ -31889,6 +33583,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of stair costs.",
+        "explanation": "Each iteration updates two running states. No table grows with n."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "min_cost_climb",
        "practice": [
@@ -32000,6 +33708,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n·s)",
+         "O(n+s)",
+         "O(n²s)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n·s)"
+        ],
+        "variables": "n is the stair count and s the number of allowed step sizes.",
+        "explanation": "Each stair checks every allowed step. The reference stores one count per stair."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "count_climbs",
        "topic": "dp-fib"
@@ -32100,6 +33822,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of houses.",
+        "explanation": "The loop processes each house once and keeps two prior decisions rather than a full table."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "rob",
        "practice": [
@@ -32225,6 +33961,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of houses. Count the Python slices.",
+        "explanation": "The two linear subproblems exclude opposite endpoints. The slices allocate lists that can each be almost as long as the input."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "rob_circle",
        "practice": [
@@ -32343,6 +34093,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n + M)",
+         "O(nM)",
+         "O(M² + n)"
+        ],
+        "space": [
+         "O(M + 1)",
+         "O(1)",
+         "O(nM + 1)"
+        ],
+        "variables": "n is the input length and M its largest value.",
+        "explanation": "One scan fills a points table which has one slot per value up to M. A second scan processes that table."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "delete_and_earn",
        "practice": [
@@ -32455,6 +34219,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(c(A + 1))",
+         "O(c + A²)",
+         "O(log(A + 1))"
+        ],
+        "space": [
+         "O(A + 1)",
+         "O(1)",
+         "O(c(A + 1))"
+        ],
+        "variables": "A is the amount and c the number of coin denominations. Give the worst-case bound.",
+        "explanation": "The table has one entry per amount including zero, and each positive amount tries all coin values."
+       },
        "debrief": "Consider each coin as the last one used. Only a reachable smaller total\ncan contribute a candidate, and the best such candidate gives the minimum\ncount.\n\n**Try the variation.** Return one shortest list of coins instead of the\ncount.",
        "function": "coin_change",
        "practice": [
@@ -32569,6 +34347,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(c(A + 1))",
+         "O(c + A²)",
+         "O(log(A + 1))"
+        ],
+        "space": [
+         "O(A + 1)",
+         "O(1)",
+         "O(c(A + 1))"
+        ],
+        "variables": "A is the amount and c the denomination count. Count arithmetic operations.",
+        "explanation": "Each denomination can update all reachable amount positions. The one-dimensional table is reused between denominations."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "coin_ways",
        "practice": [
@@ -32664,6 +34456,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n√n)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(√n)",
+         "O(n²)"
+        ],
+        "variables": "n is the input value.",
+        "explanation": "Each total considers up to √n perfect squares. The table stores one answer per total."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "num_squares",
        "practice": [
@@ -32796,6 +34602,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the array length. Count the Python slice in the reference code.",
+        "explanation": "The running optimum requires only two scalar states, but the reference loops over a copy of all items after the first."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "max_subarray",
        "practice": [
@@ -32921,6 +34741,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n log(n + 1))",
+         "O(n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(log n)"
+        ],
+        "variables": "n is the array length.",
+        "explanation": "The reference binary searches the tail candidates once per number. An increasing input can retain one tail per item."
+       },
        "debrief": "Check membership or eligibility separately from the order in which the result\npresents items.\n\n**Try the variation.** Change the order of the result while preserving the\nsame qualifying items. Which parts of the logic need to change?",
        "function": "length_of_lis",
        "practice": [
@@ -33048,6 +34882,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(log n)",
+         "O(n²)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the array length. Count the Python slice and treat arithmetic operations as units.",
+        "explanation": "The running minimum and maximum update in constant scalar work per step. The input slice adds linear memory."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "max_product",
        "practice": [
@@ -33166,6 +35014,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n³ + S)",
+         "O(n² + S)",
+         "O(n + S)"
+        ],
+        "space": [
+         "O(n + k)",
+         "O(1)",
+         "O(n³ + S)"
+        ],
+        "variables": "n is the string length, k the number of dictionary entries, and S their total length. Count substring creation and hashing.",
+        "explanation": "The code examines up to quadratic many candidate substrings, whose copies and hashes cost up to linear time each. The set holds references to dictionary entries plus a linear prefix table."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "word_break",
        "practice": [
@@ -33299,6 +35161,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(nkL)",
+         "O(n + kL)",
+         "O(n²kL)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(nkL)"
+        ],
+        "variables": "n is the string length, k the number of words, and L their maximum length. Count substring comparisons.",
+        "explanation": "Each prefix checks every word. A comparison can copy up to L characters from the input, bounded by n, and the counts table stores n plus one entries."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "count_splits",
        "topic": "dp-partition"
@@ -33382,6 +35258,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the digit string length. Count arithmetic operations.",
+        "explanation": "The loop examines one- and two-digit endings at each position. The ways array stores one count per prefix."
+       },
        "debrief": "The meaning of each saved result determines which smaller results can be\nreused. Check the initial cases before tracing a larger input.\n\n**Try the variation.** Return one sequence of decisions that reaches the\ncomputed result, where several decisions are possible.",
        "function": "num_decodings",
        "practice": [
@@ -33605,6 +35495,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(C)",
+         "O(RC)",
+         "O(1)"
+        ],
+        "variables": "R and C are the grid dimensions. Count arithmetic operations.",
+        "explanation": "The grid traversal updates one row of working values, reusing it for each successive row."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "unique_paths",
        "practice": [
@@ -33775,6 +35679,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(C)",
+         "O(RC)",
+         "O(1)"
+        ],
+        "variables": "R and C are the grid dimensions. Count arithmetic operations.",
+        "explanation": "Every grid cell updates one entry in the reused row. Obstacles reset entries without allocating another table."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "paths_with_rocks",
        "practice": [
@@ -33911,6 +35829,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(C)",
+         "O(RC)",
+         "O(1)"
+        ],
+        "variables": "R and C are the grid dimensions.",
+        "explanation": "Each cell does a fixed calculation from the top and left costs. One rolling row is enough to retain them."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "min_path_sum",
        "practice": [
@@ -34001,6 +35933,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O((n + 1)(m + 1))",
+         "O(n + m)",
+         "O(log(n + m + 1))"
+        ],
+        "space": [
+         "O((n + 1)(m + 1))",
+         "O(m + 1)",
+         "O(1)"
+        ],
+        "variables": "n and m are the string lengths. Count the table boundary row and column.",
+        "explanation": "The reference allocates a full table of prefix pairs and fills it with constant work per pair."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "lcs",
        "practice": [
@@ -34089,6 +36035,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O((n + 1)(m + 1))",
+         "O(n + m)",
+         "O(log(n + m + 1))"
+        ],
+        "space": [
+         "O((n + 1)(m + 1))",
+         "O(m + 1)",
+         "O(1)"
+        ],
+        "variables": "n and m are the string lengths. Count the table boundary row and column.",
+        "explanation": "The longest shared subsequence is computed using the full prefix-pair table. The final deletion count is constant work."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "min_deletions",
        "practice": [
@@ -34177,6 +36137,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O((n + 1)(m + 1))",
+         "O(n + m)",
+         "O(log(n + m + 1))"
+        ],
+        "space": [
+         "O(m + 1)",
+         "O((n + 1)(m + 1))",
+         "O(1)"
+        ],
+        "variables": "n is the first string's length and m is the second's. Count the initialized boundary entries.",
+        "explanation": "All prefix pairs are processed, but only the current row and previous row are live."
+       },
        "debrief": "A state compares two prefixes. Matching final characters cost nothing.\nOtherwise insertion, deletion, and replacement each reduce the prefixes\nin a different way.\n\n**Try the variation.** Give replacement a cost of 2 and identify a case\nwhere inserting and deleting now ties with replacing.",
        "function": "edit_distance",
        "practice": [
@@ -34309,6 +36283,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n(T + 1) + T + 1)",
+         "O(n + T²)",
+         "O(2ⁿ + T)"
+        ],
+        "space": [
+         "O(T + 1)",
+         "O(1)",
+         "O(n(T + 1) + T + 1)"
+        ],
+        "variables": "n is input length and T the nonnegative target.",
+        "explanation": "One table of T plus one entries is initialized. Each element can update every table entry in the worst case."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "has_subset_sum",
        "topic": "dp2-knapsack"
@@ -34443,6 +36431,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n(C + 1) + C + 1)",
+         "O(n + C²)",
+         "O(2ⁿ + C)"
+        ],
+        "space": [
+         "O(C + 1)",
+         "O(1)",
+         "O(n(C + 1) + C + 1)"
+        ],
+        "variables": "n is the item count and C the knapsack capacity.",
+        "explanation": "The table is initialized once, then updated across the available capacities for each item. Updating backwards reuses the same table."
+       },
        "debrief": "Taking an item must read values from before that item was processed. With\none table, scanning capacity downward preserves those earlier states.\n\n**Try the variation.** Compare the update order with coin change, where\nthe same coin can be reused.",
        "function": "knapsack",
        "topic": "dp2-knapsack"
@@ -34551,6 +36553,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n(S + 1))",
+         "O(n² + S)",
+         "O(log(S + 1))"
+        ],
+        "space": [
+         "O(S + 1)",
+         "O(1)",
+         "O(n(S + 1))"
+        ],
+        "variables": "n is the input length and S the sum of the values.",
+        "explanation": "After the parity check, the reference may process every item for all target values up to half the total. Only one table is kept."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "can_partition",
        "practice": [
@@ -34680,6 +36696,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n(S + 1))",
+         "O(n² + S)",
+         "O(log(S + 1))"
+        ],
+        "space": [
+         "O(S + 1)",
+         "O(1)",
+         "O(n(S + 1))"
+        ],
+        "variables": "n is the input length and S its total sum. Use a worst-case bound over the target.",
+        "explanation": "A table with up to S plus one positions counts combinations. Each input can affect up to all the positions."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "sign_ways",
        "practice": [
@@ -34801,6 +36831,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(k³)",
+         "O(k²)",
+         "O(k log k)"
+        ],
+        "space": [
+         "O(k²)",
+         "O(k)",
+         "O(1)"
+        ],
+        "variables": "k is the number of matrices.",
+        "explanation": "There are quadratic many subranges and up to k splits per range. A table stores one result per range."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "matrix_chain_cost",
        "topic": "dp2-interval"
@@ -34911,6 +36955,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O((m + 1)³)",
+         "O((m + 1)²)",
+         "O(m log(m + 1))"
+        ],
+        "space": [
+         "O((m + 1)²)",
+         "O(m + 1)",
+         "O(1)"
+        ],
+        "variables": "m is the number of cut locations.",
+        "explanation": "Each pair of cut boundaries is memoized, and a state can try each interior cut. The memo table dominates space."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "min_cut_cost",
        "practice": [
@@ -35016,6 +37074,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n³)",
+         "O(n²)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n²)",
+         "O(n)",
+         "O(1)"
+        ],
+        "variables": "n is the number of balloons. Consider n at least one.",
+        "explanation": "The reference processes quadratic many intervals and tries each possible last balloon. The interval table is quadratic."
+       },
        "debrief": "Distinguish a legitimate empty or zero result from the result specified when\nthe requested item cannot be found.\n\n**Try the variation.** Return the reason for an unsuccessful result alongside\nthe original result. Decide which kinds of failure the caller needs to\ndistinguish.",
        "function": "max_coins",
        "practice": [
@@ -35101,6 +37173,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length.",
+        "explanation": "Centered expansions can traverse linear distance at each of linear many centers. The answer is accumulated without storing the substrings."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "count_palindromes",
        "practice": [
@@ -35190,6 +37276,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n)",
+         "O(1)",
+         "O(n²)"
+        ],
+        "variables": "n is the string length. Exclude the final returned string but count intermediate string slices.",
+        "explanation": "Center expansions take quadratic work in the worst case. When a better result is sliced, the previous best string can still be live, using linear extra storage."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "longest_palindrome",
        "practice": [
@@ -35277,6 +37377,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n²)",
+         "O(n)",
+         "O(n log n)"
+        ],
+        "space": [
+         "O(n²)",
+         "O(n)",
+         "O(1)"
+        ],
+        "variables": "n is the string length.",
+        "explanation": "The nested iteration solves each pair of interval endpoints and stores all those results in a quadratic-size table."
+       },
        "debrief": "A state describes one specific partial problem. Boundary states must use the\nsame interpretation as interior states.\n\n**Try the variation.** Record enough information to reconstruct one optimal\nresult, or one valid witness in a feasibility problem.",
        "function": "longest_pal_subseq",
        "practice": [
@@ -35371,6 +37485,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of input positions. Treat fixed-width bit operations as constant time.",
+        "explanation": "Each position sets exactly one bit in a single mask, with no position table."
+       },
        "debrief": "Value equality and position identity answer different questions. Verify both\nthe number of results and which positions contributed.\n\n**Try the variation.** Return counts of qualifying occurrences as well as the\noriginal result. Explain what you would have to remember.",
        "function": "active_mask",
        "topic": "bit-masks-and-parity"
@@ -35438,6 +37566,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(n)",
+         "O(n²)",
+         "O(log n)"
+        ],
+        "space": [
+         "O(1)",
+         "O(n)",
+         "O(n²)"
+        ],
+        "variables": "n is the number of toggle requests. Treat fixed-width bit operations as constant time.",
+        "explanation": "Every request applies one exclusive OR to the same working mask. Duplicate requests still have to be processed."
+       },
        "debrief": "Compare the before and after patterns one position at a time. Test bit zero and\na higher bit independently.\n\n**Try the variation.** Add a read-only way to list all active positions without\nchanging the represented value.",
        "function": "toggle_switches",
        "topic": "bit-masks-and-parity"
@@ -35568,6 +37710,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(R)",
+         "O(1)",
+         "O(RC)"
+        ],
+        "variables": "R and C are the positive input dimensions. Exclude the returned matrix.",
+        "explanation": "Transposing the reversed rows writes one output per cell. The reversed row list and zip argument storage hold O(R) row references."
+       },
        "debrief": "Check row and column independently. A shape with different height and width\noften exposes a swapped coordinate rule.\n\n**Try the variation.** Describe how to reverse the operation when possible, or\nexplain what information would be needed to reverse it.",
        "function": "rotate_board",
        "topic": "coordinate-transformations"
@@ -35676,6 +37832,20 @@
          "hidden": true
         }
        ],
+       "complexity": {
+        "time": [
+         "O(RC)",
+         "O(R + C)",
+         "O(R²C²)"
+        ],
+        "space": [
+         "O(1)",
+         "O(R)",
+         "O(C)"
+        ],
+        "variables": "R and C are the grid dimensions.",
+        "explanation": "Every cell performs at most four neighbor checks and the reference stores only a running edge count."
+       },
        "debrief": "Check row and column independently. A shape with different height and width\noften exposes a swapped coordinate rule.\n\n**Try the variation.** Describe how to reverse the operation when possible, or\nexplain what information would be needed to reverse it.",
        "function": "exposed_edges",
        "topic": "coordinate-transformations"

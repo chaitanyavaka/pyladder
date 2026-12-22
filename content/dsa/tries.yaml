@@ -40,6 +40,15 @@ questions:
   topics:
     concepts: ["Trie traversal", "Word-ending markers", "Missing edges and partial matches"]
     syntax: ["Reading nested dictionaries"]
+  complexity:
+    time: ["O(S + Q)", "O(SQ)", "O((S + Q)²)"]
+    space: ["O(S)", "O(1)", "O(SQ)"]
+    variables: >-
+      S is the total length of stored words and Q is the total length of queries.
+      Exclude the returned labels.
+    explanation: >-
+      Each letter insertion or lookup takes expected constant time. The trie can
+      allocate an edge per stored letter.
   starter: |
     def classify_queries(words, queries):
         pass
@@ -116,6 +125,15 @@ questions:
   topics:
     concepts: ["Counts along a trie path", "Repeated input words"]
     syntax: ["Creating child entries in a dictionary", "Updating a stored count"]
+  complexity:
+    time: ["O(S + Q)", "O(SQ)", "O((S + Q)²)"]
+    space: ["O(S)", "O(1)", "O(SQ)"]
+    variables: >-
+      S is total stored word length and Q is total queried prefix length. Exclude
+      returned counts.
+    explanation: >-
+      The trie adds one count update per inserted character and scans only the
+      queried prefix. Stored edges determine working memory.
   starter: |
     def prefix_counts(words, prefixes):
         pass

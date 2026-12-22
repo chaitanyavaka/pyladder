@@ -71,6 +71,14 @@ questions:
       and explain why the next operation should behave as before.
     topics:
       concepts: ["Measure tree depth using subtree results", "Recognize an empty subtree"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(h)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the node count and h is the tree height.
+      explanation: >-
+        Every node contributes once and the deepest recursive path determines stack
+        space.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -196,6 +204,14 @@ questions:
     topics:
       syntax: ["node.left, node.right = node.right, node.left"]
       concepts: ["apply the same operation to every node recursively"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(h)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the node count and h is the tree height.
+      explanation: >-
+        Each node swaps its links once. The original nodes are reused, with a
+        recursive frame per active level.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -277,6 +293,14 @@ questions:
       well as the result itself.
     topics:
       concepts: ["recursing on two trees at once", "both None -> equal; exactly one None -> different"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(h)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the maximum node count of the two trees and h their maximum height.
+      explanation: >-
+        In the worst case the reference compares every matching position. The
+        recursion only holds one path of comparisons at a time.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -362,6 +386,14 @@ questions:
     topics:
       syntax: ["Use a deque", "Count the nodes waiting at the current level"]
       concepts: ["breadth-first search", "queue = FIFO"]
+    complexity:
+      time: ["O(n)", "O(n log n)", "O(n²)"]
+      space: ["O(w)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the node count and w is the maximum width. Exclude returned levels.
+      explanation: >-
+        Each node is queued and read once. The queue can briefly hold parts of two
+        levels, each bounded by w.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -465,6 +497,14 @@ questions:
     topics:
       syntax: ["default arguments: low=float('-inf'), high=float('inf')"]
       concepts: ["passing bounds down the recursion", "alternative: an in-order traversal of a BST is strictly increasing"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(h)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the node count and h is the tree height.
+      explanation: >-
+        The explicit depth-first stack stores at most a bounded number of pending
+        nodes per active level.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -561,6 +601,14 @@ questions:
       well as the result itself.
     topics:
       concepts: ["walking down a BST without recursion", "the split point of two search paths"]
+    complexity:
+      time: ["O(h)", "O(n²)", "O(2ʰ)"]
+      space: ["O(1)", "O(h)", "O(n²)"]
+      variables: >-
+        h is the height of the search tree.
+      explanation: >-
+        One comparison step follows only one branch. The reference stores a current
+        node and no search history.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):
@@ -661,6 +709,14 @@ questions:
     topics:
       syntax: ["nonlocal best", "max(0, gain) to drop a negative branch"]
       concepts: ["post-order DFS: children first, then the node", "returning one value up while recording a different value globally", "ignoring branches that would make the sum smaller"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(h)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the node count and h is the tree height.
+      explanation: >-
+        Each node contributes its downward gain once. Combining gains uses constant
+        work per node and stack depth h.
     starter: |
       class TreeNode:
           def __init__(self, val=0, left=None, right=None):

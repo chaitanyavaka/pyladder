@@ -74,6 +74,14 @@ questions:
     topics:
       syntax: ["Track node references", "Save the next link before changing a link"]
       concepts: ["save cur.next before you overwrite it"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the number of linked nodes.
+      explanation: >-
+        Each link is flipped once, while a few pointers preserve the rest of the
+        chain.
     starter: |
       class ListNode:
           def __init__(self, val=0, next=None):
@@ -174,6 +182,14 @@ questions:
       leave every original link intact.
     topics:
       concepts: ["fast and slow pointers"]
+    complexity:
+      time: ["O(n)", "O(log n)", "O(n²)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the number of nodes.
+      explanation: >-
+        Fast and slow pointers traverse the chain together and allocate no node
+        collections.
     starter: |
       class ListNode:
           def __init__(self, val=0, next=None):
@@ -271,6 +287,14 @@ questions:
     topics:
       syntax: ["Create a temporary head node", "Advance a tail reference", "Link in an unconsumed suffix"]
       concepts: ["dummy head node", "merge step of merge sort"]
+    complexity:
+      time: ["O(a + b)", "O(ab)", "O(log(a + b))"]
+      space: ["O(1)", "O(a + b)", "O(ab)"]
+      variables: >-
+        a and b are the two list lengths.
+      explanation: >-
+        Each picked node is relinked once. The old nodes are reused with a dummy
+        node and working pointers.
     starter: |
       class ListNode:
           def __init__(self, val=0, next=None):
@@ -380,6 +404,14 @@ questions:
     topics:
       math: ["inside a loop, the fast pointer closes the gap by 1 each step, so it must land on slow"]
       concepts: ["Floyd's cycle detection", "comparing nodes by identity with is"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the number of distinct reachable nodes.
+      explanation: >-
+        The two pointers either reach the end or meet in at most a linear number of
+        moves.
     starter: |
       class ListNode:
           def __init__(self, val=0, next=None):
@@ -472,6 +504,14 @@ questions:
     topics:
       syntax: ["slow.next = slow.next.next to unlink a node"]
       concepts: ["two pointers with a fixed gap", "dummy head node"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(log n)"]
+      space: ["O(1)", "O(n)", "O(log n)"]
+      variables: >-
+        n is the number of nodes, not the input's distance from the end.
+      explanation: >-
+        The pointers travel the list with a fixed gap. Relinking around one node
+        needs constant working memory.
     starter: |
       class ListNode:
           def __init__(self, val=0, next=None):

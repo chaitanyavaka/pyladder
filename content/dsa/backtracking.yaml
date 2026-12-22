@@ -73,6 +73,15 @@ questions:
       syntax: ["path[:] to copy the current path"]
       math: ["2**n subsets"]
       concepts: ["Include-or-skip decisions", "Tracking a branch's current choices", "Recording a copy of a completed selection"]
+    complexity:
+      time: ["O(n·2ⁿ)", "O(2ⁿ)", "O(n²)"]
+      space: ["O(n)", "O(2ⁿ)", "O(n·2ⁿ)"]
+      variables: >-
+        n is the number of input items. Exclude the returned subsets.
+      explanation: >-
+        There are two choices per item, and copying all the successful paths writes
+        n·2ⁿ elements up to a constant factor. The active path and recursion stack
+        are linear.
     starter: |
       def subsets(nums):
           pass
@@ -145,6 +154,14 @@ questions:
       syntax: ["a used set or a list of booleans"]
       math: ["n! orderings"]
       concepts: ["Available versus used candidates", "Restoring the search state after a branch"]
+    complexity:
+      time: ["O(n·n!)", "O(n!)", "O(n²)"]
+      space: ["O(n)", "O(n!)", "O(n·n!)"]
+      variables: >-
+        n is the number of input items. Exclude the returned permutations.
+      explanation: >-
+        The reference generates n! results of length n. The used flags, active path
+        and recursion stack are linear in n.
     starter: |
       def permute(nums):
           pass
@@ -220,6 +237,16 @@ questions:
       syntax: ["passing strings down the recursion: go(s + '(', ...)"]
       math: ["Catalan numbers count the answers: 1, 2, 5, 14, 42, ..."]
       concepts: ["Valid prefixes of balanced parentheses", "Tracking the number of opening and closing choices"]
+    complexity:
+      time: ["O(nC)", "O(C)", "O(n²)"]
+      space: ["O(n²)", "O(n)", "O(nC)"]
+      variables: >-
+        n is the pair count and C is Catalan(n), the number of valid strings.
+        Exclude the returned strings.
+      explanation: >-
+        The search builds valid prefixes and output strings of length up to 2n. In
+        Python, each recursive level holds its own prefix copy, so the active copies
+        can take quadratic space.
     starter: |
       def generate_parentheses(n):
           pass
@@ -291,6 +318,17 @@ questions:
     topics:
       syntax: ["Write a recursive helper with parameters for the current search state", "Append and remove items when backtracking"]
       concepts: ["start index to avoid duplicate combinations", "reuse allowed: recurse with the same index", "pruning when remaining < 0"]
+    complexity:
+      time: ["O(n log(n + 1) + nV + DL)", "O(n + V)", "O(DL)"]
+      space: ["O(n + D)", "O(D²)", "O(V)"]
+      variables: >-
+        n is the number of candidates, D is maximum depth, V is the number of
+        visited choice states, and L is the number of emitted combinations. Exclude
+        the output.
+      explanation: >-
+        Sorting costs n log n. Each state can examine up to n candidates and each
+        saved result can copy D values. The sorted candidates, path and call stack
+        are the main extra storage.
     starter: |
       def combination_sum(candidates, target):
           pass
@@ -367,6 +405,16 @@ questions:
       syntax: ["three set()s", "nonlocal count (or return counts from recursion)"]
       math: ["cells on the same diagonal share row - col or row + col"]
       concepts: ["one decision per row", "O(1) conflict checks with sets", "undoing state after recursion"]
+    complexity:
+      time: ["O(n·n!)", "O(n²)", "O(n³)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the board side length. Give a worst-case upper bound for this
+        implementation.
+      explanation: >-
+        The search has at most factorially many partial placements and tries n
+        columns at each state. The sets and recursion track one placement per active
+        row.
     starter: |
       def total_n_queens(n):
           pass

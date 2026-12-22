@@ -6,12 +6,12 @@ import { go } from '../lib/hooks'
 import { challengeSkillLesson } from '../lib/studySkills'
 import { progress as store, type Progress } from '../lib/progress'
 import type { Located } from '../types'
-import { Bulb, Check, ChevronDown, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
-import { LearningTopics, TryIt } from './LessonTools'
+import ComplexityCheck from './ComplexityCheck'
+import { Bulb, Check, ChevronLeft, ChevronRight, External, Lock, Menu } from './Icons'
+import { LearningTopics } from './LessonTools'
 
 function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
   const { lesson, module } = loc
-  const [open, setOpen] = useState(() => loc.indexInLesson === 0)
   return (
     <section className="lesson-card" aria-label="Topic lesson">
       <header className="lesson-head">
@@ -30,16 +30,6 @@ function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
         linkSkill={(skill) => challengeSkillLesson(loc, skill)}
         from={{ id: loc.question.id, review }}
       />
-
-      <button className="lesson-toggle" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        <ChevronDown size={14} className={`chev${open ? ' up' : ''}`} /> {open ? 'Hide lesson and example' : 'Open lesson and Try it'}
-      </button>
-      {open && (
-        <div className="lesson-body">
-          <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(lesson.learn) }} />
-          {lesson.example && <TryIt code={lesson.example} />}
-        </div>
-      )}
     </section>
   )
 }
@@ -58,7 +48,6 @@ export function ChallengeExamples({ loc, explain = true }: { loc: Located; expla
           <div className="example" key={index}>
             <h3>Sample {index + 1}{title}</h3>
             <div className="io">
-              {q.mode === 'assert' && test.label && <p className="assert-label">{test.label}</p>}
               <div>
                 <span className="io-label">{sample.inputLabel}</span>
                 <pre>{sample.input}</pre>
@@ -199,6 +188,7 @@ export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }
           <section className="solution">
             <p>One clean way to solve it. Yours may be different and still correct.</p>
             <pre className="code-block">{q.solution}</pre>
+            {q.complexity && <ComplexityCheck key={q.id} id={q.id} complexity={q.complexity} />}
             {q.debrief && (
               <section className="solution-debrief" aria-labelledby="solution-debrief-title">
                 <h3 id="solution-debrief-title">Explain your approach</h3>

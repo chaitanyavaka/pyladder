@@ -148,7 +148,7 @@ def build_job(q, code):
     }
 
 
-def validate_question(q, where, p, seen_ids):
+def validate_question(q, where, p, seen_ids, *, require_complexity=False):
     start = len(p.errors)
     required = ["id", "title", "difficulty", "mode", "statement", "starter", "solution", "tests"]
     for key in required:
@@ -201,6 +201,26 @@ def validate_question(q, where, p, seen_ids):
             if not isinstance(t.get("code"), str):
                 p.error(tw, "assert test needs 'code' (a string of Python with assert statements)")
 
+    complexity = q.get("complexity")
+    if require_complexity or complexity is not None:
+        if not isinstance(complexity, dict):
+            p.error(where, "DSA questions need a complexity check")
+        else:
+            for metric in ("time", "space"):
+                options = complexity.get(metric)
+                if (
+                    not isinstance(options, list)
+                    or len(options) != 3
+                    or not all(isinstance(option, str) and option.startswith("O(") and option.endswith(")")
+                               for option in options)
+                    or len(set(options)) != 3
+                ):
+                    p.error(where, f"complexity.{metric} needs three distinct Big-O options, correct first")
+            for field in ("variables", "explanation"):
+                detail = complexity.get(field)
+                if not isinstance(detail, str) or not detail.strip():
+                    p.error(where, f"complexity.{field} must be nonblank text")
+
     skills = check_topics(q.get("topics"), where, p)
     if not skills:
         p.error(where, "include at least one skill to study")
@@ -249,6 +269,8 @@ def validate_question(q, where, p, seen_ids):
         "hints": hints,
         "tests": tests,
     }
+    if complexity is not None:
+        out["complexity"] = complexity
     if isinstance(debrief, str) and debrief.strip():
         out["debrief"] = debrief.strip()
     for key in ("function", "compare", "setup", "packages", "practice", "topic"):
@@ -290,7 +312,9 @@ def build_module(track_id, module_id, args, problems, seen_ids):
     for index, question in enumerate(document.get("questions") or [], 1):
         where_question = f"{where} #{index} {question.get('id', '?')}"
         error_count = len(problems.errors)
-        built = validate_question(question, where_question, problems, seen_ids)
+        built = validate_question(
+            question, where_question, problems, seen_ids, require_complexity=track_id == "dsa"
+        )
         if args.skip_broken and len(problems.errors) > error_count:
             problems.errors_to_warnings(error_count, "DROPPED ")
         elif built:

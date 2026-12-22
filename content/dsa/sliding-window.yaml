@@ -67,6 +67,14 @@ questions:
       syntax: ["sum(nums[:k]) for the first window"]
       math: ["Running totals over fixed-length windows"]
       concepts: ["fixed-size sliding window"]
+    complexity:
+      time: ["O(n)", "O(nk)", "O(n log n)"]
+      space: ["O(k)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the list length and k is the window width. Count Python slices.
+      explanation: >-
+        Updating each window is constant work. The initial slice copies k entries
+        temporarily.
     starter: |
       def max_window_sum(nums, k):
           pass
@@ -128,6 +136,14 @@ questions:
       what to do when two windows tie.
     topics:
       concepts: ["track the cheapest price seen so far (the window's left edge)", "best answer so far"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the number of prices.
+      explanation: >-
+        A single pass maintains the lowest earlier price and the best profit in two
+        variables.
     starter: |
       def max_profit(prices):
           pass
@@ -194,6 +210,14 @@ questions:
     topics:
       syntax: ["dict: character -> last index seen", "max()"]
       concepts: ["variable-size window", "jump the left edge past the previous copy of a repeated character"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(min(n, A))", "O(1)", "O(n²)"]
+      variables: >-
+        n is the string length and A is the available alphabet size.
+      explanation: >-
+        The left boundary never moves backward and the dictionary remembers at most
+        one index per distinct character.
     starter: |
       def longest_unique(s):
           pass
@@ -263,6 +287,14 @@ questions:
     topics:
       syntax: ["float('inf')"]
       concepts: ["expand right until valid, then shrink left while still valid", "why positive values make the window monotonic"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the list length.
+      explanation: >-
+        Each position enters and leaves the range at most once. Only indices, the
+        total and the best length are stored.
     starter: |
       def min_subarray_len(target, nums):
           pass
@@ -336,6 +368,14 @@ questions:
       syntax: ["dict counts or [0] * 26 with ord(ch) - ord('A')", "max(counts.values())"]
       math: ["Relate window length to the count of one repeated character"]
       concepts: ["variable-size window with a validity condition"]
+    complexity:
+      time: ["O(n)", "O(n²)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the string length. The alphabet is fixed to 26 uppercase letters.
+      explanation: >-
+        The boundaries advance at most n times each. The counts table has a fixed
+        maximum size.
     starter: |
       def character_replacement(s, k):
           pass

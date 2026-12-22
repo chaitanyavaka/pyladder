@@ -147,6 +147,14 @@ questions:
     topics:
       syntax: ["Build a grid-shaped table with independent rows", "Read neighboring entries"]
       concepts: ["Combine path counts from valid predecessors", "Initialize boundary cells"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(C)", "O(RC)", "O(1)"]
+      variables: >-
+        R and C are the grid dimensions. Count arithmetic operations.
+      explanation: >-
+        The grid traversal updates one row of working values, reusing it for each
+        successive row.
     starter: |
       def unique_paths(rows, cols):
           pass
@@ -212,6 +220,14 @@ questions:
     topics:
       syntax: ["len(grid), len(grid[0])", "if grid[r][c] == 1: ..."]
       concepts: ["a rock cell has 0 paths", "first row/column are no longer all 1s once a rock blocks them"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(C)", "O(RC)", "O(1)"]
+      variables: >-
+        R and C are the grid dimensions. Count arithmetic operations.
+      explanation: >-
+        Every grid cell updates one entry in the reused row. Obstacles reset entries
+        without allocating another table.
     starter: |
       def paths_with_rocks(grid):
           pass
@@ -284,6 +300,14 @@ questions:
     topics:
       syntax: ["float('inf') for cells outside the grid"]
       concepts: ["Separate the cost of reaching a predecessor from the cost of entering a cell"]
+    complexity:
+      time: ["O(RC)", "O(R + C)", "O(R²C²)"]
+      space: ["O(C)", "O(RC)", "O(1)"]
+      variables: >-
+        R and C are the grid dimensions.
+      explanation: >-
+        Each cell does a fixed calculation from the top and left costs. One rolling
+        row is enough to retain them.
     starter: |
       def min_path_sum(grid):
           pass
@@ -348,6 +372,14 @@ questions:
     topics:
       syntax: ["Store results for pairs of prefixes", "Compare characters by index"]
       concepts: ["2-D DP on two strings", "match: 1 + diagonal; no match: max(up, left)", "an extra row/column of zeros for empty prefixes"]
+    complexity:
+      time: ["O((n + 1)(m + 1))", "O(n + m)", "O(log(n + m + 1))"]
+      space: ["O((n + 1)(m + 1))", "O(m + 1)", "O(1)"]
+      variables: >-
+        n and m are the string lengths. Count the table boundary row and column.
+      explanation: >-
+        The reference allocates a full table of prefix pairs and fills it with
+        constant work per pair.
     starter: |
       def lcs(a, b):
           pass
@@ -416,6 +448,14 @@ questions:
     topics:
       math: ["Relating a shared subsequence to deletions from each string"]
       concepts: ["reusing the LCS table", "what you keep vs what you delete"]
+    complexity:
+      time: ["O((n + 1)(m + 1))", "O(n + m)", "O(log(n + m + 1))"]
+      space: ["O((n + 1)(m + 1))", "O(m + 1)", "O(1)"]
+      variables: >-
+        n and m are the string lengths. Count the table boundary row and column.
+      explanation: >-
+        The longest shared subsequence is computed using the full prefix-pair table.
+        The final deletion count is constant work.
     starter: |
       def min_deletions(a, b):
           pass
@@ -485,6 +525,15 @@ questions:
     topics:
       math: ["Levenshtein distance"]
       concepts: ["base cases: turning a prefix into the empty string takes i deletions", "three moves map to three neighbouring cells: left (insert), up (delete), diagonal (replace or match)"]
+    complexity:
+      time: ["O((n + 1)(m + 1))", "O(n + m)", "O(log(n + m + 1))"]
+      space: ["O(m + 1)", "O((n + 1)(m + 1))", "O(1)"]
+      variables: >-
+        n is the first string's length and m is the second's. Count the initialized
+        boundary entries.
+      explanation: >-
+        All prefix pairs are processed, but only the current row and previous row
+        are live.
     starter: |
       def edit_distance(a, b):
           pass
@@ -556,6 +605,14 @@ questions:
     topics:
       syntax: ["Initialize a Boolean table", "Traverse a range in descending order"]
       concepts: ["boolean knapsack", "downward loop so each number is used once"]
+    complexity:
+      time: ["O(n(T + 1) + T + 1)", "O(n + T²)", "O(2ⁿ + T)"]
+      space: ["O(T + 1)", "O(1)", "O(n(T + 1) + T + 1)"]
+      variables: >-
+        n is input length and T the nonnegative target.
+      explanation: >-
+        One table of T plus one entries is initialized. Each element can update
+        every table entry in the worst case.
     starter: |
       def has_subset_sum(nums, target):
           pass
@@ -622,6 +679,14 @@ questions:
     topics:
       syntax: ["range(capacity, w - 1, -1) for a backwards loop", "zip(weights, values)"]
       concepts: ["take-or-skip decision per item", "1-D table updated right to left (0/1) vs left to right (unlimited)"]
+    complexity:
+      time: ["O(n(C + 1) + C + 1)", "O(n + C²)", "O(2ⁿ + C)"]
+      space: ["O(C + 1)", "O(1)", "O(n(C + 1) + C + 1)"]
+      variables: >-
+        n is the item count and C the knapsack capacity.
+      explanation: >-
+        The table is initialized once, then updated across the available capacities
+        for each item. Updating backwards reuses the same table.
     starter: |
       def knapsack(weights, values, capacity):
           pass
@@ -684,6 +749,14 @@ questions:
     topics:
       math: ["an odd total can never be split evenly", "one group sums to total / 2, the rest is the other group"]
       concepts: ["reducing to subset sum"]
+    complexity:
+      time: ["O(n(S + 1))", "O(n² + S)", "O(log(S + 1))"]
+      space: ["O(S + 1)", "O(1)", "O(n(S + 1))"]
+      variables: >-
+        n is the input length and S the sum of the values.
+      explanation: >-
+        After the parity check, the reference may process every item for all target
+        values up to half the total. Only one table is kept.
     starter: |
       def can_partition(nums):
           pass
@@ -752,6 +825,15 @@ questions:
     topics:
       math: ["Partitioning a sum into positive and negative contributions", "Counting distinct sign choices"]
       concepts: ["counting knapsack: number of subsets with a given sum", "or a dict of {running sum: ways}"]
+    complexity:
+      time: ["O(n(S + 1))", "O(n² + S)", "O(log(S + 1))"]
+      space: ["O(S + 1)", "O(1)", "O(n(S + 1))"]
+      variables: >-
+        n is the input length and S its total sum. Use a worst-case bound over the
+        target.
+      explanation: >-
+        A table with up to S plus one positions counts combinations. Each input can
+        affect up to all the positions.
     starter: |
       def sign_ways(nums, target):
           pass
@@ -855,6 +937,14 @@ questions:
       syntax: ["Traverse possible splits in a matrix chain", "Compare candidate costs"]
       math: ["multiplying p x q by q x r costs p * q * r"]
       concepts: ["state: cheapest way to multiply matrices i..j", "try every last split point"]
+    complexity:
+      time: ["O(k³)", "O(k²)", "O(k log k)"]
+      space: ["O(k²)", "O(k)", "O(1)"]
+      variables: >-
+        k is the number of matrices.
+      explanation: >-
+        There are quadratic many subranges and up to k splits per range. A table
+        stores one result per range.
     starter: |
       def matrix_chain_cost(dims):
           pass
@@ -948,6 +1038,14 @@ questions:
     topics:
       syntax: ["Sort positions and include interval endpoints", "Index the endpoints of a subinterval"]
       concepts: ["state: the piece between marks i and j", "the first cut inside a piece costs its full length", "sentinel ends"]
+    complexity:
+      time: ["O((m + 1)³)", "O((m + 1)²)", "O(m log(m + 1))"]
+      space: ["O((m + 1)²)", "O(m + 1)", "O(1)"]
+      variables: >-
+        m is the number of cut locations.
+      explanation: >-
+        Each pair of cut boundaries is memoized, and a state can try each interior
+        cut. The memo table dominates space.
     starter: |
       def min_cut_cost(n, cuts):
           pass
@@ -1021,6 +1119,14 @@ questions:
     topics:
       syntax: ["Pad a list with boundary values", "Work with subinterval indexes"]
       concepts: ["choose the LAST balloon popped in a range so the two sides are independent", "the range's outer walls stay in place until the end"]
+    complexity:
+      time: ["O(n³)", "O(n²)", "O(n log n)"]
+      space: ["O(n²)", "O(n)", "O(1)"]
+      variables: >-
+        n is the number of balloons. Consider n at least one.
+      explanation: >-
+        The reference processes quadratic many intervals and tries each possible
+        last balloon. The interval table is quadratic.
     starter: |
       def max_coins(nums):
           pass
@@ -1090,6 +1196,14 @@ questions:
     topics:
       syntax: ["Move a pair of indexes outward", "Represent both single-character and between-character centers"]
       concepts: ["every palindrome has a center", "odd and even centers"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(1)", "O(n)", "O(n²)"]
+      variables: >-
+        n is the string length.
+      explanation: >-
+        Centered expansions can traverse linear distance at each of linear many
+        centers. The answer is accumulated without storing the substrings.
     starter: |
       def count_palindromes(s):
           pass
@@ -1158,6 +1272,16 @@ questions:
     topics:
       syntax: ["s[lo + 1:hi] after the expansion loop stops", "update only when strictly longer"]
       concepts: ["expand around each of the 2n - 1 centers", "keeping the leftmost answer on ties"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(n)", "O(1)", "O(n²)"]
+      variables: >-
+        n is the string length. Exclude the final returned string but count
+        intermediate string slices.
+      explanation: >-
+        Center expansions take quadratic work in the worst case. When a better
+        result is sliced, the previous best string can still be live, using linear
+        extra storage.
     starter: |
       def longest_palindrome(s):
           pass
@@ -1228,6 +1352,14 @@ questions:
     topics:
       syntax: ["Fill a table of substring ranges", "Choose an order that respects shorter-range dependencies"]
       concepts: ["matching ends add 2 to the inside range", "otherwise drop one end", "fill i from the bottom so dp[i + 1] is ready"]
+    complexity:
+      time: ["O(n²)", "O(n)", "O(n log n)"]
+      space: ["O(n²)", "O(n)", "O(1)"]
+      variables: >-
+        n is the string length.
+      explanation: >-
+        The nested iteration solves each pair of interval endpoints and stores all
+        those results in a quadratic-size table.
     starter: |
       def longest_pal_subseq(s):
           pass
