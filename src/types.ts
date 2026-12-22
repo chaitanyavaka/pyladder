@@ -11,6 +11,7 @@ export interface TestCase {
   input?: string
   output?: string
   args?: unknown[]
+  before?: unknown[]
   expected?: unknown
   code?: string
   label?: string

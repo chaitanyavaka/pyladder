@@ -62,6 +62,15 @@ questions:
 
       **Goal:** O(n) time and O(1) extra memory (do not copy values into a
       Python list).
+
+      **Before you code.** Sketch the input before and after one change. Which
+      parts still need their original values to finish the task?
+    debrief: |
+      Treat the returned result and changes to the original object as separate
+      obligations. Verify both.
+
+      **Try the variation.** Return a new result while leaving the original input
+      intact. Identify the extra memory you would need.
     topics:
       syntax: ["Track node references", "Save the next link before changing a link"]
       concepts: ["save cur.next before you overwrite it"]
@@ -133,6 +142,9 @@ questions:
           last = head.next.next
           assert reverse_list(head) is last, "the old last node should become the new head"
           assert head.next is None, "the old head should now be the tail"
+      - code: "def check_0():\n    got = to_list(reverse_list(build([1, 2, 3, 4, 5])))\n    assert got == [5, 4, 3, 2, 1], f\"got {got}\"\n\ndef check_1():\n    head = build([1, 2, 3])\n    last = head.next.next\n    assert reverse_list(head) is last, \"the old last node should become the new head\"\n    assert head.next is None, \"the old head should now be the tail\"\n\ndef check_2():\n    got = to_list(reverse_list(build([1, 2, 3, 4, 5])))\n    assert got == [5, 4, 3, 2, 1], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 206 · Reverse Linked List"
         url: "https://leetcode.com/problems/reverse-linked-list/"
@@ -151,6 +163,15 @@ questions:
 
       **Goal:** one pass with a slow pointer (1 step) and a fast pointer
       (2 steps). When fast reaches the end, slow is in the middle.
+
+      **Before you code.** Draw the nodes as boxes and label their links. Point to
+      the next node you would visit before changing any link.
+    debrief: |
+      A node is distinct from its stored value. Trace pointer updates with a
+      diagram, then check the head and the final link.
+
+      **Try the variation.** Return a new list with the same intended values and
+      leave every original link intact.
     topics:
       concepts: ["fast and slow pointers"]
     starter: |
@@ -217,6 +238,9 @@ questions:
         code: |
           head = build([10, 20, 30])
           assert middle_node(head) is head.next
+      - code: "def check_0():\n    got = to_list(middle_node(build([1, 2, 3, 4, 5])))\n    assert got == [3, 4, 5], f\"got {got}\"\n\ndef check_1():\n    head = build([10, 20, 30])\n    assert middle_node(head) is head.next\n\ndef check_2():\n    got = to_list(middle_node(build([1, 2, 3, 4, 5])))\n    assert got == [3, 4, 5], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 876 · Middle of the Linked List"
         url: "https://leetcode.com/problems/middle-of-the-linked-list/"
@@ -235,6 +259,15 @@ questions:
 
       **Goal:** O(n + m), reusing the existing nodes. A **dummy head** node makes
       the code much simpler.
+
+      **Before you code.** Draw the nodes as boxes and label their links. Point to
+      the next node you would visit before changing any link.
+    debrief: |
+      A node is distinct from its stored value. Trace pointer updates with a
+      diagram, then check the head and the final link.
+
+      **Try the variation.** Return a new list with the same intended values and
+      leave every original link intact.
     topics:
       syntax: ["Create a temporary head node", "Advance a tail reference", "Link in an unconsumed suffix"]
       concepts: ["dummy head node", "merge step of merge sort"]
@@ -315,6 +348,9 @@ questions:
           while head:
               seen.add(id(head)); head = head.next
           assert seen == originals, "build the result from the original nodes"
+      - code: "def check_0():\n    got = to_list(merge_two(build([1, 2, 4]), build([1, 3, 4])))\n    assert got == [1, 1, 2, 3, 4, 4], f\"got {got}\"\n\ndef check_1():\n    a = build([1, 4]); b = build([2])\n    originals = {id(a), id(a.next), id(b)}\n    head = merge_two(a, b)\n    seen = set()\n    while head:\n        seen.add(id(head)); head = head.next\n    assert seen == originals, \"build the result from the original nodes\"\n\ndef check_2():\n    got = to_list(merge_two(build([1, 2, 4]), build([1, 3, 4])))\n    assert got == [1, 1, 2, 3, 4, 4], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 21 · Merge Two Sorted Lists"
         url: "https://leetcode.com/problems/merge-two-sorted-lists/"
@@ -424,6 +460,15 @@ questions:
       **Goal:** a single pass. Move a `fast` pointer `n` steps ahead, then move
       `fast` and `slow` together; when `fast` reaches the end, `slow` sits just
       before the node to delete. A dummy head handles removing the first node.
+
+      **Before you code.** Draw the nodes as boxes and label their links. Point to
+      the next node you would visit before changing any link.
+    debrief: |
+      A node is distinct from its stored value. Trace pointer updates with a
+      diagram, then check the head and the final link.
+
+      **Try the variation.** Return a new list with the same intended values and
+      leave every original link intact.
     topics:
       syntax: ["slow.next = slow.next.next to unlink a node"]
       concepts: ["two pointers with a fixed gap", "dummy head node"]
@@ -495,6 +540,9 @@ questions:
         code: |
           got = to_list(remove_nth_from_end(build([10, 20, 30, 40]), 4))
           assert got == [20, 30, 40], f"got {got}"
+      - code: "def check_0():\n    got = to_list(remove_nth_from_end(build([1, 2, 3, 4, 5]), 2))\n    assert got == [1, 2, 3, 5], f\"got {got}\"\n\ndef check_1():\n    got = to_list(remove_nth_from_end(build([10, 20, 30, 40]), 4))\n    assert got == [20, 30, 40], f\"got {got}\"\n\ndef check_2():\n    got = to_list(remove_nth_from_end(build([1, 2, 3, 4, 5]), 2))\n    assert got == [1, 2, 3, 5], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 19 · Remove Nth Node From End of List"
         url: "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"

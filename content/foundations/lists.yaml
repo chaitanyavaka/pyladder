@@ -56,6 +56,16 @@ questions:
       Min: <smallest> Max: <largest>
       Average: <mean rounded to 2 decimals>
       ```
+
+      **Before you code.** Draw the indices of a short list, marking the first and
+      last elements. Trace exactly which items are read and which land in the
+      result.
+    debrief: |
+      A short list reveals boundary mistakes quickly. Hand-check length, value, and
+      order as separate parts of the result.
+
+      **Try the variation.** Include the original index of each returned item, or
+      of each item contributing to a summary.
     topics:
       syntax: ["Parse integer tokens from one line", "Use list statistics"]
       math: ["mean = sum / count"]
@@ -83,6 +93,9 @@ questions:
       - input: "1 2 2"
         output: "Count: 3\nSum: 5\nMin: 1 Max: 2\nAverage: 1.67"
         hidden: true
+      - input: "3 3 3 -2"
+        output: "Count: 4\nSum: 7\nMin: -2 Max: 3\nAverage: 1.75"
+        hidden: true
 
   - id: squares-of-evens
     topic: filter-and-summarize-lists
@@ -98,6 +111,15 @@ questions:
       **Input format:** one line of space-separated integers (1 to 1000 of them).
 
       **Output format:** one line.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Filter and transform values with a comprehension"]
       math: ["even means x % 2 == 0 (also true for negative evens and 0)"]
@@ -125,6 +147,9 @@ questions:
         hidden: true
       - input: "10"
         output: "100"
+        hidden: true
+      - input: "-4 -4 0"
+        output: "16 16 0"
         hidden: true
 
   - id: second-largest
@@ -260,6 +285,16 @@ questions:
       line 2 has `k` (0 ≤ k ≤ 10^9).
 
       **Output format:** the rotated list, separated by single spaces.
+
+      **Before you code.** Draw the indices of a short list, marking the first and
+      last elements. Trace exactly which items are read and which land in the
+      result.
+    debrief: |
+      A short list reveals boundary mistakes quickly. Hand-check length, value, and
+      order as separate parts of the result.
+
+      **Try the variation.** Include the original index of each returned item, or
+      of each item contributing to a summary.
     topics:
       syntax: ["slicing lst[-k:] and lst[:-k]", "list concatenation with +"]
       math: ["k % n: rotating n times gives the original list back"]
@@ -304,6 +339,9 @@ questions:
         1000000001'
       output: 4 1 2 3
       hidden: true
+    - input: "8 2 5 6\n4"
+      output: "8 2 5 6"
+      hidden: true
 
   - id: matrix-row-col-sums
     topic: reorder-and-combine-lists
@@ -319,6 +357,16 @@ questions:
 
       **Output format:** two lines: the `r` row sums, then the `c` column sums, each
       separated by single spaces.
+
+      **Before you code.** Draw the indices of a short list, marking the first and
+      last elements. Trace exactly which items are read and which land in the
+      result.
+    debrief: |
+      A short list reveals boundary mistakes quickly. Hand-check length, value, and
+      order as separate parts of the result.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["a list of lists: grid[i][j]", "nested for loops", "unpacking: r, c = ..."]
       concepts: ["row i is grid[i]; column j is grid[0][j], grid[1][j], ...", "building a 2-D list row by row"]
@@ -356,6 +404,9 @@ questions:
       - input: "2 2\n0 0\n0 7"
         output: "0 7\n0 7"
         hidden: true
+      - input: "2 2\n1 -1\n-1 1"
+        output: "0 0\n0 0"
+        hidden: true
 
   - id: merge-sorted
     topic: reorder-and-combine-lists
@@ -372,6 +423,16 @@ questions:
       (each line has 1 to 10^5 numbers).
 
       **Output format:** the merged list separated by single spaces.
+
+      **Before you code.** Draw the indices of a short list, marking the first and
+      last elements. Trace exactly which items are read and which land in the
+      result.
+    debrief: |
+      A short list reveals boundary mistakes quickly. Hand-check length, value, and
+      order as separate parts of the result.
+
+      **Try the variation.** Include the original index of each returned item, or
+      of each item contributing to a summary.
     topics:
       syntax: ["Walk through two lists with separate indexes", "Add any remaining items"]
       concepts: ["two-pointer technique", "after one list runs out, copy the rest of the other", "this runs in O(n + m) time"]
@@ -411,4 +472,7 @@ questions:
         hidden: true
       - input: "1 2 3\n4 5 6"
         output: "1 2 3 4 5 6"
+        hidden: true
+      - input: "1 1 8\n1 2 2 9 9"
+        output: "1 1 1 2 2 8 9 9"
         hidden: true

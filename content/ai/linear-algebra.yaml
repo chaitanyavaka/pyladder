@@ -124,6 +124,15 @@ questions:
     packages: [numpy]
     statement: |
       Given equally long non-empty vectors a and b, return their scalar dot product. The vectors contain numbers and may include zeros and negative entries. Perpendicular vectors have a dot product of zero.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["NumPy's dot product operation", "Pairing entries of equal-length vectors"]
       math: ["dot product"]
@@ -189,6 +198,9 @@ questions:
         - 10
       expected: 6.0
       hidden: true
+    - args: [[1, -1, 2], [2, 2, 0]]
+      expected: 0
+      hidden: true
 
   - id: la-linear-combination
     topic: la-vectors
@@ -206,6 +218,15 @@ questions:
       `vectors` is a list of `k` equal-length lists and `weights` has `k` numbers
       (`k >= 1`). Try to do it with a single matrix product: stacking the vectors as
       the rows of `V`, the sum equals `weights @ V`.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.array(vectors)", "weights @ V"]
       math: ["linear combination Σ wᵢvᵢ"]
@@ -243,6 +264,9 @@ questions:
       - args: [[[0.2, 0.4, 0.6], [1, 0, 0], [0, 0, 1]], [0, 0, 0]]
         expected: [0.0, 0.0, 0.0]
         hidden: true
+      - args: [[[1, 2], [3, 4]], [-1, 1]]
+        expected: [2.0, 2.0]
+        hidden: true
 
   - id: la-angle-type
     topic: la-vectors
@@ -260,6 +284,15 @@ questions:
       Write `angle_type(a, b)` returning `[dot, kind]`, where `dot` is the dot
       product and `kind` is `"acute"`, `"right"` or `"obtuse"`. Treat any dot
       product with absolute value below `1e-9` as zero.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.dot(a, b)", "abs(x) < 1e-9"]
       math: ["How the sign of a dot product relates to an angle", "Floating-point comparisons near zero"]
@@ -295,6 +328,9 @@ questions:
       - args: [[-2, 3, 1], [-4, 6, 2]]
         expected: [28.0, "acute"]
         hidden: true
+      - args: [[1, 2], [2, -1]]
+        expected: [0.0, "right"]
+        hidden: true
 
   - id: la-vector-norms
     topic: la-norms
@@ -312,6 +348,15 @@ questions:
 
       Write `norms(v)` returning `[l1, l2, linf]` as floats. `v` has at least one
       number.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.abs(v).sum()", "np.linalg.norm(v)", "np.abs(v).max()"]
       math: ["L1, L2 and L∞ norms", "L∞ ≤ L2 ≤ L1"]
@@ -345,6 +390,9 @@ questions:
       - args: [[0.5, -2, 1.5, 0]]
         expected: [4.0, 2.5495097568, 2.0]
         hidden: true
+      - args: [[-3, 0, 12]]
+        expected: [15.0, 12.36931687685298, 12.0]
+        hidden: true
 
   - id: la-unit-vector
     topic: la-norms
@@ -362,6 +410,15 @@ questions:
       Write `unit_vector(v)` that returns `v / ‖v‖` as a float array.
       If `v` is the zero vector (norm 0), return it unchanged as zeros instead
       of dividing by zero.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.linalg.norm(v)", "np.sqrt((v ** 2).sum())", "vector / scalar"]
       math: ["Pythagoras in n dimensions", "L2 norm"]
@@ -399,6 +456,9 @@ questions:
       - args: [[2, -1, 2]]
         expected: [0.666667, -0.333333, 0.666667]
         hidden: true
+      - args: [[-6, 8]]
+        expected: [-0.6, 0.8]
+        hidden: true
 
   - id: cosine-similarity
     topic: la-norms
@@ -420,6 +480,15 @@ questions:
 
       Write `cosine_similarity(a, b)` returning a float. If either vector is
       all zeros, return `0.0`.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.dot", "np.linalg.norm"]
       math: ["a·b = ‖a‖‖b‖cos θ", "cosine of 0°, 90°, 180°"]
@@ -460,6 +529,9 @@ questions:
       - args: [[0.5, -0.2, 0.1, 0.9], [0.4, 0.1, -0.3, 0.7]]
         expected: 0.854875
         hidden: true
+      - args: [[1, 2], [-2, -4]]
+        expected: -0.9999999999999998
+        hidden: true
 
   - id: la-dense-layer
     topic: la-matmul
@@ -479,6 +551,15 @@ questions:
       `[Y, shape]` where `shape` is the list `[n, d_out]`. If the shapes do not
       line up (`X` has a different number of columns than `W` has rows), return
       `None` instead.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["Matrix multiplication and broadcasting", "Checking compatible matrix dimensions"]
       math: ["matrix shape rule (n×d_in)(d_in×d_out) = (n×d_out)"]
@@ -522,6 +603,9 @@ questions:
       - args: [[[1], [2]], [[1, 2, 3]], [0, 0, 0]]
         expected: [[[1.0, 2.0, 3.0], [2.0, 4.0, 6.0]], [2, 3]]
         hidden: true
+      - args: [[[7, -1], [0, -3]], [[0, 1], [1, 0]], [2, -2]]
+        expected: [[[1.0, 5.0], [-1.0, -2.0]], [2, 2]]
+        hidden: true
 
   - id: la-similarity-matrix
     topic: la-matmul
@@ -540,6 +624,15 @@ questions:
       `score_matrix(Q, D)` that returns the `m×n` matrix whose entry `(i, j)`
       is the dot product of query `i` with document `j` - using a single
       matrix multiplication, no loops.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["A @ B", "M.T (transpose)", "arr.shape"]
       math: ["matrix multiplication", "transpose: (Aᵀ)ᵢⱼ = Aⱼᵢ", "shape rule (m×k)(k×n) = (m×n)"]
@@ -646,6 +739,9 @@ questions:
       - - 3.0
       - - 5.0
       hidden: true
+    - args: [[[2, 2]], [[0, 1], [-1, 0]]]
+      expected: [[2.0, -2.0]]
+      hidden: true
 
   - id: la-gram-distances
     topic: la-matmul
@@ -658,6 +754,15 @@ questions:
       Given a matrix X with n rows, each row representing a point, return the n by n matrix of squared Euclidean distances between the points. Entry [i, j] describes the distance squared from row i to row j. Distances are nonnegative, so clamp tiny negative roundoff to zero.
 
       Use the Gram matrix relationship and NumPy operations without Python loops.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["Read a matrix diagonal", "Broadcast a vector across both axes", "Clip floating-point roundoff"]
       math: ["Squared distances and Gram matrix entries", "Squared vector lengths from a diagonal"]
@@ -696,6 +801,9 @@ questions:
       - args: [[[0.5], [2.5], [-1.5], [0.5]]]
         expected: [[0.0, 4.0, 4.0, 0.0], [4.0, 0.0, 16.0, 4.0], [4.0, 16.0, 0.0, 4.0], [0.0, 4.0, 4.0, 0.0]]
         hidden: true
+      - args: [[[2, 3], [2, 3], [2, 6]]]
+        expected: [[0.0, 0.0, 9.0], [0.0, 0.0, 9.0], [9.0, 9.0, 0.0]]
+        hidden: true
 
   - id: la-triangle-area
     topic: la-systems
@@ -706,6 +814,15 @@ questions:
     packages: [numpy]
     statement: |
       Given three planar points p, q, and r, each as [x, y], return the area of the triangle they form. Use the determinant definition of area. The result is nonnegative regardless of point order, and collinear points have area zero.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["Represent planar points and edge vectors as arrays", "Use a determinant routine"]
       math: ["Signed area and orientation", "Area of a triangle from its edge vectors"]
@@ -742,6 +859,9 @@ questions:
         expected: 6.0
         hidden: true
         explain: "Clockwise order gives a negative determinant; the area is still 6."
+      - args: [[4, 0], [0, 0], [0, 3]]
+        expected: 6.0
+        hidden: true
 
   - id: la-inverse-or-none
     topic: la-systems
@@ -757,6 +877,15 @@ questions:
       Write `inverse_or_none(M)` that returns `np.linalg.inv(M)` when
       `|det(M)| > 1e-10`, and `None` otherwise (calling `inv` on a singular matrix
       raises an error or returns garbage).
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.linalg.det", "np.linalg.inv", "return None"]
       math: ["det(M) = 0 ⇔ M is singular", "M M⁻¹ = I"]
@@ -845,6 +974,10 @@ questions:
       expected:
       - - 0.2
       hidden: true
+    - before: [[[2, 0], [0, 4]]]
+      args: [[[5]]]
+      expected: [[0.2]]
+      hidden: true
 
   - id: la-solve-system
     topic: la-systems
@@ -855,6 +988,15 @@ questions:
     packages: [numpy]
     statement: |
       Given a square coefficient matrix A and a matching right-hand-side vector b, return the vector x satisfying A x = b. Every test has exactly one solution. Return a numeric vector with one entry per column of A.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.linalg.solve(A, b)", "np.linalg.inv (and why to avoid it)", "np.eye(n)"]
       math: ["systems of linear equations", "matrix inverse", "identity matrix I: A⁻¹A = I"]
@@ -929,6 +1071,9 @@ questions:
       - 2.0
       - -3.0
       hidden: true
+    - args: [[[0, 2], [4, 0]], [4, -8]]
+      expected: [-2.0, 2.0]
+      hidden: true
 
   - id: la-vector-projection
     topic: la-projections
@@ -939,6 +1084,15 @@ questions:
     packages: [numpy]
     statement: |
       Given equally sized vectors a and b, with b nonzero, return [projection, residual]. The projection is the closest vector to a on the line through b. The residual is the difference between a and that projection. Both outputs have the same length as a, and the residual is perpendicular to b.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.dot", "scalar * array", "returning a list of arrays"]
       math: ["Components parallel and perpendicular to a vector", "Dot products and vector lengths"]
@@ -979,6 +1133,9 @@ questions:
       - args: [[4, -2, 1], [1, 2, 2]]
         expected: [[0.222222, 0.444444, 0.444444], [3.777778, -2.444444, 0.555556]]
         hidden: true
+      - args: [[1, 2], [2, -1]]
+        expected: [[0.0, -0.0], [1.0, 2.0]]
+        hidden: true
 
   - id: la-projection-matrix
     topic: la-projections
@@ -991,6 +1148,15 @@ questions:
       Given a nonzero numeric vector u and a matrix points with one point per row, return [P, projected]. P is the orthogonal projection matrix onto the line through u. projected contains one projected row for each input row, in the same order.
 
       The projection leaves vectors along u unchanged and sends vectors perpendicular to u to zero. The magnitude of u does not change the line.
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["np.outer(u, u)", "u @ u", "points @ P.T"]
       math: ["Outer products and vector lengths", "How a projection changes parallel and perpendicular vectors"]
@@ -1027,6 +1193,9 @@ questions:
       - args: [[1, 2, 2], [[9, 0, 0], [1, 2, 2]]]
         expected: [[[0.111111111111, 0.222222222222, 0.222222222222], [0.222222222222, 0.444444444444, 0.444444444444], [0.222222222222, 0.444444444444, 0.444444444444]], [[1.0, 2.0, 2.0], [1.0, 2.0, 2.0]]]
         hidden: true
+      - args: [[0, 3], [[1, 1], [0, 0]]]
+        expected: [[[0.0, 0.0], [0.0, 1.0]], [[0.0, 1.0], [0.0, 0.0]]]
+        hidden: true
 
   - id: la-gram-schmidt
     topic: la-projections
@@ -1048,6 +1217,15 @@ questions:
 
       Write `gram_schmidt(vectors)` that returns the basis as a list of rows (an
       empty list if every vector is zero).
+
+      **Before you code.** Label the dimensions of every operand. Compute an easy
+      case by hand and identify what could make the operation undefined.
+    debrief: |
+      Dimension checks prevent a valid operation from being applied along the wrong
+      direction. A zero or singular case tests the contract separately.
+
+      **Try the variation.** Return a diagnostic describing the geometry or
+      dimensions alongside the computed result.
     topics:
       syntax: ["Loop through a list of previously accepted vectors", "Compute dot products and vector norms"]
       math: ["projection onto a unit vector (v·e)e", "orthonormal basis", "linear dependence"]
@@ -1091,4 +1269,7 @@ questions:
         hidden: true
       - args: [[[1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 0, 2]]]
         expected: [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]
+        hidden: true
+      - args: [[[1, 1], [1, -1]]]
+        expected: [[0.7071067811865475, 0.7071067811865475], [0.7071067811865475, -0.7071067811865475]]
         hidden: true

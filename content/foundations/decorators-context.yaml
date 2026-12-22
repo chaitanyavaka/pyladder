@@ -34,6 +34,15 @@ questions:
     Write a decorator factory that caps a function's return value at cap. Apply it to a function that sums values, then return its decorated result.
 
     Implement `clamped_total(values, cap)`.
+
+    **Before you code.** Mark what should happen before the wrapped work, during
+    it, and after it. What should happen if the middle part raises?
+  debrief: |
+    Think about the order of the side effects separately from the result of the
+    wrapped work.
+
+    **Try the variation.** Add tracing around two nested calls and write down their
+    entry and exit order.
   topics:
     concepts: ["What a decorator wraps", "How a wrapper changes a return value"]
     syntax: ["Function factories and closures", "Forwarding positional and keyword arguments"]
@@ -72,6 +81,9 @@ questions:
     - 0
     expected: -3
     hidden: true
+  - args: [[1, 1], 10]
+    expected: 2
+    hidden: true
 - id: context-phase-log
   topic: wrapping-calls-and-scopes
   title: Record a Work Scope
@@ -82,6 +94,15 @@ questions:
     Use a context manager that adds open on entry and close on exit. In its body add work, then if fail is true raise and catch ValueError outside the with block and add recovered. Return the log.
 
     Implement `phase_log(fail)`.
+
+    **Before you code.** Mark what should happen before the wrapped work, during
+    it, and after it. What should happen if the middle part raises?
+  debrief: |
+    Think about the order of the side effects separately from the result of the
+    wrapped work.
+
+    **Try the variation.** Add tracing around two nested calls and write down their
+    entry and exit order.
   topics:
     concepts: ["Entry, body and cleanup of a with block", "Exceptions and cleanup order"]
     syntax: ["contextlib.contextmanager", "try and finally"]
@@ -124,4 +145,8 @@ questions:
     - work
     - close
     - recovered
+    hidden: true
+  - before: [false]
+    args: [true]
+    expected: ["open", "work", "close", "recovered"]
     hidden: true

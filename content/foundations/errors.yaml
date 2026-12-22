@@ -55,6 +55,15 @@ questions:
       `ZeroDivisionError`; catch it and return `None` instead.
 
       Use `try` / `except`, not an `if` check, to practise exception handling.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["try / except ZeroDivisionError", "return None"]
       concepts: ["an exception stops the try block immediately and jumps to except"]
@@ -85,6 +94,9 @@ questions:
       - args: [0, 0]
         expected: null
         hidden: true
+      - args: [-7, 2]
+        expected: -3.5
+        hidden: true
 
   - id: parse-int-or-default
     topic: recover-from-invalid-input
@@ -98,6 +110,15 @@ questions:
       return `default`.
 
       Note that `int()` already ignores surrounding spaces and accepts a leading `+` or `-`.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["try / except ValueError", "default arguments"]
       concepts: ["int(\"3.5\") and int(\"\") both raise ValueError"]
@@ -130,6 +151,9 @@ questions:
       - args: ["+12", 99]
         expected: 12
         hidden: true
+      - args: ["3.0", 0]
+        expected: 0
+        hidden: true
 
   - id: sum-valid-numbers
     topic: recover-from-invalid-input
@@ -142,6 +166,15 @@ questions:
       that adds up every reading that `float()` can convert and counts the ones it cannot.
 
       Return a list `[total, skipped]` where `total` is a float and `skipped` is an int.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["try / except inside a loop", "float()"]
       concepts: ["one bad item should not stop the whole loop", "continue processing after an exception"]
@@ -177,6 +210,9 @@ questions:
       - args: [["1e3", " 4 "]]
         expected: [1004.0, 0]
         hidden: true
+      - args: [["-1.5", "1.5", "bad", " 2 "]]
+        expected: [2.0, 1]
+        hidden: true
 
   - id: division-trace
     topic: trace-and-raise-exceptions
@@ -192,6 +228,15 @@ questions:
       * If `a` or `b` is not a number (Python raises `TypeError`), record `"type"`.
       * If no error happened, record `"ok <result>"`, e.g. `"ok 3"`. Do this in an **`else`** block.
       * **Always** record `"done"` last, in a **`finally`** block.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["several except clauses", "else after except", "finally"]
       concepts: ["else runs only when the try block raised nothing", "finally runs no matter what happened"]
@@ -232,6 +277,9 @@ questions:
       - args: [0, 5]
         expected: ["ok 0", "done"]
         hidden: true
+      - args: [0, 2]
+        expected: ["ok 0", "done"]
+        hidden: true
 
   - id: validate-age
     topic: trace-and-raise-exceptions
@@ -245,6 +293,16 @@ questions:
         raise `TypeError`.
       * If `age` is negative or greater than 150, raise `ValueError` with a helpful message.
       * Otherwise return `"minor"` for ages under 18 and `"adult"` for 18 and above.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Return the reason for an unsuccessful result alongside
+      the original result. Decide which kinds of failure the caller needs to
+      distinguish.
     topics:
       syntax: ["raise TypeError(\"...\")", "raise ValueError(\"...\")", "isinstance(x, int)"]
       concepts: ["validate inputs at the start of a function (guard clauses)", "bool is a subclass of int", "choose the error type that describes the problem"]
@@ -308,6 +366,9 @@ questions:
           else:
               assert False, "check_age(True) should raise TypeError"
         hidden: true
+      - code: "def check_0():\n    assert check_age(17) == \"minor\"\n    assert check_age(18) == \"adult\"\n\ndef check_1():\n    try:\n        check_age(True)\n    except TypeError:\n        pass\n    else:\n        assert False, \"check_age(True) should raise TypeError\"\n\ndef check_2():\n    assert check_age(17) == \"minor\"\n    assert check_age(18) == \"adult\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: safe-nested-get
     topic: trace-and-raise-exceptions
@@ -323,6 +384,15 @@ questions:
 
       If **any** step fails (missing key, index out of range, or indexing into something
       that cannot be indexed that way), return `default`.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["except (KeyError, IndexError, TypeError):", "looping over a path and re-assigning a variable"]
       concepts: ["one try block can guard a whole sequence of steps", "different failures can be handled the same way"]
@@ -363,6 +433,9 @@ questions:
       - args: [[{"x": [10, 20]}], [0, "x", -1]]
         expected: 20
         hidden: true
+      - args: [{"user": {"tags": ["a"]}}, ["user", "tags", 1], "none"]
+        expected: "none"
+        hidden: true
 
   - id: custom-exception
     topic: trace-and-raise-exceptions
@@ -380,6 +453,15 @@ questions:
       3. Write `try_withdraw(balance, amount)` that calls `withdraw` and returns the new
          balance, but if an `InsufficientFundsError` happens it returns the **error message**
          (a string) instead. `ValueError` must **not** be caught by `try_withdraw`.
+
+      **Before you code.** Separate invalid input from a valid input that has an
+      empty or zero result. How should a caller tell those cases apart?
+    debrief: |
+      Test the successful path and the error path separately. Missing or invalid
+      data need the exact behavior promised to the caller.
+
+      **Try the variation.** Return structured error details as well as the result
+      so the caller can distinguish the causes.
     topics:
       syntax: ["class InsufficientFundsError(Exception): pass", "raise MyError(message)", "except MyError as e: str(e)"]
       concepts: ["custom exceptions make errors specific and easy to catch", "catching one exception type lets others propagate", "an exception's message is str(e)"]
@@ -445,3 +527,6 @@ questions:
           else:
               assert False, "try_withdraw should not swallow ValueError"
         hidden: true
+      - code: "def check_0():\n    assert withdraw(100, 30) == 70\n    assert withdraw(50, 50) == 0\n\ndef check_1():\n    assert try_withdraw(10, 4) == 6\n    assert try_withdraw(10, 25) == \"need 15 more\"\n    try:\n        try_withdraw(10, -1)\n    except ValueError:\n        pass\n    else:\n        assert False, \"try_withdraw should not swallow ValueError\"\n\ndef check_2():\n    assert withdraw(100, 30) == 70\n    assert withdraw(50, 50) == 0\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

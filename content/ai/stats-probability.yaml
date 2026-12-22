@@ -137,6 +137,15 @@ questions:
       Write `summary_stats(values)` returning
       `[mean, median, population_variance, sample_std]` as floats.
       `values` has at least 2 numbers.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.mean", "np.median", "np.var(x, ddof=0)", "np.std(x, ddof=1)"]
       math: ["mean", "median", "variance formula", "standard deviation = √variance", "Bessel's correction (n-1)"]
@@ -216,6 +225,9 @@ questions:
       - 1889.5625
       - 50.193791
       hidden: true
+    - args: [[1, 1, 4, 4]]
+      expected: [2.5, 2.5, 2.25, 1.7320508075688772]
+      hidden: true
 
   - id: stats-weighted-mean
     topic: st-center-spread
@@ -235,6 +247,15 @@ questions:
       Write `weighted_stats(values, weights)` returning `[mean, variance]` as
       floats. Weights are non-negative and at least one is positive. `np.average`
       with `weights=` can help.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.average(x, weights=w)", "np.sum(w * x) / np.sum(w)"]
       math: ["Weighted means and weighted variance", "Total weight as a denominator"]
@@ -305,6 +326,9 @@ questions:
       - 7.0
       - 0.0
       hidden: true
+    - args: [[10, 90, 100], [0, 1, 0]]
+      expected: [90.0, 0.0]
+      hidden: true
 
   - id: stats-iqr-outliers
     topic: st-center-spread
@@ -317,6 +341,15 @@ questions:
       Given a non-empty list of numbers, return [q1, q3, outliers]. q1 and q3 are the 25th and 75th percentiles with linear interpolation. The interquartile range is q3 minus q1.
 
       Outliers are the values strictly below q1 minus 1.5 times that range or strictly above q3 plus 1.5 times that range. Preserve their original order. Values exactly on the fences are included in the data and excluded from outliers.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["Read multiple percentiles", "Use a Boolean mask to select values outside an interval"]
       math: ["quartiles", "IQR = Q3 - Q1", "1.5·IQR fences"]
@@ -396,6 +429,9 @@ questions:
       - 3.25
       - []
       hidden: true
+    - args: [[2, 2, 2, 2, 2, 30]]
+      expected: [2.0, 2.0, [30.0]]
+      hidden: true
 
   - id: z-score-standardize
     topic: st-scaling
@@ -417,6 +453,15 @@ questions:
 
       Write `standardize(values)` returning the z-scores as a float array.
       If `σ` is 0 (all values equal), return an array of zeros.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["x.mean()", "x.std()", "np.zeros_like"]
       math: ["z-score", "standard deviation"]
@@ -495,6 +540,9 @@ questions:
       - -0.219971
       - 1.319824
       hidden: true
+    - args: [[3, 3, 3, 3]]
+      expected: [0.0, 0.0, 0.0, 0.0]
+      hidden: true
 
   - id: min-max-scaling
     topic: st-scaling
@@ -517,6 +565,15 @@ questions:
       Write `min_max_scale(values, new_min, new_max)` returning the scaled
       float array. If all values are equal, return an array filled with
       `new_min`.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["x.min(), x.max()", "np.full_like(x, value)"]
       math: ["linear rescaling", "mapping an interval onto another interval"]
@@ -554,6 +611,9 @@ questions:
       - args: [[3, 1, 2], 0, 10]
         expected: [10.0, 0.0, 5.0]
         hidden: true
+      - args: [[-5, 0, 5], -2, 2]
+        expected: [-2.0, 0.0, 2.0]
+        hidden: true
 
   - id: stats-robust-scale
     topic: st-scaling
@@ -570,6 +630,15 @@ questions:
 
       Write `robust_scale(values)` returning the scaled values as an array. If the
       IQR is 0, return `x - median` instead (no division).
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.median", "np.percentile(x, [25, 75])"]
       math: ["(x - median) / IQR"]
@@ -647,6 +716,9 @@ questions:
       - -1.0
       - 0.0
       hidden: true
+    - args: [[1, 1, 1, 1, 40]]
+      expected: [0.0, 0.0, 0.0, 0.0, 39.0]
+      hidden: true
 
   - id: prob-two-dice
     topic: st-probability
@@ -661,6 +733,15 @@ questions:
       Write `dice_probability(target)` returning `[ways, probability]`: how many of
       the 36 outcomes have `a + b == target`, and that count divided by 36 as a
       float. `target` can be any integer (impossible sums have 0 ways).
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["nested for loops or itertools.product", "a + b == target"]
       math: ["P(event) = favourable / total", "sample space of two dice"]
@@ -694,6 +775,9 @@ questions:
       - args: [9]
         expected: [4, 0.111111111111]
         hidden: true
+      - args: [11]
+        expected: [2, 0.05555555555555555]
+        hidden: true
 
   - id: prob-conditional-table
     topic: st-probability
@@ -712,6 +796,15 @@ questions:
         **column** `b`. If that column is all zeros, use `0.0`.
 
       The grand total is positive.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["Sum rows or columns of a table", "Index into a nested list"]
       math: ["P(A | B) = P(A ∩ B) / P(B)", "marginal probability"]
@@ -747,6 +840,9 @@ questions:
       - args: [[[10]], 0, 0]
         expected: [1.0, 1.0]
         hidden: true
+      - args: [[[0, 10], [30, 0]], 0, 1]
+        expected: [0.25, 1.0]
+        hidden: true
 
   - id: bayes-rule-test
     topic: st-probability
@@ -773,6 +869,15 @@ questions:
       Write `posterior_after_tests(prior, sensitivity, false_positive_rate, n)`
       that returns `P(sick | n positive results in a row)` as a float. With
       `n = 0` it is just the prior. Plain Python is enough here.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["for loops", "float arithmetic"]
       math: ["conditional probability P(A|B)", "Bayes' rule", "law of total probability", "P(healthy) = 1 - P(sick)"]
@@ -810,6 +915,9 @@ questions:
       - args: [0.2, 1.0, 0.0, 1]
         expected: 1.0
         hidden: true
+      - args: [0.2, 0.8, 0.2, 1]
+        expected: 0.5
+        hidden: true
 
   - id: stats-sigmoid
     topic: st-activations
@@ -830,6 +938,15 @@ questions:
       Write `sigmoid_predict(scores)` returning `[probs, labels]`: the sigmoid of
       every score, and the predicted label `1` where the probability is at least
       `0.5`, else `0` (as ints). Use NumPy, no loops.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.exp(-z)", "(p >= 0.5).astype(int)"]
       math: ["σ(z) = 1/(1 + e^(-z))", "σ(0) = 0.5", "σ(-z) = 1 - σ(z)"]
@@ -865,6 +982,9 @@ questions:
       - args: [[3.2, -0.01]]
         expected: [[0.960834277203, 0.497500020833], [1, 0]]
         hidden: true
+      - args: [[-20, 0, 20]]
+        expected: [[2.0611536181902037e-09, 0.5, 0.9999999979388463], [0, 1, 1]]
+        hidden: true
 
   - id: stable-softmax
     topic: st-activations
@@ -887,6 +1007,15 @@ questions:
 
       Write `softmax(logits)` for a 1-D list of numbers and return a float
       array. It must work for logits in the thousands.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.exp", "x - x.max()", "arr / arr.sum()"]
       math: ["exponential function", "exp(a - c) = exp(a) / exp(c)"]
@@ -926,6 +1055,9 @@ questions:
       - args: [[2.0, -1.0, 0.5, 0.5]]
         expected: [0.668428, 0.033279, 0.149146, 0.149146]
         hidden: true
+      - args: [[400, 400, 399]]
+        expected: [0.4223187982515182, 0.4223187982515182, 0.15536240349696362]
+        hidden: true
 
   - id: stats-softmax-temperature
     topic: st-activations
@@ -942,6 +1074,15 @@ questions:
       Write `softmax_t(logits, T)` returning the probabilities as an array. It must
       be **numerically stable**: subtract the maximum of the scaled logits before
       calling `np.exp` (logits may be in the thousands, `T` may be as small as 0.01).
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["Scale a NumPy array by a scalar", "Shift array values before exponentiation"]
       math: ["Temperature scaling", "Softmax as a probability distribution"]
@@ -982,6 +1123,9 @@ questions:
       - args: [[0.0, 0.0, 0.0, 0.0], 2]
         expected: [0.25, 0.25, 0.25, 0.25]
         hidden: true
+      - args: [[2, 2, 2], 0.25]
+        expected: [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]
+        hidden: true
 
   - id: stats-char-entropy
     topic: st-entropy
@@ -1000,6 +1144,15 @@ questions:
       summed over the distinct characters. Write `char_entropy(text)` returning `H`
       as a float. `text` is non-empty. (A text of one repeated character has
       entropy 0; two equally common characters give exactly 1 bit.)
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["collections.Counter(text)", "np.log2"]
       math: ["Character probabilities", "Base-two logarithms", "Shannon entropy in bits"]
@@ -1037,6 +1190,9 @@ questions:
       - args: ["hello world"]
         expected: 2.84535093662
         hidden: true
+      - args: ["aaab"]
+        expected: 0.8112781244591328
+        hidden: true
 
   - id: entropy-cross-entropy
     topic: st-entropy
@@ -1059,6 +1215,15 @@ questions:
       happen), even though `log 0` is undefined. Whenever `pᵢ > 0`, `qᵢ > 0`.
 
       Write `information(p, q)` returning `[H(p), H(p, q), KL(p‖q)]` as floats.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.log", "boolean mask p > 0", "np.sum"]
       math: ["logarithms", "entropy", "cross-entropy", "KL divergence", "0 · log 0 = 0 by convention"]
@@ -1099,6 +1264,9 @@ questions:
       - args: [[0, 1], [0.999, 0.001]]
         expected: [0.0, 6.907755, 6.907755]
         hidden: true
+      - args: [[0, 1], [0.3, 0.7]]
+        expected: [-0.0, 0.35667494393873245, 0.35667494393873245]
+        hidden: true
 
   - id: stats-binary-cross-entropy
     topic: st-entropy
@@ -1119,6 +1287,15 @@ questions:
 
       Write `bce_loss(y_true, y_prob)` returning the loss as a float. Labels are
       0 or 1 and both lists have the same length `>= 1`.
+
+      **Before you code.** Choose a tiny sample you can compute by hand. What
+      should happen when the data are all equal or the relevant event never occurs?
+    debrief: |
+      Identify the population or event used in each denominator. The edge rules
+      matter whenever that set can be empty.
+
+      **Try the variation.** Describe how to combine summaries from two batches and
+      determine whether the current output is sufficient.
     topics:
       syntax: ["np.clip(p, eps, 1 - eps)", "np.log", "np.mean"]
       math: ["binary cross-entropy", "log of probabilities"]
@@ -1157,4 +1334,7 @@ questions:
         explain: "Clipping turns log 0 into log 1e-7 ≈ -16.1 instead of -inf."
       - args: [[0, 0, 0], [0, 0, 0]]
         expected: 1.00000004947e-07
+        hidden: true
+      - args: [[0, 1], [0.5, 0.5]]
+        expected: 0.6931471805599453
         hidden: true

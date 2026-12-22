@@ -30,6 +30,15 @@ questions:
     Create a Standard class whose cost(units) returns 2 times units and an Express subclass whose override adds 5 using super(). Return the cost for the requested kind, standard or express.
 
     Implement `shipping_quote(kind, units)`.
+
+    **Before you code.** Write a two-step trace. Which data should still belong to
+    the same object after the second operation, and which data should be fresh?
+  debrief: |
+    An operation can return a value and change state. Trace those effects
+    separately and check them with an independent object.
+
+    **Try the variation.** Add a way to inspect the state without changing it, and
+    explain why the next operation should behave as before.
   topics:
     concepts: ["Method overriding", "Keeping a shared method signature across subclasses"]
     syntax: ["Subclass definitions and super()"]
@@ -69,6 +78,9 @@ questions:
     - 1
     expected: 7
     hidden: true
+  - args: ["express", 0]
+    expected: 5
+    hidden: true
 - id: oop-delegated-receipt
   topic: inheritance-and-composition
   title: Use a Tax Policy
@@ -79,6 +91,15 @@ questions:
     Create a FeePolicy object with apply(subtotal), then a Receipt that stores a policy object. Use that policy to add the flat fee once to the sum of prices. Return the total.
 
     Implement `receipt_total(prices, fee)`.
+
+    **Before you code.** Write a two-step trace. Which data should still belong to
+    the same object after the second operation, and which data should be fresh?
+  debrief: |
+    An operation can return a value and change state. Trace those effects
+    separately and check them with an independent object.
+
+    **Try the variation.** Add a way to inspect the state without changing it, and
+    explain why the next operation should behave as before.
   topics:
     concepts: ["Object composition", "Passing a policy into another object", "Delegating work to a dependency"]
     syntax: ["Constructor arguments and instance attributes"]
@@ -118,4 +139,7 @@ questions:
       - 1
     - 0
     expected: 3
+    hidden: true
+  - args: [[2, 0, 2], 3]
+    expected: 7
     hidden: true

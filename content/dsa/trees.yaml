@@ -59,6 +59,16 @@ questions:
       **Constraints:** `0 <=` number of nodes `<= 10**4`
 
       **Goal:** O(n), one short recursive function.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       concepts: ["Measure tree depth using subtree results", "Recognize an empty subtree"]
     starter: |
@@ -153,6 +163,9 @@ questions:
         code: |
           got = max_depth(build_tree([1, 2, None, 3, None, 4, None, 5]))
           assert got == 5, f"got {got}"
+      - code: "def check_0():\n    got = max_depth(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == 3, f\"got {got}\"\n\ndef check_1():\n    got = max_depth(build_tree([1, 2, None, 3, None, 4, None, 5]))\n    assert got == 5, f\"got {got}\"\n\ndef check_2():\n    got = max_depth(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == 3, f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 104 · Maximum Depth of Binary Tree"
         url: "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
@@ -170,6 +183,16 @@ questions:
       **Constraints:** `0 <=` number of nodes `<= 100`
 
       **Goal:** O(n).
+
+      **Before you code.** Draw a tree with one missing child. What must be true
+      about the information passed from a node to its children, or returned to its
+      parent?
+    debrief: |
+      Trace the empty subtree separately and check how the parent combines
+      information from children that are present.
+
+      **Try the variation.** Return a node or path that witnesses the result as
+      well as the result itself.
     topics:
       syntax: ["node.left, node.right = node.right, node.left"]
       concepts: ["apply the same operation to every node recursively"]
@@ -223,6 +246,9 @@ questions:
           root = build_tree([1, 2, 3, 4])
           assert invert_tree(root) is root
           assert tree_to_list(root) == [1, 3, 2, None, None, None, 4]
+      - code: "def check_0():\n    got = tree_to_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))\n    assert got == [4, 7, 2, 9, 6, 3, 1], f\"got {got}\"\n\ndef check_1():\n    root = build_tree([1, 2, 3, 4])\n    assert invert_tree(root) is root\n    assert tree_to_list(root) == [1, 3, 2, None, None, None, 4]\n\ndef check_2():\n    got = tree_to_list(invert_tree(build_tree([4, 2, 7, 1, 3, 6, 9])))\n    assert got == [4, 7, 2, 9, 6, 3, 1], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 226 · Invert Binary Tree"
         url: "https://leetcode.com/problems/invert-binary-tree/"
@@ -239,6 +265,16 @@ questions:
       **Constraints:** each tree has `0..100` nodes
 
       **Goal:** O(n), comparing the two trees in step.
+
+      **Before you code.** Draw a tree with one missing child. What must be true
+      about the information passed from a node to its children, or returned to its
+      parent?
+    debrief: |
+      Trace the empty subtree separately and check how the parent combines
+      information from children that are present.
+
+      **Try the variation.** Return a node or path that witnesses the result as
+      well as the result itself.
     topics:
       concepts: ["recursing on two trees at once", "both None -> equal; exactly one None -> different"]
     starter: |
@@ -293,6 +329,9 @@ questions:
         code: |
           vals = [5, 3, 8, 1, 4, None, 9, None, 2]
           assert is_same_tree(build_tree(vals), build_tree(vals)) is True
+      - code: "def check_0():\n    assert is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 3])) is True\n\ndef check_1():\n    vals = [5, 3, 8, 1, 4, None, 9, None, 2]\n    assert is_same_tree(build_tree(vals), build_tree(vals)) is True\n\ndef check_2():\n    assert is_same_tree(build_tree([1, 2, 3]), build_tree([1, 2, 3])) is True\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 100 · Same Tree"
         url: "https://leetcode.com/problems/same-tree/"
@@ -310,6 +349,16 @@ questions:
       **Constraints:** `0 <=` number of nodes `<= 2000`
 
       **Goal:** O(n) breadth-first search with a `collections.deque`.
+
+      **Before you code.** Draw a tree with one missing child. What must be true
+      about the information passed from a node to its children, or returned to its
+      parent?
+    debrief: |
+      Trace the empty subtree separately and check how the parent combines
+      information from children that are present.
+
+      **Try the variation.** Return a node or path that witnesses the result as
+      well as the result itself.
     topics:
       syntax: ["Use a deque", "Count the nodes waiting at the current level"]
       concepts: ["breadth-first search", "queue = FIFO"]
@@ -378,6 +427,9 @@ questions:
         code: |
           got = level_order(build_tree([1, None, 2, None, 3]))
           assert got == [[1], [2], [3]], f"got {got}"
+      - code: "def check_0():\n    got = level_order(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == [[3], [9, 20], [15, 7]], f\"got {got}\"\n\ndef check_1():\n    got = level_order(build_tree([1, None, 2, None, 3]))\n    assert got == [[1], [2], [3]], f\"got {got}\"\n\ndef check_2():\n    got = level_order(build_tree([3, 9, 20, None, None, 15, 7]))\n    assert got == [[3], [9, 20], [15, 7]], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 102 · Binary Tree Level Order Traversal"
         url: "https://leetcode.com/problems/binary-tree-level-order-traversal/"
@@ -497,6 +549,16 @@ questions:
       **Goal:** O(h) where h is the height. Use the BST ordering: if both values
       are smaller than the current node, the answer is on the left; if both are
       larger, it is on the right; otherwise you are standing on it.
+
+      **Before you code.** Draw a tree with one missing child. What must be true
+      about the information passed from a node to its children, or returned to its
+      parent?
+    debrief: |
+      Trace the empty subtree separately and check how the parent combines
+      information from children that are present.
+
+      **Try the variation.** Return a node or path that witnesses the result as
+      well as the result itself.
     topics:
       concepts: ["walking down a BST without recursion", "the split point of two search paths"]
     starter: |
@@ -560,6 +622,9 @@ questions:
           root = build_tree([2, 1])
           got = lowest_common_ancestor(root, find(root, 2), find(root, 1))
           assert got is root, f"got {getattr(got, 'val', got)}"
+      - code: "def check_0():\n    root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 8))\n    assert got is find(root, 6), f\"got {getattr(got, 'val', got)}\"\n\ndef check_1():\n    root = build_tree([2, 1])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 1))\n    assert got is root, f\"got {getattr(got, 'val', got)}\"\n\ndef check_2():\n    root = build_tree([6, 2, 8, 0, 4, 7, 9, None, None, 3, 5])\n    got = lowest_common_ancestor(root, find(root, 2), find(root, 8))\n    assert got is find(root, 6), f\"got {getattr(got, 'val', got)}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 235 · Lowest Common Ancestor of a Binary Search Tree"
         url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
@@ -583,6 +648,16 @@ questions:
       **Goal:** O(n) with one post-order DFS. Each call returns the best
       **downward** path starting at that node (to its parent), while also
       updating a global best for the path that **bends** at that node.
+
+      **Before you code.** Draw a tree with one missing child. What must be true
+      about the information passed from a node to its children, or returned to its
+      parent?
+    debrief: |
+      Trace the empty subtree separately and check how the parent combines
+      information from children that are present.
+
+      **Try the variation.** Return a node or path that witnesses the result as
+      well as the result itself.
     topics:
       syntax: ["nonlocal best", "max(0, gain) to drop a negative branch"]
       concepts: ["post-order DFS: children first, then the node", "returning one value up while recording a different value globally", "ignoring branches that would make the sum smaller"]
@@ -646,6 +721,9 @@ questions:
         code: |
           got = max_path_sum(build_tree([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1]))
           assert got == 48, f"got {got}"
+      - code: "def check_0():\n    got = max_path_sum(build_tree([1, 2, 3]))\n    assert got == 6, f\"got {got}\"\n\ndef check_1():\n    got = max_path_sum(build_tree([5, 4, 8, 11, None, 13, 4, 7, 2, None, None, None, 1]))\n    assert got == 48, f\"got {got}\"\n\ndef check_2():\n    got = max_path_sum(build_tree([1, 2, 3]))\n    assert got == 6, f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 124 · Binary Tree Maximum Path Sum"
         url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/"

@@ -28,6 +28,14 @@ questions:
     Return the nearest center index for each point using squared Euclidean distance. All vectors have the same dimension and at least one center exists. Break ties by earliest index.
 
     Implement `assign_centers(points, centers)`.
+
+    **Before you code.** Sketch two eligible choices with equal scores or priority.
+    Which one should come first, and what rule decides?
+  debrief: |
+    Separate the primary comparison from the rule used when those values are equal.
+
+    **Try the variation.** Reverse the secondary ordering rule and work out which
+    parts of your approach can stay the same.
   topics:
     math: ["Squared Euclidean distance", "Comparing distances across centers"]
     concepts: ["Stable tie-breaking by center order"]
@@ -65,6 +73,9 @@ questions:
     - - - 9
     expected: []
     hidden: true
+  - args: [[[1, 0], [3, 3]], [[0, 0], [2, 0]]]
+    expected: [0, 1]
+    hidden: true
 - id: unsup-cluster-error
   topic: distances-and-cluster-quality
   title: Measure Cluster Inertia
@@ -75,6 +86,15 @@ questions:
     Each label is an index into centers. Add the squared Euclidean distance from each point to its assigned center and return the total. Empty points yield zero.
 
     Implement `cluster_error(points, centers, labels)`.
+
+    **Before you code.** Draw two centers and a point at their boundary. What
+    should happen if both centers give the same score?
+  debrief: |
+    The result depends on how distance is defined and which direction it is
+    compared. Check a point at its center separately from a tie.
+
+    **Try the variation.** Report the two closest centers and their distances to
+    show when an assignment is uncertain.
   topics:
     math: ["Squared Euclidean distance", "Within-cluster variation"]
     syntax: ["Looking up a center by its index", "Pairing points and labels"]
@@ -115,5 +135,8 @@ questions:
     - - - 3
     - - 0
       - 0
+    expected: 0
+    hidden: true
+  - args: [[[0, 0], [1, 2]], [[0, 0], [1, 2]], [0, 1]]
     expected: 0
     hidden: true

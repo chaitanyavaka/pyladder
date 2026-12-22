@@ -55,6 +55,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**5`, values fit in a normal int.
 
       **Goal:** O(n) time using a set (a double loop is O(n^2)).
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["set()", "x in seen", "seen.add(x)"]
       concepts: ["hash set membership"]
@@ -89,6 +98,9 @@ questions:
       - args: [[3, 1, 4, 1, 5, 9, 2, 6]]
         expected: true
         hidden: true
+      - args: [[0, 1, 2, 3, 0]]
+        expected: true
+        hidden: true
     practice:
       - name: "LeetCode 217 · Contains Duplicate"
         url: "https://leetcode.com/problems/contains-duplicate/"
@@ -108,6 +120,15 @@ questions:
       **Constraints:** `0 <= len(s), len(t) <= 5 * 10**4`, lowercase English letters only.
 
       **Goal:** O(n) time by counting letters (sorting both is O(n log n) and also fine to try first).
+
+      **Before you code.** Try a small input in which two values look equivalent
+      but occupy different positions. What would your code need to distinguish?
+    debrief: |
+      Check both how values are recognized and what information the next item needs
+      about items already processed.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["dict.get(ch, 0) + 1", "collections.Counter(s)", "comparing two dicts with =="]
       concepts: ["frequency counting"]
@@ -144,6 +165,9 @@ questions:
         expected: true
         hidden: true
       - args: ["aab", "abb"]
+        expected: false
+        hidden: true
+      - args: ["aabb", "aaab"]
         expected: false
         hidden: true
     practice:
@@ -234,6 +258,15 @@ questions:
 
       **Goal:** O(n * k log k) where k is the word length (sorting each word to make
       a key), or O(n * k) with a 26-letter count as the key.
+
+      **Before you code.** Try a small input in which two values look equivalent
+      but occupy different positions. What would your code need to distinguish?
+    debrief: |
+      Check both how values are recognized and what information the next item needs
+      about items already processed.
+
+      **Try the variation.** Extend the result to include the position of a witness
+      for each reported match.
     topics:
       syntax: ["collections.defaultdict(list)", "''.join(sorted(word)) or tuple(counts) as a key", "list(d.values())"]
       concepts: ["a canonical key: every anagram maps to the same key"]
@@ -268,6 +301,9 @@ questions:
       - args: [["ab", "ba", "ab"]]
         expected: [["ab", "ba", "ab"]]
         hidden: true
+      - args: [["tab", "bat", "tab", "cab"]]
+        expected: [["tab", "bat", "tab"], ["cab"]]
+        hidden: true
     practice:
       - name: "LeetCode 49 · Group Anagrams"
         url: "https://leetcode.com/problems/group-anagrams/"
@@ -288,6 +324,15 @@ questions:
       **Goal:** better than sorting everything. O(n) is possible with **bucket
       sort**: make a list of buckets where `buckets[f]` holds the values seen
       exactly `f` times, then walk from the highest frequency down.
+
+      **Before you code.** Sketch two eligible choices with equal scores or
+      priority. Which one should come first, and what rule decides?
+    debrief: |
+      Separate the primary comparison from the rule used when those values are
+      equal.
+
+      **Try the variation.** Reverse the secondary ordering rule and work out which
+      parts of your approach can stay the same.
     topics:
       syntax: ["collections.Counter(nums)", "[[] for _ in range(n + 1)]", "Counter.most_common(k) (to check your idea)"]
       concepts: ["bucket sort by frequency", "frequency can never exceed len(nums)"]
@@ -325,6 +370,9 @@ questions:
         hidden: true
       - args: [[9, 8, 9, 8, 9, 7, 1, 1, 1, 1], 2]
         expected: [1, 9]
+        hidden: true
+      - args: [[0, 0, 0, -1, -1, 2], 1]
+        expected: [0]
         hidden: true
     practice:
       - name: "LeetCode 347 · Top K Frequent Elements"
@@ -414,6 +462,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**5`, values may be negative.
 
       **Goal:** O(n). Sorting gives O(n log n); a set does better.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["set(nums)", "while x + 1 in s"]
       concepts: ["only start counting at the beginning of a run (x - 1 not in the set)", "amortized analysis: each number is visited a constant number of times"]
@@ -451,6 +508,9 @@ questions:
         hidden: true
       - args: [[5]]
         expected: 1
+        hidden: true
+      - args: [[0, -1, 1, 1, 2, 99]]
+        expected: 4
         hidden: true
     practice:
       - name: "LeetCode 128 · Longest Consecutive Sequence"

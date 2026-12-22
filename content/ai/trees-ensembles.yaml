@@ -27,6 +27,15 @@ questions:
     Send values below threshold left and the rest right. Return the weighted mean of the groups' Gini impurity, where binary Gini is 2*p*(1-p). Empty groups contribute zero and an empty dataset scores zero.
 
     Implement `split_impurity(values, labels, threshold)`.
+
+    **Before you code.** Trace values just below, exactly on, and just above the
+    cutoff. Which outcomes should differ?
+  debrief: |
+    Equality is its own case when the contract sets a boundary. Check it
+    independently of both neighboring values.
+
+    **Try the variation.** Switch the boundary from inclusive to exclusive, or the
+    reverse, and write the first test that would need to change.
   topics:
     math: ["Gini impurity for binary labels", "Weighted averages by group size"]
     concepts: ["Threshold splits", "Empty groups"]
@@ -87,6 +96,9 @@ questions:
     - 0
     expected: 0.5
     hidden: true
+  - args: [[1, 3, 3, 4], [0, 0, 1, 1], 3]
+    expected: 0.33333333333333337
+    hidden: true
 - id: ensemble-vote-labels
   topic: split-rules-and-voting
   title: Vote Across Models
@@ -97,6 +109,14 @@ questions:
     Each row is one model's predictions of 0 or 1 for the same examples. Return the majority label for each example and use 0 on ties. Return an empty list if there are no models.
 
     Implement `ensemble_vote(predictions)`.
+
+    **Before you code.** Sketch two eligible choices with equal scores or priority.
+    Which one should come first, and what rule decides?
+  debrief: |
+    Separate the primary comparison from the rule used when those values are equal.
+
+    **Try the variation.** Reverse the secondary ordering rule and work out which
+    parts of your approach can stay the same.
   topics:
     syntax: ["Transposing model predictions", "Counting votes"]
     concepts: ["Majority voting and tie handling"]
@@ -132,4 +152,7 @@ questions:
   - args:
     - []
     expected: []
+    hidden: true
+  - args: [[[0, 0, 1], [1, 0, 0]]]
+    expected: [0, 0, 0]
     hidden: true

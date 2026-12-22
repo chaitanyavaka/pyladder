@@ -59,6 +59,16 @@ questions:
       whose name is a key of `values` with `str(values[name])`. Placeholders
       whose name is **not** in `values` are left exactly as written (so a
       missing variable is easy to spot), and everything else is untouched.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Return the reason for an unsuccessful result alongside
+      the original result. Decide which kinds of failure the caller needs to
+      distinguish.
     topics:
       syntax: ["Use regex capture groups", "Capture a placeholder name separately from its delimiters", "Use a replacement callback"]
       concepts: ["prompt templates", "separating instructions from data"]
@@ -101,6 +111,9 @@ questions:
         expected: "{{ 2bad }} and fine"
         hidden: true
         explain: "2bad is not a valid name (it starts with a digit), so it is not a placeholder."
+      - args: ["{{name}} meets {{name}} in {{city}}.", {"name": "Al"}]
+        expected: "Al meets Al in {{city}}."
+        hidden: true
 
   - id: llm-extract-json
     topic: build-and-validate-structured-data
@@ -122,6 +135,16 @@ questions:
       and the last `}`" is not enough. `json.JSONDecoder().raw_decode(text, i)`
       parses one JSON value starting at index `i` and tells you where it
       ended, raising `json.JSONDecodeError` if it is not valid.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["json.loads", "json.JSONDecoder().raw_decode(s, idx)", "try / except json.JSONDecodeError", "str.find(sub, start)"]
       concepts: ["LLM output is untrusted text", "structured outputs", "defensive parsing"]
@@ -167,6 +190,9 @@ questions:
         expected: null
         hidden: true
         explain: "A trailing comma is not valid JSON."
+      - args: ["Answer: {\"text\":\"a brace: }\",\"ok\":true}."]
+        expected: {"text": "a brace: }", "ok": true}
+        hidden: true
 
   - id: llm-validate-tool-call
     topic: build-and-validate-structured-data
@@ -194,6 +220,15 @@ questions:
          for each required parameter that is absent.
       3. Then, in the call's argument order, `"unexpected argument: A"` for
          arguments not in the schema, or `"wrong type for A: expected T"`.
+
+      **Before you code.** Trace one valid input and one that looks similar but
+      breaks a single rule. What should the caller see in each case?
+    debrief: |
+      Input validation should preserve the difference between valid structured data
+      and data that merely resembles it.
+
+      **Try the variation.** Return which check failed in addition to the original
+      result, while keeping the success contract predictable.
     topics:
       syntax: ["isinstance(x, (int, float))", "type(x) is bool", "dict iteration order", "f-strings"]
       concepts: ["tool / function calling", "JSON-schema-style validation", "in Python bool is a subclass of int", "returning errors instead of raising"]
@@ -249,6 +284,10 @@ questions:
       - args: [{"name": "search", "arguments": {"limit": 2.5, "q": "llm"}}, {"search": {"q": {"type": "string", "required": true}, "limit": {"type": "number", "required": true}, "safe": {"type": "boolean", "required": true}}}]
         expected: ["missing required argument: safe"]
         hidden: true
+      - before: [{"name": "get_weather", "arguments": {"city": "Paris", "days": 3}}, {"get_weather": {"city": {"type": "string", "required": true}, "days": {"type": "integer", "required": false}}}]
+        args: [{"name": "search", "arguments": {"limit": 2.5, "q": "llm"}}, {"search": {"q": {"type": "string", "required": true}, "limit": {"type": "number", "required": true}, "safe": {"type": "boolean", "required": true}}}]
+        expected: ["missing required argument: safe"]
+        hidden: true
 
   - id: llm-trim-history
     topic: manage-context-and-model-responses
@@ -272,6 +311,15 @@ questions:
          message that does not fit - never skip a message to fit an older one,
          because that would leave a gap in the conversation.
       3. Return the kept messages in their **original** order.
+
+      **Before you code.** Trace one valid input and one that looks similar but
+      breaks a single rule. What should the caller see in each case?
+    debrief: |
+      Input validation should preserve the difference between valid structured data
+      and data that merely resembles it.
+
+      **Try the variation.** Return which check failed in addition to the original
+      result, while keeping the success contract predictable.
     topics:
       syntax: ["reversed(...)", "list slicing", "len(s.split())", "list.reverse() or building then reversing"]
       concepts: ["context windows", "token budgets", "keep the most recent turns", "why not to leave gaps in a conversation"]
@@ -320,6 +368,10 @@ questions:
       - args: [[], 10]
         expected: []
         hidden: true
+      - before: [[{"role": "system", "content": "be brief"}, {"role": "user", "content": "hi there"}, {"role": "assistant", "content": "hello how can I help"}, {"role": "user", "content": "explain RAG"}], 9]
+        args: [[], 10]
+        expected: []
+        hidden: true
 
   - id: llm-eval-f1
     topic: manage-context-and-model-responses
@@ -345,6 +397,15 @@ questions:
         one is empty or nothing is shared, F1 is `0.0`.
 
       Write `answer_scores(prediction, reference)` returning `[em, f1]`.
+
+      **Before you code.** Trace one valid input and one that looks similar but
+      breaks a single rule. What should the caller see in each case?
+    debrief: |
+      Input validation should preserve the difference between valid structured data
+      and data that merely resembles it.
+
+      **Try the variation.** Return which check failed in addition to the original
+      result, while keeping the success contract predictable.
     topics:
       syntax: ["str.lower()", "string.punctuation", "str.translate / ''.join(...)", "Counter(a) & Counter(b)"]
       math: ["precision, recall, F1", "multiset intersection"]
@@ -423,6 +484,9 @@ questions:
       - 1.0
       - 1.0
       hidden: true
+    - args: ["a dog, dog", "Dog"]
+      expected: [0.0, 0.6666666666666666]
+      hidden: true
 
   - id: llm-lru-cache
     topic: manage-context-and-model-responses
@@ -448,6 +512,15 @@ questions:
 
       Every operation should be O(1): `collections.OrderedDict` with
       `move_to_end` and `popitem(last=False)` is ideal.
+
+      **Before you code.** Trace one valid input and one that looks similar but
+      breaks a single rule. What should the caller see in each case?
+    debrief: |
+      Input validation should preserve the difference between valid structured data
+      and data that merely resembles it.
+
+      **Try the variation.** Return which check failed in addition to the original
+      result, while keeping the success contract predictable.
     topics:
       syntax: ["class with __init__", "__len__", "collections.OrderedDict", "od.move_to_end(key)", "od.popitem(last=False)"]
       concepts: ["caching", "eviction policies", "recency order", "hit rate"]
@@ -544,3 +617,6 @@ questions:
           c.put("y", "")
           assert c.get("x") is None and c.get("y") == ""
           assert len(c) == 1 and (c.hits, c.misses) == (2, 1)
+      - code: "def check_0():\n    c = LRUCache(2)\n    c.put(\"What is RAG?\", \"Retrieval-augmented generation\")\n    assert c.get(\"What is RAG?\") == \"Retrieval-augmented generation\"\n    assert c.get(\"unknown prompt\") is None\n    assert (c.hits, c.misses) == (1, 1), (c.hits, c.misses)\n\ndef check_1():\n    c = LRUCache(1)\n    c.put(\"x\", 0)\n    assert c.get(\"x\") == 0 and c.hits == 1\n    c.put(\"y\", \"\")\n    assert c.get(\"x\") is None and c.get(\"y\") == \"\"\n    assert len(c) == 1 and (c.hits, c.misses) == (2, 1)\n\ndef check_2():\n    c = LRUCache(2)\n    c.put(\"What is RAG?\", \"Retrieval-augmented generation\")\n    assert c.get(\"What is RAG?\") == \"Retrieval-augmented generation\"\n    assert c.get(\"unknown prompt\") is None\n    assert (c.hits, c.misses) == (1, 1), (c.hits, c.misses)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

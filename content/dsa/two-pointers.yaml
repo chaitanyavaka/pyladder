@@ -60,6 +60,15 @@ questions:
 
       **Goal:** O(n) time and O(1) extra memory with one pointer at each end (no
       building of a cleaned copy).
+
+      **Before you code.** Trace a direct enumeration first. At a step where you
+      discard a candidate, what proves it cannot be needed later?
+    debrief: |
+      A candidate can only be discarded when the ordering or another invariant
+      rules it out. Explain that rule for one concrete step.
+
+      **Try the variation.** Change the result to include original positions.
+      Decide what bookkeeping the same search would require.
     topics:
       syntax: ["str.isalnum()", "str.lower()", "while left < right"]
       concepts: ["opposite-end pointers that skip characters"]
@@ -100,6 +109,9 @@ questions:
       - args: ["No 'x' in Nixon"]
         expected: true
         hidden: true
+      - args: ["9, A, 9"]
+        expected: true
+        hidden: true
     practice:
       - name: "LeetCode 125 · Valid Palindrome"
         url: "https://leetcode.com/problems/valid-palindrome/"
@@ -118,6 +130,15 @@ questions:
       **Constraints:** `2 <= len(nums) <= 3 * 10**4`, values may be negative.
 
       **Goal:** O(n) time and O(1) extra memory (no dictionary this time).
+
+      **Before you code.** Trace a direct enumeration first. At a step where you
+      discard a candidate, what proves it cannot be needed later?
+    debrief: |
+      A candidate can only be discarded when the ordering or another invariant
+      rules it out. Explain that rule for one concrete step.
+
+      **Try the variation.** Change the result to include original positions.
+      Decide what bookkeeping the same search would require.
     topics:
       concepts: ["if the sum is too small, only moving left can increase it", "if it is too big, only moving right can decrease it"]
     starter: |
@@ -152,6 +173,9 @@ questions:
       - args: [[-10, -3, 0, 5, 9], 6]
         expected: [1, 4]
         hidden: true
+      - args: [[-3, 5, 5, 9], 10]
+        expected: [1, 2]
+        hidden: true
     practice:
       - name: "LeetCode 167 · Two Sum II - Input Array Is Sorted"
         url: "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"
@@ -173,6 +197,15 @@ questions:
 
       **Goal:** O(n) time, O(1) extra memory, with a slow *write* pointer and a
       fast *read* pointer.
+
+      **Before you code.** Trace a direct enumeration first. At a step where you
+      discard a candidate, what proves it cannot be needed later?
+    debrief: |
+      A candidate can only be discarded when the ordering or another invariant
+      rules it out. Explain that rule for one concrete step.
+
+      **Try the variation.** Change the result to include original positions.
+      Decide what bookkeeping the same search would require.
     topics:
       syntax: ["modifying a list passed into a function (lists are mutable)"]
       concepts: ["read/write pointers", "in-place algorithms"]
@@ -228,6 +261,9 @@ questions:
           same = nums
           k = remove_duplicates(nums)
           assert k == 3 and same[:3] == [1, 2, 3]
+      - code: "def check_0():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ndef check_1():\n    nums = [1, 1, 1, 2, 3, 3]\n    same = nums\n    k = remove_duplicates(nums)\n    assert k == 3 and same[:3] == [1, 2, 3]\n\ndef check_2():\n    nums = [1, 1, 2]\n    k = remove_duplicates(nums)\n    assert k == 2, f\"expected k = 2, got {k}\"\n    assert nums[:k] == [1, 2], f\"front of list is {nums[:k]}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 26 · Remove Duplicates from Sorted Array"
         url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/"
@@ -248,6 +284,15 @@ questions:
       **Constraints:** `2 <= len(heights) <= 10**5`, `0 <= heights[i] <= 10**4`
 
       **Goal:** O(n). Start with the widest pair and move inwards.
+
+      **Before you code.** Trace a direct enumeration first. At a step where you
+      discard a candidate, what proves it cannot be needed later?
+    debrief: |
+      A candidate can only be discarded when the ordering or another invariant
+      rules it out. Explain that rule for one concrete step.
+
+      **Try the variation.** Change the result to include original positions.
+      Decide what bookkeeping the same search would require.
     topics:
       syntax: ["min() and max()"]
       math: ["Rectangle area", "How the shorter side limits height"]
@@ -287,6 +332,9 @@ questions:
         hidden: true
       - args: [[2, 3, 10, 5, 7, 8, 9]]
         expected: 36
+        hidden: true
+      - args: [[4, 1, 1, 1, 4]]
+        expected: 16
         hidden: true
     practice:
       - name: "LeetCode 11 · Container With Most Water"

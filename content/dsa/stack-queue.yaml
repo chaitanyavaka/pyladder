@@ -57,6 +57,15 @@ questions:
       **Constraints:** `0 <= len(s) <= 10**4`
 
       **Goal:** O(n) with a stack.
+
+      **Before you code.** Draw the pending items after the first three operations.
+      Which item is eligible to leave next?
+    debrief: |
+      The order of pending work is part of the problem. Trace items with the same
+      value as well as different values so they remain distinguishable.
+
+      **Try the variation.** Expose the largest number of pending items seen during
+      processing.
     topics:
       syntax: ["stack.append / stack.pop", "dict lookup: pairs[')'] == '('"]
       concepts: ["the most recent unclosed bracket must be closed first (LIFO)"]
@@ -97,6 +106,10 @@ questions:
       - args: ["])"]
         expected: false
         hidden: true
+      - before: ["()[]{}"]
+        args: ["])"]
+        expected: false
+        hidden: true
     practice:
       - name: "LeetCode 20 · Valid Parentheses"
         url: "https://leetcode.com/problems/valid-parentheses/"
@@ -116,6 +129,16 @@ questions:
 
       Looping over the stack in `get_min` would be O(n). Store extra
       information when you push instead.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["class with __init__ and methods", "storing tuples (value, min_so_far)"]
       concepts: ["each stack entry remembers the minimum of everything below it"]
@@ -192,6 +215,9 @@ questions:
           a = MinStack(); b = MinStack()
           a.push(1); b.push(7)
           assert a.get_min() == 1 and b.get_min() == 7
+      - code: "def check_0():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ndef check_1():\n    a = MinStack(); b = MinStack()\n    a.push(1); b.push(7)\n    assert a.get_min() == 1 and b.get_min() == 7\n\ndef check_2():\n    s = MinStack()\n    s.push(-2); s.push(0); s.push(-3)\n    assert s.get_min() == -3\n    s.pop()\n    assert s.top() == 0\n    assert s.get_min() == -2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 155 · Min Stack"
         url: "https://leetcode.com/problems/min-stack/"
@@ -212,6 +238,15 @@ questions:
       * `empty()`: `True` if the queue has no items
 
       **Goal:** every operation **amortized O(1)**.
+
+      **Before you code.** Draw the pending items after the first three operations.
+      Which item is eligible to leave next?
+    debrief: |
+      The order of pending work is part of the problem. Trace items with the same
+      value as well as different values so they remain distinguishable.
+
+      **Try the variation.** Expose the largest number of pending items seen during
+      processing.
     topics:
       syntax: ["two lists: self.inbox and self.outbox"]
       math: ["amortized analysis: each item moves between stacks at most once"]
@@ -297,6 +332,9 @@ questions:
           q.push(1)
           import collections
           assert not any(isinstance(v, collections.deque) for v in vars(q).values()), "use two lists, not a deque"
+      - code: "def check_0():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ndef check_1():\n    q = MyQueue()\n    q.push(1)\n    import collections\n    assert not any(isinstance(v, collections.deque) for v in vars(q).values()), \"use two lists, not a deque\"\n\ndef check_2():\n    q = MyQueue()\n    q.push(1); q.push(2)\n    assert q.peek() == 1\n    assert q.pop() == 1\n    assert q.empty() is False\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 232 · Implement Queue using Stacks"
         url: "https://leetcode.com/problems/implement-queue-using-stacks/"
@@ -319,6 +357,15 @@ questions:
       and never divides by zero.
 
       **Goal:** O(n) with a stack.
+
+      **Before you code.** Draw the pending items after the first three operations.
+      Which item is eligible to leave next?
+    debrief: |
+      The order of pending work is part of the problem. Trace items with the same
+      value as well as different values so they remain distinguishable.
+
+      **Try the variation.** Expose the largest number of pending items seen during
+      processing.
     topics:
       syntax: ["int(token)", "int(a / b) truncates toward zero", "the order of popping: the second pop is the left operand"]
       math: ["postfix notation", "truncation vs floor division for negatives"]
@@ -364,6 +411,9 @@ questions:
         expected: -3
         hidden: true
       - args: [["3", "5", "-"]]
+        expected: -2
+        hidden: true
+      - args: [["-7", "3", "/"]]
         expected: -2
         hidden: true
     practice:
@@ -451,6 +501,15 @@ questions:
       **Goal:** O(n) with a monotonic increasing stack. When a shorter bar
       arrives, each taller bar on the stack can no longer extend right, so its
       best rectangle is final.
+
+      **Before you code.** Draw the pending items after the first three operations.
+      Which item is eligible to leave next?
+    debrief: |
+      The order of pending work is part of the problem. Trace items with the same
+      value as well as different values so they remain distinguishable.
+
+      **Try the variation.** Expose the largest number of pending items seen during
+      processing.
     topics:
       syntax: ["appending a sentinel 0 to flush the stack", "stack of (start_index, height) pairs"]
       math: ["area = height * width"]
@@ -490,6 +549,9 @@ questions:
         hidden: true
       - args: [[6, 2, 5, 4, 5, 1, 6]]
         expected: 12
+        hidden: true
+      - args: [[2, 2, 2, 1, 2]]
+        expected: 6
         hidden: true
     practice:
       - name: "LeetCode 84 · Largest Rectangle in Histogram"

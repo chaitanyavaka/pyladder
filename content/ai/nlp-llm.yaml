@@ -56,6 +56,15 @@ questions:
       Write `tokenize(text)` that returns the list of tokens in order. Empty
       pieces are not tokens, so `"hi!!  there"` gives `["hi", "there"]`, and
       an apostrophe splits a word: `"don't"` gives `["don", "t"]`.
+
+      **Before you code.** Trace a short text containing repeated words or
+      punctuation. What does the contract count as the same token?
+    debrief: |
+      Text normalization and output ordering are separate decisions. Check a case
+      where two spellings or values look similar but carry different information.
+
+      **Try the variation.** Preserve the original token positions alongside the
+      processed results.
     topics:
       syntax: ["str.lower()", "re.findall(r\"[a-z0-9]+\", text)", "or: a loop that builds words character by character"]
       concepts: ["normalization (lowercasing)", "tokens", "a tokenizer's rules decide what the model can see"]
@@ -88,6 +97,9 @@ questions:
         expected: ["caf", "na", "ve"]
         hidden: true
         explain: "Accented letters are outside a-z, so this simple tokenizer splits on them (real tokenizers handle Unicode better)."
+      - args: ["Hi hi... 2026!"]
+        expected: ["hi", "hi", "2026"]
+        hidden: true
 
   - id: nlp-bag-of-words
     topic: turn-text-into-counts
@@ -105,6 +117,15 @@ questions:
       runs of `a-z0-9`). Write `bag_of_words(docs)` returning
       `[vocab, vectors]`, where `vectors[i][j]` is how many times `vocab[j]`
       appears in `docs[i]`.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["set union / sorted(set(...))", "collections.Counter", "list comprehensions", "{word: index} dict"]
       concepts: ["vocabulary", "sparse count vectors", "word order is lost"]
@@ -145,6 +166,9 @@ questions:
       - args: [["Go go GO", "stop"]]
         expected: [["go", "stop"], [[3, 0], [0, 1]]]
         hidden: true
+      - args: [["cat cat", "dog", "cat dog"]]
+        expected: [["cat", "dog"], [[2, 0], [0, 1], [1, 1]]]
+        hidden: true
 
   - id: nlp-greedy-decoding
     topic: weight-tokens-and-choose-what-comes-next
@@ -171,6 +195,15 @@ questions:
 
       If several next tokens share the highest probability, pick the
       alphabetically smallest. Return the list of tokens, including `start`.
+
+      **Before you code.** Trace a short text containing repeated words or
+      punctuation. What does the contract count as the same token?
+    debrief: |
+      Text normalization and output ordering are separate decisions. Check a case
+      where two spellings or values look similar but carry different information.
+
+      **Try the variation.** Preserve the original token positions alongside the
+      processed results.
     topics:
       syntax: ["while loops", "max(d, key=...)", "sorting by (-prob, token)", "dict.get(key, {})"]
       math: ["conditional probability P(next | current)"]
@@ -268,6 +301,9 @@ questions:
       - i
       - am
       hidden: true
+    - args: [{"the": {"bee": 0.5, "ant": 0.5}, "ant": {"<eos>": 1}}, "the", 3]
+      expected: ["the", "ant"]
+      hidden: true
 
   - id: nlp-tf-idf
     topic: weight-tokens-and-choose-what-comes-next
@@ -291,6 +327,15 @@ questions:
       alphabetically, and write `tf_idf(docs)` returning `[vocab, matrix]`,
       where `matrix[i][j]` is the TF-IDF of `vocab[j]` in `docs[i]`. Every
       document has at least one token.
+
+      **Before you code.** Trace a short text containing repeated words or
+      punctuation. What does the contract count as the same token?
+    debrief: |
+      Text normalization and output ordering are separate decisions. Check a case
+      where two spellings or values look similar but carry different information.
+
+      **Try the variation.** Preserve the original token positions alongside the
+      processed results.
     topics:
       syntax: ["Counter", "math.log or np.log", "nested list comprehensions", "np.array of shape (docs, vocab)"]
       math: ["natural logarithm", "term frequency", "document frequency", "ln(1) = 0"]
@@ -404,6 +449,9 @@ questions:
           - 0.0
           - 1.405465
       hidden: true
+    - args: [["cat cat a", "cat b", "b"]]
+      expected: [["a", "b", "cat"], [[0.5643823935199818, 0.0, 0.8584547149678539], [0.0, 0.6438410362258904, 0.6438410362258904], [0.0, 1.2876820724517808, 0.0]]]
+      hidden: true
 
   - id: nlp-bpe-merge
     topic: weight-tokens-and-choose-what-comes-next
@@ -432,6 +480,15 @@ questions:
 
       Return `[[a, b], new_corpus]`. If no word has two or more symbols,
       return `[None, corpus]` unchanged.
+
+      **Before you code.** Sketch two eligible choices with equal scores or
+      priority. Which one should come first, and what rule decides?
+    debrief: |
+      Separate the primary comparison from the rule used when those values are
+      equal.
+
+      **Try the variation.** Reverse the secondary ordering rule and work out which
+      parts of your approach can stay the same.
     topics:
       syntax: ["Visit adjacent token pairs", "Count pairs with a frequency table", "Choose among tied candidates"]
       concepts: ["subword tokenization", "greedy merges", "vocabulary grows by one symbol per merge"]
@@ -485,6 +542,9 @@ questions:
         expected: [["th", "e"], [["the"], ["the", "n"], ["t", "h", "e"]]]
         hidden: true
         explain: "Symbols can be multi-character after earlier merges; ('t','h') is a different pair."
+      - args: [[["a", "b", "a", "b"], ["a", "c"]]]
+        expected: [["a", "b"], [["ab", "ab"], ["a", "c"]]]
+        hidden: true
 
   - id: nlp-temperature-top-k
     topic: weight-tokens-and-choose-what-comes-next
@@ -507,6 +567,15 @@ questions:
       kept if it is **greater than or equal to** the k-th largest logit, so
       ties at the boundary keep extra tokens. Use a stable softmax.
       `temperature > 0` and `1 <= k <= len(logits)`.
+
+      **Before you code.** Trace a short text containing repeated words or
+      punctuation. What does the contract count as the same token?
+    debrief: |
+      Text normalization and output ordering are separate decisions. Check a case
+      where two spellings or values look similar but carry different information.
+
+      **Try the variation.** Preserve the original token positions alongside the
+      processed results.
     topics:
       syntax: ["np.sort(x)[-k]", "np.where(mask, a, b)", "-np.inf", "stable softmax"]
       math: ["softmax", "exp(-inf) = 0", "dividing by T scales the gaps between logits"]
@@ -602,4 +671,7 @@ questions:
       - 0.731059
       - 0.268941
       - 0.0
+      hidden: true
+    - args: [[1, 1, 0, -1], 0.5, 1]
+      expected: [0.5, 0.5, 0.0, 0.0]
       hidden: true

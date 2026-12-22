@@ -151,6 +151,15 @@ questions:
       Write `char_chunks(text, size)` that returns the list of consecutive
       slices of `text`, each `size` characters long except possibly the last
       one. Empty text gives `[]`. `size >= 1`.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["Visit fixed-size positions with range()", "Slice text, including its final shorter segment"]
       concepts: ["fixed-size chunking", "the last chunk may be shorter"]
@@ -178,6 +187,9 @@ questions:
       - args: ["retrieval", 20]
         expected: ["retrieval"]
         hidden: true
+      - args: ["abcd", 4]
+        expected: ["abcd"]
+        hidden: true
 
   - id: rag-chunk-overlap
     topic: chunking
@@ -198,6 +210,15 @@ questions:
       strings (words joined by single spaces). Empty text gives `[]`.
 
       Constraints: `chunk_size >= 1`, `0 <= overlap < chunk_size`.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["str.split()", "list slicing words[start:start + size]", "\" \".join(...)", "while loops"]
       concepts: ["Window size versus the distance between starts", "Repeated words at adjacent chunk boundaries"]
@@ -242,6 +263,9 @@ questions:
         expected: ["1 2 3", "3 4 5", "5 6 7", "7 8"]
         hidden: true
         explain: "The last chunk may be shorter."
+      - args: ["a b c d e", 3, 2]
+        expected: ["a b c", "b c d", "c d e"]
+        hidden: true
 
 
   - id: rag-sentence-chunks
@@ -266,6 +290,15 @@ questions:
          (by itself): never cut a sentence.
 
       Return the chunks as strings, sentences joined by single spaces.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Split at sentence boundaries with regular expressions", "Preserve punctuation when splitting"]
       concepts: ["greedy packing", "never splitting a sentence", "flushing the last chunk after the loop"]
@@ -338,6 +371,9 @@ questions:
       expected:
       - No final punctuation here
       hidden: true
+    - args: ["A short line. A second line! Last?", 4]
+      expected: ["A short line.", "A second line! Last?"]
+      hidden: true
 
   - id: rag-inverted-index
     topic: keyword-search
@@ -355,6 +391,15 @@ questions:
       token to the **sorted** list of document indices containing it. Each
       index appears at most once per token, however often the token occurs
       in that document.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["re.findall(r\"[a-z0-9]+\", d.lower())", "enumerate(docs)", "dict.setdefault(token, []).append(i)", "set(tokens) to deduplicate"]
       concepts: ["inverted index", "posting lists", "index once, query many times"]
@@ -391,6 +436,9 @@ questions:
       - args: [["GPT-4 vs GPT-5", "gpt 5 rocks"]]
         expected: {"vs": [0], "4": [0], "gpt": [0, 1], "5": [0, 1], "rocks": [1]}
         hidden: true
+      - args: [["cat cat", "DOG", "cat dog"]]
+        expected: {"cat": [0, 2], "dog": [1, 2]}
+        hidden: true
 
   - id: rag-boolean-and
     topic: keyword-search
@@ -407,6 +455,15 @@ questions:
       documents: lowercase runs of `a-z0-9`). A query with no tokens matches
       nothing, and so does a query containing a word that appears in no
       document.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["set intersection: a & b or set.intersection(*sets)", "index.get(token, [])", "sorted(set)"]
       concepts: ["boolean retrieval", "posting-list intersection", "empty-query edge case"]
@@ -451,6 +508,9 @@ questions:
       - args: [["a b c", "c b a", "a c", "b"], "c, a, a"]
         expected: [0, 1, 2]
         hidden: true
+      - args: [["cat cat", "dog", "cat dog"], "cat cat dog"]
+        expected: [2]
+        hidden: true
 
   - id: rag-bm25
     topic: keyword-search
@@ -477,6 +537,15 @@ questions:
       one score per document (in document order). There is at least one
       document and `avgdl > 0`. A query word that appears in no document
       contributes 0.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Counter(tokens)", "math.log", "dict.fromkeys(tokens) for distinct tokens in order", "default arguments k1=1.5, b=0.75"]
       math: ["inverse document frequency", "saturation tf / (tf + k)", "length normalisation dl / avgdl"]
@@ -535,6 +604,9 @@ questions:
       - args: [["llm agents use tools", "tools tools tools"], "TOOLS", 2.0, 1.0]
         expected: [0.166468, 0.348068]
         hidden: true
+      - args: [["cat cat", "cat", "dog"], "missing"]
+        expected: [0.0, 0.0, 0.0]
+        hidden: true
 
   - id: rag-cosine-matrix
     topic: vector-search
@@ -552,6 +624,15 @@ questions:
       Return the `n × m` array whose entry `[i][j]` is the cosine similarity
       of row `i` of `A` and row `j` of `B`. A row that is all zeros has
       similarity `0` with everything.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Compute row-wise vector lengths", "Use masked division", "Multiply two matrices of vectors"]
       math: ["unit vectors", "cosine similarity = dot product of unit vectors"]
@@ -592,6 +673,9 @@ questions:
         hidden: true
       - args: [[[5]], [[2], [-3]]]
         expected: [[1.0, -1.0]]
+        hidden: true
+      - args: [[[1, 0], [0, 0]], [[1, 0], [-2, 0]]]
+        expected: [[1.0, -1.0], [0.0, 0.0]]
         hidden: true
 
   - id: rag-retrieve-top-k
@@ -682,6 +766,15 @@ questions:
       `vectors` (an all-zero row scores 0; the query is never all zeros) and
       returns up to `k` pairs `[index, score]`, best first, keeping only
       scores `>= min_score`. Equal scores are ordered by smaller index.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["Rank candidates with a stable sort", "Filter ranked results by a cutoff"]
       math: ["cosine similarity", "thresholding"]
@@ -728,6 +821,9 @@ questions:
       - args: [[1, 1], [[1, 0.9], [0.9, 1], [1, 0]], 5, 0.8]
         expected: [[0, 0.998618], [1, 0.998618]]
         hidden: true
+      - args: [[1, 0], [[2, 0], [1, 0], [-1, 0]], 5, 1.0]
+        expected: [[0, 1.0], [1, 1.0]]
+        hidden: true
 
   - id: rag-rrf
     topic: hybrid-rerank
@@ -747,6 +843,15 @@ questions:
       of document ids (strings, no duplicates inside one list). Return all
       documents that appear anywhere, ordered by fused score (highest
       first); equal scores are ordered by id alphabetically.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Use enumerate() with one-based positions", "Accumulate scores in a dictionary", "Sort with more than one criterion"]
       math: ["reciprocal rank", "summing contributions"]
@@ -782,6 +887,9 @@ questions:
         expected: ["s", "r", "p", "q"]
         hidden: true
         explain: "s: 1/6 + 1/3 + 1/3; r: 1/5 + 1/4 = 0.45 beats p: 1/3; q: 1/4."
+      - args: [[["a", "b"], ["b", "a"]]]
+        expected: ["a", "b"]
+        hidden: true
 
   - id: rag-rerank
     topic: hybrid-rerank
@@ -800,6 +908,15 @@ questions:
       Write `rerank(query, candidates, top_n)` that sorts by coverage
       (highest first), then by the first-stage `score` (highest first), then
       by `id` (alphabetical), and returns the ids of the first `top_n`.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Compute shared terms with set operations", "Sort records by multiple criteria"]
       math: ["fractions / ratios", "lexicographic sort keys"]
@@ -844,6 +961,10 @@ questions:
       - args: ["a b", [], 3]
         expected: []
         hidden: true
+      - before: ["refund policy days", [{"id": "c1", "text": "Our refund policy lasts 30 days.", "score": 0.61}, {"id": "c2", "text": "Shipping takes 5 days.", "score": 0.82}, {"id": "c3", "text": "Refunds are free.", "score": 0.9}], 2]
+        args: ["a b", [], 3]
+        expected: []
+        hidden: true
 
   - id: rag-mmr
     topic: hybrid-rerank
@@ -866,6 +987,15 @@ questions:
       not-yet-selected document with the highest MMR score until `k` are
       selected (or none are left) and returns their indices **in selection
       order**. On an exact tie pick the smaller index.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["Normalize arrays of vectors by row", "Compare similarity to previously selected candidates"]
       math: ["cosine similarity", "weighted trade-off λ·a - (1 - λ)·b"]
@@ -920,6 +1050,9 @@ questions:
       - args: [[1, 0], [[2, 1]], 3, 0.5]
         expected: [0]
         hidden: true
+      - args: [[1, 0], [[1, 0], [2, 0], [0, 1]], 2, 0.5]
+        expected: [0, 1]
+        hidden: true
 
   - id: rag-precision-recall-k
     topic: retrieval-metrics
@@ -940,6 +1073,15 @@ questions:
       Write `precision_recall_at_k(retrieved, relevant, k)` returning
       `[precision, recall]` as floats. `retrieved` has no duplicates and
       `k >= 1`.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["retrieved[:k]", "set(...) & set(...)", "len()"]
       math: ["Precision and recall", "How the cutoff changes the denominator"]
@@ -972,6 +1114,9 @@ questions:
       - args: [[], ["a"], 1]
         expected: [0.0, 0.0]
         hidden: true
+      - args: [["x", "a", "b"], ["a"], 1]
+        expected: [0.0, 0.0]
+        hidden: true
 
   - id: rag-mrr
     topic: retrieval-metrics
@@ -989,6 +1134,15 @@ questions:
       `relevant[i]` is the list of ids that are relevant for it. Write
       `mean_reciprocal_rank(results, relevant)`. With no queries, return
       `0.0`.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["zip(results, relevant)", "enumerate(ranking, start=1)", "break after the first hit"]
       math: ["reciprocal 1 / rank", "arithmetic mean"]
@@ -1054,6 +1208,9 @@ questions:
         - - a
       expected: 0.5
       hidden: true
+    - args: [[["a", "b"], ["b", "a"]], [["b"], ["c"]]]
+      expected: 0.25
+      hidden: true
 
   - id: rag-ndcg
     topic: retrieval-metrics
@@ -1074,6 +1231,15 @@ questions:
       `grades` maps a document id to its grade; ids not in `grades` have grade
       0. Write `ndcg_at_k(retrieved, grades, k)` returning a float. If the
       ideal DCG is 0, return `0.0`.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["Visit ranked items with one-based positions", "Look up relevance grades with a default", "Sort and truncate a ranking"]
       math: ["logarithmic discount 1 / log2(i + 1)", "normalising by the ideal value"]
@@ -1150,6 +1316,9 @@ questions:
       - 1
       expected: 1.0
       hidden: true
+    - args: [["a", "b"], {"z": 3}, 2]
+      expected: 0.0
+      hidden: true
 
   - id: rag-citation-numbers
     topic: grounded-prompt
@@ -1165,6 +1334,15 @@ questions:
       `chunks` is a list of dicts with a `"source"` key (a document name).
       Write `citation_numbers(chunks)` returning a list with the citation
       number (starting at 1) for each chunk, in the same order.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["dict as a 'first seen' registry", "len(d) + 1 for the next number", "list.append"]
       concepts: ["citations per document, not per chunk", "first-appearance numbering"]
@@ -1194,6 +1372,9 @@ questions:
         hidden: true
       - args: [[{"source": "z"}, {"source": "y"}, {"source": "x"}, {"source": "y"}, {"source": "z"}]]
         expected: [1, 2, 3, 2, 1]
+        hidden: true
+      - args: [[{"source": "a"}, {"source": "b"}, {"source": "a"}, {"source": "b"}]]
+        expected: [1, 2, 1, 2]
         hidden: true
 
   - id: rag-grounded-prompt
@@ -1226,6 +1407,15 @@ questions:
 
       with one `[n] (source) text` line per included chunk. If no chunk is
       included, the sources section is the single line `(no sources)`.
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Add information that explains why each returned item
+      was included, or why a candidate was rejected.
     topics:
       syntax: ["Build a sequence of output lines", "Join lines with a newline separator", "Test whether a chunk fits the budget"]
       concepts: ["grounding instructions", "context budgets", "letting the model say I don't know"]
@@ -1270,6 +1460,10 @@ questions:
       - args: ["Anything?", [], 100]
         expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n(no sources)\n\nQuestion: Anything?"
         hidden: true
+      - before: ["How long do refunds take?", [{"source": "policy.pdf", "text": "Refunds take 5 business days."}, {"source": "faq.md", "text": "Contact support for refunds."}], 20]
+        args: ["Anything?", [], 100]
+        expected: "Answer using only the sources below and cite them like [1].\nIf the sources do not contain the answer, say \"I don't know\".\n\nSources:\n(no sources)\n\nQuestion: Anything?"
+        hidden: true
 
   - id: rag-check-citations
     topic: grounded-prompt
@@ -1292,6 +1486,15 @@ questions:
       * `"invalid"`: the sorted list of distinct invalid citation numbers,
       * `"uncited"`: the sentences (in order) that contain no citation at all
         (an invalid citation still counts as a citation here).
+
+      **Before you code.** Make a tiny collection where two items seem equally
+      relevant. Which details control eligibility, rank, and the final result?
+    debrief: |
+      Separate which items qualify, how they are ordered, and what the result
+      keeps. A tie or an empty match can expose assumptions in any stage.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["re.findall(r\"\\[(\\d+)\\]\", text)", "int(...)", "sorted(set(...))", "re.split(r\"(?<=[.!?])\\s+\", ...)"]
       concepts: ["hallucinated citations", "unsupported sentences", "post-generation checks"]
@@ -1330,4 +1533,7 @@ questions:
         hidden: true
       - args: ["Fact one [2].  Fact   two? Fact three [2] [x].", 2]
         expected: {"cited": [2], "invalid": [], "uncited": ["Fact two?"]}
+        hidden: true
+      - args: ["One [1]. Again [1]. Bad [4].", 2]
+        expected: {"cited": [1], "invalid": [4], "uncited": []}
         hidden: true

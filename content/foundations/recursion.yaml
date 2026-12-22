@@ -150,6 +150,15 @@ questions:
       **Constraints**
 
       0 ≤ n ≤ 18.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["a function that calls itself"]
       math: ["n! = n × (n − 1)!", "0! = 1"]
@@ -179,6 +188,9 @@ questions:
       - args: [18]
         expected: 6402373705728000
         hidden: true
+      - args: [6]
+        expected: 720
+        hidden: true
 
   - id: sum-list-recursive
     topic: rec-sequences
@@ -191,6 +203,15 @@ questions:
       without `sum()`**: the sum of a list is its first element plus the sum of the rest.
 
       **Constraints:** 0 ≤ len(nums) ≤ 200. The sum of an empty list is 0.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["nums[0] and nums[1:]"]
       concepts: ["shrinking the input on every call", "the empty list as base case"]
@@ -217,6 +238,9 @@ questions:
       - args: [[1, -1, 1, -1, 100]]
         expected: 100
         hidden: true
+      - args: [[1, -1, 1, -1]]
+        expected: 0
+        hidden: true
 
   - id: palindrome-recursive
     topic: rec-sequences
@@ -230,6 +254,15 @@ questions:
       first and last characters match and the middle part is also a palindrome.
 
       Compare characters exactly (case matters). **Constraints:** 0 ≤ len(s) ≤ 300.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["s[0], s[-1], s[1:-1]", "returning a boolean"]
       concepts: ["two base cases: length 0 and length 1", "returning False early as soon as a mismatch is found"]
@@ -260,6 +293,9 @@ questions:
       - args: ["abba"]
         expected: true
         hidden: true
+      - args: ["aabbaa"]
+        expected: true
+        hidden: true
 
   - id: gcd-recursive
     topic: rec-numbers
@@ -275,6 +311,15 @@ questions:
       **Constraints**
 
       0 ≤ a, b ≤ 10¹⁵. The inputs are not both zero.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       math: ["greatest common divisor", "Euclid's algorithm", "a % b is always smaller than b"]
       concepts: ["recursion where the arguments swap and shrink"]
@@ -304,6 +349,9 @@ questions:
       - args: [1000000000000000, 600000000000000]
         expected: 200000000000000
         hidden: true
+      - args: [21, 49]
+        expected: 7
+        hidden: true
 
   - id: fast-power
     topic: divide-conquer
@@ -322,6 +370,15 @@ questions:
       * if `exp` is odd, base^exp = base × base^(exp−1)
 
       **Constraints:** -10 ≤ base ≤ 10, 0 ≤ exp ≤ 2000, and the answer fits in ±2^53 (about 9 × 10^15).
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["store the recursive result in a variable to reuse it"]
       math: ["exponent rules: b^(2k) = (b^k)²", "x^0 = 1"]
@@ -364,6 +421,9 @@ questions:
       - args: [-1, 1999]
         expected: -1
         hidden: true
+      - args: [-2, 6]
+        expected: 64
+        hidden: true
 
   - id: flatten-nested
     topic: rec-sequences
@@ -377,6 +437,15 @@ questions:
       numbers, in left-to-right order.
 
       **Constraints:** nesting depth ≤ 50; up to 1000 numbers in total.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["isinstance(x, list)", "list.extend()"]
       concepts: ["recursing on each element that is itself a list", "combining a loop with recursion"]
@@ -410,6 +479,9 @@ questions:
       - args: [[7, 8]]
         expected: [7, 8]
         hidden: true
+      - args: [[[], [[], 2], [3, []], 4]]
+        expected: [2, 3, 4]
+        hidden: true
 
   - id: binary-strings
     topic: rec-generate
@@ -424,6 +496,15 @@ questions:
       For `n = 0` the only such string is the empty string, so return `[""]`.
 
       **Constraints:** 0 ≤ n ≤ 12.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["list comprehension over the recursive result"]
       math: ["there are 2ⁿ binary strings of length n"]
@@ -452,6 +533,9 @@ questions:
       - args: [3]
         expected: ["000", "001", "010", "011", "100", "101", "110", "111"]
         hidden: true
+      - args: [4]
+        expected: ["0000", "0001", "0010", "0011", "0100", "0101", "0110", "0111", "1000", "1001", "1010", "1011", "1100", "1101", "1110", "1111"]
+        hidden: true
 
   - id: tower-of-hanoi
     topic: divide-conquer
@@ -469,6 +553,15 @@ questions:
 
       **Constraints:** 0 ≤ n ≤ 12. The optimal solution has exactly 2ⁿ − 1 moves (and for
       n = 0 there are no moves).
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["default arguments in recursive functions", "joining lists with +"]
       math: ["T(n) = 2·T(n − 1) + 1 = 2ⁿ − 1"]
@@ -502,6 +595,9 @@ questions:
       - args: [1, "X", "Y", "Z"]
         expected: ["X->Y"]
         hidden: true
+      - args: [4]
+        expected: ["A->B", "A->C", "B->C", "A->B", "C->A", "C->B", "A->B", "A->C", "B->C", "B->A", "C->A", "B->C", "A->B", "A->C", "B->C"]
+        hidden: true
 
   # ---------------------------------------------------------- new questions
   - id: rec-countdown
@@ -515,6 +611,15 @@ questions:
       `[n, n-1, ..., 1]`. For `n = 0` return an empty list.
 
       **Constraints:** 0 ≤ n ≤ 300.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["Write a recursive call with a smaller argument", "Build a list from one item and a smaller result"]
       concepts: ["base case n == 0 returns []"]
@@ -541,6 +646,9 @@ questions:
       - args: [6]
         expected: [6, 5, 4, 3, 2, 1]
         hidden: true
+      - args: [4]
+        expected: [4, 3, 2, 1]
+        hidden: true
 
   - id: rec-sum-to-n
     topic: base-recursive
@@ -553,6 +661,15 @@ questions:
       `sum()`, no formula). For `n ≤ 0` return `0`.
 
       **Constraints:** -10 ≤ n ≤ 500.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       math: ["Relate the sum up to n to the sum for a smaller bound", "Choose the result for the empty sum"]
       concepts: ["a base case that also catches negative inputs"]
@@ -579,6 +696,9 @@ questions:
       - args: [500]
         expected: 125250
         hidden: true
+      - args: [2]
+        expected: 3
+        hidden: true
 
   - id: rec-digit-sum
     topic: rec-numbers
@@ -593,6 +713,15 @@ questions:
       Zero has digit sum 0, and a single digit has its own value as the sum.
 
       **Constraints:** 0 ≤ n ≤ 10^15.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["n % 10", "n // 10"]
       math: ["n % 10 is the last digit"]
@@ -619,6 +748,9 @@ questions:
       - args: [999999999999999]
         expected: 135
         hidden: true
+      - args: [900009]
+        expected: 18
+        hidden: true
 
   - id: rec-to-binary
     topic: rec-numbers
@@ -633,6 +765,15 @@ questions:
       Return "0" for input zero and omit leading zeros for other values.
 
       **Constraints:** 0 ≤ n ≤ 10^15.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["Use integer division and remainder in base two", "Convert an individual digit to text", "Join text across recursive calls"]
       math: ["n = 2 × (n // 2) + n % 2"]
@@ -663,6 +804,9 @@ questions:
       - args: [1024]
         expected: "10000000000"
         hidden: true
+      - args: [16]
+        expected: "10000"
+        hidden: true
 
   - id: rec-reverse-string
     topic: rec-sequences
@@ -675,6 +819,15 @@ questions:
       negative step (`[::-1]`), no `reversed()`, no loops.
 
       **Constraints:** 0 ≤ len(s) ≤ 300.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["Slice a string into a character and the remaining text", "Concatenate text returned from a recursive call"]
       concepts: ["the empty string as base case"]
@@ -701,6 +854,9 @@ questions:
       - args: ["Ab, c!"]
         expected: "!c ,bA"
         hidden: true
+      - args: ["abc d"]
+        expected: "d cba"
+        hidden: true
 
   - id: rec-max-halves
     topic: divide-conquer
@@ -714,6 +870,15 @@ questions:
       the larger of the two. Don't use `max()` or `sorted()`.
 
       **Constraints:** 1 ≤ len(nums) ≤ 2000.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["Split a list around its middle", "Compare recursive results"]
       concepts: ["split, solve, combine", "recursion depth is only about log₂(n)"]
@@ -743,6 +908,9 @@ questions:
       - args: [[1, 2, 3, 4, 5, 6, 7, 8, 100]]
         expected: 100
         hidden: true
+      - args: [[-6, -4, -9, -4]]
+        expected: -4
+        hidden: true
 
   - id: rec-fib-memo
     topic: memoization
@@ -759,6 +927,15 @@ questions:
       of the universe for `n = 90`.
 
       **Constraints:** 0 ≤ n ≤ 90.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["from functools import lru_cache", "@lru_cache(maxsize=None)"]
       math: ["F(n) = F(n−1) + F(n−2)"]
@@ -794,6 +971,9 @@ questions:
       - args: [78]
         expected: 8944394323791464
         hidden: true
+      - args: [9]
+        expected: 34
+        hidden: true
 
   - id: rec-climb-three
     topic: memoization
@@ -809,6 +989,15 @@ questions:
       Think recursively: the last move was 1, 2 or 3 steps. Then memoize.
 
       **Constraints:** 0 ≤ n ≤ 50.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       math: ["Count routes by their final move", "Identify starting and unreachable positions"]
       concepts: ["negative n means overshooting: 0 ways", "memoize to avoid exponential time"]
@@ -846,6 +1035,9 @@ questions:
       - args: [50]
         expected: 10562230626642
         hidden: true
+      - args: [2]
+        expected: 2
+        hidden: true
 
   - id: rec-grid-paths
     topic: memoization
@@ -861,6 +1053,15 @@ questions:
       Use recursion with memoization, not a formula.
 
       **Constraints:** 1 ≤ rows, cols ≤ 16.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       math: ["paths(r, c) = paths(r − 1, c) + paths(r, c − 1)", "a single row or column has exactly one path"]
       concepts: ["memoizing a function of two arguments"]
@@ -890,6 +1091,9 @@ questions:
       - args: [16, 16]
         expected: 155117520
         hidden: true
+      - args: [4, 1]
+        expected: 1
+        hidden: true
 
   - id: rec-choose-k
     topic: rec-generate
@@ -906,6 +1110,15 @@ questions:
       or it is picked (choose k − 1 from n − 1, then add n at the end).
 
       **Constraints:** 0 ≤ k ≤ n ≤ 12.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       math: ["C(n, k) = C(n−1, k) + C(n−1, k−1)"]
       concepts: ["base cases: k == 0 gives [[]]; k > n gives []"]
@@ -939,6 +1152,9 @@ questions:
       - args: [5, 1]
         expected: [[1], [2], [3], [4], [5]]
         hidden: true
+      - args: [5, 4]
+        expected: [[1, 2, 3, 4], [1, 2, 3, 5], [1, 2, 4, 5], [1, 3, 4, 5], [2, 3, 4, 5]]
+        hidden: true
 
   - id: rec-compositions
     topic: rec-generate
@@ -953,6 +1169,15 @@ questions:
       For `n = 0` return `[""]` (the empty sum).
 
       **Constraints:** 0 ≤ n ≤ 15.
+
+      **Before you code.** Write down the smallest input you can answer directly.
+      For a larger input, explain how one step makes the remaining work smaller.
+    debrief: |
+      A recursive explanation needs a stopping case and a reason each new call gets
+      closer to it. Trace a base case and one call immediately above it.
+
+      **Try the variation.** Sketch an iterative version and identify what state
+      would replace the pending recursive calls.
     topics:
       syntax: ["\"1+\" + rest", "sorted() on strings"]
       math: ["the count of answers follows the Fibonacci numbers"]
@@ -983,5 +1208,9 @@ questions:
         expected: ["1"]
         hidden: true
       - args: [4]
+        expected: ["1+1+1+1", "1+1+2", "1+2+1", "2+1+1", "2+2"]
+        hidden: true
+      - before: [3]
+        args: [4]
         expected: ["1+1+1+1", "1+1+2", "1+2+1", "2+1+1", "2+2"]
         hidden: true

@@ -63,6 +63,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**4`
 
       **Goal:** O(log n). Do not use `list.index` or `in` (both are O(n)).
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Choose a midpoint using integer division", "Update an interval's bounds"]
       concepts: ["discard the half that cannot contain the target"]
@@ -101,6 +110,9 @@ questions:
       - args: [[1, 3, 5, 7, 9, 11, 13], 13]
         expected: 6
         hidden: true
+      - args: [[-7, -4, 0, 2], -7]
+        expected: 0
+        hidden: true
     practice:
       - name: "LeetCode 704 · Binary Search"
         url: "https://leetcode.com/problems/binary-search/"
@@ -120,6 +132,16 @@ questions:
 
       **Goal:** O(log n). This is the "lower bound": the first index whose value
       is `>= target`.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Return the reason for an unsuccessful result alongside
+      the original result. Decide which kinds of failure the caller needs to
+      distinguish.
     topics:
       concepts: ["lower bound", "when the loop ends, lo is the insertion point"]
     starter: |
@@ -152,6 +174,9 @@ questions:
       - args: [[], 3]
         expected: 0
         hidden: true
+      - args: [[2, 4, 6, 8], 3]
+        expected: 1
+        hidden: true
     practice:
       - name: "LeetCode 35 · Search Insert Position"
         url: "https://leetcode.com/problems/search-insert-position/"
@@ -169,6 +194,15 @@ questions:
       **Constraints:** `0 <= x <= 2**31 - 1`
 
       **Goal:** O(log x) by binary searching for the largest `m` with `m * m <= x`.
+
+      **Before you code.** Mark which possibilities are still eligible after one
+      decision. Can you explain why the discarded range cannot contain the answer?
+    debrief: |
+      Each comparison has to shrink the set of possible answers while retaining the
+      one the contract asks for. Check the final one-element range.
+
+      **Try the variation.** Return the boundary immediately before the requested
+      position as well and define what happens at either end.
     topics:
       math: ["the function m -> m * m is increasing, so binary search works"]
       concepts: ["binary search on the answer (not on a list)", "finding the last value that satisfies a condition"]
@@ -205,6 +239,9 @@ questions:
         hidden: true
       - args: [99]
         expected: 9
+        hidden: true
+      - args: [48]
+        expected: 6
         hidden: true
     practice:
       - name: "LeetCode 69 · Sqrt(x)"
@@ -299,6 +336,15 @@ questions:
       **Goal:** O(log n). Whatever `mid` you pick, **at least one half**
       (`lo..mid` or `mid..hi`) is still normally sorted. Check whether the target
       lies inside that sorted half.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       concepts: ["identifying the sorted half", "range checks: nums[lo] <= target < nums[mid]"]
     starter: |
@@ -344,6 +390,9 @@ questions:
         hidden: true
       - args: [[1, 2, 3, 4, 5], 4]
         expected: 3
+        hidden: true
+      - args: [[2, 3, 5, 8, 11, -4, 0], 11]
+        expected: 4
         hidden: true
     practice:
       - name: "LeetCode 33 · Search in Rotated Sorted Array"

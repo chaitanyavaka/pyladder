@@ -133,6 +133,16 @@ questions:
 
       Write `conv_output_size(n, k, p, s)` returning that integer. Inputs always
       give an output of at least 1.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["integer division //"]
       math: ["Padded dimensions", "Counting full steps with floor division"]
@@ -166,6 +176,9 @@ questions:
       - args: [4, 4, 0, 1]
         expected: 1
         hidden: true
+      - args: [7, 3, 1, 2]
+        expected: 4
+        hidden: true
 
   - id: dl-conv2d
     topic: conv-pool
@@ -187,6 +200,16 @@ questions:
 
       Return the float output array of shape
       `((H + 2p - kh) // s + 1, (W + 2p - kw) // s + 1)`.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Pad an array", "Slice a two-dimensional patch", "Combine corresponding array entries"]
       math: ["sliding dot product"]
@@ -234,6 +257,9 @@ questions:
         expected: [[-3.0, 1.0, 2.0], [-4.0, 1.5, 2.5], [-1.0, -2.5, 3.5]]
         hidden: true
         explain: "A Sobel-like edge detector with stride 2 and padding 1."
+      - args: [[[3, 1], [0, -2]], [[1, -1]], 1, 0]
+        expected: [[2.0], [2.0]]
+        hidden: true
 
   - id: dl-pool2d
     topic: conv-pool
@@ -250,6 +276,16 @@ questions:
 
       Write `pool2d(x, size, stride, mode)` where `mode` is `"max"` or `"avg"`.
       Return the float output array.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["window.max() / window.mean()", "x[r:r + size, c:c + size]"]
       concepts: ["downsampling", "translation invariance", "overlapping windows when stride < size"]
@@ -295,6 +331,10 @@ questions:
         expected: [[-1.0]]
         hidden: true
         explain: "Max of all-negative values is still the least negative one, not 0."
+      - before: [[[1, 3, 2, 4], [5, 6, 1, 0], [7, 2, 9, 8], [0, 1, 3, 4]], 2, 2, "max"]
+        args: [[[-5, -1], [-3, -7]], 2, 2, "max"]
+        expected: [[-1.0]]
+        hidden: true
 
   # ---------------- normalization ----------------
   - id: dl-batch-norm
@@ -317,6 +357,16 @@ questions:
 
       `X` is `n × d`, `gamma` and `beta` have length `d`. Write
       `batch_norm(X, gamma, beta, eps)` returning the `n × d` output.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["X.mean(axis=0)", "X.var(axis=0)", "broadcasting a length-d vector over rows"]
       math: ["Standardization with a mean and standard deviation", "Variance and numerical stability"]
@@ -357,6 +407,9 @@ questions:
         expected: [[0.0, 0.0, 0.0]]
         hidden: true
         explain: "A batch of one example normalizes to all zeros: a reason batch norm struggles with tiny batches."
+      - args: [[[3, 1], [3, 3]], [1, 1], [0, 0], 0.001]
+        expected: [[0.0, -0.9995003746877732], [0.0, 0.9995003746877732]]
+        hidden: true
 
   - id: dl-layer-norm
     topic: normalization
@@ -375,6 +428,16 @@ questions:
 
       Write `layer_norm(X, gamma, beta, eps)` for `X` of shape `n × d`
       (`gamma`, `beta` of length `d`).
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Compute means and variances across row features", "Keep reduced dimensions for broadcasting"]
       concepts: ["per-example statistics", "keepdims makes an n×1 column that broadcasts across features"]
@@ -412,6 +475,9 @@ questions:
       - args: [[[100, 101]], [1, 1], [0, 0], 1.0e-5]
         expected: [[-0.99998, 0.99998]]
         hidden: true
+      - args: [[[4, 4, 4]], [1, 1, 1], [0, 1, 2], 0.001]
+        expected: [[0.0, 1.0, 2.0]]
+        hidden: true
 
   - id: dl-rms-norm
     topic: normalization
@@ -428,6 +494,16 @@ questions:
       `out = gamma * x / sqrt(mean(x²) + eps)`   (mean over the row's features)
 
       Write `rms_norm(X, gamma, eps)` for `X` of shape `n × d`.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Square elements in a NumPy array", "Reduce across features within a row"]
       math: ["root mean square √(mean(x²))"]
@@ -465,6 +541,9 @@ questions:
       - args: [[[10, 20, 30, 40]], [0.5, 0.5, 0.5, 0.5], 1.0e-5]
         expected: [[0.182574, 0.365148, 0.547723, 0.730297]]
         hidden: true
+      - args: [[[-3, -4]], [1, 1], 0.0]
+        expected: [[-0.848528137423857, -1.131370849898476]]
+        hidden: true
 
   # ---------------- optimizers ----------------
   - id: dl-sgd-momentum
@@ -486,6 +565,16 @@ questions:
 
       Write `sgd_momentum(w, grads, lr, beta)` returning the final weights
       (a float array shaped like `w`). With `beta = 0` this is plain SGD.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["np.zeros_like(w)", "for g in grads"]
       math: ["exponential accumulation of gradients"]
@@ -578,6 +667,9 @@ questions:
       - 4.375
       hidden: true
       explain: Gradients that flip sign partly cancel inside the velocity.
+    - args: [[1, 2], [[0, 0], [1, -1]], 0.1, 0.5]
+      expected: [0.9, 2.1]
+      hidden: true
 
   - id: dl-adam
     topic: optimizers
@@ -600,6 +692,16 @@ questions:
 
       Write `adam(w, grads, lr, b1, b2, eps)` that applies one step per gradient
       in `grads` and returns the final weights.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Number gradient steps with enumerate()", "Use elementwise math on arrays"]
       math: ["exponential moving averages", "bias correction"]
@@ -712,6 +814,9 @@ questions:
       expected:
       - -1.032554
       hidden: true
+    - args: [[1.0], [[0.0], [1.0]], 0.01, 0.9, 0.999, 1.0e-08]
+      expected: [0.9925586318695407]
+      hidden: true
 
   - id: dl-warmup-cosine
     topic: optimizers
@@ -731,6 +836,16 @@ questions:
 
       Write `lr_at(step, max_lr, min_lr, warmup_steps, total_steps)` returning a
       float. `0 <= warmup_steps < total_steps`.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["import math", "math.cos, math.pi", "if / elif / else"]
       math: ["cos(0) = 1, cos(π) = -1", "linear interpolation"]
@@ -774,6 +889,9 @@ questions:
       - args: [9, 0.002, 0.0, 10, 50]
         expected: 0.002
         hidden: true
+      - args: [10, 0.01, 0.001, 10, 100]
+        expected: 0.010000000000000002
+        hidden: true
 
   # ---------------- regularization-init ----------------
   - id: dl-dropout
@@ -793,6 +911,16 @@ questions:
       * training: return `x * mask / (1 - p)` (inverted dropout scales up the
         survivors so the expected activation is unchanged),
       * not training: return `x` unchanged (as floats).
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["x * mask / (1 - p)", "if training:"]
       math: ["expected value: (1 - p) · x / (1 - p) = x"]
@@ -830,6 +958,9 @@ questions:
       - args: [[[1, 2], [3, 4]], [[1, 1], [1, 1]], 0.2, true]
         expected: [[1.25, 2.5], [3.75, 5.0]]
         hidden: true
+      - args: [[0.0, 2.0], [0, 0], 0.5, true]
+        expected: [0.0, 0.0]
+        hidden: true
 
   - id: dl-weight-init
     topic: regularization-init
@@ -848,6 +979,16 @@ questions:
       * `he_std = sqrt(2 / fan_in)` - He (Kaiming) normal, for ReLU layers.
 
       Write `init_scales(fan_in, fan_out)`.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["math.sqrt"]
       math: ["Uniform and normal initialization scales", "Fan-in and fan-out", "Variance of a uniform distribution"]
@@ -907,6 +1048,9 @@ questions:
       - 0.011507
       - 0.022097
       hidden: true
+    - args: [1, 6]
+      expected: [0.9258200997725514, 0.5345224838248488, 1.4142135623730951]
+      hidden: true
 
   - id: dl-l2-regularization
     topic: regularization-init
@@ -928,6 +1072,16 @@ questions:
       `grads` are lists of matrices with matching shapes. Return
       `[total_loss, new_grads]` (`new_grads` a list of float arrays). (Biases
       are usually not regularized, so the caller only passes weight matrices.)
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["zip(weights, grads)", "np.sum(W ** 2)", "list comprehension of arrays"]
       math: ["d/dw (λ/2)·w² = λ·w"]
@@ -1035,6 +1189,9 @@ questions:
       - 13.25
       - - - - 1.0
       hidden: true
+    - args: [0.0, [[[-2, 2]]], [[[0, 0]]], 0.5]
+      expected: [2.0, [[[-1.0, 1.0]]]]
+      hidden: true
   - id: dl-make-batches
     topic: batching
     title: Split an Epoch into Mini-Batches
@@ -1050,6 +1207,16 @@ questions:
       batches: consecutive groups of `batch_size` items taken in `order`. The
       last batch holds whatever is left and may be smaller. No items gives
       `[]`.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Visit positions at a fixed step", "Slice contiguous groups", "Use one list to reorder another"]
       math: ["Full batches and the leftover items"]
@@ -1082,6 +1249,9 @@ questions:
       - args: [["x", "y", "z", "w", "v", "u", "t"], [6, 5, 4, 3, 2, 1, 0], 3]
         expected: [["t", "u", "v"], ["w", "z", "y"], ["x"]]
         hidden: true
+      - args: [["a", "b", "c"], [2, 1, 0], 3]
+        expected: [["c", "b", "a"]]
+        hidden: true
 
   - id: dl-early-stopping
     topic: batching
@@ -1103,6 +1273,16 @@ questions:
       `early_stopping(val_losses, patience, min_delta)` returning
       `[best_epoch, stop_epoch]`. If training never stops early,
       `stop_epoch` is the last epoch. There is at least one loss.
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["enumerate(val_losses)", "float('inf')", "early return from a loop"]
       concepts: ["overfitting", "patience", "restore the best checkpoint, not the last one"]
@@ -1145,6 +1325,9 @@ questions:
         expected: [4, 6]
         hidden: true
         explain: "An equal loss is not an improvement."
+      - args: [[1, 1, 1, 1], 2, 0.01]
+        expected: [0, 2]
+        hidden: true
 
   - id: dl-minibatch-training
     topic: batching
@@ -1173,6 +1356,16 @@ questions:
       Write `train_linear(X, y, w, b, lr, batch_size, epochs)` returning
       `[w, b, losses]` (final weights array, final bias float, list of epoch
       losses).
+
+      **Before you code.** Trace a tiny input through one update or output cell.
+      Which values depend on earlier steps, and which can be worked out
+      independently?
+    debrief: |
+      Separate the input shape, any saved state, and the returned values. Use a
+      tiny case where each intermediate value can be checked by hand.
+
+      **Try the variation.** Return a trace of the intermediate figures as well as
+      the final result. Decide what is needed to reproduce one step.
     topics:
       syntax: ["Slice matching batches from features and targets", "Matrix-vector multiplication", "Collect a loss value after each epoch"]
       math: ["gradient of MSE: (2/m)·Xᵀ(Xw + b - y)"]
@@ -1309,3 +1502,6 @@ questions:
         - 0.0
       hidden: true
       explain: Starting at the exact solution, the gradients are zero and nothing moves.
+    - args: [[[0], [1], [2]], [3, 3, 3], [0], 0, 0.1, 2, 1]
+      expected: [[1.02], 0.9600000000000001, [1.734]]
+      hidden: true

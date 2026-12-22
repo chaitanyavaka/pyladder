@@ -152,6 +152,16 @@ questions:
 
       Write `attention_weights(q, K)` returning the length-`m` array of weights
       (they sum to 1). Use a stable softmax (subtract the maximum score).
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["K @ q", "np.sqrt", "np.exp(s - s.max())"]
       math: ["dot product", "softmax"]
@@ -193,6 +203,9 @@ questions:
         expected: [1.0, 0.0]
         hidden: true
         explain: "Scores of about 7071 would overflow exp without the max trick."
+      - args: [[1, 1], [[1, 0], [0, 1], [0, 0]]]
+        expected: [0.4011120926797859, 0.4011120926797859, 0.1977758146404282]
+        hidden: true
 
   - id: tf-attention-output
     topic: attention
@@ -210,6 +223,16 @@ questions:
       Write `attend(Q, K, V)` returning the `n × d_v` output. Row `i` of the
       output is the weighted average of the value rows, weighted by query `i`'s
       attention.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Multiply queries and keys in batches", "Reduce across keys while preserving array dimensions"]
       math: ["matrix products", "row-wise softmax"]
@@ -252,6 +275,9 @@ questions:
       - args: [[[50, 0], [0, 50]], [[50, 0], [0, 50]], [[1, 2], [3, 4]]]
         expected: [[1.0, 2.0], [3.0, 4.0]]
         hidden: true
+      - args: [[[0, 0]], [[1, 0], [0, 1]], [[1, 2, 3], [3, 2, 1]]]
+        expected: [[2.0, 2.0, 2.0]]
+        hidden: true
 
   - id: tf-self-attention
     topic: attention
@@ -271,6 +297,16 @@ questions:
 
       where `d_k` is the number of columns of `Wq` (and `Wk`). Write
       `self_attention(X, Wq, Wk, Wv)` returning the output (`n × d_v`). No mask.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["X @ Wq", "Q.shape[1]"]
       math: ["matrix shapes (n×d_model)(d_model×d_k) = n×d_k"]
@@ -309,6 +345,10 @@ questions:
       - args: [[[0.5, -1.0], [1.5, 0.5], [-1.0, 2.0], [0.0, 1.0]], [[1.0, -0.5, 0.2], [0.3, 0.8, -1.0]], [[0.5, 1.0, 0.0], [-0.2, 0.4, 1.0]], [[1.0, 0.0], [0.0, 2.0]]]
         expected: [[-0.419386, 2.753989], [0.59538, 0.158325], [0.916142, -0.310006], [0.740619, 0.019647]]
         hidden: true
+      - before: [[[1, 0], [0, 1]], [[0, 0], [0, 0]], [[1, 0], [0, 1]], [[1, 0], [0, 1]]]
+        args: [[[0.5, -1.0], [1.5, 0.5], [-1.0, 2.0], [0.0, 1.0]], [[1.0, -0.5, 0.2], [0.3, 0.8, -1.0]], [[0.5, 1.0, 0.0], [-0.2, 0.4, 1.0]], [[1.0, 0.0], [0.0, 2.0]]]
+        expected: [[-0.419386, 2.753989], [0.59538, 0.158325], [0.916142, -0.310006], [0.740619, 0.019647]]
+        hidden: true
 
   # ---------------- masking ----------------
   - id: tf-causal-mask
@@ -323,6 +363,16 @@ questions:
       to later ones. Write `causal_mask(n)` returning an `n × n` **boolean**
       array where entry `[i, j]` is `True` when it must be **blocked**
       (`j > i`) and `False` when attention is allowed.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Build a Boolean array", "Select a triangular portion of a matrix"]
       concepts: ["future positions are blocked", "the diagonal (a token attending to itself) is allowed"]
@@ -351,6 +401,10 @@ questions:
       - args: [5]
         expected: [[false, true, true, true, true], [false, false, true, true, true], [false, false, false, true, true], [false, false, false, false, true], [false, false, false, false, false]]
         hidden: true
+      - before: [3]
+        args: [5]
+        expected: [[false, true, true, true, true], [false, false, true, true, true], [false, false, false, true, true], [false, false, false, false, true], [false, false, false, false, false]]
+        hidden: true
 
   - id: tf-padding-mask
     topic: masking
@@ -374,6 +428,16 @@ questions:
          multiply by `V`.
 
       Key 0 is always valid, so no row is fully blocked.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Build and broadcast a Boolean mask", "Replace blocked entries with NumPy operations"]
       concepts: ["padding masks", "combining masks with logical OR"]
@@ -424,6 +488,9 @@ questions:
       - args: [[[1, 2], [3, 4], [5, 6], [7, 8]], [[1, 0], [0, 1], [1, 1], [0.5, 0.5]], [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1]], [1, 1, 1, 1], true]
         expected: [[[1.0, 0.0, 0.0], [0.330238, 0.669762, 0.0], [0.01377, 0.027928, 0.958302], [0.008339, 0.011876, 0.989583]], [[1.0, 0.0, 0.0, 0.0], [0.330238, 0.669762, 0.0, 0.0], [0.01377, 0.027928, 0.958302, 0.0], [0.00344, 0.006977, 0.984684, 0.004899]]]
         hidden: true
+      - args: [[[0, 0]], [[1, 0], [0, 1], [5, 5]], [[1, 1], [3, 3], [100, 100]], [0, 1, 1], false]
+        expected: [[[51.5, 51.5]], [[0.0, 0.5, 0.5]]]
+        hidden: true
 
   - id: scaled-dot-product-attention
     topic: masking
@@ -453,6 +520,16 @@ questions:
 
       Write `attention(Q, K, V, causal)` returning `[output, weights]`. Use a
       numerically stable softmax.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Use matrix multiplication for scores and values", "Apply a Boolean mask", "Normalize rows of scores"]
       math: ["matrix multiplication", "softmax", "scaling by √d"]
@@ -504,6 +581,10 @@ questions:
         expected: [[[1.0, 0.0], [0.0, 1.0]], [[1.0, 0.0], [0.0, 1.0]]]
         hidden: true
         explain: "Diagonal scores are 1600 / √2 ≈ 1131: exp of that overflows, so the softmax must subtract the row max."
+      - before: [[[1, 0]], [[1, 0], [0, 1]], [[10, 0], [0, 10]], false]
+        args: [[[40, 0], [0, 40]], [[40, 0], [0, 40]], [[1, 0], [0, 1]], false]
+        expected: [[[1.0, 0.0], [0.0, 1.0]], [[1.0, 0.0], [0.0, 1.0]]]
+        hidden: true
 
   # ---------------- multi-head ----------------
   - id: tf-split-heads
@@ -515,6 +596,16 @@ questions:
     packages: [numpy]
     statement: |
       Given X with n tokens as rows and d_model features as columns, return an array shaped (h, n, d_head), where d_head is d_model divided by h. Each head receives its corresponding contiguous feature group from each token, in order. d_model is divisible by h.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Reshape a feature axis into smaller groups", "Reorder axes with transpose()"]
       concepts: ["heads are slices of the feature dimension", "reshape alone is not enough: the axes must be reordered"]
@@ -548,6 +639,9 @@ questions:
         expected: [[[1], [5], [9]], [[2], [6], [10]], [[3], [7], [11]], [[4], [8], [12]]]
         hidden: true
         explain: "d_head = 1: each head holds one feature of every token."
+      - args: [[[0, 1, 2, 3]], 1]
+        expected: [[[0, 1, 2, 3]]]
+        hidden: true
 
   - id: tf-merge-heads
     topic: multi-head
@@ -563,6 +657,16 @@ questions:
       Write `merge_heads(H)` that turns `H` of shape `(h, n, d_head)` into an
       `n × (h·d_head)` array where row `i` is head 0's output for token `i`,
       followed by head 1's, and so on.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Reorder head, token and feature axes", "Combine adjacent dimensions with reshape()"]
       concepts: ["merge is the exact inverse of split"]
@@ -595,6 +699,9 @@ questions:
       - args: [[[[1, 2], [3, 4], [5, 6]], [[7, 8], [9, 10], [11, 12]]]]
         expected: [[1, 2, 7, 8], [3, 4, 9, 10], [5, 6, 11, 12]]
         hidden: true
+      - args: [[[[1], [2]], [[3], [4]], [[5], [6]]]]
+        expected: [[1, 3, 5], [2, 4, 6]]
+        hidden: true
 
   - id: tf-multi-head-attention
     topic: multi-head
@@ -618,6 +725,16 @@ questions:
       Write `multi_head_attention(X, Wq, Wk, Wv, Wo, h)` returning the
       `n × d_model` output. No mask. Note the scale is `√d_head`, not
       `√d_model`.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Use batched matrix multiplication", "Select the key axis when normalizing", "Recombine head features"]
       math: ["d_head = d_model / h"]
@@ -670,6 +787,10 @@ questions:
       - args: [[[0.2, -0.1, 0.4, 0.0, 1.0, -0.5], [1.0, 0.3, -0.2, 0.5, 0.0, 0.1]], [[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]], [[2, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0], [0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 2]], [[1, 2, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 3, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]], [[0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]], 3]
         expected: [[-0.417661, 1.815752, 0.207976, 0.150429, 1.38465, 0.63386], [-0.18728, 0.740639, 0.313955, 0.023254, 1.872032, 0.828813]]
         hidden: true
+      - before: [[[1, 0], [0, 1]], [[0, 0], [0, 0]], [[0, 0], [0, 0]], [[1, 0], [0, 1]], [[1, 0], [0, 1]], 2]
+        args: [[[0.2, -0.1, 0.4, 0.0, 1.0, -0.5], [1.0, 0.3, -0.2, 0.5, 0.0, 0.1]], [[1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]], [[2, 0, 0, 0, 0, 0], [0, 2, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0], [0, 0, 0, 2, 0, 0], [0, 0, 0, 0, 2, 0], [0, 0, 0, 0, 0, 2]], [[1, 2, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 3, 0], [0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1]], [[0, 0, 0, 0, 0, 1], [0, 0, 0, 0, 1, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0]], 3]
+        expected: [[-0.417661, 1.815752, 0.207976, 0.150429, 1.38465, 0.63386], [-0.18728, 0.740639, 0.313955, 0.023254, 1.872032, 0.828813]]
+        hidden: true
 
   # ---------------- positions ----------------
   - id: nlp-positional-encoding
@@ -694,6 +815,16 @@ questions:
       Write `positional_encoding(seq_len, d_model)` returning the
       `seq_len × d_model` array. `d_model` is even. Positions start at 0.
       Try to build it without Python loops.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Broadcast positions and frequencies", "Assign alternating columns with stepped slices"]
       math: ["sine and cosine", "exponents", "frequencies / wavelengths"]
@@ -734,6 +865,9 @@ questions:
       - args: [5, 8]
         expected: [[0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0], [0.841471, 0.540302, 0.099833, 0.995004, 0.01, 0.99995, 0.001, 1.0], [0.909297, -0.416147, 0.198669, 0.980067, 0.019999, 0.9998, 0.002, 0.999998], [0.14112, -0.989992, 0.29552, 0.955336, 0.029996, 0.99955, 0.003, 0.999996], [-0.756802, -0.653644, 0.389418, 0.921061, 0.039989, 0.9992, 0.004, 0.999992]]
         hidden: true
+      - args: [0, 6]
+        expected: []
+        hidden: true
 
   - id: tf-rope
     topic: positions
@@ -756,6 +890,16 @@ questions:
       Write `rope(X, positions, base)` where `X` is `n × d` (`d` even) and
       `positions[r]` is the position of row `r`. Return the rotated `n × d`
       array.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Separate alternating columns into feature pairs", "Apply NumPy trigonometric operations", "Write results to selected columns"]
       math: ["2-D rotation", "frequencies base^(-2i/d) shrink geometrically"]
@@ -799,6 +943,9 @@ questions:
       - args: [[[1, 1, 1, 1], [1, 1, 1, 1], [1, 1, 1, 1]], [0, 1, 10], 4]
         expected: [[1.0, 1.0, 1.0, 1.0], [-0.301169, 1.381773, 0.398157, 1.357008], [-0.29505, -1.383093, 1.242586, -0.675262]]
         hidden: true
+      - args: [[[2, 0], [2, 0]], [0, 1], 10000]
+        expected: [[2.0, 0.0], [1.0806046117362795, 1.682941969615793]]
+        hidden: true
 
   - id: tf-rope-relative
     topic: positions
@@ -820,6 +967,16 @@ questions:
         `rope_vector(q, m, base) · rope_vector(k, n, base)`.
 
       The tests check exact values **and** the relative-position property.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["default arguments", "np.dot", "x[0::2], x[1::2]"]
       math: ["rotation by a then by -b equals rotation by a - b", "rotations preserve dot products and lengths"]
@@ -884,6 +1041,9 @@ questions:
           expected = np.sin(2.0) - np.sin(1.0)
           assert abs(got - expected) < 1e-9, (got, expected)
 
+      - code: "def check_0():\n    assert np.allclose(rope_vector([3.0, -4.0], 0), [3.0, -4.0])\n    assert np.allclose(rope_vector([1.0, 0.0], np.pi / 2), [0.0, 1.0], atol=1e-9)\n\ndef check_1():\n    got = rope_score([1.0, 0.0, 0.0, 1.0], [0.0, 1.0, 1.0, 0.0], 2, 0, base=4.0)\n    # pair 0 angle 2 rad, pair 1 angle 2 / 2 = 1 rad\n    expected = np.sin(2.0) - np.sin(1.0)\n    assert abs(got - expected) < 1e-9, (got, expected)\n\ndef check_2():\n    assert np.allclose(rope_vector([3.0, -4.0], 0), [3.0, -4.0])\n    assert np.allclose(rope_vector([1.0, 0.0], np.pi / 2), [0.0, 1.0], atol=1e-9)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
   # ---------------- sampling ----------------
   - id: tf-repetition-penalty
     topic: sampling
@@ -902,6 +1062,16 @@ questions:
       Each token id is penalized once, however many times it appeared. Write
       `apply_repetition_penalty(logits, previous_tokens, penalty)` returning a
       new list of floats (do not modify the input list).
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["set(previous_tokens)", "list(logits) to copy", "float()"]
       concepts: ["Apply a penalty once per distinct token", "How the score's sign changes the effect of a penalty"]
@@ -986,6 +1156,9 @@ questions:
       - -5.0
       - 2.5
       hidden: true
+    - args: [[0, 2, -1], [1, 2], 1.0]
+      expected: [0.0, 2.0, -1.0]
+      hidden: true
 
   - id: tf-min-p
     topic: sampling
@@ -1002,6 +1175,16 @@ questions:
       Write `min_p_filter(probs, min_p)` that sets every probability below
       `min_p * max(probs)` to 0 and renormalizes the rest to sum to 1. Return
       the array. `0 < min_p <= 1`.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["np.where(p >= threshold, p, 0.0)", "p / p.sum()"]
       concepts: ["threshold relative to the top token", "renormalization"]
@@ -1039,6 +1222,9 @@ questions:
       - args: [[0.2, 0.8], 1.0]
         expected: [0.0, 1.0]
         hidden: true
+      - args: [[0.6, 0.3, 0.1], 0.5]
+        expected: [0.6666666666666667, 0.33333333333333337, 0.0]
+        hidden: true
 
   - id: tf-top-p
     topic: sampling
@@ -1060,6 +1246,16 @@ questions:
       Write `top_p_filter(probs, p)` returning the filtered array in the
       original token order. `0 < p <= 1`; if the total never reaches `p`
       (rounding), keep everything.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["np.argsort(-p, kind=\"stable\")", "running total in a loop (or np.cumsum)", "np.zeros_like"]
       math: ["cumulative sum"]
@@ -1109,6 +1305,9 @@ questions:
         expected: [0.142857, 0.571429, 0.0, 0.285714]
         hidden: true
         explain: "0.5 + 0.25 = 0.75 < 0.8, so the next token (index 0 wins the tie with index 2) joins."
+      - args: [[0.4, 0.3, 0.2, 0.1], 0.4]
+        expected: [1.0, 0.0, 0.0, 0.0]
+        hidden: true
 
   # ---------------- kv-cache ----------------
   - id: tf-kv-cache-size
@@ -1121,6 +1320,16 @@ questions:
       Return the number of bytes occupied by a transformer's key-value cache. The inputs give the number of layers, the KV heads per layer, the entries per head vector, the tokens per sequence, the sequences in the batch and the bytes per entry.
 
       Each cached token has both a key vector and a value vector for each KV head in every layer. Return a single integer byte count for the entire batch.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["integer multiplication"]
       math: ["Count entries in a tensor", "Convert a number of entries to bytes"]
@@ -1190,6 +1399,9 @@ questions:
       - 4
       expected: 30720
       hidden: true
+    - args: [2, 3, 4, 1, 2, 4]
+      expected: 384
+      hidden: true
 
   - id: tf-repeat-kv
     topic: kv-cache
@@ -1200,6 +1412,15 @@ questions:
     packages: [numpy]
     statement: |
       Given an array of cached key or value heads and a repeat count n_rep, return an array with each original head repeated consecutively along the head axis. The other dimensions keep their order and sizes. With n_rep equal to 1, the values and shape stay the same.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Repeat entries along one NumPy axis", "Distinguish repeating entries from tiling a whole array"]
       concepts: ["grouped-query attention", "query head j → KV head j // n_rep", "memory saved = n_rep times"]
@@ -1232,6 +1453,9 @@ questions:
       - args: [[[[0, 1], [2, 3]], [[4, 5], [6, 7]]], 2]
         expected: [[[0, 1], [2, 3]], [[0, 1], [2, 3]], [[4, 5], [6, 7]], [[4, 5], [6, 7]]]
         hidden: true
+      - args: [[[[1], [2]]], 1]
+        expected: [[[1], [2]]]
+        hidden: true
 
   - id: tf-kv-cache-class
     topic: kv-cache
@@ -1253,6 +1477,16 @@ questions:
       If at every step you append the newest token's `(k, v)` and then attend
       with its `q`, you get exactly the rows of full **causal** attention,
       without ever recomputing old keys and values. The tests check this.
+
+      **Before you code.** Label the positions and dimensions on a tiny input.
+      Identify which entries are allowed to affect the result before doing
+      arithmetic.
+    debrief: |
+      Check axis order, allowed positions, and numerical values separately. Equal
+      dimensions can conceal a swapped axis.
+
+      **Try the variation.** Return the intermediate scores or positions that
+      contribute to the result so the caller can inspect one row by hand.
     topics:
       syntax: ["Append entries to a Python list", "Convert stored vectors to arrays when needed"]
       math: ["softmax", "scaled dot product"]
@@ -1348,3 +1582,6 @@ questions:
           c.append([0.0, 100.0], [0.0])
           out = c.attend([100.0, 0.0])
           assert np.all(np.isfinite(out)) and np.allclose(out, [1.0])
+      - code: "def check_0():\n    c = KVCache()\n    c.append([1.0, 0.0], [5.0, -2.0, 1.0])\n    assert len(c) == 1\n    assert np.allclose(c.attend([0.3, 0.7]), [5.0, -2.0, 1.0])\n\ndef check_1():\n    c = KVCache()\n    c.append([100.0, 0.0], [1.0])\n    c.append([0.0, 100.0], [0.0])\n    out = c.attend([100.0, 0.0])\n    assert np.all(np.isfinite(out)) and np.allclose(out, [1.0])\n\ndef check_2():\n    c = KVCache()\n    c.append([1.0, 0.0], [5.0, -2.0, 1.0])\n    assert len(c) == 1\n    assert np.allclose(c.attend([0.3, 0.7]), [5.0, -2.0, 1.0])\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

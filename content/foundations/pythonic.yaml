@@ -80,6 +80,15 @@ questions:
 
       If one list is longer than the other, ignore the extra items. Use `zip()` to walk both
       lists together and `enumerate(..., start=1)` for the numbers, with no `range(len(...))`.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["Pair sequences with zip()", "Number rows with enumerate()", "Unpack each paired row"]
       concepts: ["zip stops at the shortest input"]
@@ -107,6 +116,9 @@ questions:
       - args: [["Solo"], [100]]
         expected: ["1. Solo: 100"]
         hidden: true
+      - args: [["A"], [3, 7]]
+        expected: ["1. A: 3"]
+        hidden: true
 
   - id: star-unpacking
     topic: pair-and-unpack-values
@@ -121,6 +133,15 @@ questions:
       Do it in one line with **star unpacking**: `first, *middle, last = items`.
 
       **Constraints:** `items` has at least 2 elements.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["Use a starred target to capture the remaining items", "Unpack first and last items separately"]
       concepts: ["the starred name always receives a list (possibly empty)"]
@@ -143,6 +164,9 @@ questions:
       - args: [[[1], [2], [3]]]
         expected: [[1], [[2]], [3]]
         hidden: true
+      - args: [[0, 0, 0]]
+        expected: [0, [0], 0]
+        hidden: true
 
   - id: invert-dict
     topic: pair-and-unpack-values
@@ -155,6 +179,15 @@ questions:
       `value: key`. All values in `d` are distinct and hashable.
 
       Solve it with a single **dict comprehension**.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["Unpack pairs from dict.items()", "Choose keys and values in a dictionary comprehension"]
       concepts: ["dict comprehensions build a dict in one expression", "only hashable values (str, int, tuple) can be keys"]
@@ -179,6 +212,9 @@ questions:
       - args: [{"x": "y"}]
         expected: {"y": "x"}
         hidden: true
+      - args: [{"cup": "blue", "mug": "green", "plate": "red"}]
+        expected: {"blue": "cup", "green": "mug", "red": "plate"}
+        hidden: true
 
   - id: password-rules
     topic: pair-and-unpack-values
@@ -195,6 +231,15 @@ questions:
       * contains no spaces.
 
       Use `any()` / `all()` with generator expressions instead of manual flag variables.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["Use any() and all() with character tests", "Check character classes with string methods"]
       concepts: ["generator expressions feed any/all lazily", "any() stops at the first True, all() at the first False"]
@@ -231,6 +276,9 @@ questions:
       - args: ["ALLUPPER123"]
         expected: false
         hidden: true
+      - args: ["Abcdefg8"]
+        expected: true
+        hidden: true
 
   - id: counter-top-words
     topic: counting-and-grouping-with-collections
@@ -246,6 +294,15 @@ questions:
 
       Use `collections.Counter`: its `most_common(k)` method already breaks ties by first
       appearance.
+
+      **Before you code.** Sketch two eligible choices with equal scores or
+      priority. Which one should come first, and what rule decides?
+    debrief: |
+      Separate the primary comparison from the rule used when those values are
+      equal.
+
+      **Try the variation.** Reverse the secondary ordering rule and work out which
+      parts of your approach can stay the same.
     topics:
       syntax: ["from collections import Counter", "Counter(iterable)", ".most_common(k)"]
       concepts: ["Counter is a dict subclass specialised for counting", "returned tuples are compared like lists here"]
@@ -275,6 +332,9 @@ questions:
       - args: ["hello", 1]
         expected: [["hello", 1]]
         hidden: true
+      - args: ["Dog cat DOG CAT a", 1]
+        expected: [["dog", 2]]
+        hidden: true
 
   - id: defaultdict-index
     topic: counting-and-grouping-with-collections
@@ -288,6 +348,15 @@ questions:
       appears at most once per word, in increasing order.
 
       Use `collections.defaultdict(list)` so you never need to check whether a key exists.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["from collections import defaultdict", "defaultdict(list)", "enumerate(lines, start=1)", "set() to drop repeated words on a line"]
       concepts: ["defaultdict creates a missing value on first access", "an inverted index is how search engines work"]
@@ -323,6 +392,9 @@ questions:
       - args: [["", "x"]]
         expected: {"x": [2]}
         hidden: true
+      - args: [["bee bee ant", " ant", "bee"]]
+        expected: {"ant": [1, 2], "bee": [1, 3]}
+        hidden: true
 
   - id: chunk-generator
     topic: generators-and-reusable-wrappers
@@ -337,6 +409,15 @@ questions:
       time, so do not convert the whole input into a list first.
 
       **Constraints:** `size ≥ 1`.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["yield", "for item in iterable:", "next(generator)"]
       concepts: ["a function containing yield returns a generator", "generators keep their state between values", "batching data (as ML data loaders do)"]
@@ -377,6 +458,9 @@ questions:
           assert list(chunks([], 3)) == []
           assert list(chunks("abcd", 2)) == [["a", "b"], ["c", "d"]]
         hidden: true
+      - code: "def check_0():\n    assert list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\n\ndef check_1():\n    assert list(chunks([], 3)) == []\n    assert list(chunks(\"abcd\", 2)) == [[\"a\", \"b\"], [\"c\", \"d\"]]\n\ndef check_2():\n    assert list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: count-calls-decorator
     topic: generators-and-reusable-wrappers
@@ -393,6 +477,15 @@ questions:
         at 0 and goes up by one per call.
       * Each decorated function has its own count.
       * Keep the original function's name and docstring by using `functools.wraps`.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["@decorator syntax", "def wrapper(*args, **kwargs):", "from functools import wraps", "function attributes (wrapper.calls = 0)"]
       concepts: ["a decorator is a function that takes a function and returns a new one", "@count_calls above def f is the same as f = count_calls(f)", "why wraps() matters for debugging"]
@@ -444,6 +537,9 @@ questions:
           assert greet.__name__ == "greet"
           assert greet.__doc__ == "Say hello."
         hidden: true
+      - code: "def check_0():\n    @count_calls\n    def add(a, b):\n        return a + b\n    assert add.calls == 0\n    assert add(2, 3) == 5\n    assert add(1, b=1) == 2\n    assert add.calls == 2\n\ndef check_1():\n    @count_calls\n    def greet(name):\n        \"Say hello.\"\n        return \"hi \" + name\n    assert greet.__name__ == \"greet\"\n    assert greet.__doc__ == \"Say hello.\"\n\ndef check_2():\n    @count_calls\n    def add(a, b):\n        return a + b\n    assert add.calls == 0\n    assert add(2, 3) == 5\n    assert add(1, b=1) == 2\n    assert add.calls == 2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: suppress-context-manager
     topic: generators-and-reusable-wrappers
@@ -464,6 +560,15 @@ questions:
       * If the block raises one of those types, the exception is swallowed and stored in
         `.error`. If nothing is raised, `.error` is `None`.
       * Any other exception must propagate normally.
+
+      **Before you code.** Write out two iterations of the input in order. What
+      should be paired, counted, or grouped in each step?
+    debrief: |
+      A concise expression still has to preserve the intended order and behavior at
+      the ends of an input.
+
+      **Try the variation.** Keep the original position alongside each result so
+      the caller can trace it back.
     topics:
       syntax: ["__enter__(self)", "__exit__(self, exc_type, exc, tb)", "issubclass()", "*args in __init__"]
       concepts: ["returning True from __exit__ suppresses the exception", "__exit__ runs whether or not the block failed", "context managers power `with open(...)` and many AI library APIs"]
@@ -523,3 +628,6 @@ questions:
               1 / 0
           assert isinstance(s.error, ZeroDivisionError)
         hidden: true
+      - code: "def check_0():\n    with Suppress(ValueError) as s:\n        int(\"oops\")\n    assert isinstance(s.error, ValueError)\n\ndef check_1():\n    with Suppress(KeyError, ArithmeticError) as s:\n        1 / 0\n    assert isinstance(s.error, ZeroDivisionError)\n\ndef check_2():\n    with Suppress(ValueError) as s:\n        int(\"oops\")\n    assert isinstance(s.error, ValueError)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

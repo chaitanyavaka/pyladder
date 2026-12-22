@@ -78,6 +78,11 @@ The validator sorts questions by lesson order (keeping your order inside a lesso
 | `packages` | no | Pyodide packages to load first, e.g. `[numpy]` or `[numpy, pandas]` |
 | `practice` | no | list of `{name, url}` links to similar problems elsewhere (e.g. LeetCode) |
 
+A hidden function test can use `before: [...]` to make a warm-up call in the
+same namespace before checking the main call. Use this when an earlier input
+should not affect a result for a later input. For fixed-output tasks with no
+input, the exact-output comparison already checks the only valid case.
+
 Each test may also have `hidden: true` and `explain: "why this answer"`.
 
 ### `stdout` mode (HackerRank style)

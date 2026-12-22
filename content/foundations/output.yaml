@@ -60,6 +60,15 @@ questions:
       ```
 
       Capital letters, the comma, the space and the exclamation mark all matter.
+
+      **Before you code.** Break the expected line into words, spaces, and
+      punctuation. Which parts must match exactly?
+    debrief: |
+      Capitalization and punctuation are part of the output. Compare your line
+      character by character with the example.
+
+      **Try the variation.** Print a different greeting with the same punctuation
+      and spacing.
     topics:
       syntax: ["print()", "string literals"]
     starter: |
@@ -85,6 +94,15 @@ questions:
       is
       fun
       ```
+
+      **Before you code.** Count the output lines and note where each line ends
+      before deciding how to print them.
+    debrief: |
+      The newlines separate the three values. Check both the order and the number
+      of lines.
+
+      **Try the variation.** Print the lines in reverse order and check that the
+      line count stays the same.
     topics:
       syntax: ["several print() calls"]
     starter: |
@@ -118,6 +136,15 @@ questions:
       ```
 
       The gap on the second line is one **tab** character, not spaces.
+
+      **Before you code.** Mark each place in the output where Python has to
+      represent a character that would be ambiguous in the source text.
+    debrief: |
+      A backslash in source can introduce an escape. The printed output is what
+      matters, so inspect the quoted text, tab, and path separately.
+
+      **Try the variation.** Use the same output format for a different name and a
+      path with two directory levels.
     topics:
       syntax: ["\\n new line", "\\t tab", "\\\" quote inside a string", "\\\\ backslash"]
     starter: |
@@ -146,6 +173,15 @@ questions:
       2026-12-21
       a|b|c!!!
       ```
+
+      **Before you code.** Where should a separator go, and which characters should
+      appear after the final value?
+    debrief: |
+      A separator acts between arguments. The ending is emitted once after the
+      arguments.
+
+      **Try the variation.** Use a different separator and put an exclamation mark
+      after the final value.
     topics:
       syntax: ["print(*values, sep=..., end=...)", "keyword arguments"]
     starter: |
@@ -177,6 +213,15 @@ questions:
       |      |
       +------+
       ```
+
+      **Before you code.** Count the characters in each row. What has to stay
+      aligned between the first and last rows?
+    debrief: |
+      Check the width of every row, including invisible spaces. The box outline
+      depends on where the corners and sides land.
+
+      **Try the variation.** Make the box two columns wider while keeping the
+      inside blank.
     topics:
       syntax: ["string repetition with *", "string concatenation with +"]
     starter: |
@@ -217,6 +262,15 @@ questions:
       ```
 
       The gap on the second line is one **tab**.
+
+      **Before you code.** Separate the characters that belong to the path from the
+      characters used to delimit a Python string.
+    debrief: |
+      Test quoted text, literal backslashes, and tabs independently if the combined
+      output differs.
+
+      **Try the variation.** Add a third output line containing both single and
+      double quotes.
     topics:
       syntax: ["\\\\ backslash", "\\\" quote", "\\t tab", "' inside a double-quoted string"]
     starter: |

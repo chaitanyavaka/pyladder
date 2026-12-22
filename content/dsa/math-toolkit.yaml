@@ -113,6 +113,16 @@ questions:
       **Constraints**
 
       0 ≤ n ≤ 10⁹. Use an O(1) calculation without visiting the individual pairs.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       math: ["Triangular numbers", "Counting ordered index pairs with a smaller first index"]
       concepts: ["replace a loop with a formula"]
@@ -148,6 +158,9 @@ questions:
       - 1000000000
       expected: 499999999500000000
       hidden: true
+    - args: [6]
+      expected: 15
+      hidden: true
 
   - id: halving-steps
     topic: big-o
@@ -165,6 +178,16 @@ questions:
 
       **Constraints:** `1 <= n <= 10**18`. Use integer arithmetic only (no `math.log`,
       floats are not precise enough for huge `n`).
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["while n > 1:", "n //= 2"]
       math: ["logarithm base 2"]
@@ -202,6 +225,9 @@ questions:
       - args: [1000000000000000000]
         expected: 59
         hidden: true
+      - args: [17]
+        expected: 4
+        hidden: true
 
   - id: gauss-range-sum
     topic: big-o
@@ -220,6 +246,16 @@ questions:
       **Constraints:** `-10**12 <= a <= b <= 10**12`
 
       **Goal:** O(1).
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       math: ["arithmetic series: (first + last) * count / 2", "count of integers in a..b is b - a + 1"]
     starter: |
@@ -247,6 +283,9 @@ questions:
       - args: [1, 549755813887]
         expected: 151115727451553768931328
         hidden: true
+      - args: [-2, 3]
+        expected: 3
+        hidden: true
 
   - id: palindrome-number-math
     topic: digits-bases
@@ -263,6 +302,16 @@ questions:
       palindromes (the `-` is only on the left).
 
       **Constraints:** `-2**31 <= n <= 2**31 - 1`
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["Extract or remove a digit with arithmetic", "Build a number one place at a time"]
       math: ["reversing a number's digits"]
@@ -301,6 +350,9 @@ questions:
       - args: [1000021]
         expected: false
         hidden: true
+      - args: [100001]
+        expected: true
+        hidden: true
     practice:
       - name: "LeetCode 9 · Palindrome Number"
         url: "https://leetcode.com/problems/palindrome-number/"
@@ -324,6 +376,15 @@ questions:
 
       **Goal:** detect the loop instead of running forever. A `set` of numbers
       you have already seen is enough.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["n % 10 and n // 10 to peel digits", "set() membership with in"]
       math: ["digit manipulation"]
@@ -363,6 +424,10 @@ questions:
       - args: [2147483647]
         expected: false
         hidden: true
+      - before: [19]
+        args: [2147483647]
+        expected: false
+        hidden: true
     practice:
       - name: "LeetCode 202 · Happy Number"
         url: "https://leetcode.com/problems/happy-number/"
@@ -386,6 +451,16 @@ questions:
       **Constraints:** `-10**9 <= n <= 10**9`, `2 <= b <= 16`
 
       **Goal:** O(log_b n) digit steps.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["divmod(n, b)", "indexing a string of digits: '0123456789ABCDEF'[d]", "''.join(reversed(list))"]
       math: ["positional number systems", "repeated division gives digits from least significant to most significant"]
@@ -425,6 +500,10 @@ questions:
       - args: [1000000000, 16]
         expected: "3B9ACA00"
         hidden: true
+      - before: [10, 2]
+        args: [1000000000, 16]
+        expected: "3B9ACA00"
+        hidden: true
     practice:
       - name: "LeetCode 504 · Base 7"
         url: "https://leetcode.com/problems/base-7/"
@@ -445,6 +524,16 @@ questions:
       `n` up to a trillion.
 
       **Constraints:** `0 <= n <= 10**12`
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["while d * d <= n:"]
       math: ["divisors come in pairs d and n / d", "0 and 1 are not prime"]
@@ -487,6 +576,9 @@ questions:
       - args: [999985999949]
         expected: false
         hidden: true
+      - args: [121]
+        expected: false
+        hidden: true
 
   - id: gcd-and-lcm
     topic: primes-gcd
@@ -500,6 +592,16 @@ questions:
       **Constraints**
 
       1 ≤ a, b ≤ 10¹². Practice Euclid's algorithm without calling math.gcd. Aim for O(log(min(a, b))) steps.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["Use remainder and simultaneous assignment"]
       math: ["Euclid's algorithm", "gcd(a, b) * lcm(a, b) == a * b"]
@@ -535,6 +637,9 @@ questions:
       - args: [21, 6]
         expected: [3, 42]
         hidden: true
+      - args: [21, 49]
+        expected: [7, 147]
+        hidden: true
     practice:
       - name: "LeetCode 1979 · Find Greatest Common Divisor of Array"
         url: "https://leetcode.com/problems/find-greatest-common-divisor-of-array/"
@@ -557,6 +662,16 @@ questions:
       **Constraints:** `1 <= n <= 10**12`
 
       **Goal:** O(sqrt n).
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["while n % d == 0: n //= d"]
       math: ["fundamental theorem of arithmetic", "the leftover after trial division is prime"]
@@ -596,6 +711,9 @@ questions:
       - args: [1048576]
         expected: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
         hidden: true
+      - args: [98]
+        expected: [2, 7, 7]
+        hidden: true
 
   - id: sieve-count-primes
     topic: primes-gcd
@@ -614,6 +732,16 @@ questions:
       **Constraints:** `0 <= n <= 10**6`
 
       **Goal:** O(n log log n) time, O(n) memory.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["[True] * n", "range(start, stop, step)", "slice assignment: arr[a:b:p] = [False] * k (optional)"]
       math: ["prime numbers", "why you can stop at sqrt(n)", "why crossing out can start at p * p"]
@@ -655,6 +783,9 @@ questions:
       - args: [100000]
         expected: 9592
         hidden: true
+      - args: [49]
+        expected: 15
+        hidden: true
     practice:
       - name: "LeetCode 204 · Count Primes"
         url: "https://leetcode.com/problems/count-primes/"
@@ -675,6 +806,16 @@ questions:
       **Constraints:** `start` is one of the seven names, `-10**18 <= k <= 10**18`
 
       **Goal:** O(1): use `%`, not a loop.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["list.index(value)", "(i + k) % 7"]
       math: ["Python's % result has the sign of the divisor, so -1 % 7 == 6"]
@@ -709,6 +850,9 @@ questions:
       - args: ["Mon", -15]
         expected: "Sun"
         hidden: true
+      - args: ["Sun", 14]
+        expected: "Sun"
+        hidden: true
 
   - id: fast-power-mod
     topic: modular-power
@@ -729,6 +873,16 @@ questions:
       Note that anything `% 1` is `0`.
 
       **Goal:** O(log exp) multiplications.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["exp & 1 or exp % 2 to test the lowest bit", "exp >>= 1 or exp //= 2"]
       math: ["binary representation of the exponent", "modular arithmetic", "a^(2k) = (a^k)^2"]
@@ -767,6 +921,9 @@ questions:
       - args: [123456789, 987654321, 1000000007]
         expected: 652541198
         hidden: true
+      - args: [5, 0, 7]
+        expected: 1
+        hidden: true
     practice:
       - name: "LeetCode 50 · Pow(x, n)"
         url: "https://leetcode.com/problems/powx-n/"
@@ -789,6 +946,16 @@ questions:
       and `a` is not a multiple of `p`.
 
       **Goal:** O(log p).
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["pow(base, exp, mod)"]
       math: ["Fermat's little theorem", "modular inverse: a * x = 1 (mod p)"]
@@ -833,6 +1000,9 @@ questions:
       - 1000000007
       expected: 1
       hidden: true
+    - args: [2, 9]
+      expected: 2
+      hidden: true
 
   - id: range-sum-queries
     topic: prefix-sums
@@ -853,6 +1023,15 @@ questions:
       `0 <= left <= right < len(nums)`
 
       **Goal:** O(n + q) overall.
+
+      **Before you code.** Trace values just below, exactly on, and just above the
+      cutoff. Which outcomes should differ?
+    debrief: |
+      Equality is its own case when the contract sets a boundary. Check it
+      independently of both neighboring values.
+
+      **Try the variation.** Switch the boundary from inclusive to exclusive, or
+      the reverse, and write the first test that would need to change.
     topics:
       syntax: ["building a list with append in a loop", "itertools.accumulate (optional)"]
       math: ["Cumulative sums", "A range sum as the difference of two prefix totals"]
@@ -883,6 +1062,9 @@ questions:
       - args: [[10, -10, 10, -10], [[0, 3], [0, 2], [1, 2], [3, 3]]]
         expected: [0, 10, 0, -10]
         hidden: true
+      - args: [[8, -8, 0, 3], [[0, 3], [2, 2], [1, 3]]]
+        expected: [3, 0, -5]
+        hidden: true
     practice:
       - name: "LeetCode 303 · Range Sum Query - Immutable"
         url: "https://leetcode.com/problems/range-sum-query-immutable/"
@@ -901,7 +1083,17 @@ questions:
 
       **Constraints:** `0 <= len(nums) <= 10**4`, `-1000 <= nums[i] <= 1000`
 
-      **Goal:** O(n): compute the total once, then keep a running left sum.
+      **Efficiency target.** O(n) time.
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       math: ["Relate two partial sums to the whole array"]
       concepts: ["running (prefix) sum"]
@@ -960,6 +1152,9 @@ questions:
         - 0
       expected: 5
       hidden: true
+    - args: [[0, 2, -2]]
+      expected: 0
+      hidden: true
     practice:
       - name: "LeetCode 724 · Find Pivot Index"
         url: "https://leetcode.com/problems/find-pivot-index/"
@@ -983,6 +1178,16 @@ questions:
       `-10**7 <= k <= 10**7`
 
       **Goal:** O(n).
+
+      **Before you code.** Compute a small case by hand and identify a boundary
+      where the arithmetic changes behavior. How could you check one result without
+      reusing your code?
+    debrief: |
+      A small hand-computed case checks the arithmetic independently. An adjacent
+      case helps check the boundary or stopping rule.
+
+      **Try the variation.** Identify an equivalent input that should produce the
+      same mathematical result and use it to cross-check your reasoning.
     topics:
       syntax: ["counts.get(key, 0)", "counts = {0: 1}"]
       math: ["sum(l..r) = prefix[r + 1] - prefix[l]"]
@@ -1023,6 +1228,9 @@ questions:
         hidden: true
       - args: [[3, 4, 7, 2, -3, 1, 4, 2], 7]
         expected: 4
+        hidden: true
+      - args: [[0, 0, 0, 0], 0]
+        expected: 10
         hidden: true
     practice:
       - name: "LeetCode 560 · Subarray Sum Equals K"

@@ -193,6 +193,8 @@ def _run_function_test(code, test, job):
             fn = ns.get(name)
             if not callable(fn):
                 raise NameError(f"Function '{name}' was not found. Keep the function name from the starter code.")
+            if "before" in test:
+                fn(*copy.deepcopy(test["before"]))
             got = fn(*copy.deepcopy(args))
             got_repr = _show(got)
             passed = _compare(got, test.get("expected"), job.get("compare", "exact"))

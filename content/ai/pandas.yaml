@@ -124,6 +124,15 @@ questions:
       * `n_rows` - the number of rows,
       * `columns` - the column names as a list, in their original order,
       * `mean_price` - the mean of the `"price"` column as a float.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Create a pandas DataFrame", "Inspect its shape, column labels and numeric columns"]
     starter: |
@@ -152,6 +161,9 @@ questions:
       - args: [[{"price": -1, "id": 1}, {"price": 1, "id": 2}, {"price": 0.5, "id": 3}, {"price": 3.5, "id": 4}]]
         expected: [4, ["price", "id"], 1.0]
         hidden: true
+      - args: [[{"item": "cup", "price": 0}]]
+        expected: [1, ["item", "price"], 0.0]
+        hidden: true
 
   - id: pd-new-column
     topic: pd-build-select
@@ -167,6 +179,15 @@ questions:
       - with_tax is that line's total including tax.
 
       A tax rate of zero leaves the total unchanged.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Select DataFrame columns", "Compute values element by element", "Assign a new column"]
       concepts: ["vectorized column arithmetic", "a new column can use another new column"]
@@ -198,6 +219,9 @@ questions:
       - args: [[{"item": "z", "price": 100, "qty": 2}], 0.075]
         expected: [{"item": "z", "price": 100, "qty": 2, "total": 200, "with_tax": 215.0}]
         hidden: true
+      - args: [[{"item": "cup", "price": 8, "qty": 0}, {"item": "pin", "price": 0, "qty": 4}], 0]
+        expected: [{"item": "cup", "price": 8, "qty": 0, "total": 0, "with_tax": 0}, {"item": "pin", "price": 0, "qty": 4, "total": 0, "with_tax": 0}]
+        hidden: true
 
   - id: pd-loc-lookup
     topic: pd-build-select
@@ -210,6 +234,16 @@ questions:
       records contains dictionaries with an integer id, a name string and an integer age. IDs are unique.
 
       Given a list of requested ids and a column name, return a list of values from that column in the order requested by ids. Every requested ID exists. If an ID is requested more than once, include its value each time.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Assign row labels from a column", "Select rows by label with loc"]
       concepts: ["labels vs positions (loc vs iloc)"]
@@ -306,6 +340,9 @@ questions:
       - 40
       - 50
       hidden: true
+    - args: [[{"id": 1, "name": "Ana", "age": 3}, {"id": 9, "name": "Ben", "age": 4}], [9, 1, 9], "name"]
+      expected: ["Ben", "Ana", "Ben"]
+      hidden: true
 
   - id: pd-filter-sort
     topic: pd-filtering
@@ -325,6 +362,16 @@ questions:
       highest to lowest; students with equal scores are ordered by name
       (A to Z). Return a plain list (an empty list if nobody qualifies).
       `records` is never empty.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Add a column that traces the number of source rows
+      behind each output row, choosing an appropriate rule for unmatched rows.
     topics:
       syntax: ["Build a Boolean mask", "Sort by multiple columns with separate directions"]
       concepts: ["boolean row filtering", "sorting by several keys"]
@@ -360,6 +407,10 @@ questions:
       - args: [[{"name": "Ivy", "score": 80}, {"name": "Eve", "score": 80}, {"name": "Ada", "score": 80}], 80]
         expected: ["Ada", "Eve", "Ivy"]
         hidden: true
+      - before: [[{"name": "Ana", "score": 72}, {"name": "Ben", "score": 91}, {"name": "Cy", "score": 45}, {"name": "Dee", "score": 72}], 70]
+        args: [[{"name": "Ivy", "score": 80}, {"name": "Eve", "score": 80}, {"name": "Ada", "score": 80}], 80]
+        expected: ["Ada", "Eve", "Ivy"]
+        hidden: true
 
   - id: pd-isin-filter
     topic: pd-filtering
@@ -373,6 +424,15 @@ questions:
       Write `people_in(records, cities, min_age)` that returns the names of people
       who live in one of `cities` **and** are at least `min_age`, in their original
       order (an empty list if nobody matches).
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Test membership with Series.isin()", "Use a Boolean mask to select rows"]
       concepts: ["membership tests on a column"]
@@ -406,6 +466,10 @@ questions:
       - args: [[{"name": "Jo", "city": "Oslo", "age": 70}], [], 0]
         expected: []
         hidden: true
+      - before: [[{"name": "Ana", "city": "Oslo", "age": 31}, {"name": "Ben", "city": "Rome", "age": 17}, {"name": "Cy", "city": "Lima", "age": 40}], ["Oslo", "Rome"], 18]
+        args: [[{"name": "Jo", "city": "Oslo", "age": 70}], [], 0]
+        expected: []
+        hidden: true
 
   - id: pd-text-search
     topic: pd-filtering
@@ -418,6 +482,16 @@ questions:
       records is a non-empty list of dictionaries with title strings and integer years. Given a search string word, return the titles containing it as a literal substring, ignoring case.
 
       Sort matches from newest to oldest. For equal years, sort by title using Python string order. If nothing matches, return an empty list.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Access pandas string methods", "Configure case-insensitive literal matching"]
       concepts: ["vectorized string methods", "regex=False to match text literally"]
@@ -501,6 +575,10 @@ questions:
       - Big Data
       - Data
       hidden: true
+    - before: [[{"title": "Intro to AI", "year": 2019}, {"title": "Cooking", "year": 2021}, {"title": "Applied AI", "year": 2023}], "ai"]
+      args: [[{"title": "Data", "year": 2000}, {"title": "Big Data", "year": 2015}], "DATA"]
+      expected: ["Big Data", "Data"]
+      hidden: true
 
   - id: pd-value-counts
     topic: pd-groupby
@@ -515,6 +593,15 @@ questions:
       returns the `k` most frequent labels as a list of `[label, count]` pairs,
       most frequent first; labels with the same count are ordered A to Z. If
       there are fewer than `k` distinct labels, return all of them.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Count values in a pandas Series", "Control the order of the counts"]
       concepts: ["class balance", "value_counts does not promise an order between ties - sort yourself"]
@@ -552,6 +639,10 @@ questions:
       - args: [[{"id": 1, "label": "q"}, {"id": 2, "label": "q"}, {"id": 3, "label": "p"}], 1]
         expected: [["q", 2]]
         hidden: true
+      - before: [[{"id": 1, "label": "billing"}, {"id": 2, "label": "bug"}, {"id": 3, "label": "billing"}, {"id": 4, "label": "login"}, {"id": 5, "label": "bug"}, {"id": 6, "label": "billing"}], 2]
+        args: [[{"id": 1, "label": "q"}, {"id": 2, "label": "q"}, {"id": 3, "label": "p"}], 1]
+        expected: [["q", 2]]
+        hidden: true
 
   - id: pd-groupby-agg
     topic: pd-groupby
@@ -562,6 +653,16 @@ questions:
     packages: [numpy, pandas]
     statement: |
       Given a non-empty list of sales records, each containing region and amount, return a dictionary keyed by region. Each value has three keys: orders for the number of records, total for their combined amount, and average for their mean amount. Every region present in the input appears in the result, including regions with just one sale.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Add a column that traces the number of source rows
+      behind each output row, choosing an appropriate rule for unmatched rows.
     topics:
       syntax: ["Group rows by a column", "Apply multiple summary statistics per group"]
       math: ["count, sum, mean"]
@@ -671,6 +772,10 @@ questions:
           total: 4.0
           average: 1.333333
       hidden: true
+    - before: [[{"region": "north", "amount": 100}, {"region": "south", "amount": 50}, {"region": "north", "amount": 300}]]
+      args: [[{"region": "asia", "amount": 1.25}, {"region": "asia", "amount": 2.5}, {"region": "asia", "amount": 0.25}]]
+      expected: {"asia": {"orders": 3, "total": 4.0, "average": 1.333333}}
+      hidden: true
 
   - id: pd-group-share
     topic: pd-groupby
@@ -684,6 +789,16 @@ questions:
       Write `team_share(records)` returning a list of `[player, share]` pairs in
       the original row order, where `share = points / total points of that
       player's team`. If a team's total is 0, every share in it is `0.0`.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Add a column that traces the number of source rows
+      behind each output row, choosing an appropriate rule for unmatched rows.
     topics:
       syntax: ["Group a Series by a key", "Use transform to align group statistics with individual rows"]
       math: ["One row's proportion of its group's total"]
@@ -718,6 +833,10 @@ questions:
       - args: [[{"player": "i", "team": "r", "points": 7.5}]]
         expected: [["i", 1.0]]
         hidden: true
+      - before: [[{"player": "a", "team": "x", "points": 30}, {"player": "b", "team": "y", "points": 5}, {"player": "c", "team": "x", "points": 10}]]
+        args: [[{"player": "i", "team": "r", "points": 7.5}]]
+        expected: [["i", 1.0]]
+        hidden: true
 
   - id: pd-missing-report
     topic: pd-missing
@@ -730,6 +849,15 @@ questions:
       Given a non-empty list of records sharing the same fields, count the missing values in each column. Return [counts, worst], where counts maps each column to its count and worst is the name of the column with the highest count.
 
       If several columns tie, use the first such column in the input's column order. This also applies when no values are missing.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["df.isna().sum()", ".to_dict()", "series.idxmax()"]
       concepts: ["None and NaN both count as missing"]
@@ -761,6 +889,9 @@ questions:
       - args: [[{"p": null, "q": null}]]
         expected: [{"p": 1, "q": 1}, "p"]
         hidden: true
+      - args: [[{"a": null, "b": 1}, {"a": null, "b": 0}]]
+        expected: [{"a": 2, "b": 0}, "a"]
+        hidden: true
 
   - id: pd-missing-values
     topic: pd-missing
@@ -788,6 +919,15 @@ questions:
 
       After step 1 at least one row remains and at least one of its scores is
       present.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["df.dropna(subset=[...])", "df[\"col\"].fillna(value)", "df[\"col\"].mean() skips NaN", "df.sort_values(\"id\")", "df[[\"a\", \"b\"]].values.tolist()"]
       math: ["mean imputation"]
@@ -825,6 +965,10 @@ questions:
       - args: [[{"id": 10, "name": "J", "score": 1}, {"id": 7, "name": "G", "score": 2}, {"id": 8, "name": "H", "score": null}]]
         expected: [[7, "G", 2.0], [8, "H", 1.5], [10, "J", 1.0]]
         hidden: true
+      - before: [[{"id": 3, "name": "Cy", "score": 70}, {"id": 1, "name": "Ana", "score": 90}, {"id": 2, "name": null, "score": 10}, {"id": 4, "name": "Dee", "score": null}]]
+        args: [[{"id": 10, "name": "J", "score": 1}, {"id": 7, "name": "G", "score": 2}, {"id": 8, "name": "H", "score": null}]]
+        expected: [[7, "G", 2.0], [8, "H", 1.5], [10, "J", 1.0]]
+        hidden: true
 
   - id: pd-dedupe-ffill
     topic: pd-missing
@@ -845,6 +989,16 @@ questions:
 
       and returns `[[t, value], ...]` with `value` as a float. Each `t` appears
       with only one distinct value.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Add a column that traces the number of source rows
+      behind each output row, choosing an appropriate rule for unmatched rows.
     topics:
       syntax: ["df.drop_duplicates()", "df.sort_values(\"t\")", "df[\"value\"].ffill()", "df.dropna()"]
       concepts: ["forward fill for time series", "the order of cleaning steps matters"]
@@ -923,6 +1077,10 @@ questions:
       - - 3
         - 0.0
       hidden: true
+    - before: [[{"t": 2, "value": null}, {"t": 1, "value": 5}, {"t": 3, "value": 7}, {"t": 1, "value": 5}]]
+      args: [[{"t": 3, "value": 0}, {"t": 3, "value": 0}, {"t": 3, "value": 0}]]
+      expected: [[3, 0.0]]
+      hidden: true
 
   - id: pd-concat-tables
     topic: pd-combine
@@ -935,6 +1093,15 @@ questions:
       old and new are lists of records with integer id and string email. Either list can be empty, but at least one has a record.
 
       Return [id, email] pairs in ascending ID order, one per distinct ID. If an ID repeats, use its first occurrence in the combined order, with every record from old preceding every record from new.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Stack tables row by row", "Remove repeated keys while retaining the earliest entry"]
       concepts: ["stacking tables", "deduplicating by a key"]
@@ -968,6 +1135,10 @@ questions:
         expected: [[9, "z@x.io"]]
         hidden: true
       - args: [[{"id": 1, "email": "p@x.io"}], [{"id": 1, "email": "q@x.io"}, {"id": 0, "email": "r@x.io"}, {"id": 0, "email": "s@x.io"}]]
+        expected: [[0, "r@x.io"], [1, "p@x.io"]]
+        hidden: true
+      - before: [[{"id": 2, "email": "b@x.io"}, {"id": 1, "email": "a@x.io"}], [{"id": 2, "email": "new-b@x.io"}, {"id": 3, "email": "c@x.io"}]]
+        args: [[{"id": 1, "email": "p@x.io"}], [{"id": 1, "email": "q@x.io"}, {"id": 0, "email": "r@x.io"}, {"id": 0, "email": "s@x.io"}]]
         expected: [[0, "r@x.io"], [1, "p@x.io"]]
         hidden: true
 
@@ -1121,6 +1292,16 @@ questions:
       Each record contains month (YYYY-MM), product (a string) and units (an integer). Turn the non-empty records list into a monthly sales table.
 
       Return a dictionary containing months, products and table. The months and products values are the distinct labels in ascending order. table is a matrix following those row and column orders. Combine quantities for repeated month-product pairs. Use zero when there were no sales for a pair.
+
+      **Before you code.** Sketch the input rows and expected output columns. If
+      one input key occurs twice, should the output have two rows, one row, or no
+      row for it?
+    debrief: |
+      The meaning of an output row matters as much as its values. Check order,
+      missing data, and the number of rows separately.
+
+      **Try the variation.** Add a column that traces the number of source rows
+      behind each output row, choosing an appropriate rule for unmatched rows.
     topics:
       syntax: ["Choose index, column and value fields for a pivot", "Aggregate repeated entries", "Convert a table to label lists and rows"]
       concepts: ["long vs wide format", "aggregating duplicates in a pivot", "a pivot's index and columns come out sorted"]
@@ -1159,5 +1340,9 @@ questions:
         expected: {"months": ["2026-03"], "products": ["x", "y"], "table": [[10, 4]]}
         hidden: true
       - args: [[{"month": "2026-01", "product": "z", "units": 2}, {"month": "2026-02", "product": "z", "units": 2}, {"month": "2026-02", "product": "a", "units": 1}, {"month": "2026-01", "product": "z", "units": 6}]]
+        expected: {"months": ["2026-01", "2026-02"], "products": ["a", "z"], "table": [[0, 8], [1, 2]]}
+        hidden: true
+      - before: [[{"month": "2026-02", "product": "pen", "units": 3}, {"month": "2026-01", "product": "pen", "units": 5}, {"month": "2026-01", "product": "ink", "units": 2}, {"month": "2026-02", "product": "pen", "units": 4}]]
+        args: [[{"month": "2026-01", "product": "z", "units": 2}, {"month": "2026-02", "product": "z", "units": 2}, {"month": "2026-02", "product": "a", "units": 1}, {"month": "2026-01", "product": "z", "units": 6}]]
         expected: {"months": ["2026-01", "2026-02"], "products": ["a", "z"], "table": [[0, 8], [1, 2]]}
         hidden: true

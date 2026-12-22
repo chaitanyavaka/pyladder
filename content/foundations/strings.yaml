@@ -119,6 +119,17 @@ questions:
       **Input format:** one line with a non-empty word (no spaces, at most 100 characters).
 
       **Output format:** four lines, as above.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["len()", "s[0] and s[-1]", "s[::-1] reverses a string"]
       concepts: ["index 0 is the first character"]
@@ -145,6 +156,9 @@ questions:
       - input: "12345"
         output: "5\n1\n5\n54321"
         hidden: true
+      - input: "a A"
+        output: "3\na\nA\nA a"
+        hidden: true
 
   - id: slice-parts
     topic: index-slice
@@ -162,6 +176,16 @@ questions:
       **Input format:** one word, 3 to 100 characters, no spaces.
 
       **Output format:** four lines. (For a 3-letter word, line 4 is just the middle letter.)
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["s[:3]", "s[-3:]", "s[::2]", "s[1:-1]"]
       concepts: ["leaving out start or stop means \"from the edge\""]
@@ -189,6 +213,9 @@ questions:
       - input: "Python3"
         output: "Pyt\non3\nPto3\nython"
         hidden: true
+      - input: "ab"
+        output: "ab\nab\na"
+        hidden: true
 
   - id: middle-character
     topic: index-slice
@@ -202,6 +229,17 @@ questions:
       **Input format:** one word (1 to 1000 characters, no spaces).
 
       **Output format:** one line with the middle character(s).
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["len(s) // 2", "s[i]", "s[i - 1:i + 1]"]
       math: ["Middle positions for odd and even lengths", "Integer division"]
@@ -233,6 +271,9 @@ questions:
       - input: "abcdefghijklmnopqrstuvwxyz"
         output: "mn"
         hidden: true
+      - input: "aabb"
+        output: "ab"
+        hidden: true
 
   - id: count-vowels
     topic: iterate-count
@@ -245,6 +286,17 @@ questions:
       **Input format:** one line of text (it may contain spaces, digits and punctuation; length 1–1000).
 
       **Output format:** the number of vowels.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["for ch in text:", "ch in \"aeiou\"", ".lower()"]
       concepts: ["counting with an accumulator", "case-insensitive comparison by lowering first"]
@@ -273,6 +325,9 @@ questions:
       - input: "Python 3.12 is AWESOME!"
         output: "6"
         hidden: true
+      - input: "Aa! Ui O"
+        output: "5"
+        hidden: true
 
   - id: char-positions
     topic: iterate-count
@@ -291,6 +346,17 @@ questions:
       Positions: <indexes separated by spaces, or none>
       Count: <how many>
       ```
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["for i in range(len(s)):", "s[i] == ch", "building the output in a string"]
       concepts: ["you need the index, so loop over positions, not characters", "special output when nothing is found"]
@@ -329,6 +395,9 @@ questions:
       - input: "zzz\nz"
         output: "Positions: 0 1 2\nCount: 3"
         hidden: true
+      - input: " a a \na"
+        output: "Positions: 1 3\nCount: 2"
+        hidden: true
 
   - id: alternate-case
     topic: build-strings
@@ -342,6 +411,16 @@ questions:
       **Input format:** one word made of letters (1–1000 characters).
 
       **Output format:** the transformed word.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Apply upper() and lower()", "Check the position of each character", "Collect transformed pieces"]
       concepts: ["build a new string because strings are immutable", "index parity with i % 2"]
@@ -373,6 +452,9 @@ questions:
       - input: "MixedCASEletters"
         output: "MiXeDcAsElEtTeRs"
         hidden: true
+      - input: "a-b c!"
+        output: "A-B C!"
+        hidden: true
 
   - id: reverse-word-order
     topic: build-strings
@@ -387,6 +469,17 @@ questions:
       **Input format:** one line with at least one word.
 
       **Output format:** the words in reverse order.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: [".split()", "words[::-1]", "\" \".join(words)"]
       concepts: ["split → rearrange → join", "split() with no argument ignores extra spaces"]
@@ -412,6 +505,9 @@ questions:
       - input: "Python is fun 2"
         output: "2 fun is Python"
         hidden: true
+      - input: "one   two one"
+        output: "one two one"
+        hidden: true
 
   - id: is-palindrome-text
     topic: build-strings
@@ -427,6 +523,17 @@ questions:
       **Output format:** `YES` or `NO`.
 
       A line with no letters or digits at all counts as a palindrome.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: [".isalnum()", ".lower()", "s[::-1]", "string concatenation in a loop"]
       concepts: ["clean the data first, then compare", "palindrome: s == reversed s"]
@@ -463,6 +570,9 @@ questions:
       - input: "No 'x' in Nixon"
         output: "YES"
         hidden: true
+      - input: "Red rum, sir, is murder"
+        output: "YES"
+        hidden: true
 
   - id: clean-and-shout
     topic: string-methods
@@ -481,6 +591,17 @@ questions:
       **Input format:** one line containing at least one non-space character.
 
       **Output format:** four lines.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["Trim whitespace with strip()", "Change case", "Replace characters in a string"]
       concepts: ["methods return new strings; save the result in a variable"]
@@ -510,6 +631,9 @@ questions:
         output: "[a  b]\nA  B\na  b\na__b"
         hidden: true
         explain: "Only the ends are stripped; the two inner spaces stay (and both become _)."
+      - input: "  Blue  bird  "
+        output: "[Blue  bird]\nBLUE  BIRD\nblue  bird\nBlue__bird"
+        hidden: true
 
   - id: word-search-stats
     topic: string-methods
@@ -529,6 +653,15 @@ questions:
       First index: <index of the first occurrence, or -1>
       Starts with it: <True/False>
       ```
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Count occurrences with str.count()", "Look up a position with str.find()", "Check a prefix with str.startswith()"]
       concepts: ["find returns -1 when the pattern is missing", "count does not count overlapping matches"]
@@ -560,6 +693,9 @@ questions:
         output: "Found: True\nCount: 2\nFirst index: 0\nStarts with it: True"
         hidden: true
         explain: "count does not overlap: 'aa' fits twice in 'aaaa'."
+      - input: "aaaaa\naa"
+        output: "Found: True\nCount: 2\nFirst index: 0\nStarts with it: True"
+        hidden: true
 
   - id: tidy-title-case
     topic: string-methods
@@ -578,6 +714,17 @@ questions:
       **Input format:** one line containing at least one word.
 
       **Output format:** the tidy title.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: [".split() with no argument splits on any run of spaces", "\" \".join(words)", ".upper(), .lower()", "slicing word[1:]"]
       concepts: ["split → transform each piece → join back"]
@@ -606,6 +753,9 @@ questions:
       - input: "mACHINE LEARNING"
         output: "Machine Learning"
         hidden: true
+      - input: " a  TALE OF two  CITIES   "
+        output: "A Tale Of Two Cities"
+        hidden: true
 
   - id: longest-word
     topic: iterate-count
@@ -621,6 +771,17 @@ questions:
       **Input format:** one line with at least one word.
 
       **Output format:** two lines: the longest word, then its length.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: [".split()", "for word in words:", "len()"]
       concepts: ["tracking the best value seen so far", "> versus >= decides how ties are broken"]
@@ -651,6 +812,9 @@ questions:
       - input: "a bb ccc dd eee"
         output: "ccc\n3"
         hidden: true
+      - input: "one two six"
+        output: "one\n3"
+        hidden: true
 
   - id: char-codes
     topic: checks-ascii
@@ -666,6 +830,17 @@ questions:
 
       **Output format:** one line `<char> <code>` per character, then a final line
       `Next after last: <char>`.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["ord(ch)", "chr(code)"]
       math: ["'A' is 65, 'a' is 97, '0' is 48"]
@@ -694,6 +869,9 @@ questions:
       - input: "code"
         output: "c 99\no 111\nd 100\ne 101\nNext after last: f"
         hidden: true
+      - input: " A!"
+        output: "  32\nA 65\n! 33\nNext after last: \""
+        hidden: true
 
   - id: classify-characters
     topic: checks-ascii
@@ -714,6 +892,16 @@ questions:
       Spaces: <n>
       Other: <n>
       ```
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: [".isalpha()", ".isupper()", ".isdigit()", "ch == \" \""]
       concepts: ["several counters in one loop", "an if/elif chain puts each character in exactly one group"]
@@ -762,6 +950,9 @@ questions:
       - input: "PyLadder v2.0 - Learn PYTHON"
         output: "Letters: 20\nUppercase: 9\nDigits: 2\nSpaces: 4\nOther: 2"
         hidden: true
+      - input: "aA7 ?"
+        output: "Letters: 2\nUppercase: 1\nDigits: 1\nSpaces: 1\nOther: 1"
+        hidden: true
 
   - id: password-rules-check
     topic: checks-ascii
@@ -784,6 +975,17 @@ questions:
       **Input format:** one line (the password, 1–100 characters, may contain spaces).
 
       **Output format:** `Strong`, or the list of problems.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["boolean flags: has_digit = False", ".islower() .isupper() .isdigit()", "several independent if statements"]
       concepts: ["scan once, set flags, then report", "separate ifs (not elif) so every problem is reported"]
@@ -849,6 +1051,9 @@ questions:
       - input: "aB3"
         output: "Too short"
         hidden: true
+      - input: "Abcdefg1"
+        output: "Strong"
+        hidden: true
 
   - id: caesar-cipher
     topic: checks-ascii
@@ -866,6 +1071,17 @@ questions:
       **Input format:** line 1 is the message; line 2 is the integer `k` (-1000 ≤ k ≤ 1000).
 
       **Output format:** the encrypted message.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["ord(ch) gives a character's code", "chr(code) turns a code back into a character", "\"a\" <= ch <= \"z\""]
       math: ["(position + k) % 26 wraps around the alphabet", "Python's % always returns a non-negative result for a positive divisor"]
@@ -904,6 +1120,9 @@ questions:
       - input: "Attack at Dawn\n-1000"
         output: "Ohhoqy oh Rokb"
         hidden: true
+      - input: "Zebra!-z\n0"
+        output: "Zebra!-z"
+        hidden: true
 
   - id: run-length-encode
     topic: build-strings
@@ -917,6 +1136,17 @@ questions:
       **Input format:** one line with a non-empty string of letters (length 1–10^4).
 
       **Output format:** the compressed string.
+
+      **Before you code.** Mark characters by position in a short example,
+      including any spaces or punctuation. Which characters should participate and
+      which should survive unchanged?
+    debrief: |
+      Check both text content and character positions. Operations that clean or
+      filter text can change its length and therefore its indices.
+
+      **Try the variation.** Make the same operation available in a
+      case-insensitive mode. Decide whether the returned text should preserve its
+      original case.
     topics:
       syntax: ["indexing s[i] inside a for/while loop", "str(n)"]
       concepts: ["comparing each character with the previous one", "do not forget to output the final run after the loop"]
@@ -954,3 +1184,6 @@ questions:
         output: "a1A1a2"
         hidden: true
         explain: "Upper and lower case letters are different characters."
+      - input: "aaaaaaaaaaabbba"
+        output: "a11b3a1"
+        hidden: true

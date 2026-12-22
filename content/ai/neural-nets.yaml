@@ -62,6 +62,15 @@ questions:
       Write `relu_and_grad(x)` that takes a list (or nested list) of numbers
       and returns `[relu(x), relu'(x)]`, two float arrays of the same shape
       as `x`.
+
+      **Before you code.** Write the shape of each intermediate value. Work out the
+      result for one row before handling the full batch.
+    debrief: |
+      Batch axes and feature axes play different roles. Use a hand-computed row to
+      confirm both values and shape.
+
+      **Try the variation.** Return one intermediate value for inspection and
+      explain how you would use it to diagnose a wrong final result.
     topics:
       syntax: ["np.maximum(0, x)", "(x > 0).astype(float)"]
       math: ["piecewise functions", "derivative of a piecewise-linear function"]
@@ -96,6 +105,9 @@ questions:
       - args: [[0]]
         expected: [[0.0], [0.0]]
         hidden: true
+      - args: [[-0.5, 0, 0, 0.5]]
+        expected: [[0.0, 0.0, 0.0, 0.5], [0.0, 0.0, 0.0, 1.0]]
+        hidden: true
 
   - id: nn-dense-layer
     topic: compute-a-forward-pass
@@ -116,6 +128,15 @@ questions:
       Write `dense_forward(X, W, b, activation)` where `activation` is one of
       `"linear"` (no change), `"relu"` (`max(0, z)`) or `"sigmoid"`
       (`1 / (1 + e^(-z))`). Return the `n × d_out` float array.
+
+      **Before you code.** Write the shape of each intermediate value. Work out the
+      result for one row before handling the full batch.
+    debrief: |
+      Batch axes and feature axes play different roles. Use a hand-computed row to
+      confirm both values and shape.
+
+      **Try the variation.** Return one intermediate value for inspection and
+      explain how you would use it to diagnose a wrong final result.
     topics:
       syntax: ["X @ W + b", "if / elif on a string", "np.maximum", "np.exp"]
       math: ["matrix multiplication shapes", "sigmoid function"]
@@ -222,6 +243,9 @@ questions:
       expected:
       - - 0.5
       hidden: true
+    - args: [[[0, 0], [-1, 2]], [[1, 0], [0, 1]], [0, -1], "relu"]
+      expected: [[0.0, 0.0], [0.0, 1.0]]
+      hidden: true
 
   - id: nn-mlp-forward
     topic: compute-a-forward-pass
@@ -243,6 +267,15 @@ questions:
       Write `mlp_forward(X, W1, b1, W2, b2)` returning `P`, the `n × C` array
       of class probabilities (each row sums to 1). Make the softmax
       numerically stable by subtracting each row's maximum.
+
+      **Before you code.** Write the shape of each intermediate value. Work out the
+      result for one row before handling the full batch.
+    debrief: |
+      Batch axes and feature axes play different roles. Use a hand-computed row to
+      confirm both values and shape.
+
+      **Try the variation.** Return one intermediate value for inspection and
+      explain how you would use it to diagnose a wrong final result.
     topics:
       syntax: ["Multiply feature and weight matrices", "Reduce along the class axis", "Keep compatible shapes for broadcasting"]
       math: ["function composition", "row-wise softmax"]
@@ -392,6 +425,9 @@ questions:
       - - 0.029312
         - 0.970688
       hidden: true
+    - args: [[[0, 0]], [[1, -1], [1, -1]], [2, -1], [[1, 0], [0, 1]], [0, 0]]
+      expected: [[0.8807970779778823, 0.11920292202211755]]
+      hidden: true
 
   - id: nn-softmax-cross-entropy
     topic: compute-and-check-gradients
@@ -419,6 +455,16 @@ questions:
 
       Write `softmax_cross_entropy(logits, labels)` returning
       `[loss, grad]` (a float and an `n × C` array).
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["Select one class position per row with NumPy indexing", "Represent class labels as indicator vectors", "Keep reduced dimensions for broadcasting"]
       math: ["natural log", "log-sum-exp", "chain rule", "one-hot encoding"]
@@ -525,6 +571,9 @@ questions:
           - 0.024031
           - 0.292755
       hidden: true
+    - args: [[[999, 999, 999], [0, 0, 0]], [0, 2]]
+      expected: [1.0986122886681098, [[-0.33333333333333337, 0.16666666666666666, 0.16666666666666666], [0.16666666666666666, 0.16666666666666666, -0.33333333333333337]]]
+      hidden: true
 
   - id: nn-neuron-backprop
     topic: compute-and-check-gradients
@@ -552,6 +601,15 @@ questions:
       Write `neuron_backprop(x, y, w, b)` returning `[L, dw, db]`
       (`dw` an array like `w`, `L` and `db` floats). Inputs keep `a` strictly
       between 0 and 1.
+
+      **Before you code.** Write the shape of each intermediate value. Work out the
+      result for one row before handling the full batch.
+    debrief: |
+      Batch axes and feature axes play different roles. Use a hand-computed row to
+      confirm both values and shape.
+
+      **Try the variation.** Return one intermediate value for inspection and
+      explain how you would use it to diagnose a wrong final result.
     topics:
       syntax: ["np.dot", "np.log", "np.exp"]
       math: ["chain rule", "σ'(z) = σ(z)(1 - σ(z))", "binary cross-entropy", "d/da log(a) = 1/a"]
@@ -647,6 +705,9 @@ questions:
         - -0.401312
       - -0.401312
       hidden: true
+    - args: [[0, 0], 0, [1, 1], 0]
+      expected: [0.6931471805599453, [0.0, 0.0], 0.5]
+      hidden: true
 
   - id: nn-gradient-check
     topic: compute-and-check-gradients
@@ -668,6 +729,15 @@ questions:
       returns a number, and `x` is a float NumPy array of **any shape**
       (1-D vector or 2-D weight matrix). Return an array of the same shape as
       `x`. **Do not leave `x` modified**: restore every entry you nudge.
+
+      **Before you code.** Write the shape of each intermediate value. Work out the
+      result for one row before handling the full batch.
+    debrief: |
+      Batch axes and feature axes play different roles. Use a hand-computed row to
+      confirm both values and shape.
+
+      **Try the variation.** Return one intermediate value for inspection and
+      explain how you would use it to diagnose a wrong final result.
     topics:
       syntax: ["np.zeros_like", "x.size and x.flat[i] (or np.ndindex(x.shape))", "functions as arguments", "lambda"]
       math: ["definition of the derivative", "central difference", "partial derivatives"]
@@ -739,3 +809,6 @@ questions:
           x = np.array([2.0, 3.0, 0.0])
           g = numerical_gradient(lambda v: v[0] * v[1] + np.sin(v[2]), x)
           assert np.allclose(g, [3.0, 2.0, 1.0], atol=1e-6), g
+      - code: "def check_0():\n    x = np.array([1.0, -2.0, 3.0])\n    g = numerical_gradient(lambda v: np.sum(v ** 2), x)\n    assert np.allclose(g, [2.0, -4.0, 6.0], atol=1e-5), g\n\ndef check_1():\n    x = np.array([2.0, 3.0, 0.0])\n    g = numerical_gradient(lambda v: v[0] * v[1] + np.sin(v[2]), x)\n    assert np.allclose(g, [3.0, 2.0, 1.0], atol=1e-6), g\n\ndef check_2():\n    x = np.array([1.0, -2.0, 3.0])\n    g = numerical_gradient(lambda v: np.sum(v ** 2), x)\n    assert np.allclose(g, [2.0, -4.0, 6.0], atol=1e-5), g\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

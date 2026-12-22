@@ -26,6 +26,15 @@ questions:
   mode: assert
   statement: |
     Implement running_tallies(values) as a generator. For each number it consumes, yield the sum of all numbers seen so far, including that number. Yield nothing for an empty input. Negative values can decrease the running total. The sample check consumes the generator so you can see its complete sequence.
+
+    **Before you code.** Trace what the caller gets after asking for one value,
+    then two. What work should still be pending?
+  debrief: |
+    A lazy interface is tested one consumption step at a time. Check what happens
+    when the caller stops early or reaches the end.
+
+    **Try the variation.** Let callers ask to skip the first accepted item without
+    processing more of the input than needed.
   topics:
     concepts: ["Updating a running total", "How a generator keeps its state between yields"]
     syntax: ["Writing a generator with yield"]
@@ -48,6 +57,9 @@ questions:
     hidden: true
   - code: assert list(running_tallies([0, 1, -2])) == [0, 1, -1]
     hidden: true
+  - code: "def check_0():\n    assert list(running_tallies([4, -1, 3])) == [4, 3, 6]\n\ndef check_1():\n    assert list(running_tallies([0, 1, -2])) == [0, 1, -1]\n\ndef check_2():\n    assert list(running_tallies([4, -1, 3])) == [4, 3, 6]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+    hidden: true
+    label: "Independent checks in the same session"
 - id: iter-first-matches
   topic: lazy-iteration
   title: Take a Limited Number of Matches
@@ -58,6 +70,15 @@ questions:
     Use a lazy filter or generator expression and return at most limit positive values in order. limit is nonnegative.
 
     Implement `first_positive(values, limit)`.
+
+    **Before you code.** Trace what the caller gets after asking for one value,
+    then two. What work should still be pending?
+  debrief: |
+    A lazy interface is tested one consumption step at a time. Check what happens
+    when the caller stops early or reaches the end.
+
+    **Try the variation.** Let callers ask to skip the first accepted item without
+    processing more of the input than needed.
   topics:
     concepts: ["Filtering a stream", "Limiting how many values are consumed"]
     syntax: ["Generator expressions", "itertools.islice()"]
@@ -93,4 +114,7 @@ questions:
     - 9
     expected:
     - 3
+    hidden: true
+  - args: [[0, 0, 7, 8], 1]
+    expected: [7]
     hidden: true

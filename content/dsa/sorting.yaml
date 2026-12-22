@@ -122,6 +122,15 @@ questions:
       or `.sort()`: the swap count shows whether you really bubbled.
 
       **Constraints:** `0 <= len(nums) <= 500`
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Compare neighboring items", "Swap two list positions", "Count changes"]
       math: ["the number of swaps equals the number of out-of-order pairs"]
@@ -164,6 +173,9 @@ questions:
       - args: [[4, 1, 3, 9, 7]]
         expected: [[1, 3, 4, 7, 9], 3]
         hidden: true
+      - args: [[2, 2, 1, 1]]
+        expected: [[1, 1, 2, 2], 4]
+        hidden: true
 
   - id: selection-sort-swaps
     topic: simple-sorts
@@ -181,6 +193,15 @@ questions:
       few swaps it needs compared with bubble sort.
 
       **Constraints:** `0 <= len(nums) <= 500`
+
+      **Before you code.** Sketch two eligible choices with equal scores or
+      priority. Which one should come first, and what rule decides?
+    debrief: |
+      Separate the primary comparison from the rule used when those values are
+      equal.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Scan a suffix of a list", "Keep the position of the smallest candidate", "Swap two list entries"]
       math: ["at most n - 1 swaps, but always about n^2 / 2 comparisons"]
@@ -226,6 +247,9 @@ questions:
       - args: [[4, 1, 3, 9, 7]]
         expected: [[1, 3, 4, 7, 9], 3]
         hidden: true
+      - args: [[4, 2, 2, 1, 1]]
+        expected: [[1, 1, 2, 2, 4], 3]
+        hidden: true
 
   - id: insertion-sort-trace
     topic: simple-sorts
@@ -243,6 +267,15 @@ questions:
       none for lists shorter than 2).
 
       **Constraints:** `0 <= len(nums) <= 200`
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["Shift items in a list", "Copy intermediate snapshots"]
       concepts: ["sorted prefix grows by one each step", "append a copy, not the list itself"]
@@ -288,6 +321,9 @@ questions:
       - args: [[2, 1, 2, 1]]
         expected: [[1, 2, 2, 1], [1, 2, 2, 1], [1, 1, 2, 2]]
         hidden: true
+      - args: [[2, 2, 1, 1]]
+        expected: [[2, 2, 1, 1], [1, 2, 2, 1], [1, 1, 2, 2]]
+        hidden: true
 
   - id: merge-step
     topic: merge-sort
@@ -304,6 +340,15 @@ questions:
       merging is the heart of merge sort and runs in O(len(a) + len(b)).
 
       **Constraints:** `0 <= len(a), len(b) <= 10**4`
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["Advance two indexes independently", "Append a remaining slice"]
       concepts: ["two pointers over two lists", "leftovers after one list runs out"]
@@ -346,6 +391,9 @@ questions:
       - args: [[2, 9, 12, 30], [1, 3]]
         expected: [1, 2, 3, 9, 12, 30]
         hidden: true
+      - args: [[1, 1, 4], [1, 2, 2]]
+        expected: [1, 1, 1, 2, 2, 4]
+        hidden: true
 
   - id: merge-sort-impl
     topic: merge-sort
@@ -366,6 +414,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**4`
 
       **Goal:** O(n log n) time.
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["recursion", "nums[:mid], nums[mid:]"]
       math: ["log2(n) levels, O(n) work per level"]
@@ -419,6 +476,9 @@ questions:
       - args: [[10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, -1]]
         expected: [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         hidden: true
+      - args: [[3, -3, 0, -3, 3]]
+        expected: [-3, -3, 0, 3, 3]
+        hidden: true
     practice:
       - name: "LeetCode 912 · Sort an Array"
         url: "https://leetcode.com/problems/sort-an-array/"
@@ -442,6 +502,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**5`
 
       **Goal:** O(n log n).
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["a recursive helper that returns (sorted_list, count)"]
       math: ["Count ordered pairs within a half and across a split"]
@@ -499,6 +568,9 @@ questions:
       - args: [[1, 20, 6, 4, 5]]
         expected: 5
         hidden: true
+      - args: [[2, 2, 1, 1]]
+        expected: 4
+        hidden: true
 
   - id: lomuto-partition
     topic: quick-sort
@@ -518,6 +590,15 @@ questions:
       **Constraints:** `0 <= lo <= hi < len(nums) <= 10**4`
 
       **Goal:** O(hi - lo) time, O(1) extra memory.
+
+      **Before you code.** Trace values just below, exactly on, and just above the
+      cutoff. Which outcomes should differ?
+    debrief: |
+      Equality is its own case when the contract sets a boundary. Check it
+      independently of both neighboring values.
+
+      **Try the variation.** Switch the boundary from inclusive to exclusive, or
+      the reverse, and write the first test that would need to change.
     topics:
       syntax: ["Keep read and write indexes", "Move array values with swaps"]
       concepts: ["partition invariant: nums[lo:write] < pivot", "move the pivot into the gap at the end"]
@@ -582,6 +663,9 @@ questions:
           nums = [9, 4, 1]
           assert check(nums, 1, 1) == 1
 
+      - code: "def check_0():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ndef check_1():\n    nums = [9, 4, 1]\n    assert check(nums, 1, 1) == 1\n\ndef check_2():\n    nums = [7, 2, 9, 4, 5]\n    assert check(nums, 0, 4) == 2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
   - id: sort-colors-flag
     topic: quick-sort
     title: Three-Way Partition (0s, 1s and 2s)
@@ -599,6 +683,15 @@ questions:
       **Constraints:** `0 <= len(nums) <= 10**4`
 
       **Goal:** O(n) time, O(1) extra memory.
+
+      **Before you code.** Sketch the input before and after one change. Which
+      parts still need their original values to finish the task?
+    debrief: |
+      Treat the returned result and changes to the original object as separate
+      obligations. Verify both.
+
+      **Try the variation.** Return a new result while leaving the original input
+      intact. Identify the extra memory you would need.
     topics:
       syntax: ["Advance or retreat the boundaries of a scan", "Swap two list positions"]
       concepts: ["three-way partition (Dutch national flag)", "do not advance mid after swapping with high"]
@@ -653,6 +746,9 @@ questions:
           same = nums
           sort_colors(nums)
           assert same == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], f"got {same}"
+      - code: "def check_0():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ndef check_1():\n    nums = [1, 2, 0, 2, 0, 1, 0, 2, 1, 1]\n    same = nums\n    sort_colors(nums)\n    assert same == [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], f\"got {same}\"\n\ndef check_2():\n    nums = [2, 0, 2, 1, 1, 0]\n    sort_colors(nums)\n    assert nums == [0, 0, 1, 1, 2, 2], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 75 · Sort Colors"
         url: "https://leetcode.com/problems/sort-colors/"
@@ -672,6 +768,15 @@ questions:
       of it. Do not use `sorted()` or `.sort()`.
 
       **Constraints:** `0 <= len(nums) <= 2000`
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["nested helper function", "recursion with lo and hi"]
       math: ["average O(n log n)"]
@@ -743,6 +848,9 @@ questions:
           same = nums
           result = quick_sort(nums)
           assert same == [1, 2, 3, 4, 5, 6, 7, 8, 9], f"got {same}"
+      - code: "def check_0():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ndef check_1():\n    nums = [9, 7, 5, 3, 1, 2, 4, 6, 8]\n    same = nums\n    result = quick_sort(nums)\n    assert same == [1, 2, 3, 4, 5, 6, 7, 8, 9], f\"got {same}\"\n\ndef check_2():\n    nums = [3, 6, 1, 8, 2, 9, 4]\n    quick_sort(nums)\n    assert nums == [1, 2, 3, 4, 6, 8, 9], f\"got {nums}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 912 · Sort an Array"
         url: "https://leetcode.com/problems/sort-an-array/"
@@ -762,6 +870,15 @@ questions:
       **Constraints:** `0 <= len(scores) <= 10**5`, `0 <= max_value <= 1000`
 
       **Goal:** O(n + max_value).
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Use a position in a list to hold the count for a score", "Repeat a value when constructing output"]
       math: ["O(n + k)"]
@@ -796,6 +913,9 @@ questions:
       - args: [[7], 9]
         expected: [7]
         hidden: true
+      - args: [[0, 5, 5, 0, 2], 5]
+        expected: [0, 0, 2, 5, 5]
+        hidden: true
 
   - id: relative-sort-order
     topic: counting-sort
@@ -815,6 +935,15 @@ questions:
       `0 <= items[i] <= 1000`
 
       **Goal:** O(n + k): count the items, then emit them.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["collections.Counter or a dict of counts", "counts.pop(value, 0)"]
       concepts: ["counting instead of comparing", "leftover keys sorted at the end"]
@@ -853,6 +982,9 @@ questions:
       - args: [[10, 2, 30, 2, 0], [30]]
         expected: [30, 0, 2, 2, 10]
         hidden: true
+      - args: [[4, 2, 0, 4, 3], [4]]
+        expected: [4, 4, 0, 2, 3]
+        hidden: true
     practice:
       - name: "LeetCode 1122 · Relative Sort Array"
         url: "https://leetcode.com/problems/relative-sort-array/"
@@ -876,6 +1008,15 @@ questions:
       **Constraints:** `0 <= len(citations) <= 5000`, `0 <= citations[i] <= 1000`
 
       **Goal:** O(n) with counting (sorting first is O(n log n), also fine).
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["Group citation counts into numeric buckets", "Scan possible thresholds in descending order"]
       concepts: ["buckets indexed by value", "running total from the top"]
@@ -917,6 +1058,9 @@ questions:
       - args: [[10, 8, 5, 4, 3]]
         expected: 4
         hidden: true
+      - args: [[3, 3, 3, 0]]
+        expected: 3
+        hidden: true
     practice:
       - name: "LeetCode 274 · H-Index"
         url: "https://leetcode.com/problems/h-index/"
@@ -937,6 +1081,15 @@ questions:
       it.
 
       **Constraints:** `0 <= len(records) <= 10**4`, `0 <= grade <= 100`
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["Sort by a selected field", "Keep input order among tied values"]
       concepts: ["stability keeps ties in input order"]
@@ -965,6 +1118,9 @@ questions:
       - args: [[["a", 1], ["b", 3], ["c", 2], ["d", 3]]]
         expected: ["b", "d", "c", "a"]
         hidden: true
+      - args: [[["z", 90], ["a", 90], ["b", 91], ["d", 90]]]
+        expected: ["b", "z", "a", "d"]
+        hidden: true
 
   - id: frequency-sort-values
     topic: custom-keys
@@ -978,6 +1134,15 @@ questions:
       ordered by value, **smallest first**. Equal values sit next to each other.
 
       **Constraints:** `0 <= len(nums) <= 10**4`, `-1000 <= nums[i] <= 1000`
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["collections.Counter", "tuple key: (-count[x], x)"]
       concepts: ["sorting by several criteria with one tuple key"]
@@ -1011,6 +1176,9 @@ questions:
       - args: [[1]]
         expected: [1]
         hidden: true
+      - args: [[2, -3, 2, -3, 4, 4, 1]]
+        expected: [-3, -3, 2, 2, 4, 4, 1]
+        hidden: true
 
   - id: largest-number-concat
     topic: custom-keys
@@ -1024,6 +1192,15 @@ questions:
       **Constraints**
 
       1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 10⁹.
+
+      **Before you code.** Trace an already ordered pair and a reversed pair. For
+      equal keys, what should stay unchanged?
+    debrief: |
+      Separate the ordering of the final values from any required trace or count of
+      the steps taken to reach it.
+
+      **Try the variation.** Return the original positions alongside the ordered
+      values. Decide how equal keys should be handled.
     topics:
       syntax: ["functools.cmp_to_key", "comparator returning -1, 0 or 1", "''.join(...)"]
       concepts: ["custom comparison rule", "edge case: all zeros"]
@@ -1089,6 +1266,9 @@ questions:
         - 91
         - 909
       expected: '991909'
+      hidden: true
+    - args: [[12, 121, 0]]
+      expected: "121210"
       hidden: true
     practice:
       - name: "LeetCode 179 · Largest Number"

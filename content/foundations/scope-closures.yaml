@@ -135,6 +135,16 @@ questions:
 
       Without a `global` declaration, `total += x` inside the function raises
       `UnboundLocalError`.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["global total"]
       concepts: ["assigning inside a function makes a name local unless declared global"]
@@ -169,6 +179,8 @@ questions:
         code: |
           assert add(0) == 0
         hidden: true
+      - code: "assert add(-3) == -3\nassert add(3) == 0\nassert add(0) == 0\nassert total == 0\n"
+        hidden: true
 
   - id: scope-rate-setting
     topic: scope-rules
@@ -181,6 +193,16 @@ questions:
       * Write `tax(amount)` that returns `round(amount * RATE, 2)`. It only **reads** the
         global, so no declaration is needed.
       * Write `set_rate(new_rate)` that **changes** the global `RATE`.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["global RATE", "round(x, 2)"]
       concepts: ["reading a global needs no declaration; assigning does"]
@@ -218,6 +240,8 @@ questions:
           set_rate(0)
           assert tax(999) == 0
         hidden: true
+      - code: "set_rate(0)\nassert tax(37) == 0\nset_rate(0.125)\nassert tax(8) == 1\nassert RATE == 0.125\n"
+        hidden: true
 
   - id: scope-fix-unbound
     topic: scope-rules
@@ -231,6 +255,16 @@ questions:
       function, but as written it crashes with `UnboundLocalError`.
 
       Fix it with the right declaration inside `visit`, keeping the helper.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["nonlocal total, count"]
       concepts: ["nonlocal targets the enclosing function, global targets the module"]
@@ -274,6 +308,9 @@ questions:
       - args: [[7]]
         expected: 7.0
         hidden: true
+      - args: [[1, -1, 2, -2]]
+        expected: 0.0
+        hidden: true
 
   # ---------------------------------------------------------- closures
   - id: make-multiplier
@@ -284,6 +321,16 @@ questions:
     statement: |
       Write `make_multiplier(n)` that **returns a function**. The returned function takes one
       number `x` and returns `x * n`.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["def inside def", "return inner"]
       concepts: ["the inner function remembers n after make_multiplier has returned"]
@@ -315,6 +362,9 @@ questions:
         code: |
           assert make_multiplier(0)(123) == 0
         hidden: true
+      - code: "def check_0():\n    triple = make_multiplier(3)\n    double = make_multiplier(2)\n    assert triple(5) == 15\n    assert double(5) == 10\n\ndef check_1():\n    assert make_multiplier(0)(123) == 0\n\ndef check_2():\n    triple = make_multiplier(3)\n    double = make_multiplier(2)\n    assert triple(5) == 15\n    assert double(5) == 10\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: make-counter
     topic: closures
@@ -328,6 +378,16 @@ questions:
 
       Every counter must keep its own count: two counters made by separate calls to
       `make_counter` must not affect each other. Do not use global variables.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["defining a function inside another function", "nonlocal name", "returning a function (without calling it)"]
       concepts: ["closures: an inner function remembers the enclosing function's variables", "why assigning to an outer variable needs nonlocal", "functions are values"]
@@ -377,6 +437,9 @@ questions:
           c = make_counter(0, -2)
           assert c() == -2 and c() == -4
         hidden: true
+      - code: "def check_0():\n    c = make_counter()\n    assert c() == 1\n    assert c() == 2\n    assert c() == 3\n\ndef check_1():\n    c = make_counter(0, -2)\n    assert c() == -2 and c() == -4\n\ndef check_2():\n    c = make_counter()\n    assert c() == 1\n    assert c() == 2\n    assert c() == 3\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: scope-make-averager
     topic: closures
@@ -389,6 +452,16 @@ questions:
 
       Each averager keeps its own history. You may store a list in the closure, or just a
       running total and count.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["a list in the enclosing scope (no nonlocal needed to append)", "nonlocal for numbers"]
       concepts: ["mutating a list is not assignment, so it needs no nonlocal", "closures as lightweight objects"]
@@ -433,6 +506,9 @@ questions:
           avg(1.5)
           assert abs(avg(2.0) - 1.75) < 1e-9
         hidden: true
+      - code: "def check_0():\n    avg = make_averager()\n    assert avg(10) == 10\n    assert avg(20) == 15\n    assert avg(0) == 10\n\ndef check_1():\n    avg = make_averager()\n    avg(1.5)\n    assert abs(avg(2.0) - 1.75) < 1e-9\n\ndef check_2():\n    avg = make_averager()\n    assert avg(10) == 10\n    assert avg(20) == 15\n    assert avg(0) == 10\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: scope-late-binding
     topic: closures
@@ -446,6 +522,16 @@ questions:
       The starter code looks right but every function adds the **same** number, because each
       lambda looks up `i` only when it is called, after the loop has finished. Fix it so each
       function remembers its own `i`.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Capture a loop value with a default argument or a function factory"]
       concepts: ["late binding: closures read variables at call time", "default values are evaluated at definition time"]
@@ -472,6 +558,9 @@ questions:
           adders = make_adders(6)
           assert adders[0](0) == 0 and adders[5](1) == 6
         hidden: true
+      - code: "def check_0():\n    adders = make_adders(3)\n    assert [f(10) for f in adders] == [10, 11, 12]\n\ndef check_1():\n    adders = make_adders(6)\n    assert adders[0](0) == 0 and adders[5](1) == 6\n\ndef check_2():\n    adders = make_adders(3)\n    assert [f(10) for f in adders] == [10, 11, 12]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- higher-order
   - id: scope-count-if
@@ -482,6 +571,16 @@ questions:
     statement: |
       Write `count_if(predicate, items)` that returns how many items make `predicate(item)`
       truthy. `predicate` is any function taking one argument.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["calling a function stored in a parameter: predicate(item)"]
       concepts: ["higher-order functions take functions as arguments"]
@@ -514,6 +613,9 @@ questions:
         code: |
           assert count_if(lambda s: s.strip(), ["", "  ", "x", " y "]) == 2
         hidden: true
+      - code: "def check_0():\n    assert count_if(lambda x: x % 2 == 0, [1, 2, 3, 4, 6]) == 3\n\ndef check_1():\n    assert count_if(lambda s: s.strip(), [\"\", \"  \", \"x\", \" y \"]) == 2\n\ndef check_2():\n    assert count_if(lambda x: x % 2 == 0, [1, 2, 3, 4, 6]) == 3\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: scope-apply-n
     topic: higher-order
@@ -524,6 +626,16 @@ questions:
       Write `apply_n(f, n, x)` that applies the function `f` to `x` exactly `n` times and
       returns the result: `apply_n(f, 3, x)` is `f(f(f(x)))`. With `n = 0` it returns `x`
       unchanged.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Call a function repeatedly inside a loop", "Carry the most recent value between steps"]
     starter: |
@@ -553,6 +665,9 @@ questions:
           step = lambda v: v // 2 if v % 2 == 0 else 3 * v + 1
           assert apply_n(step, 4, 6) == 16
         hidden: true
+      - code: "def check_0():\n    assert apply_n(lambda v: v * 2, 3, 1) == 8\n\ndef check_1():\n    step = lambda v: v // 2 if v % 2 == 0 else 3 * v + 1\n    assert apply_n(step, 4, 6) == 16\n\ndef check_2():\n    assert apply_n(lambda v: v * 2, 3, 1) == 8\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: scope-pipeline
     topic: higher-order
@@ -565,6 +680,16 @@ questions:
       `pipeline(f, g, h)(x) == h(g(f(x)))`.
 
       `pipeline()` with no functions returns a function that gives back its input unchanged.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Accept a list of callables", "Return a function", "Pass the result of each call to the next step"]
       concepts: ["function composition", "data pipelines (as in ML preprocessing)"]
@@ -599,6 +724,9 @@ questions:
           sq = pipeline(lambda x: x * x)
           assert [sq(1), sq(2), sq(3)] == [1, 4, 9]
         hidden: true
+      - code: "def check_0():\n    clean = pipeline(str.strip, str.lower, str.split)\n    assert clean(\"  Hello World \") == [\"hello\", \"world\"]\n\ndef check_1():\n    sq = pipeline(lambda x: x * x)\n    assert [sq(1), sq(2), sq(3)] == [1, 4, 9]\n\ndef check_2():\n    clean = pipeline(str.strip, str.lower, str.split)\n    assert clean(\"  Hello World \") == [\"hello\", \"world\"]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- functools-tools
   - id: scope-reduce-product
@@ -610,6 +738,16 @@ questions:
     statement: |
       Write `product(nums)` that returns the product of all numbers using
       `functools.reduce`. The product of an empty list is `1`.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Use functools.reduce with a two-argument function", "Supply an initial accumulator"]
       concepts: ["the initial value makes the empty case work"]
@@ -638,6 +776,9 @@ questions:
       - args: [[7, 0, 9]]
         expected: 0
         hidden: true
+      - args: [[2, 0, -5]]
+        expected: 0
+        hidden: true
 
   - id: scope-digits-to-number
     topic: functools-tools
@@ -647,6 +788,16 @@ questions:
     function: to_number
     statement: |
       The list digits contains decimal digits in order from most significant to least significant. Use functools.reduce to return the integer they represent. Leading zeros do not change the value. Return 0 for an empty list.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Use functools.reduce to process digits in order", "Supply a starting accumulator"]
       math: ["place value: each step shifts the number one digit left"]
@@ -675,6 +826,9 @@ questions:
       - args: [[9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9, 9]]
         expected: 999999999999
         hidden: true
+      - args: [[9, 0, 0, 9]]
+        expected: 9009
+        hidden: true
 
   - id: scope-partial-tools
     topic: functools-tools
@@ -689,6 +843,16 @@ questions:
       * `cube`: `cube(x)` returns x³.
       * `from_binary`: `from_binary("101")` returns `5`, by pre-filling `int`'s `base`
         keyword.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Use functools.partial to pre-fill arguments", "Use keyword arguments to name pre-filled values"]
       concepts: ["partial returns a new callable with some arguments fixed"]
@@ -727,6 +891,9 @@ questions:
           assert from_binary("11111111") == 255
           assert isinstance(from_binary, partial)
         hidden: true
+      - code: "def check_0():\n    assert square(5) == 25\n    assert cube(2) == 8\n\ndef check_1():\n    assert from_binary(\"101\") == 5\n    assert from_binary(\"11111111\") == 255\n    assert isinstance(from_binary, partial)\n\ndef check_2():\n    assert square(5) == 25\n    assert cube(2) == 8\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- dispatch-tables
   - id: scope-calc-dispatch
@@ -742,6 +909,16 @@ questions:
 
       Store the operations in a **dict** that maps each symbol to a function (lambdas are
       fine), instead of an if/elif chain. Divisors are never zero.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Store functions as dictionary values", "Look up a callable by a key"]
       concepts: ["looking up behaviour by key"]
@@ -784,6 +961,9 @@ questions:
       - args: [5, "-", 9]
         expected: -4
         hidden: true
+      - args: [-2, "*", 8]
+        expected: -16
+        hidden: true
 
   - id: scope-command-runner
     topic: dispatch-tables
@@ -801,6 +981,16 @@ questions:
 
       Unknown commands are ignored. Use a dispatch dict: give **every** handler the same
       signature `(value, arg)` so one line can call any of them.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["Split a command into fields", "Use starred unpacking", "Match a command name to a callable"]
       concepts: ["uniform handler signatures make dispatch simple"]
@@ -848,6 +1038,9 @@ questions:
       - args: [["sub 4", "sq", "neg", "add 1"]]
         expected: -15
         hidden: true
+      - args: [["add 3", "neg", "add 3", "sq"]]
+        expected: 0
+        hidden: true
 
   - id: scope-event-registry
     topic: dispatch-tables
@@ -865,6 +1058,16 @@ questions:
         An event with no handlers returns `[]`.
 
       Each registry made by `make_registry()` is independent.
+
+      **Before you code.** Write down which values are local to a call and which
+      need to survive it. Predict what changes when a second call is made.
+    debrief: |
+      It matters where each value lives and when it changes. Test two calls in the
+      same session to expose unintended shared state.
+
+      **Try the variation.** Support two independent sessions with different
+      starting values. Design an interleaved call sequence that checks they stay
+      independent.
     topics:
       syntax: ["a dict of lists inside a closure", "return on, emit", "d.setdefault(key, []).append(x)"]
       concepts: ["observer / publish-subscribe pattern", "closures sharing the same enclosing state"]
@@ -920,3 +1123,6 @@ questions:
           emit("save", "a"); emit("save", "b")
           assert log == ["a", "b"]
         hidden: true
+      - code: "def check_0():\n    on, emit = make_registry()\n    on(\"click\", lambda p: p + 1)\n    on(\"click\", lambda p: p * 2)\n    assert emit(\"click\", 10) == [11, 20]\n\ndef check_1():\n    log = []\n    on, emit = make_registry()\n    on(\"save\", log.append)\n    emit(\"save\", \"a\"); emit(\"save\", \"b\")\n    assert log == [\"a\", \"b\"]\n\ndef check_2():\n    on, emit = make_registry()\n    on(\"click\", lambda p: p + 1)\n    on(\"click\", lambda p: p * 2)\n    assert emit(\"click\", 10) == [11, 20]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

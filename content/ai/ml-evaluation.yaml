@@ -103,6 +103,15 @@ questions:
     Assign indexes 0 through n-1 to k nonempty or empty folds by index modulo k, where k is positive. Return each fold's indexes in ascending order.
 
     Implement `held_out_folds(n, k)`.
+
+    **Before you code.** Trace a small dataset with uneven groups. What should
+    happen to the last item, and which totals should still agree with the input?
+  debrief: |
+    An evaluation result should preserve the definition of its counted groups. A
+    small uneven case can expose accidentally dropped examples.
+
+    **Try the variation.** Return the number of items in each reported group and
+    design a check that detects double counting.
   topics:
     syntax: ["Remainders and stepped ranges", "Building groups of indexes"]
     concepts: ["Held-out folds", "Round-robin assignments"]
@@ -142,4 +151,7 @@ questions:
     - - 1
     - []
     - []
+    hidden: true
+  - args: [6, 4]
+    expected: [[0, 4], [1, 5], [2], [3]]
     hidden: true

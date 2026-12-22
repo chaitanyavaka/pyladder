@@ -27,6 +27,16 @@ questions:
     Build a trie of nonempty words. For each nonempty query return word for a complete entry, prefix for a proper prefix only, or missing for neither.
 
     Implement `classify_queries(words, queries)`.
+
+    **Before you code.** Trace one case that succeeds immediately and one that
+    never succeeds. What should the caller get in each case?
+  debrief: |
+    Distinguish a legitimate empty or zero result from the result specified when
+    the requested item cannot be found.
+
+    **Try the variation.** Return the reason for an unsuccessful result alongside
+    the original result. Decide which kinds of failure the caller needs to
+    distinguish.
   topics:
     concepts: ["Trie traversal", "Word-ending markers", "Missing edges and partial matches"]
     syntax: ["Reading nested dictionaries"]
@@ -81,6 +91,9 @@ questions:
     - word
     - prefix
     hidden: true
+  - args: [["art", "artist", "arc"], ["ar", "art", "arti", "arch"]]
+    expected: ["prefix", "word", "prefix", "missing"]
+    hidden: true
 - id: trie-prefix-frequency
   topic: prefix-indexes
   title: Count Prefix Matches
@@ -91,6 +104,15 @@ questions:
     Insert each nonempty word into a trie and count how many input words pass through each node, including duplicates. Return the counts for each requested nonempty prefix.
 
     Implement `prefix_counts(words, prefixes)`.
+
+    **Before you code.** Trace a small input with two equal values in different
+    positions. Does the task treat them as one value or two occurrences?
+  debrief: |
+    Value equality and position identity answer different questions. Verify both
+    the number of results and which positions contributed.
+
+    **Try the variation.** Return counts of qualifying occurrences as well as the
+    original result. Explain what you would have to remember.
   topics:
     concepts: ["Counts along a trie path", "Repeated input words"]
     syntax: ["Creating child entries in a dictionary", "Updating a stored count"]
@@ -148,4 +170,7 @@ questions:
     expected:
     - 3
     - 1
+    hidden: true
+  - args: [["pen", "pen", "pencil", "pea"], ["pe", "pen", "penc", "pea"]]
+    expected: [4, 3, 1, 1]
     hidden: true

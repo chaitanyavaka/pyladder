@@ -24,6 +24,15 @@ questions:
   function: valid_label
   statement: |
     Given a string text, return True if the entire string is an inventory label, and False otherwise. A label contains exactly two uppercase ASCII letters, one hyphen and exactly three ASCII digits. Reject extra characters, whitespace and digits outside ASCII.
+
+    **Before you code.** Write one string that should match and one near miss that
+    differs by a single character. What makes that difference significant?
+  debrief: |
+    A match and a near match test the scope of the rule better than two unrelated
+    strings.
+
+    **Try the variation.** Add a second valid pattern and decide how to handle text
+    that matches both.
   topics:
     syntax: ["Regex character classes and quantifiers", "re.fullmatch()"]
     concepts: ["Matching the entire string", "ASCII letters and digits"]
@@ -55,6 +64,9 @@ questions:
     - RX-٠٧١
     expected: false
     hidden: true
+  - args: ["RX-0007"]
+    expected: false
+    hidden: true
 - id: regex-readings
   topic: matching-and-extracting-text
   title: Extract Meter Readings
@@ -63,6 +75,15 @@ questions:
   function: readings
   statement: |
     Given a string text, return the integer values of all meter readings in the order they appear. A reading is the exact text ppm= immediately followed by one or more ASCII digits. A marker without digits contributes nothing. Leading zeros do not change the returned value.
+
+    **Before you code.** Write one string that should match and one near miss that
+    differs by a single character. What makes that difference significant?
+  debrief: |
+    A match and a near match test the scope of the rule better than two unrelated
+    strings.
+
+    **Try the variation.** Add a second valid pattern and decide how to handle text
+    that matches both.
   topics:
     syntax: ["Literal text and capture groups", "Finding repeated matches", "Converting digit text to integers"]
     concepts: ["Separating a field marker from its value"]
@@ -95,4 +116,7 @@ questions:
     expected:
     - 1
     - 0
+    hidden: true
+  - args: ["ppm=0; ppm=007; ppm=90"]
+    expected: [0, 7, 90]
     hidden: true

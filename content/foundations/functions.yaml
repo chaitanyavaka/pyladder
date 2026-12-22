@@ -140,6 +140,16 @@ questions:
 
       Solve it with `if` statements and comparisons, **without** calling `max()`, to practise
       returning from different branches.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["def with three parameters", "return inside if / elif / else"]
       concepts: ["return ends the function immediately"]
@@ -173,6 +183,9 @@ questions:
       - args: [1, 2, 10]
         expected: 10
         hidden: true
+      - args: [4, 7, 7]
+        expected: 7
+        hidden: true
 
   - id: hypotenuse
     topic: def-return
@@ -190,6 +203,16 @@ questions:
       within 10^-6 are accepted.
 
       Remember: the checker reads what your function **returns**, not what it prints.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["def and return", "** 0.5 for square roots"]
       math: ["Pythagorean theorem"]
@@ -219,6 +242,9 @@ questions:
       - args: [1.5, 2]
         expected: 2.5
         hidden: true
+      - args: [8, 15]
+        expected: 17.0
+        hidden: true
 
   - id: fn-digit-sum
     topic: def-return
@@ -231,6 +257,16 @@ questions:
       For a negative number, ignore the minus sign.
 
       **Constraints:** |n| ≤ 10^18.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["abs(n)", "str(n) to loop over digits, or n % 10 and n // 10"]
       math: ["n % 10 is the last digit, n // 10 drops it"]
@@ -258,6 +294,9 @@ questions:
       - args: [7]
         expected: 7
         hidden: true
+      - args: [-9009]
+        expected: 18
+        hidden: true
 
   # ---------------------------------------------------------- params-defaults
   - id: greet-default
@@ -270,6 +309,16 @@ questions:
       Write `greet(name, greeting="Hello")` that returns the string `"<greeting>, <name>!"`.
 
       When the caller does not pass a greeting, the default `"Hello"` is used.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["default parameter values", "f-strings in a return statement"]
       concepts: ["a parameter with a default is optional for the caller"]
@@ -293,6 +342,9 @@ questions:
       - args: ["Grace"]
         expected: "Hello, Grace!"
         hidden: true
+      - args: ["Jean Luc"]
+        expected: "Hello, Jean Luc!"
+        hidden: true
 
   - id: fn-clamp
     topic: params-defaults
@@ -305,6 +357,16 @@ questions:
       `low` if `x` is smaller than `low`, `high` if it is bigger than `high`, otherwise `x`.
 
       **Constraints:** `low ≤ high`.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["two default parameters", "if / elif / else returns"]
       concepts: ["defaults let the caller pass only what differs"]
@@ -338,6 +400,9 @@ questions:
       - args: [2.5, -1, 1]
         expected: 1
         hidden: true
+      - args: [9, 9, 12]
+        expected: 9
+        hidden: true
 
   - id: fn-format-price
     topic: params-defaults
@@ -351,6 +416,16 @@ questions:
 
       The tests call it with **keyword arguments**, such as `format_price(5, decimals=0)`,
       so the parameter names must be exactly `amount`, `currency` and `decimals`.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["f\"{amount:.{decimals}f}\" (a format spec built from a variable)", "keyword arguments"]
       concepts: ["keyword arguments can skip over earlier defaults"]
@@ -380,6 +455,9 @@ questions:
           assert format_price(2, "£", 1) == "£2.0"
           assert format_price(decimals=3, currency="¥", amount=1) == "¥1.000"
         hidden: true
+      - code: "def check_0():\n    assert format_price(3.5) == \"$3.50\"\n    assert format_price(1234.567) == \"$1234.57\"\n\ndef check_1():\n    assert format_price(2, \"£\", 1) == \"£2.0\"\n    assert format_price(decimals=3, currency=\"¥\", amount=1) == \"¥1.000\"\n\ndef check_2():\n    assert format_price(3.5) == \"$3.50\"\n    assert format_price(1234.567) == \"$1234.57\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: fn-safe-default-list
     topic: params-defaults
@@ -393,6 +471,16 @@ questions:
       The classic bug is writing `def add_tag(tag, tags=[])`: the default list is created only
       once, so every call without a list would keep adding to the **same** list. Your
       function must not have that bug.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Use None to detect a missing optional list", "Create an independent list when needed"]
       concepts: ["default values are created once, when def runs", "None as a 'nothing passed' marker"]
@@ -427,6 +515,9 @@ questions:
           add_tag("z", empty)
           assert empty == ["z"]
         hidden: true
+      - code: "def check_0():\n    mine = [\"a\"]\n    assert add_tag(\"b\", mine) == [\"a\", \"b\"]\n    assert mine == [\"a\", \"b\"]\n\ndef check_1():\n    empty = []\n    add_tag(\"z\", empty)\n    assert empty == [\"z\"]\n\ndef check_2():\n    mine = [\"a\"]\n    assert add_tag(\"b\", mine) == [\"a\", \"b\"]\n    assert mine == [\"a\", \"b\"]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- args-kwargs
   - id: average-args
@@ -440,6 +531,16 @@ questions:
       (for example `average(1, 2, 3)`) and returns their mean as a float.
 
       If it is called with no arguments at all, return `0.0` instead of crashing.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["*args collects extra positional arguments into a tuple", "len() and sum() on a tuple"]
       concepts: ["guarding against division by zero"]
@@ -469,6 +570,9 @@ questions:
       - args: [0.5, 0.25, 0.25]
         expected: 0.3333333333333333
         hidden: true
+      - args: [-4, 4, 0]
+        expected: 0.0
+        hidden: true
 
   - id: fn-checkout-total
     topic: args-kwargs
@@ -482,6 +586,16 @@ questions:
 
       Because `discount` and `tax` come after `*prices`, callers can only set them **by
       keyword**: `checkout(10, 20, discount=50)`.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Accept variable positional arguments", "Name keyword-only parameters"]
       math: ["taking p% off multiplies by (1 − p/100)", "adding p% multiplies by (1 + p/100)"]
@@ -513,6 +627,9 @@ questions:
         code: |
           assert checkout(9.99, 0.01, tax=7) == 10.7
         hidden: true
+      - code: "def check_0():\n    assert checkout(10, 20, 5.5) == 35.5\n\ndef check_1():\n    assert checkout(9.99, 0.01, tax=7) == 10.7\n\ndef check_2():\n    assert checkout(10, 20, 5.5) == 35.5\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: make-tag
     topic: args-kwargs
@@ -526,6 +643,16 @@ questions:
       * Every keyword argument becomes an attribute `name="value"`, in the order given,
         each preceded by one space: `make_tag("a", "Docs", href="/docs")` returns
         `<a href="/docs">Docs</a>`.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["**kwargs collects keyword arguments into a dict", "for key, value in attrs.items():", "f-strings with quotes inside"]
       concepts: ["keyword arguments keep the order they were passed in"]
@@ -557,6 +684,9 @@ questions:
         code: |
           assert make_tag("div", "") == "<div></div>"
         hidden: true
+      - code: "def check_0():\n    assert make_tag(\"p\", \"Hi\") == \"<p>Hi</p>\"\n\ndef check_1():\n    assert make_tag(\"div\", \"\") == \"<div></div>\"\n\ndef check_2():\n    assert make_tag(\"p\", \"Hi\") == \"<p>Hi</p>\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- multiple-returns
   - id: fn-min-max
@@ -570,6 +700,16 @@ questions:
       in the list, as a tuple: `return smallest, largest`.
 
       **Constraints:** `nums` has at least one number.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Use min() and max() to find extremes", "Return two values as a tuple"]
       concepts: ["The order of returned values matters", "A one-item list has equal extremes"]
@@ -595,6 +735,9 @@ questions:
       - args: [[2.5, 2.5, 0]]
         expected: [0, 2.5]
         hidden: true
+      - args: [[3, 3, 3]]
+        expected: [3, 3]
+        hidden: true
 
   - id: fn-split-time
     topic: multiple-returns
@@ -609,6 +752,16 @@ questions:
       Use `divmod()`, which returns a quotient and a remainder at once.
 
       **Constraints:** 0 ≤ seconds ≤ 10^9.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Use divmod() to split a quantity and its remainder", "Return a tuple"]
       math: ["3600 seconds in an hour, 60 in a minute"]
@@ -638,6 +791,9 @@ questions:
       - args: [3599]
         expected: [0, 59, 59]
         hidden: true
+      - args: [7201]
+        expected: [2, 0, 1]
+        hidden: true
 
   - id: fn-split-even-odd
     topic: multiple-returns
@@ -646,6 +802,15 @@ questions:
     mode: assert
     statement: |
       Write split_parity(nums) so its return value can be unpacked into two lists: first the even values, then the odd values. Preserve the original order within both groups and keep repeated values. A group with no matching values is an empty list.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Append values to separate lists", "Return a pair of lists"]
       concepts: ["the caller unpacks the tuple you return"]
@@ -675,6 +840,9 @@ questions:
           evens, odds = split_parity([-3, 0, -2, 7])
           assert evens == [0, -2] and odds == [-3, 7]
         hidden: true
+      - code: "def check_0():\n    evens, odds = split_parity([1, 2, 3, 4])\n    assert evens == [2, 4] and odds == [1, 3]\n\ndef check_1():\n    evens, odds = split_parity([-3, 0, -2, 7])\n    assert evens == [0, -2] and odds == [-3, 7]\n\ndef check_2():\n    evens, odds = split_parity([1, 2, 3, 4])\n    assert evens == [2, 4] and odds == [1, 3]\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   # ---------------------------------------------------------- lambda-sort
   - id: sort-by-length
@@ -689,6 +857,16 @@ questions:
       the input.
 
       Do not change the original list.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["sorted(items, key=len)", "key functions"]
       concepts: ["sorted() returns a new list; list.sort() changes the list in place", "Python's sort is stable: equal keys keep their original order"]
@@ -713,6 +891,9 @@ questions:
       - args: [["same", "size", "word"]]
         expected: ["same", "size", "word"]
         hidden: true
+      - args: [["bbb", "ac", "ad", "b"]]
+        expected: ["b", "ac", "ad", "bbb"]
+        hidden: true
 
   - id: fn-sort-by-last-letter
     topic: lambda-sort
@@ -726,6 +907,16 @@ questions:
       letter keep their input order.
 
       Use `sorted()` with a `lambda` as the key. **Constraints:** every word is non-empty.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Read the last character with negative indexing", "Use a lambda as a sort key"]
       concepts: ["Computing a sort key from one element at a time"]
@@ -749,6 +940,9 @@ questions:
         explain: "xA and za both end in a; xA came first."
       - args: [[]]
         expected: []
+        hidden: true
+      - args: [["ra", "aa", "tb", "Ba"]]
+        expected: ["ra", "aa", "Ba", "tb"]
         hidden: true
 
   - id: leaderboard
@@ -816,6 +1010,16 @@ questions:
       returns them as a **list of ints**, using `map(int, ...)`.
 
       An empty or all-space string gives an empty list.
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Split text into fields", "Use map() to apply the same conversion to each field", "Materialize an iterator as a list"]
       concepts: ["pass the function itself (int), don't call it (int())"]
@@ -840,6 +1044,9 @@ questions:
       - args: ["0"]
         expected: [0]
         hidden: true
+      - args: ["  +8   -3  0 "]
+        expected: [8, -3, 0]
+        hidden: true
 
   - id: positive-squares
     topic: map-filter
@@ -853,6 +1060,16 @@ questions:
 
       Solve it with `filter()` and `map()` plus `lambda` functions (a list comprehension
       also works, but this exercise is about practising the functional tools).
+
+      **Before you code.** List what the caller provides, what may be omitted, and
+      what value the caller receives. Can you hand-check both a common and a
+      minimal call?
+    debrief: |
+      A return value is the function’s contract. Test a second call with different
+      arguments to see whether anything depends on the earlier call.
+
+      **Try the variation.** Add a second return value that helps the caller check
+      the result without changing the current calculation.
     topics:
       syntax: ["Use lambda expressions as short callables", "Apply map() and filter() to an iterable"]
       concepts: ["map and filter return lazy iterators, not lists", "0 is not positive"]
@@ -878,6 +1095,9 @@ questions:
       - args: [[1, 1, 10]]
         expected: [1, 1, 100]
         hidden: true
+      - args: [[1, 0, 1, -1]]
+        expected: [1, 1]
+        hidden: true
 
   - id: fn-keep-palindromes
     topic: map-filter
@@ -890,6 +1110,15 @@ questions:
       that read the same forwards and backwards **ignoring case**, such as `"Level"`.
 
       First write a small helper function `is_pal(word)`, then pass it to `filter()`.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Pass a predicate to filter()", "Collect lazy results into a list"]
       concepts: ["your own functions can be passed to filter just like lambdas"]
@@ -920,4 +1149,7 @@ questions:
         hidden: true
       - args: [["RaceCar", "Racecars"]]
         expected: ["RaceCar"]
+        hidden: true
+      - args: [[" kayak", "Anna", "rotor", "a"]]
+        expected: ["Anna", "rotor", "a"]
         hidden: true

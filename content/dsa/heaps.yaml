@@ -134,6 +134,15 @@ questions:
       **Constraints:** `1 <= len(stones) <= 30`, `1 <= stones[i] <= 1000`
 
       **Goal:** O(n log n) with a max-heap (store negative weights in `heapq`).
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["Build a heap from a list", "Use negated priorities with a min-heap"]
       concepts: ["simulating a max-heap with negated values"]
@@ -170,6 +179,9 @@ questions:
         hidden: true
       - args: [[9, 3, 2, 10]]
         expected: 0
+        hidden: true
+      - args: [[4, 4, 4, 4, 1]]
+        expected: 1
         hidden: true
     practice:
       - name: "LeetCode 1046 · Last Stone Weight"
@@ -256,6 +268,15 @@ questions:
 
       **Goal:** O(n log k). Compare squared distances `x*x + y*y` (no square
       root needed: it does not change the order).
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return only the first few items under the same order
+      rules. Identify a case where an early cutoff would give the wrong answer.
     topics:
       syntax: ["heapq.nsmallest(k, points, key=...)", "or a size-k max-heap of (-dist, x, y) tuples"]
       math: ["Euclidean distance", "comparing squared distances keeps the same order"]
@@ -293,6 +314,9 @@ questions:
       - args: [[[7, 7]], 1]
         expected: [[7, 7]]
         hidden: true
+      - args: [[[0, 0], [5, 1], [-2, 2]], 2]
+        expected: [[-2, 2], [0, 0]]
+        hidden: true
     practice:
       - name: "LeetCode 973 · K Closest Points to Origin"
         url: "https://leetcode.com/problems/k-closest-points-to-origin/"
@@ -313,6 +337,15 @@ questions:
       **Constraints:** `0 <= k <= 10**4`, total number of values `N <= 10**5`
 
       **Goal:** O(N log k).
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["heap entries as (value, list_index, item_index) tuples"]
       math: ["each of the N values is pushed and popped once, each costing O(log k)"]
@@ -352,6 +385,9 @@ questions:
       - args: [[[-5, 0, 5], [-10, 10], [0]]]
         expected: [-10, -5, 0, 0, 5, 10]
         hidden: true
+      - args: [[[], [-2, 0, 0], [], [-2, 3]]]
+        expected: [-2, -2, 0, 0, 3]
+        hidden: true
     practice:
       - name: "LeetCode 23 · Merge k Sorted Lists"
         url: "https://leetcode.com/problems/merge-k-sorted-lists/"
@@ -372,6 +408,16 @@ questions:
       **Goal:** `add_num` in O(log n) and `find_median` in O(1). Use **two heaps**:
       a max-heap with the smaller half and a min-heap with the larger half,
       kept the same size (or the lower half one bigger).
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["two heaps as attributes: self.low (negated) and self.high", "heapq.heappushpop"]
       math: ["median of an even count = average of the two middle values"]
@@ -456,6 +502,9 @@ questions:
           a = MedianFinder(); b = MedianFinder()
           a.add_num(1); b.add_num(100)
           assert a.find_median() == 1 and b.find_median() == 100
+      - code: "def check_0():\n    m = MedianFinder()\n    m.add_num(1); m.add_num(2)\n    assert m.find_median() == 1.5, f\"got {m.find_median()}\"\n    m.add_num(3)\n    assert m.find_median() == 2, f\"got {m.find_median()}\"\n\ndef check_1():\n    a = MedianFinder(); b = MedianFinder()\n    a.add_num(1); b.add_num(100)\n    assert a.find_median() == 1 and b.find_median() == 100\n\ndef check_2():\n    m = MedianFinder()\n    m.add_num(1); m.add_num(2)\n    assert m.find_median() == 1.5, f\"got {m.find_median()}\"\n    m.add_num(3)\n    assert m.find_median() == 2, f\"got {m.find_median()}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 295 · Find Median from Data Stream"
         url: "https://leetcode.com/problems/find-median-from-data-stream/"
@@ -476,7 +525,16 @@ questions:
 
       **Constraints:** `1 <= len(ropes) <= 10**4`, `1 <= ropes[i] <= 1000`
 
-      **Goal:** O(n log n). Always join the **two shortest** ropes available.
+      **Efficiency target.** O(n log n) time.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["heapq.heapify(list(ropes))", "two heappop calls, one heappush"]
       concepts: ["greedy: the shortest ropes should be paid for the most times", "min-heap gives the two smallest quickly"]
@@ -521,6 +579,10 @@ questions:
       - args: [[8, 4, 6, 12]]
         expected: 58
         hidden: true
+      - before: [[4, 3, 2, 6]]
+        args: [[8, 4, 6, 12]]
+        expected: 58
+        hidden: true
     practice:
       - name: "LeetCode 1167 · Minimum Cost to Connect Sticks"
         url: "https://leetcode.com/problems/minimum-cost-to-connect-sticks/"
@@ -541,7 +603,17 @@ questions:
 
       **Constraints:** `1 <= k <= 10**4`, up to `10**4` calls to `add`
 
-      **Goal:** each `add` in O(log k): keep a min-heap of at most `k` values.
+      **Efficiency target.** O(log(k + 1)) time per add.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["self.heap as an attribute", "heapq.heappush then heapq.heappop when too big"]
       concepts: ["Retain state across calls", "Maintain a heap's size and priority order"]
@@ -615,6 +687,9 @@ questions:
         code: |
           a = KthLargest(1, [1]); b = KthLargest(1, [100])
           assert a.add(0) == 1 and b.add(0) == 100
+      - code: "def check_0():\n    s = KthLargest(3, [4, 5, 8, 2])\n    got = [s.add(x) for x in [3, 5, 10, 9, 4]]\n    assert got == [4, 5, 5, 8, 8], f\"got {got}\"\n\ndef check_1():\n    a = KthLargest(1, [1]); b = KthLargest(1, [100])\n    assert a.add(0) == 1 and b.add(0) == 100\n\ndef check_2():\n    s = KthLargest(3, [4, 5, 8, 2])\n    got = [s.add(x) for x in [3, 5, 10, 9, 4]]\n    assert got == [4, 5, 5, 8, 8], f\"got {got}\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 703 · Kth Largest Element in a Stream"
         url: "https://leetcode.com/problems/kth-largest-element-in-a-stream/"
@@ -632,8 +707,16 @@ questions:
 
       **Constraints:** `1 <= n <= 300`, `1 <= k <= n*n`
 
-      **Goal:** O(k log n) by treating the rows as `n` sorted lists and running a
-      k-way merge that stops after `k` pops. Do not flatten and sort.
+      **Efficiency target.** O(k log(n + 1)) time.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["heap of (value, row, col)", "loop k - 1 times, then peek"]
       concepts: ["each row is a sorted list", "k-way merge stopped early"]
@@ -673,6 +756,9 @@ questions:
       - args: [[[2, 6, 10, 14], [3, 7, 11, 15], [4, 8, 12, 16], [5, 9, 13, 17]], 7]
         expected: 8
         hidden: true
+      - args: [[[0, 0], [0, 5]], 3]
+        expected: 0
+        hidden: true
     practice:
       - name: "LeetCode 378 · Kth Smallest Element in a Sorted Matrix"
         url: "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/"
@@ -691,9 +777,16 @@ questions:
 
       **Constraints:** `1 <= len(a), len(b) <= 10**4`, `1 <= k <= 10**4`
 
-      **Goal:** O(k log k). Think of row `i` as the sorted list
-      `a[i] + b[0], a[i] + b[1], ...` and k-way merge the first `min(k, len(a))` rows.
-      Building all pairs would be far too slow for large inputs.
+      **Efficiency target.** O(k log(k + 1)) time.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["heap of (sum, i, j)"]
       math: ["a[i] + b[j] <= a[i] + b[j + 1] when b is sorted"]
@@ -737,6 +830,9 @@ questions:
       - args: [[5], [5], 1]
         expected: [10]
         hidden: true
+      - args: [[-2, 0, 3], [-2, 5], 2]
+        expected: [-4, -2]
+        hidden: true
     practice:
       - name: "LeetCode 373 · Find K Pairs with Smallest Sums"
         url: "https://leetcode.com/problems/find-k-pairs-with-smallest-sums/"
@@ -755,8 +851,16 @@ questions:
 
       **Constraints:** `1 <= len(nums) <= 10**4`, `-10**5 <= nums[i] <= 10**5`
 
-      **Goal:** O(n log n) with two heaps. Re-sorting after every number would be
-      O(n² log n).
+      **Efficiency target.** O(n log n) time.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["heapq.heappushpop", "negated values for the max-heap"]
       concepts: ["low half in a max-heap, high half in a min-heap", "re-balance after each insert"]
@@ -804,6 +908,9 @@ questions:
       - args: [[5, 15, 1, 3]]
         expected: [5, 10.0, 5, 4.0]
         hidden: true
+      - args: [[-2, -2, 4, 4]]
+        expected: [-2, -2.0, -2, 1.0]
+        hidden: true
 
   - id: heap-reorganize-string
     topic: heap-scheduling
@@ -817,8 +924,16 @@ questions:
 
       **Constraints:** `1 <= len(s) <= 500`, `s` has lowercase letters only
 
-      **Goal:** O(n log 26). Greedy: always place the **most frequent** remaining
-      letter that is not the one you just placed (a max-heap of `(-count, letter)`).
+      **Efficiency target.** O(n log 26) time.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["collections.Counter(s)", "heap of (-count, letter)", "''.join(list)"]
       math: ["impossible exactly when some letter appears more than (n + 1) // 2 times"]
@@ -883,6 +998,9 @@ questions:
         code: |
           s = "aaaaabbbbcccdde" * 3
           check(s, reorganize(s))
+      - code: "def check_0():\n    check(\"aab\", reorganize(\"aab\"))\n\ndef check_1():\n    s = \"aaaaabbbbcccdde\" * 3\n    check(s, reorganize(s))\n\ndef check_2():\n    check(\"aab\", reorganize(\"aab\"))\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
     practice:
       - name: "LeetCode 767 · Reorganize String"
         url: "https://leetcode.com/problems/reorganize-string/"
@@ -905,6 +1023,15 @@ questions:
 
       **Goal:** simulate with a max-heap of remaining counts and a queue of tasks
       cooling down, as `(count, time_it_becomes_available)`.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["Counter(tasks).values()", "collections.deque for the cool-down queue"]
       concepts: ["greedy: run the task with the most copies left", "cool-down queue releases tasks back into the heap"]
@@ -953,6 +1080,9 @@ questions:
       - args: [["A", "A", "B", "B", "C", "C"], 3]
         expected: 7
         hidden: true
+      - args: [["A", "A", "A", "B"], 1]
+        expected: 5
+        hidden: true
     practice:
       - name: "LeetCode 621 · Task Scheduler"
         url: "https://leetcode.com/problems/task-scheduler/"
@@ -974,9 +1104,16 @@ questions:
       **Constraints:** `1 <= k <= 10**5`, `0 <= w <= 10**9`,
       `1 <= len(profit) == len(capital) <= 10**5`
 
-      **Goal:** O(n log n). Sort projects by required capital. Each round, push
-      every project you can now afford into a max-heap of profits, then take the
-      most profitable one.
+      **Efficiency target.** O(n log n) time.
+
+      **Before you code.** After three arrivals, list what still competes to be
+      processed next. Which item has priority when values are equal?
+    debrief: |
+      Separate the rule for who is processed next from whether a candidate should
+      be included at all.
+
+      **Try the variation.** Return the original arrival index along with each
+      reported value and define a stable tie rule.
     topics:
       syntax: ["Pair projects with their required capital and profit", "Use a heap for available projects"]
       concepts: ["greedy: the biggest affordable profit is always the best next step", "unlocking options as capital grows"]
@@ -1063,6 +1200,9 @@ questions:
       - - 5
         - 0
         - 1
+      expected: 15
+      hidden: true
+    - args: [3, 0, [2, 5, 8], [0, 2, 7]]
       expected: 15
       hidden: true
     practice:

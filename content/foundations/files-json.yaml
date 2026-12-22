@@ -35,6 +35,15 @@ questions:
     Write count_lines(text) that returns the number of lines containing at least one non-whitespace character. Empty text and text with only blank lines return 0.
 
     Write and read the input using a file in a directory created with tempfile.mkdtemp(). Use UTF-8 and remove the temporary directory when finished.
+
+    **Before you code.** Walk through the difference between the file contents and
+    the value your function returns. What would a blank line or a zero value mean?
+  debrief: |
+    Check the transformation at both sides of the file boundary. Blank data and
+    missing data can require different handling.
+
+    **Try the variation.** Include a filename in the returned report and keep the
+    content-processing rules unchanged.
   topics:
     concepts: ["Empty lines and whitespace-only lines", "Temporary directory cleanup"]
     syntax: ["Reading and writing UTF-8 text", "Splitting text into lines and trimming whitespace"]
@@ -79,6 +88,9 @@ questions:
       lime'
     expected: 2
     hidden: true
+  - args: [" a \n \n\tb"]
+    expected: 2
+    hidden: true
 - id: file-json-total
   topic: text-and-json-round-trips
   title: Sum a Saved Inventory
@@ -89,6 +101,15 @@ questions:
     Write saved_total(stock) that returns the total quantity in a dictionary of item names and integer quantities. An empty inventory totals 0.
 
     Save the dictionary as JSON in a directory created with tempfile.mkdtemp(). Read the saved data before computing the total, and remove the temporary directory when finished.
+
+    **Before you code.** Walk through the difference between the file contents and
+    the value your function returns. What would a blank line or a zero value mean?
+  debrief: |
+    Check the transformation at both sides of the file boundary. Blank data and
+    missing data can require different handling.
+
+    **Try the variation.** Include a filename in the returned report and keep the
+    content-processing rules unchanged.
   topics:
     concepts: ["JSON serialization and deserialization", "Temporary directory cleanup"]
     syntax: ["Reading and writing files", "Iterating over dictionary values"]
@@ -125,4 +146,7 @@ questions:
     - é: 7
       a: 0
     expected: 7
+    hidden: true
+  - args: [{"notebook": 4, "ruler": 0, "é": 6}]
+    expected: 10
     hidden: true

@@ -118,6 +118,16 @@ questions:
     packages: [numpy]
     statement: |
       Given rectangular nested list data, inspect it as a NumPy array and return [ndim, shape, size]. ndim is the number of axes, shape is a list containing the length of each axis, and size is the total number of entries. A one-dimensional input has one entry in shape.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["np.array(list)", ".ndim", ".shape", ".size", "list(tuple)"]
       concepts: ["a nested list of depth k becomes a k-dimensional array"]
@@ -152,6 +162,9 @@ questions:
       - args: [[]]
         expected: [1, [0], 0]
         hidden: true
+      - args: [[[[7]], [[0]]]]
+        expected: [3, [2, 1, 1], 2]
+        hidden: true
 
   - id: np-arange-grid
     topic: np-arrays
@@ -166,6 +179,16 @@ questions:
       left to right, top to bottom. Do it **without** Python loops.
 
       Constraints: `1 <= rows, cols <= 20`, `-1000 <= start <= 1000`.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["np.arange(start, stop)", "arr.reshape(rows, cols)"]
       concepts: ["row-major (C) order", "reshape never changes the number of elements"]
@@ -197,6 +220,9 @@ questions:
       - args: [5, 3, 3]
         expected: [[5, 6, 7], [8, 9, 10], [11, 12, 13]]
         hidden: true
+      - args: [-3, 3, 1]
+        expected: [[-3], [-2], [-1]]
+        hidden: true
 
   - id: np-linspace-steps
     topic: np-arrays
@@ -211,6 +237,16 @@ questions:
       When `num` is 1 the step is `0.0`.
 
       Constraints: `1 <= num <= 100`.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["Generate evenly spaced points with np.linspace()", "Read neighboring entries of an array"]
       math: ["(b - a) / (num - 1) gaps between num points"]
@@ -246,6 +282,9 @@ questions:
         expected: [[3.0, 1.0, -1.0, -3.0], -2.0]
         hidden: true
         explain: "a can be larger than b: the step is negative."
+      - args: [-1, 2, 4]
+        expected: [[-1.0, 0.0, 1.0, 2.0], 1.0]
+        hidden: true
 
   - id: np-slice-inner
     topic: np-indexing
@@ -266,6 +305,16 @@ questions:
       Constraints: `matrix` is a non-empty rectangular list of lists,
       `0 <= k`. If nothing is left, return an empty result (slicing does this
       for you). Careful: `arr[0:-0]` is empty, so `k = 0` needs thought.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["2-D slicing arr[a:b, c:d]", "negative indices", "arr.shape[0], arr.shape[1]"]
       concepts: ["slices that run past the end are simply shorter, never an error"]
@@ -301,6 +350,9 @@ questions:
         expected: []
         hidden: true
         explain: "Removing one row from each side of a 2-row matrix leaves no rows."
+      - args: [[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], 1]
+        expected: [[6, 7]]
+        hidden: true
 
   - id: np-boolean-mask
     topic: np-indexing
@@ -320,6 +372,15 @@ questions:
       that returns a 1-D array of the readings that lie in the closed range
       `[low, high]`, in their original order.
       Use a mask, not a loop.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["Compare array values element by element", "Combine Boolean masks", "Select array entries using a mask"]
       concepts: ["boolean masks", "operator precedence: & binds tighter than >="]
@@ -354,6 +415,9 @@ questions:
       - args: [[4, 4, 4], 4, 4]
         expected: [4.0, 4.0, 4.0]
         hidden: true
+      - args: [[-1, 0, 1, 2, 3], 0, 2]
+        expected: [0.0, 1.0, 2.0]
+        hidden: true
 
   - id: np-checkerboard
     topic: np-indexing
@@ -372,6 +436,16 @@ questions:
       top-left corner is `1`). Use slicing, not loops.
 
       Constraints: `1 <= rows, cols <= 20`.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["Create an integer array", "Use stepped row and column slices", "Assign values to selected positions"]
       concepts: ["assigning to a slice", "step slicing in two dimensions"]
@@ -406,6 +480,9 @@ questions:
       - args: [2, 5]
         expected: [[1, 0, 1, 0, 1], [0, 1, 0, 1, 0]]
         hidden: true
+      - args: [1, 6]
+        expected: [[1, 0, 1, 0, 1, 0]]
+        hidden: true
 
   - id: np-axis-totals
     topic: np-aggregation
@@ -424,6 +501,16 @@ questions:
       * `grand_total` - the sum of everything.
 
       `M` is a non-empty rectangular list of lists of numbers.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["M.sum(axis=1)", "M.mean(axis=0)", "M.sum()"]
       concepts: ["axis=1 gives one value per row", "axis=0 gives one value per column"]
@@ -457,6 +544,9 @@ questions:
       - args: [[[2.5, 0], [0, 2.5]]]
         expected: [[2.5, 2.5], [1.25, 1.25], 5.0]
         hidden: true
+      - args: [[[1, -1, 0]]]
+        expected: [[0], [1.0, -1.0, 0.0], 0]
+        hidden: true
 
   - id: np-predict-classes
     topic: np-aggregation
@@ -479,6 +569,16 @@ questions:
         for every class `0 .. n_classes-1`.
 
       `scores` is a non-empty rectangular list of lists.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["Find a maximum's index along an axis", "Count integer labels with np.bincount()"]
       concepts: ["argmax turns scores into a decision", "counting class frequencies"]
@@ -515,6 +615,9 @@ questions:
       - args: [[[5], [3]]]
         expected: [[0, 0], [2]]
         hidden: true
+      - args: [[[0.5, 0.5, 0], [0, 0.5, 0.5]]]
+        expected: [[0, 1], [1, 1, 0]]
+        hidden: true
 
   - id: np-peak-balance
     topic: np-aggregation
@@ -531,6 +634,16 @@ questions:
       - lowest_balance is the smallest balance after any change. The balance before the first day is excluded from both extrema.
 
       changes is non-empty. Use NumPy operations without Python loops.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["np.cumsum", "np.argmax", "arr.min()", "int(...)"]
       math: ["running totals (prefix sums)"]
@@ -565,6 +678,9 @@ questions:
       - args: [[0.5, 0.25, -2, 4]]
         expected: [[0.5, 0.75, -1.25, 2.75], 3, -1.25]
         hidden: true
+      - args: [[2, 2, -2, -2]]
+        expected: [[2, 4, 2, 0], 1, 0]
+        hidden: true
 
   - id: np-times-table
     topic: np-broadcasting
@@ -577,6 +693,15 @@ questions:
       Given two non-empty lists of numbers, rows and cols, return a table with len(rows) rows and len(cols) columns. At position (i, j), place the product of rows[i] and cols[j]. Preserve the input order along both axes.
 
       Use NumPy broadcasting without Python loops.
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["a[:, None]", "b[None, :]", "broadcasting (n,1) * (1,m)"]
       math: ["outer product"]
@@ -612,6 +737,9 @@ questions:
       - args: [[0.5, 2], [2, 4]]
         expected: [[1.0, 2.0], [4.0, 8.0]]
         hidden: true
+      - args: [[-1, 0, 2], [3]]
+        expected: [[-3], [0], [6]]
+        hidden: true
 
   - id: np-center-columns
     topic: np-broadcasting
@@ -632,6 +760,16 @@ questions:
 
       Write `center_columns(X)` that returns the centered matrix as floats.
       `X` is a non-empty list of equal-length lists of numbers.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["X.mean(axis=0)", "X - row_vector (broadcasting)"]
       math: ["Column means and deviations from the mean"]
@@ -666,6 +804,9 @@ questions:
       - args: [[[-1, 100], [1, -100]]]
         expected: [[-1.0, 100.0], [1.0, -100.0]]
         hidden: true
+      - args: [[[4, 2], [4, 6]]]
+        expected: [[0.0, -2.0], [0.0, 2.0]]
+        hidden: true
 
   - id: np-normalize-rows
     topic: np-broadcasting
@@ -676,6 +817,16 @@ questions:
     packages: [numpy]
     statement: |
       Given a rectangular array of nonnegative counts, return a float array of the same shape. Each nonzero row should represent its original counts as proportions of that row's total. A row with total zero stays all zeros.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["Reduce to one total per row", "Broadcast row totals", "Apply a mask for zero totals"]
       math: ["Relative frequencies within one row"]
@@ -777,6 +928,9 @@ questions:
       - - 0.5
         - 0.5
       hidden: true
+    - args: [[[0, 0], [2, 6]]]
+      expected: [[0.0, 0.0], [0.25, 0.75]]
+      hidden: true
 
   - id: np-where-clip
     topic: np-broadcasting
@@ -798,6 +952,16 @@ questions:
       3. clips the result to `[lo, hi]`,
 
       and returns the repaired array. At least one value is present.
+
+      **Before you code.** Trace one case that succeeds immediately and one that
+      never succeeds. What should the caller get in each case?
+    debrief: |
+      Distinguish a legitimate empty or zero result from the result specified when
+      the requested item cannot be found.
+
+      **Try the variation.** Return the reason for an unsuccessful result alongside
+      the original result. Decide which kinds of failure the caller needs to
+      distinguish.
     topics:
       syntax: ["np.array(..., dtype=float)", "np.isnan", "np.nanmean", "np.where(cond, a, b)", "np.clip(arr, lo, hi)"]
       math: ["mean imputation"]
@@ -834,6 +998,9 @@ questions:
       - args: [[100, null, -100, null], -50, 50]
         expected: [50.0, 0.0, -50.0, 0.0]
         hidden: true
+      - args: [[null, -1, 0, 2, 3], 0, 2]
+        expected: [1.0, 0.0, 0.0, 2.0, 2.0]
+        hidden: true
 
   - id: np-to-batches
     topic: np-reshape
@@ -853,6 +1020,16 @@ questions:
 
       Constraints: `1 <= batch_size`; `values` may be shorter than one batch, in
       which case the result has shape `(0, batch_size)` (an empty list when checked).
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["len(arr) // k * k", "arr[:n]", "arr.reshape(-1, k)"]
       concepts: ["mini-batches", "drop_last for incomplete batches"]
@@ -887,6 +1064,9 @@ questions:
       - args: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], 4]
         expected: [[0, 1, 2, 3], [4, 5, 6, 7]]
         hidden: true
+      - args: [[0, 0, 0, 0], 1]
+        expected: [[0], [0], [0], [0]]
+        hidden: true
 
   - id: np-add-bias-column
     topic: np-reshape
@@ -901,6 +1081,16 @@ questions:
 
       Write `add_bias(X)` that returns `X` (as floats) with an extra column of ones on
       the **right**. `X` is a non-empty rectangular list of lists.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["np.ones(n)", "np.column_stack([X, ones])", "np.hstack"]
       concepts: ["folding the bias into the weights"]
@@ -930,6 +1120,9 @@ questions:
       - args: [[[0.5, -1, 2]]]
         expected: [[0.5, -1.0, 2.0, 1.0]]
         hidden: true
+      - args: [[[0], [5], [9]]]
+        expected: [[0.0, 1.0], [5.0, 1.0], [9.0, 1.0]]
+        hidden: true
 
   - id: np-channels-first
     topic: np-reshape
@@ -943,6 +1136,16 @@ questions:
       `(H, W, C)` and returns `[array, per_channel_mean]`, where `array` has shape
       `(C, H, W)` and `per_channel_mean` is a list of `C` floats, the mean of each
       channel over all pixels.
+
+      **Before you code.** Write the input and output shapes before calculating
+      anything. Test your reasoning on a row of length one or a non-square array
+      where allowed.
+    debrief: |
+      An array operation must produce the right axis order and shape, even if a
+      square example would hide an axis mistake.
+
+      **Try the variation.** Accept a second axis or layout and return the
+      corresponding result. Specify the output shape first.
     topics:
       syntax: ["np.transpose(arr, (2, 0, 1))", "arr.mean(axis=(1, 2))"]
       concepts: ["channels-last vs channels-first layouts", "reducing over several axes at once"]
@@ -973,4 +1176,7 @@ questions:
         hidden: true
       - args: [[[[0, 1, 2], [3, 4, 5]], [[6, 7, 8], [9, 10, 11]], [[1, 1, 1], [2, 2, 2]]]]
         expected: [[[[0.0, 3.0], [6.0, 9.0], [1.0, 2.0]], [[1.0, 4.0], [7.0, 10.0], [1.0, 2.0]], [[2.0, 5.0], [8.0, 11.0], [1.0, 2.0]]], [3.5, 4.16666666667, 4.83333333333]]
+        hidden: true
+      - args: [[[[1, 2, 3], [4, 5, 6]]]]
+        expected: [[[[1.0, 4.0]], [[2.0, 5.0]], [[3.0, 6.0]]], [2.5, 3.5, 4.5]]
         hidden: true

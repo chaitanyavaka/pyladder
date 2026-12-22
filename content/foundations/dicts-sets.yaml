@@ -53,6 +53,15 @@ questions:
 
       **Output format:** two lines: the number of distinct words, then the distinct words
       in lowercase, sorted alphabetically and separated by single spaces.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["set(list)", "sorted(set) returns a sorted list", "len(set)"]
       concepts: ["a set drops duplicates automatically"]
@@ -78,6 +87,9 @@ questions:
       - input: "zeta alpha mu"
         output: "3\nalpha mu zeta"
         hidden: true
+      - input: "One ONE Two two THREE"
+        output: "3\none three two"
+        hidden: true
 
   - id: word-frequency
     topic: membership-and-frequencies
@@ -91,6 +103,15 @@ questions:
       **Input format:** one line of words separated by spaces (letters only, at least one word).
 
       **Output format:** one line per distinct word.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["d.get(word, 0) + 1", "for word, count in d.items():"]
       concepts: ["the counting pattern", "dicts keep keys in insertion order"]
@@ -118,6 +139,9 @@ questions:
         hidden: true
       - input: "b a b a c"
         output: "b 2\na 2\nc 1"
+        hidden: true
+      - input: "C a c b A B"
+        output: "c 2\na 2\nb 2"
         hidden: true
 
   - id: first-unique-char
@@ -191,6 +215,15 @@ questions:
       **Input format:** two lines, each a phrase made of letters and spaces (at least one letter).
 
       **Output format:** `YES` or `NO`.
+
+      **Before you code.** Trace two words or values that might map to the same
+      key. What should happen at the second occurrence?
+    debrief: |
+      A mapping carries information about how values are related. Check what
+      happens to the old entry when a key is encountered again.
+
+      **Try the variation.** Return the first input position for each key along
+      with its value or count.
     topics:
       syntax: ["building a count dict for each phrase", "comparing dicts with =="]
       concepts: ["two dicts are equal when they have the same keys and values, in any order", "a set comparison is not enough: counts matter"]
@@ -230,6 +263,9 @@ questions:
       - input: "a\nA"
         output: "YES"
         hidden: true
+      - input: "School master\nThe classroom"
+        output: "YES"
+        hidden: true
 
   - id: set-operations
     topic: compare-and-group-values
@@ -250,6 +286,15 @@ questions:
       numbers, duplicates possible).
 
       **Output format:** three lines.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["a & b (intersection)", "a - b (difference)", "a ^ b (symmetric difference)", "sorted() on a set"]
       math: ["intersection, difference, symmetric difference of sets"]
@@ -280,6 +325,9 @@ questions:
       - input: "5 -1 3\n3 -2"
         output: "3\n-1 5\n-2 -1 5"
         hidden: true
+      - input: "1 2 2 3\n3 3 2 1"
+        output: "1 2 3\n-\n-"
+        hidden: true
 
   - id: group-by-first-letter
     topic: compare-and-group-values
@@ -294,6 +342,15 @@ questions:
       **Input format:** one line of lowercase words separated by spaces (at least one word).
 
       **Output format:** one line per starting letter.
+
+      **Before you code.** Trace two words or values that might map to the same
+      key. What should happen at the second occurrence?
+    debrief: |
+      A mapping carries information about how values are related. Check what
+      happens to the old entry when a key is encountered again.
+
+      **Try the variation.** Return the first input position for each key along
+      with its value or count.
     topics:
       syntax: ["Read a string's first character", "Initialize a dictionary bucket", "Append values to a list"]
       concepts: ["grouping pattern: key → collection of items", "a set inside a dict removes duplicate words"]
@@ -325,6 +382,9 @@ questions:
       - input: "mm ma mb a"
         output: "a: a\nm: ma mb mm"
         hidden: true
+      - input: "bee blue apple ant bee"
+        output: "a: ant apple\nb: bee blue"
+        hidden: true
 
   - id: top-k-letters
     topic: compare-and-group-values
@@ -340,6 +400,15 @@ questions:
       (1 ≤ k). If there are fewer than `k` different letters, print all of them.
 
       **Output format:** one line per letter, `letter count`, in rank order.
+
+      **Before you code.** Sketch two eligible choices with equal scores or
+      priority. Which one should come first, and what rule decides?
+    debrief: |
+      Separate the primary comparison from the rule used when those values are
+      equal.
+
+      **Try the variation.** Reverse the secondary ordering rule and work out which
+      parts of your approach can stay the same.
     topics:
       syntax: ["tuples (-count, letter)", "sorted() on a list of tuples", "slicing [:k]"]
       concepts: ["tuples are compared item by item, so (-count, letter) sorts by count descending, then letter ascending", "negating a number flips the sort direction"]
@@ -372,4 +441,7 @@ questions:
         hidden: true
       - input: "The quick brown fox jumps over the lazy dog\n3"
         output: "o 4\ne 3\nh 2"
+        hidden: true
+      - input: "zZ aA bB\n2"
+        output: "a 2\nb 2"
         hidden: true

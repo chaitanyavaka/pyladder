@@ -104,6 +104,15 @@ questions:
       **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
 
       **Output format:** the absolute value of `n`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["Compare a value with zero", "Change a number's sign"]
       math: ["absolute value |n|"]
@@ -129,6 +138,9 @@ questions:
     - input: '-1000000000'
       output: '1000000000'
       hidden: true
+    - input: "-1"
+      output: "1"
+      hidden: true
 
   - id: pass-or-fail
     topic: if-else
@@ -142,6 +154,15 @@ questions:
       **Input format:** one integer score (0 ≤ score ≤ 100).
 
       **Output format:** two lines: `Pass` or `Fail`, then `Score: <score>`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["if / else", ">="]
       concepts: ["code after the if/else (not indented) always runs", "the boundary value 40 must pass"]
@@ -172,6 +193,9 @@ questions:
       - input: "100"
         output: "Pass\nScore: 100"
         hidden: true
+      - input: "41"
+        output: "Pass\nScore: 41"
+        hidden: true
 
   - id: even-or-odd
     topic: if-else
@@ -184,6 +208,15 @@ questions:
       **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
 
       **Output format:** `Even` or `Odd`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["if / else", "== comparison"]
       math: ["a number is even when n % 2 == 0"]
@@ -213,6 +246,9 @@ questions:
     - input: '1000000000'
       output: Even
       hidden: true
+    - input: "-11"
+      output: "Odd"
+      hidden: true
 
   - id: largest-of-three
     topic: logical-ops
@@ -226,6 +262,15 @@ questions:
       **Input format:** three lines, one integer each.
 
       **Output format:** the largest value.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["if / elif / else", "and", ">= comparison"]
       concepts: ["handle ties: equal values must still work"]
@@ -261,6 +306,9 @@ questions:
       - input: "10\n1\n20"
         output: "20"
         hidden: true
+      - input: "8\n1\n8"
+        output: "8"
+        hidden: true
 
   - id: sign-of-number
     topic: elif-chains
@@ -273,6 +321,15 @@ questions:
       **Input format:** one integer `n` (-10^9 ≤ n ≤ 10^9).
 
       **Output format:** `Positive`, `Negative` or `Zero`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["if / elif / else"]
       concepts: ["three outcomes need an elif", "zero is neither positive nor negative"]
@@ -307,6 +364,9 @@ questions:
       - input: "1"
         output: "Positive"
         hidden: true
+      - input: "-1"
+        output: "Negative"
+        hidden: true
 
   - id: grade-band
     topic: elif-chains
@@ -329,6 +389,15 @@ questions:
       **Input format:** one integer score.
 
       **Output format:** one of `A`, `B`, `C`, `D`, `F`, `Invalid`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["if / elif / ... / else chains", "or", "chained comparisons"]
       concepts: ["check the invalid case first", "elif branches are tested top to bottom"]
@@ -368,6 +437,9 @@ questions:
         hidden: true
       - input: "101"
         output: "Invalid"
+        hidden: true
+      - input: "89"
+        output: "B"
         hidden: true
 
   - id: ticket-price
@@ -456,6 +528,15 @@ questions:
       **Input format:** one lowercase English letter.
 
       **Output format:** `Vowel` or `Consonant`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["or", "== on strings"]
       concepts: ["each side of or needs its own comparison: ch == \"a\" or ch == \"e\""]
@@ -488,6 +569,9 @@ questions:
       - input: "y"
         output: "Consonant"
         hidden: true
+      - input: "i"
+        output: "Vowel"
+        hidden: true
 
   - id: picnic-decision
     topic: logical-ops
@@ -505,6 +589,15 @@ questions:
       raining?", and `yes`/`no` for "is it the weekend?".
 
       **Output format:** `Picnic!` or `Stay home`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["and", "not", "chained comparison 15 <= t <= 30", "storing a condition in a variable"]
       concepts: ["turn \"yes\"/\"no\" text into a boolean with ==", "and needs every part to be true"]
@@ -547,6 +640,9 @@ questions:
       - input: "14\nno\nyes"
         output: "Stay home"
         hidden: true
+      - input: "30\nyes\nno"
+        output: "Stay home"
+        hidden: true
 
   - id: leap-year
     topic: logical-ops
@@ -562,6 +658,15 @@ questions:
       **Input format:** one integer year (1 ≤ year ≤ 10^6).
 
       **Output format:** `Leap` or `Common`.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["and / or / not", "parentheses in conditions"]
       math: ["divisibility with %", "the 4 / 100 / 400 leap-year rule"]
@@ -594,6 +699,9 @@ questions:
       - input: "4"
         output: "Leap"
         hidden: true
+      - input: "2100"
+        output: "Common"
+        hidden: true
 
   - id: plural-label
     topic: nested-ternary
@@ -615,6 +723,15 @@ questions:
       ```
       That is: the first line is the count with the right word, the second line is the
       status.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["a if condition else b"]
       concepts: ["choosing between two values in one line", "0 takes the plural: \"0 apples\""]
@@ -642,6 +759,9 @@ questions:
       - input: "1000000"
         output: "1000000 apples\nStatus: in stock"
         hidden: true
+      - input: "2"
+        output: "2 apples\nStatus: in stock"
+        hidden: true
 
   - id: point-quadrant
     topic: nested-ternary
@@ -658,6 +778,15 @@ questions:
       **Input format:** two lines with integers `x` and `y`.
 
       **Output format:** one of the labels above.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["nested if or combined conditions with and"]
       math: ["coordinate plane quadrants", "sign of a number"]
@@ -703,6 +832,9 @@ questions:
       - input: "-4\n-4"
         output: "Q3"
         hidden: true
+      - input: "0\n-3"
+        output: "Y-axis"
+        hidden: true
 
   - id: triangle-type
     topic: nested-ternary
@@ -724,6 +856,15 @@ questions:
       A side that is 0 or negative also means `Not a triangle`.
 
       **Output format:** one of the four labels.
+
+      **Before you code.** Draw one row for each decision your program has to make.
+      Include a value exactly on a cutoff if there is one.
+    debrief: |
+      Every input needs one outcome. A decision table exposes overlapping branches
+      and gaps before they become code.
+
+      **Try the variation.** Add an outcome between two existing branches and name
+      the tests that would catch an off-by-one error.
     topics:
       syntax: ["and / or", "== and != comparisons"]
       math: ["triangle inequality: a + b > c, a + c > b, b + c > a", "lengths must be positive"]
@@ -763,5 +904,8 @@ questions:
         output: "Not a triangle"
         hidden: true
       - input: "10\n3\n3"
+        output: "Not a triangle"
+        hidden: true
+      - input: "4\n2\n2"
         output: "Not a triangle"
         hidden: true

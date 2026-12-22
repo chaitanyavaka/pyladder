@@ -111,6 +111,15 @@ questions:
       **Input format:** one line containing a name.
 
       **Output format:** print `Hello, <name>!` where `<name>` is exactly what was typed.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["input()", "variables", "f-strings or + concatenation"]
     starter: |
@@ -134,6 +143,9 @@ questions:
       - input: "Grace Hopper"
         output: "Hello, Grace Hopper!"
         hidden: true
+      - input: "Mary Jane Watson"
+        output: "Hello, Mary Jane Watson!"
+        hidden: true
 
   - id: introduce-yourself
     topic: vars-input
@@ -152,6 +164,15 @@ questions:
       City: <city>
       <name> lives in <city>.
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["two input() calls", "f-strings with several variables"]
       concepts: ["one variable per piece of data", "reusing a variable as often as you like"]
@@ -180,6 +201,9 @@ questions:
       - input: "x\ny"
         output: "Name: x\nCity: y\nx lives in y."
         hidden: true
+      - input: "Jean Luc\nMexico City"
+        output: "Name: Jean Luc\nCity: Mexico City\nJean Luc lives in Mexico City."
+        hidden: true
 
   - id: swap-two-values
     topic: vars-input
@@ -197,6 +221,15 @@ questions:
       Before: a=<a> b=<b>
       After: a=<a> b=<b>
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["Assign multiple values in one operation", "Use an intermediate variable to preserve a value"]
       concepts: ["a = b alone loses the old value of a", "a temporary variable is the classic alternative"]
@@ -227,6 +260,9 @@ questions:
       - input: "hello world\n42"
         output: "Before: a=hello world b=42\nAfter: a=42 b=hello world"
         hidden: true
+      - input: " north\nsouth"
+        output: "Before: a= north b=south\nAfter: a=south b= north"
+        hidden: true
 
   - id: text-vs-number
     topic: type-conversion
@@ -243,6 +279,15 @@ questions:
       **Input format:** two lines, each an integer between 0 and 10^6.
 
       **Output format:** two lines, as described.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["+ on strings", "int() conversion"]
       concepts: ["\"12\" + \"3\" is \"123\", 12 + 3 is 15"]
@@ -271,6 +316,9 @@ questions:
       - input: "1000000\n250"
         output: "1000000250\n1000250"
         hidden: true
+      - input: "001\n02"
+        output: "00102\n3"
+        hidden: true
 
   - id: sum-of-two
     topic: type-conversion
@@ -283,6 +331,15 @@ questions:
       **Input format:** two lines, each with one integer `a` and `b` (-10^9 ≤ a, b ≤ 10^9).
 
       **Output format:** a single integer, `a + b`.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["int() to convert text to a number"]
       math: ["addition"]
@@ -313,6 +370,9 @@ questions:
       - input: "-12\n-30"
         output: "-42"
         hidden: true
+      - input: "-50\n-37"
+        output: "-87"
+        hidden: true
 
   - id: rectangle-area-perimeter
     topic: arithmetic
@@ -329,6 +389,15 @@ questions:
       Area: <area>
       Perimeter: <perimeter>
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["int(input())", "f-strings"]
       math: ["Area of a rectangle", "Perimeter as the total length of its sides"]
@@ -355,6 +424,9 @@ questions:
       - input: "1000000\n1000000"
         output: "Area: 1000000000000\nPerimeter: 4000000"
         hidden: true
+      - input: "4\n4"
+        output: "Area: 16\nPerimeter: 16"
+        hidden: true
 
   - id: age-next-year
     topic: type-conversion
@@ -372,6 +444,15 @@ questions:
       <name> is <age> and will be <age + 1> next year.
       In 10 years <name> will be <age + 10>.
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["int(input())", "str(number)", "string + string"]
       concepts: ["\"text\" + 5 raises TypeError", "convert in, compute, convert out"]
@@ -400,6 +481,9 @@ questions:
       - input: "Z\n150"
         output: "Z is 150 and will be 151 next year.\nIn 10 years Z will be 160."
         hidden: true
+      - input: "Rae Quinn\n9"
+        output: "Rae Quinn is 9 and will be 10 next year.\nIn 10 years Rae Quinn will be 19."
+        hidden: true
 
   - id: operator-showcase
     topic: arithmetic
@@ -424,6 +508,15 @@ questions:
       For example the first line for a = 7, b = 2 is `7 + 2 = 9`. Print `/` results
       exactly as Python prints them (e.g. `3.5`, `2.0`). When `a` is negative, `a ** b`
       means the power of the value stored in `a`, so -7 to the power 2 is 49.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["Use arithmetic operators in expressions", "Insert computed values in f-strings"]
       math: ["floor division and remainder", "powers"]
@@ -461,6 +554,9 @@ questions:
       - input: "100\n10"
         output: "100 + 10 = 110\n100 - 10 = 90\n100 * 10 = 1000\n100 / 10 = 10.0\n100 // 10 = 10\n100 % 10 = 0\n100 ** 10 = 100000000000000000000"
         hidden: true
+      - input: "1\n4"
+        output: "1 + 4 = 5\n1 - 4 = -3\n1 * 4 = 4\n1 / 4 = 0.25\n1 // 4 = 0\n1 % 4 = 1\n1 ** 4 = 1"
+        hidden: true
 
   - id: share-the-sweets
     topic: arithmetic
@@ -480,9 +576,21 @@ questions:
       Left over: <sweets left in the jar>
       Bags: <bags of 5 needed for n sweets>
       ```
+
+      **Before you code.** Trace a pile that fills whole bags exactly, then add
+      one sweet. Which results depend on the number of children? Which depend
+      on the capacity of a bag?
+    debrief: |
+      Sharing and buying have different divisors. Sharing uses the number of
+      children and leaves a remainder. Buying uses the bag capacity and needs
+      another bag only when there are sweets that do not fit in the full bags.
+
+      **Try the variation.** Read the bag capacity as a third input instead
+      of assuming every bag holds five sweets. Include an empty pile in
+      your checks.
     topics:
       syntax: ["//", "%"]
-      math: ["whole shares with //", "remainder with %", "rounding up: (n + 4) // 5"]
+      math: ["whole shares with //", "remainder with %", "rounding up to whole groups"]
       concepts: ["integer arithmetic avoids float rounding problems"]
     starter: |
       n = int(input())
@@ -542,6 +650,9 @@ questions:
 
         Bags: 200000000'
       hidden: true
+    - input: "2\n8"
+      output: "Each child: 0\nLeft over: 2\nBags: 1"
+      hidden: true
 
   - id: compare-two-numbers
     topic: booleans-compare
@@ -562,6 +673,15 @@ questions:
       a >= b: <True/False>
       ```
       (The text `a == b:` is printed literally; only the result changes.)
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["== != < >=", "printing a boolean"]
       concepts: ["a comparison produces True or False"]
@@ -591,6 +711,9 @@ questions:
       - input: "-4\n-3"
         output: "a == b: False\na != b: True\na < b: True\na >= b: False"
         hidden: true
+      - input: "-5\n-7"
+        output: "a == b: False\na != b: True\na < b: False\na >= b: True"
+        hidden: true
 
   - id: divisibility-flags
     topic: booleans-compare
@@ -610,6 +733,15 @@ questions:
       Between 1 and 100: <True/False>
       ```
       "Between 1 and 100" includes both 1 and 100.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["n % k == 0", "chained comparison 1 <= n <= 100"]
       math: ["divisibility test with %", "a multiple of 6 is a multiple of 2 and of 3"]
@@ -644,6 +776,9 @@ questions:
       - input: "101"
         output: "Even: False\nMultiple of 3: False\nMultiple of 6: False\nBetween 1 and 100: False"
         hidden: true
+      - input: "18"
+        output: "Even: True\nMultiple of 3: True\nMultiple of 6: True\nBetween 1 and 100: True"
+        hidden: true
 
   - id: compare-as-text
     topic: booleans-compare
@@ -664,6 +799,15 @@ questions:
       As numbers, first < second: <True/False>
       Same either way: <True/False>
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["< on strings", "< on ints", "== between two booleans"]
       concepts: ["text compares character by character", "comparisons can themselves be compared"]
@@ -698,6 +842,9 @@ questions:
       - input: "2\n1000"
         output: "As text, first < second: False\nAs numbers, first < second: True\nSame either way: False"
         hidden: true
+      - input: "12\n2"
+        output: "As text, first < second: True\nAs numbers, first < second: False\nSame either way: False"
+        hidden: true
 
   - id: celsius-to-fahrenheit
     topic: formatting
@@ -712,6 +859,15 @@ questions:
       **Input format:** one line with a temperature in Celsius. It may have a decimal point, e.g. `36.6` or `-40`.
 
       **Output format:** the temperature in Fahrenheit, rounded to **2 decimal places** (always show both decimals, e.g. `32.00`).
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["float()", "f\"{value:.2f}\" for 2 decimal places"]
       math: ["Celsius → Fahrenheit formula"]
@@ -741,6 +897,9 @@ questions:
       - input: "-273.15"
         output: "-459.67"
         hidden: true
+      - input: "-18"
+        output: "-0.40"
+        hidden: true
 
   - id: simple-interest
     topic: formatting
@@ -759,6 +918,15 @@ questions:
       Interest: <interest>
       Total: <P + interest>
       ```
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["float() and int()", "f-string format :.2f"]
       math: ["percent means divide by 100", "simple interest formula P·R·T/100"]
@@ -791,6 +959,9 @@ questions:
       - input: "99999\n12.25\n30"
         output: "Interest: 367496.33\nTotal: 467495.33"
         hidden: true
+      - input: "125.25\n2.5\n3"
+        output: "Interest: 9.39\nTotal: 134.64"
+        hidden: true
 
   - id: seconds-to-hms
     topic: formatting
@@ -804,6 +975,15 @@ questions:
 
       **Output format:** `H:MM:SS`, where hours are printed as-is, and minutes and
       seconds always use **two digits** (pad with a leading zero).
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["f\"{n:02d}\" pads a number to two digits"]
       math: ["integer division // to count whole units", "modulo % for what is left over", "1 hour = 3600 s, 1 minute = 60 s"]
@@ -833,6 +1013,9 @@ questions:
     - input: '10000000'
       output: '2777:46:40'
       hidden: true
+    - input: "3660"
+      output: "1:01:00"
+      hidden: true
 
   - id: swap-and-digits
     topic: arithmetic
@@ -849,6 +1032,15 @@ questions:
       **Input format:** two lines with integers `a` and `b`. It is guaranteed that `b` is between 100 and 999.
 
       **Output format:** two lines, as described.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["Swap two values", "Extract and remove a decimal digit"]
       math: ["n // 100 gives the hundreds digit", "n % 10 gives the last digit", "(n // 10) % 10 gives the tens digit"]
@@ -879,6 +1071,9 @@ questions:
       - input: "555\n507"
         output: "507 555\n5 0 7"
         hidden: true
+      - input: "-3\n909"
+        output: "909 -3\n9 0 9"
+        hidden: true
 
   - id: receipt-line
     topic: formatting
@@ -901,6 +1096,15 @@ questions:
       1 ≤ q ≤ 9999) and the unit price (a decimal number, 0 ≤ p ≤ 10^4).
 
       **Output format:** two lines: the header, then the item line.
+
+      **Before you code.** Underline which inputs are text and which are numbers.
+      Work out the type of each piece of the result.
+    debrief: |
+      Keep input conversion, computation, and display separate so that a formatting
+      error is easy to locate.
+
+      **Try the variation.** Use the same inputs but show the result with a
+      different label or numeric format. Keep the calculation unchanged.
     topics:
       syntax: ["{s:<12} left-align", "{n:>4} right-align", "{x:>12,.2f}", "{'text':<12} formats a literal"]
       concepts: ["fixed-width columns line up when every row uses the same widths"]
@@ -935,4 +1139,7 @@ questions:
         hidden: true
       - input: "Notebook XL!\n12\n2.255"
         output: "Item        | Qty|       Total\nNotebook XL!|  12|       27.06"
+        hidden: true
+      - input: "Green tea\n3\n2.35"
+        output: "Item        | Qty|       Total\nGreen tea   |   3|        7.05"
         hidden: true

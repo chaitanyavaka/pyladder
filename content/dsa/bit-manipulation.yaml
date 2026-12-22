@@ -28,6 +28,15 @@ questions:
     Return an integer with bits at the given nonnegative positions set to 1. Repeated positions are allowed.
 
     Implement `active_mask(positions)`.
+
+    **Before you code.** Trace a small input with two equal values in different
+    positions. Does the task treat them as one value or two occurrences?
+  debrief: |
+    Value equality and position identity answer different questions. Verify both
+    the number of results and which positions contributed.
+
+    **Try the variation.** Return counts of qualifying occurrences as well as the
+    original result. Explain what you would have to remember.
   topics:
     syntax: ["Left shifts to build a single-bit mask", "Bitwise OR to set flags"]
     concepts: ["Repeated requests to set one flag"]
@@ -58,6 +67,9 @@ questions:
       - 4
     expected: 17
     hidden: true
+  - args: [[0, 2, 4]]
+    expected: 21
+    hidden: true
 - id: bits-toggle-switches
   topic: bit-masks-and-parity
   title: Toggle a Bank of Switches
@@ -68,6 +80,15 @@ questions:
     Starting from a nonnegative integer mask, toggle every listed bit position in order and return the final mask.
 
     Implement `toggle_switches(mask, positions)`.
+
+    **Before you code.** Write the input in binary with bit positions labeled.
+    Which bits should change and which should stay the same?
+  debrief: |
+    Compare the before and after patterns one position at a time. Test bit zero and
+    a higher bit independently.
+
+    **Try the variation.** Add a read-only way to list all active positions without
+    changing the represented value.
   topics:
     syntax: ["Left shifts and bitwise XOR"]
     concepts: ["Toggling a flag twice"]
@@ -97,5 +118,8 @@ questions:
   - args:
     - 4
     - []
+    expected: 4
+    hidden: true
+  - args: [0, [0, 2, 0]]
     expected: 4
     hidden: true

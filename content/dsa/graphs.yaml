@@ -112,6 +112,15 @@ questions:
       **Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`
 
       **Goal:** O(V + E log E) (the log is just for sorting each list).
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Create one independent neighbor list per vertex", "Unpack edges into endpoints"]
       concepts: ["an undirected edge appears in both endpoints' lists"]
@@ -144,6 +153,9 @@ questions:
       - args: [3, [[0, 1], [1, 2], [2, 0]]]
         expected: [[1, 2], [0, 2], [0, 1]]
         hidden: true
+      - args: [5, [[4, 1], [1, 2], [4, 0]]]
+        expected: [[4], [2, 4], [1], [], [0, 1]]
+        hidden: true
 
   - id: count-components
     topic: graph-adjacency
@@ -158,8 +170,17 @@ questions:
 
       **Constraints:** `1 <= n <= 2000`, `0 <= len(edges) <= 5000`
 
-      **Goal:** O(V + E). Start a DFS or BFS from every node not yet visited;
-      each start is a new component. (Union-find is another great option.)
+      **Efficiency target.** O(V + E) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["visited = [False] * n", "iterative DFS with a list as a stack"]
       concepts: ["connected components", "every traversal from an unvisited node discovers one whole component", "union-find (disjoint set union), optional"]
@@ -204,6 +225,9 @@ questions:
       - args: [6, [[0, 1], [1, 2], [2, 0], [4, 5]]]
         expected: 3
         hidden: true
+      - args: [5, [[1, 3], [3, 4], [1, 4]]]
+        expected: 3
+        hidden: true
     practice:
       - name: "LeetCode 547 · Number of Provinces (adjacency-matrix variant)"
         url: "https://leetcode.com/problems/number-of-provinces/"
@@ -221,8 +245,17 @@ questions:
 
       **Constraints:** `0 <= rows, cols <= 200`
 
-      **Goal:** O(rows * cols). Every time you find unvisited land, count an
-      island and "sink" (mark) the whole island with DFS or BFS.
+      **Efficiency target.** O(rows × cols) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Scan rows and columns", "Generate adjacent grid coordinates"]
       concepts: ["a grid is a graph whose neighbours are up/down/left/right", "flood fill", "marking cells as visited by overwriting them"]
@@ -271,6 +304,10 @@ questions:
       - args: [[[1, 1, 1], [0, 1, 0], [1, 1, 1]]]
         expected: 1
         hidden: true
+      - before: [[[1, 1, 0, 0, 0], [1, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 1]]]
+        args: [[[1, 1, 1], [0, 1, 0], [1, 1, 1]]]
+        expected: 1
+        hidden: true
     practice:
       - name: "LeetCode 200 · Number of Islands"
         url: "https://leetcode.com/problems/number-of-islands/"
@@ -292,9 +329,17 @@ questions:
 
       **Constraints:** `1 <= rows, cols <= 100`
 
-      **Goal:** O(rows * cols) with **breadth-first search**. BFS explores cells
-      in order of distance, so the first time it reaches the goal is the
-      shortest way.
+      **Efficiency target.** O(rows × cols) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["deque([(0, 0, 0)]) holding (row, col, distance)", "queue.popleft()"]
       concepts: ["BFS gives shortest paths when every step costs the same", "mark a cell visited when you push it, not when you pop it"]
@@ -342,6 +387,9 @@ questions:
       - args: [[[0, 0, 0], [0, 0, 0], [0, 0, 0]]]
         expected: 4
         hidden: true
+      - args: [[[0, 0, 0, 0], [0, 1, 1, 0]]]
+        expected: 4
+        hidden: true
     practice:
       - name: "LeetCode 1091 · Shortest Path in Binary Matrix (8 directions variant)"
         url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/"
@@ -360,6 +408,16 @@ questions:
       **Constraints**
 
       1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(n + len(prerequisites)) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Count incoming edges", "Use adjacency lists and a queue"]
       math: ["directed acyclic graphs (DAGs)"]
@@ -447,6 +505,9 @@ questions:
           - 0
       expected: false
       hidden: true
+    - args: [4, [[1, 0], [2, 1], [0, 2]]]
+      expected: false
+      hidden: true
     practice:
       - name: "LeetCode 207 · Course Schedule"
         url: "https://leetcode.com/problems/course-schedule/"
@@ -466,6 +527,16 @@ questions:
 
       **Goal:** O(V + E) with an iterative DFS (a stack), so deep graphs don't hit
       Python's recursion limit.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Use a stack and a set of visited nodes"]
       concepts: ["reachability", "iterative DFS"]
@@ -511,6 +582,9 @@ questions:
       - args: [4, [[1, 2]], 0, 3]
         expected: false
         hidden: true
+      - args: [4, [[0, 1], [2, 3]], 1, 3]
+        expected: false
+        hidden: true
     practice:
       - name: "LeetCode 1971 · Find if Path Exists in Graph"
         url: "https://leetcode.com/problems/find-if-path-exists-in-graph/"
@@ -528,8 +602,17 @@ questions:
 
       **Constraints:** `1 <= n <= 1000`, `0 <= len(edges) <= 5000`, no self-loops
 
-      **Goal:** O(V + E). Colour a start node 0, its neighbours 1, their neighbours
-      0, ... If an edge ever joins two nodes of the same colour, it is impossible.
+      **Efficiency target.** O(V + E) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Store a color or an unseen marker per node", "Traverse neighbors"]
       math: ["a graph is bipartite iff it has no cycle of odd length"]
@@ -581,6 +664,9 @@ questions:
       - args: [4, []]
         expected: true
         hidden: true
+      - args: [5, [[2, 3], [3, 4], [4, 2]]]
+        expected: false
+        hidden: true
     practice:
       - name: "LeetCode 785 · Is Graph Bipartite?"
         url: "https://leetcode.com/problems/is-graph-bipartite/"
@@ -601,6 +687,16 @@ questions:
 
       **Goal:** O(rows * cols). Careful when `color` equals the original colour:
       nothing changes (and a naive fill would loop forever).
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Read and update a grid cell", "Compare the original and replacement values"]
       concepts: ["flood fill", "only spread into cells with the original colour", "early return when nothing would change"]
@@ -642,6 +738,9 @@ questions:
       - args: [[[3, 3, 4], [4, 3, 3], [3, 4, 3]], 0, 0, 1]
         expected: [[1, 1, 4], [4, 1, 1], [3, 4, 1]]
         hidden: true
+      - args: [[[1, 1, 0], [0, 1, 0], [0, 0, 1]], 0, 0, 1]
+        expected: [[1, 1, 0], [0, 1, 0], [0, 0, 1]]
+        hidden: true
     practice:
       - name: "LeetCode 733 · Flood Fill"
         url: "https://leetcode.com/problems/flood-fill/"
@@ -659,8 +758,17 @@ questions:
 
       **Constraints:** `1 <= rows, cols <= 50`
 
-      **Goal:** O(rows * cols). Flood-fill each new island and count the cells
-      you visit.
+      **Efficiency target.** O(rows × cols) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Count visited cells in one component", "Track a maximum across components"]
       concepts: ["flood fill that also counts", "visit every cell at most once"]
@@ -706,6 +814,9 @@ questions:
       - args: [[[1, 1, 0, 1], [1, 0, 0, 1], [1, 1, 1, 1]]]
         expected: 9
         hidden: true
+      - args: [[[1, 0, 1, 1], [1, 0, 0, 1]]]
+        expected: 3
+        hidden: true
     practice:
       - name: "LeetCode 695 · Max Area of Island"
         url: "https://leetcode.com/problems/max-area-of-island/"
@@ -723,7 +834,17 @@ questions:
 
       **Constraints:** `1 <= n <= 10**4`, `0 <= len(edges) <= 5 * 10**4`
 
-      **Goal:** O(V + E) with BFS.
+      **Efficiency target.** O(V + E) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["Initialize distance markers", "Use a deque for a breadth-first queue"]
       concepts: ["BFS layers give shortest distances", "dist == -1 doubles as 'not visited'"]
@@ -768,6 +889,9 @@ questions:
       - args: [5, [[0, 1], [1, 2], [2, 3], [3, 4], [0, 4]], 4]
         expected: [1, 2, 2, 1, 0]
         hidden: true
+      - args: [5, [[0, 1], [0, 2], [1, 2], [3, 4]], 2]
+        expected: [1, 1, 0, -1, -1]
+        hidden: true
 
   - id: graph-rotting-oranges
     topic: graph-bfs-shortest
@@ -784,8 +908,17 @@ questions:
 
       **Constraints:** `1 <= rows, cols <= 10`
 
-      **Goal:** O(rows * cols) with **multi-source BFS**: put *every* rotten
-      orange in the queue at minute 0.
+      **Efficiency target.** O(rows × cols) time.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["queue of (row, col, minute)", "count fresh oranges up front"]
       concepts: ["Breadth-first layers as time steps", "Starting a search from several cells"]
@@ -840,6 +973,9 @@ questions:
       - args: [[[2, 0, 2], [1, 0, 1]]]
         expected: 1
         hidden: true
+      - args: [[[2, 1, 2, 1, 1]]]
+        expected: 2
+        hidden: true
     practice:
       - name: "LeetCode 994 · Rotting Oranges"
         url: "https://leetcode.com/problems/rotting-oranges/"
@@ -863,6 +999,16 @@ questions:
       **Goal:** BFS where the neighbours of a word are all words in the set that
       differ in exactly one position. Generate them by trying all 26 letters at
       each position: O(N * L * 26).
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Return one witness path or component membership along
+      with the current result, where it makes sense.
     topics:
       syntax: ["Replace a single character using slices", "Check membership in a set"]
       concepts: ["implicit graph of words", "BFS shortest path counting nodes, not edges"]
@@ -911,6 +1057,9 @@ questions:
       - args: ["abc", "xyz", ["abz", "ayz", "xyz"]]
         expected: 4
         hidden: true
+      - args: ["cat", "dog", ["cot", "cog", "dog", "dot"]]
+        expected: 4
+        hidden: true
     practice:
       - name: "LeetCode 127 · Word Ladder"
         url: "https://leetcode.com/problems/word-ladder/"
@@ -928,9 +1077,16 @@ questions:
 
       **Constraints:** `1 <= n <= 10**4`, `0 <= len(edges) <= 10**4`
 
-      **Goal:** O(V + E). During DFS remember which node you came from (the
-      *parent*). Meeting an already-visited node that is **not** your parent means
-      there is a cycle.
+      **Efficiency target.** O(V + E) time.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["stack of (node, parent)", "visited = [False] * n"]
       math: ["a forest (no cycles) with V nodes and C components has exactly V - C edges"]
@@ -981,6 +1137,9 @@ questions:
       - args: [4, [[0, 1], [1, 2], [2, 3], [3, 0]]]
         expected: true
         hidden: true
+      - args: [5, [[2, 3], [3, 4], [4, 2]]]
+        expected: true
+        hidden: true
 
   - id: graph-course-order
     topic: graph-topo
@@ -996,6 +1155,16 @@ questions:
       **Constraints**
 
       1 ≤ n ≤ 2,000 and 0 ≤ len(prerequisites) ≤ 5,000. Aim for O(E + n log n) time, where E is the number of prerequisite pairs.
+
+      **Before you code.** Draw a small graph with an isolated node or a second
+      component. Can your trace show both when a node is noticed and when its work
+      finishes?
+    debrief: |
+      The order in which nodes are noticed matters, and an edge does not always
+      mean a node must be processed again.
+
+      **Try the variation.** Describe what would change if the input arrived in
+      batches and the program could not reread an earlier batch.
     topics:
       syntax: ["heapq.heappush / heappop for ready courses"]
       concepts: ["Kahn's algorithm", "lexicographically smallest topological order", "fewer than n courses taken means a cycle"]
@@ -1111,6 +1280,9 @@ questions:
       - 5
       - 0
       - 1
+      hidden: true
+    - args: [5, [[2, 0], [2, 1], [3, 2]]]
+      expected: [0, 1, 2, 3, 4]
       hidden: true
     practice:
       - name: "LeetCode 210 · Course Schedule II"

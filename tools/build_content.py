@@ -195,6 +195,8 @@ def validate_question(q, where, p, seen_ids):
                 p.error(tw, "function test needs 'args' as a list")
             if "expected" not in t:
                 p.error(tw, "function test needs 'expected'")
+            if "before" in t and (not t.get("hidden") or not isinstance(t["before"], list)):
+                p.error(tw, "'before' must be a list of warm-up arguments on a hidden function test")
         elif q["mode"] == "assert":
             if not isinstance(t.get("code"), str):
                 p.error(tw, "assert test needs 'code' (a string of Python with assert statements)")

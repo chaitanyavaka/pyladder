@@ -121,6 +121,15 @@ questions:
       **Constraints**
 
       1 ≤ n ≤ 45. Aim for O(n) time and O(1) extra space.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       math: ["Fibonacci-style recurrence"]
       concepts: ["the last move was either 1 step or 2 steps", "keeping only the last two values"]
@@ -152,6 +161,9 @@ questions:
       - args: [45]
         expected: 1836311903
         hidden: true
+      - args: [7]
+        expected: 21
+        hidden: true
     practice:
       - name: "LeetCode 70 · Climbing Stairs"
         url: "https://leetcode.com/problems/climbing-stairs/"
@@ -171,6 +183,16 @@ questions:
       **Constraints:** `2 <= len(cost) <= 1000`, `0 <= cost[i] <= 999`
 
       **Goal:** O(n) time, O(1) memory.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       concepts: ["Distinguish the cost of reaching a stair from the cost of stepping off it"]
     starter: |
@@ -201,6 +223,9 @@ questions:
       - args: [[1, 100, 1, 1, 1, 100, 1, 1, 100, 1]]
         expected: 6
         hidden: true
+      - args: [[3, 1, 3, 1, 3]]
+        expected: 2
+        hidden: true
     practice:
       - name: "LeetCode 746 · Min Cost Climbing Stairs"
         url: "https://leetcode.com/problems/min-cost-climbing-stairs/"
@@ -221,6 +246,16 @@ questions:
 
       **Goal:** O(n * len(steps)). This generalises "climbing stairs" from `{1, 2}`
       to any set of step sizes.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["Read earlier entries from a dynamic programming table", "Filter steps that would go below the starting position"]
       concepts: ["Count routes to an exact landing spot", "Choose a starting state for no moves"]
@@ -255,6 +290,9 @@ questions:
         expected: 3
         explain: "2+2+3, 2+3+2, 3+2+2"
         hidden: true
+      - args: [5, [2, 3]]
+        expected: 2
+        hidden: true
 
   - id: house-robber
     topic: dp-choices
@@ -270,6 +308,16 @@ questions:
       **Constraints:** `0 <= len(nums) <= 100`, `0 <= nums[i] <= 400`
 
       **Goal:** O(n) time, O(1) memory.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       concepts: ["Take-or-skip decisions", "How a choice changes the range available for the next choice"]
     starter: |
@@ -302,6 +350,9 @@ questions:
       - args: [[0, 0, 0]]
         expected: 0
         hidden: true
+      - args: [[7, 1, 7, 1, 7]]
+        expected: 21
+        hidden: true
     practice:
       - name: "LeetCode 198 · House Robber"
         url: "https://leetcode.com/problems/house-robber/"
@@ -318,6 +369,16 @@ questions:
       **Constraints**
 
       1 ≤ len(nums) ≤ 100 and 0 ≤ nums[i] ≤ 1,000. Aim for O(n) time.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["nums[1:] and nums[:-1]", "a helper function inside the solution"]
       concepts: ["Circular adjacency", "Comparing cases with different endpoints excluded"]
@@ -383,6 +444,9 @@ questions:
         - 1
       expected: 14
       hidden: true
+    - args: [[7, 1, 1, 7]]
+      expected: 8
+      hidden: true
     practice:
       - name: "LeetCode 213 · House Robber II"
         url: "https://leetcode.com/problems/house-robber-ii/"
@@ -400,9 +464,17 @@ questions:
 
       **Constraints:** `1 <= len(nums) <= 2 * 10**4`, `1 <= nums[i] <= 10**4`
 
-      **Goal:** O(n + max(nums)). If you take one `x` you may as well take all of
-      them, so collect the total for each value and the problem becomes
-      "Never Two Neighbours" over values `0, 1, 2, ...`.
+      **Efficiency target.** O(n + max(nums)) time for nonempty input.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["Accumulate points by number", "Process distinct values in sorted order"]
       concepts: ["turning a new problem into a solved one", "neighbouring values act like neighbouring houses"]
@@ -436,6 +508,9 @@ questions:
         hidden: true
       - args: [[8, 10, 4, 9, 1, 3, 5, 9, 4, 10]]
         expected: 37
+        hidden: true
+      - args: [[2, 2, 3, 3, 3, 4, 4]]
+        expected: 12
         hidden: true
     practice:
       - name: "LeetCode 740 · Delete and Earn"
@@ -525,6 +600,15 @@ questions:
       **Constraints:** `0 <= amount <= 5000`, `1 <= len(coins) <= 300`, `1 <= coins[i] <= 5000`
 
       **Goal:** O(len(coins) * amount).
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Visit denominations and amounts with nested loops", "Initialize a counting table"]
       math: ["combinations vs permutations"]
@@ -560,6 +644,9 @@ questions:
       - args: [100, [1, 5, 10, 25]]
         expected: 242
         hidden: true
+      - args: [3, [2, 4]]
+        expected: 0
+        hidden: true
     practice:
       - name: "LeetCode 518 · Coin Change II"
         url: "https://leetcode.com/problems/coin-change-ii/"
@@ -576,8 +663,17 @@ questions:
 
       **Constraints:** `1 <= n <= 10**4`
 
-      **Goal:** O(n * sqrt(n)). It is "fewest coins" where the coins are the
-      squares up to `n`.
+      **Efficiency target.** O(n × √n) time.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["while j * j <= i", "[0] + [float('inf')] * n"]
       math: ["perfect squares", "every number is a sum of at most four squares (Lagrange)"]
@@ -621,6 +717,9 @@ questions:
       - args: [9999]
         expected: 4
         hidden: true
+      - args: [17]
+        expected: 2
+        hidden: true
     practice:
       - name: "LeetCode 279 · Perfect Squares"
         url: "https://leetcode.com/problems/perfect-squares/"
@@ -637,6 +736,16 @@ questions:
       **Constraints**
 
       1 ≤ len(nums) ≤ 100,000 and −10,000 ≤ nums[i] ≤ 10,000. Aim for O(n) time and O(1) extra space.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["Compare two candidate totals with max()", "Track a current and a best value separately"]
       concepts: ["best sum ending exactly here: extend or restart", "the answer is the best over all end positions"]
@@ -705,6 +814,9 @@ questions:
         - 4
       expected: 6
       hidden: true
+    - args: [[-3, -2, -2, -9]]
+      expected: -2
+      hidden: true
     practice:
       - name: "LeetCode 53 · Maximum Subarray"
         url: "https://leetcode.com/problems/maximum-subarray/"
@@ -724,6 +836,15 @@ questions:
 
       **Goal:** O(n^2) DP first (`dp[i]` = longest increasing subsequence ending
       at `i`). Stretch goal: O(n log n) with binary search ("patience sorting").
+
+      **Before you code.** Trace an input where the first-seen order differs from
+      sorted order. Which positions should survive and in what order?
+    debrief: |
+      Check membership or eligibility separately from the order in which the result
+      presents items.
+
+      **Try the variation.** Change the order of the result while preserving the
+      same qualifying items. Which parts of the logic need to change?
     topics:
       syntax: ["max(dp, default=0)", "bisect.bisect_left (stretch goal)"]
       concepts: ["state: best answer ending exactly at index i", "look back at every earlier smaller element"]
@@ -764,6 +885,9 @@ questions:
       - args: [[-2, -1, 4, 0, 1, 2, 9, 3]]
         expected: 6
         hidden: true
+      - args: [[2, 2, 1, 1, 3, 3]]
+        expected: 2
+        hidden: true
     practice:
       - name: "LeetCode 300 · Longest Increasing Subsequence"
         url: "https://leetcode.com/problems/longest-increasing-subsequence/"
@@ -782,6 +906,16 @@ questions:
       **Goal:** O(n). Unlike sums, a very negative product can become the best one
       after multiplying by another negative number, so track **both** the largest
       and the smallest product ending at each index.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["Update related values without losing their previous values"]
       math: ["How multiplying by a negative number reverses the ordering of two products"]
@@ -821,6 +955,9 @@ questions:
       - args: [[2, -5, -2, -4, 3]]
         expected: 24
         hidden: true
+      - args: [[-2, 0, -2, -3, 0]]
+        expected: 6
+        hidden: true
     practice:
       - name: "LeetCode 152 · Maximum Product Subarray"
         url: "https://leetcode.com/problems/maximum-product-subarray/"
@@ -837,8 +974,17 @@ questions:
 
       **Constraints:** `1 <= len(s) <= 300`, `1 <= len(words) <= 1000`, lowercase letters
 
-      **Goal:** O(n^2) slices: `ok[i]` says whether the first `i` characters can be
-      split.
+      **Efficiency target.** No more than O(n²) candidate slices.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["Slice a candidate word", "Check membership in a set"]
       concepts: ["Test valid splits of a prefix", "Decide what an empty prefix represents"]
@@ -876,6 +1022,9 @@ questions:
         expected: false
         explain: "the final s is not a word"
         hidden: true
+      - args: ["aaaaab", ["a", "aa", "aaa"]]
+        expected: false
+        hidden: true
     practice:
       - name: "LeetCode 139 · Word Break"
         url: "https://leetcode.com/problems/word-break/"
@@ -893,8 +1042,17 @@ questions:
 
       **Constraints:** `1 <= len(s) <= 200`, `1 <= len(words) <= 100`, lowercase letters
 
-      **Goal:** O(n * len(words) * word length). Same states as "Can It Be Split
-      into Words?", but add counts instead of OR-ing booleans.
+      **Efficiency target.** O(n × word count × maximum word length) time.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["s.startswith(w, j) or s[i - len(w):i] == w"]
       concepts: ["Count valid segmentations of prefixes", "Avoid recounting the same final split"]
@@ -930,6 +1088,10 @@ questions:
       - args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
         expected: 2
         hidden: true
+      - before: ["catsanddogs", ["cat", "cats", "and", "sand", "dog", "dogs", "s"]]
+        args: ["icecreamcone", ["ice", "cream", "cone", "icecream"]]
+        expected: 2
+        hidden: true
 
   - id: dp-decode-ways
     topic: dp-partition
@@ -946,7 +1108,17 @@ questions:
 
       **Constraints:** `1 <= len(s) <= 100`, digits only
 
-      **Goal:** O(n). The last piece is either one digit or two digits.
+      **Efficiency target.** O(n) time.
+
+      **Before you code.** Write what a smaller case should mean in one sentence.
+      Can you compute two small cases by hand and identify which one the next case
+      depends on?
+    debrief: |
+      The meaning of each saved result determines which smaller results can be
+      reused. Check the initial cases before tracing a larger input.
+
+      **Try the variation.** Return one sequence of decisions that reaches the
+      computed result, where several decisions are possible.
     topics:
       syntax: ["int(s[i - 2:i])", "s[i - 1] != '0'"]
       concepts: ["prefix counting DP with two possible last pieces", "zeros can only appear as the second digit of 10 or 20"]
@@ -985,6 +1157,9 @@ questions:
         hidden: true
       - args: ["111111"]
         expected: 13
+        hidden: true
+      - args: ["10101"]
+        expected: 1
         hidden: true
     practice:
       - name: "LeetCode 91 · Decode Ways"

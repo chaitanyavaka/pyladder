@@ -30,6 +30,15 @@ questions:
     Support add and multiply. args must contain exactly two integers and booleans do not qualify. Return the result, or None for an unknown tool or invalid arguments.
 
     Implement `local_tool(name, args)`.
+
+    **Before you code.** Trace a valid local operation followed by an invalid one.
+    Mark exactly which outputs should be visible before stopping.
+  debrief: |
+    Only valid operations should change state. Check the result of rejection
+    separately from successful local action results.
+
+    **Try the variation.** Report how many valid actions ran and distinguish a
+    budget stop from an invalid action.
   topics:
     syntax: ["Dictionary lookup for callable tools", "Exact type checks for Python integers"]
     concepts: ["Validating tool arguments before a call", "Handling unsupported tool names"]
@@ -69,6 +78,9 @@ questions:
     - - 1
     expected: null
     hidden: true
+  - args: ["add", [0, true]]
+    expected: null
+    hidden: true
 - id: agent-capped-workflow
   topic: tool-dispatch-and-stopping-rules
   title: Run a Bounded Calculator Plan
@@ -79,6 +91,15 @@ questions:
     Process up to budget actions on start, where budget is nonnegative. Each action is [name, integer]. Tools add and multiply update the value. Stop before the first unknown action. Return the list of values after successful actions.
 
     Implement `run_plan(start, actions, budget)`.
+
+    **Before you code.** Trace a valid local operation followed by an invalid one.
+    Mark exactly which outputs should be visible before stopping.
+  debrief: |
+    Only valid operations should change state. Check the result of rejection
+    separately from successful local action results.
+
+    **Try the variation.** Report how many valid actions ran and distinguish a
+    budget stop from an invalid action.
   topics:
     syntax: ["Looping over an action list", "Updating an accumulated value"]
     concepts: ["Step budgets", "Stopping on an unsupported action"]
@@ -136,4 +157,7 @@ questions:
     - 1
     expected:
     - 8
+    hidden: true
+  - args: [4, [["multiply", 0], ["add", 5], ["bad", 1], ["add", 9]], 4]
+    expected: [0, 5]
     hidden: true

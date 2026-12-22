@@ -184,6 +184,16 @@ questions:
       * `Pet(name, species, age=0)` stores `name`, `species` and `age` as attributes.
       * `describe()` returns a string like `"Rex the dog, age 3"`.
       * `birthday()` adds 1 to `age` (it changes the pet and returns nothing).
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["class Pet:", "__init__ with a default argument", "self.name = name", "f-strings"]
       concepts: ["a method reads the object's own attributes through self"]
@@ -234,6 +244,9 @@ questions:
           assert result is None
           assert a.age == 3 and b.age == 1
         hidden: true
+      - code: "def check_0():\n    p = Pet(\"Rex\", \"dog\", 3)\n    assert (p.name, p.species, p.age) == (\"Rex\", \"dog\", 3)\n\ndef check_1():\n    a = Pet(\"A\", \"cat\", 1)\n    b = Pet(\"B\", \"cat\", 1)\n    result = a.birthday()\n    a.birthday()\n    assert result is None\n    assert a.age == 3 and b.age == 1\n\ndef check_2():\n    p = Pet(\"Rex\", \"dog\", 3)\n    assert (p.name, p.species, p.age) == (\"Rex\", \"dog\", 3)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: point-class
     topic: classes-objects
@@ -246,6 +259,16 @@ questions:
       * `Point(x, y)` stores the coordinates in attributes `x` and `y`.
       * `p.distance_to(other)` returns the straight-line distance to another `Point`.
       * `p.move(dx, dy)` shifts the point in place (it changes `x` and `y`, returns nothing).
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["class", "__init__", "self.x = x", "methods with parameters"]
       math: ["distance formula √(dx² + dy²)"]
@@ -299,6 +322,9 @@ questions:
           assert (b.x, b.y) == (5, 5)
           assert abs(a.distance_to(b) - 32 ** 0.5) < 1e-9
         hidden: true
+      - code: "def check_0():\n    p = Point(3, 4)\n    assert p.x == 3 and p.y == 4\n\ndef check_1():\n    a = Point(0, 0)\n    b = Point(5, 5)\n    a.move(1, 1)\n    assert (b.x, b.y) == (5, 5)\n    assert abs(a.distance_to(b) - 32 ** 0.5) < 1e-9\n\ndef check_2():\n    p = Point(3, 4)\n    assert p.x == 3 and p.y == 4\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-shopping-cart
     topic: object-state
@@ -315,6 +341,15 @@ questions:
       * `remove(name)` deletes the item completely; raise `KeyError` if it is not in the cart.
       * `total()` returns the sum of price × quantity over all items.
       * `len(cart)` returns the total number of units (sum of quantities).
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["self.items = {} in __init__", "dict of lists", "__len__", "raise KeyError(name)"]
       concepts: ["each Cart has its own dict", "updating existing entries vs creating new ones"]
@@ -389,6 +424,9 @@ questions:
           a.add("x", 3)
           assert b.total() == 0 and len(b) == 0 and b.items == {}
         hidden: true
+      - code: "def check_0():\n    c = Cart()\n    c.add(\"apple\", 0.5, 4)\n    c.add(\"bread\", 2.25)\n    assert abs(c.total() - 4.25) < 1e-9\n    assert len(c) == 5\n\ndef check_1():\n    a = Cart(); b = Cart()\n    a.add(\"x\", 3)\n    assert b.total() == 0 and len(b) == 0 and b.items == {}\n\ndef check_2():\n    c = Cart()\n    c.add(\"apple\", 0.5, 4)\n    c.add(\"bread\", 2.25)\n    assert abs(c.total() - 4.25) < 1e-9\n    assert len(c) == 5\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: stack-class
     topic: object-state
@@ -404,6 +442,16 @@ questions:
         with the message `pop from empty stack`.
       * `peek()` returns the top item without removing it (raise `IndexError` if empty).
       * `is_empty()` returns a bool, and `len(stack)` returns the number of items.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["a list attribute self.items = []", "__len__", "raise IndexError(...)"]
       concepts: ["LIFO order", "hiding implementation details behind methods"]
@@ -479,6 +527,9 @@ questions:
           a.push(1)
           assert len(b) == 0
         hidden: true
+      - code: "def check_0():\n    s = Stack()\n    s.push(1); s.push(2); s.push(3)\n    assert s.pop() == 3\n    assert s.pop() == 2\n\ndef check_1():\n    a = Stack(); b = Stack()\n    a.push(1)\n    assert len(b) == 0\n\ndef check_2():\n    s = Stack()\n    s.push(1); s.push(2); s.push(3)\n    assert s.pop() == 3\n    assert s.pop() == 2\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: bank-account
     topic: object-state
@@ -496,6 +547,16 @@ questions:
         as a tuple: `("deposit", 50)` or `("withdraw", 20)`. Failed operations are not recorded.
       * `transfer(other, amount)` moves money from this account to another `BankAccount`
         (it must fail **without changing either account** if this one cannot pay).
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["default arguments in __init__", "raise ValueError inside methods", "calling one method from another (self.withdraw(...))", "objects as arguments"]
       concepts: ["an object protects its own invariants (balance ≥ 0)", "validate before changing state"]
@@ -593,6 +654,9 @@ questions:
               assert False, "transfer beyond the balance should raise ValueError"
           assert (a.balance, b.balance) == (60, 45)
         hidden: true
+      - code: "def check_0():\n    acc = BankAccount(\"Ada\", 100)\n    assert acc.deposit(50) == 150\n    assert acc.withdraw(30) == 120\n    assert acc.balance == 120\n\ndef check_1():\n    a = BankAccount(\"A\", 100)\n    b = BankAccount(\"B\", 5)\n    a.transfer(b, 40)\n    assert (a.balance, b.balance) == (60, 45)\n    try:\n        b.transfer(a, 1000)\n    except ValueError:\n        pass\n    else:\n        assert False, \"transfer beyond the balance should raise ValueError\"\n    assert (a.balance, b.balance) == (60, 45)\n\ndef check_2():\n    acc = BankAccount(\"Ada\", 100)\n    assert acc.deposit(50) == 150\n    assert acc.withdraw(30) == 120\n    assert acc.balance == 120\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-book-repr
     topic: dunder-basics
@@ -609,6 +673,15 @@ questions:
         `Book('Dune', 'Frank Herbert', 412)`. Tip: `{self.title!r}` inside an f-string adds
         the quotes for you.
       * `book1 == book2` is `True` when title, author and pages are all equal.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["__str__", "__repr__", "!r in f-strings", "__eq__"]
       concepts: ["str is for users, repr is for developers", "value equality vs identity"]
@@ -660,6 +733,9 @@ questions:
           assert Book("A", "B", 10) != Book("A", "B", 11)
           assert Book("A", "B", 10) != "A"
         hidden: true
+      - code: "def check_0():\n    b = Book(\"Dune\", \"Frank Herbert\", 412)\n    assert str(b) == \"'Dune' by Frank Herbert\", str(b)\n\ndef check_1():\n    assert Book(\"A\", \"B\", 10) == Book(\"A\", \"B\", 10)\n    assert Book(\"A\", \"B\", 10) != Book(\"A\", \"B\", 11)\n    assert Book(\"A\", \"B\", 10) != \"A\"\n\ndef check_2():\n    b = Book(\"Dune\", \"Frank Herbert\", 412)\n    assert str(b) == \"'Dune' by Frank Herbert\", str(b)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: rectangle-class
     topic: dunder-basics
@@ -674,6 +750,16 @@ questions:
       * `is_square()` returns `True` when width equals height.
       * `str(r)` (and therefore `print(r)`) gives `Rectangle 3x4` for width 3 and height 4.
       * `repr(r)` gives `Rectangle(3, 4)`, which looks like the code that creates it.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["__str__ returns the human-friendly text", "__repr__ returns the developer-friendly text"]
       concepts: ["print() and str() use __str__; the shell and lists use __repr__"]
@@ -724,6 +810,9 @@ questions:
           assert Rectangle(5, 5).is_square() is True
           assert Rectangle(5, 6).is_square() is False
         hidden: true
+      - code: "def check_0():\n    r = Rectangle(3, 4)\n    assert r.area() == 12\n    assert r.perimeter() == 14\n\ndef check_1():\n    assert Rectangle(5, 5).is_square() is True\n    assert Rectangle(5, 6).is_square() is False\n\ndef check_2():\n    r = Rectangle(3, 4)\n    assert r.area() == 12\n    assert r.perimeter() == 14\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: vector-dunder
     topic: dunder-basics
@@ -741,6 +830,16 @@ questions:
       * `abs(v)` returns the length of the vector.
 
       Operators must return **new** vectors and leave the originals unchanged.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["__add__, __sub__, __mul__", "__eq__", "__repr__", "__abs__"]
       math: ["vector addition and scalar multiplication", "vector length √(x² + y²)"]
@@ -801,6 +900,9 @@ questions:
           assert a != b
           assert Vector(1, 1) != "not a vector"
         hidden: true
+      - code: "def check_0():\n    assert Vector(1, 2) + Vector(3, 4) == Vector(4, 6)\n\ndef check_1():\n    a = Vector(1, 1)\n    b = a + Vector(2, 2)\n    assert a == Vector(1, 1) and b == Vector(3, 3)\n    assert a != b\n    assert Vector(1, 1) != \"not a vector\"\n\ndef check_2():\n    assert Vector(1, 2) + Vector(3, 4) == Vector(4, 6)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-animal-sounds
     topic: inheritance
@@ -818,6 +920,15 @@ questions:
         list of animals.
 
       Do not define `speak` in `Dog` or `Cat`: they must inherit it.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["Define subclasses", "Override a method from a base class"]
       concepts: ["inheritance", "polymorphism: the same speak() gives different results"]
@@ -887,6 +998,9 @@ questions:
         code: |
           assert chorus([]) == []
         hidden: true
+      - code: "def check_0():\n    assert Dog(\"Rex\").speak() == \"Rex says Woof\"\n\ndef check_1():\n    assert chorus([]) == []\n\ndef check_2():\n    assert Dog(\"Rex\").speak() == \"Rex says Woof\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: shape-inheritance
     topic: inheritance
@@ -906,6 +1020,15 @@ questions:
         `super().__init__(...)` instead of re-writing the rectangle logic.
       * `Circle(radius)` inherits from `Shape`, name `"circle"`, area π·r² with
         π = 3.14159.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["class Child(Parent):", "super().__init__(...)", "overriding a method"]
       math: ["rectangle area w·h", "circle area π·r²"]
@@ -997,6 +1120,9 @@ questions:
           assert "describe" not in Circle.__dict__
           assert Shape("blob").describe() == "blob with area 0.00"
         hidden: true
+      - code: "def check_0():\n    assert Rectangle(2, 3).describe() == \"rectangle with area 6.00\"\n\ndef check_1():\n    assert \"describe\" not in Rectangle.__dict__\n    assert \"describe\" not in Circle.__dict__\n    assert Shape(\"blob\").describe() == \"blob with area 0.00\"\n\ndef check_2():\n    assert Rectangle(2, 3).describe() == \"rectangle with area 6.00\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-employee-pay
     topic: inheritance
@@ -1014,6 +1140,15 @@ questions:
         `add_report(employee)` appends an employee to `reports`.
       * `team_pay(manager)` (a plain function) returns the manager's annual pay plus the
         annual pay of every direct report.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["Call a base implementation with super()", "Extend a calculation in a subclass"]
       concepts: ["extending, not replacing, a parent method", "a subclass object works wherever the parent is expected"]
@@ -1095,6 +1230,9 @@ questions:
           assert mid.reports == []
           assert isinstance(mid, Employee)
         hidden: true
+      - code: "def check_0():\n    e = Employee(\"Ana\", 50000)\n    assert e.annual_pay() == 50000\n    assert str(e) == \"Ana: 50000\"\n\ndef check_1():\n    boss = Manager(\"Big\", 100, 10)\n    mid = Manager(\"Mid\", 50, 5)\n    boss.add_report(mid)\n    assert team_pay(boss) == 165\n    assert mid.reports == []\n    assert isinstance(mid, Employee)\n\ndef check_2():\n    e = Employee(\"Ana\", 50000)\n    assert e.annual_pay() == 50000\n    assert str(e) == \"Ana: 50000\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-note-tags
     topic: class-attributes
@@ -1110,6 +1248,15 @@ questions:
       * `add_tag(tag)` appends a tag; if the note already has `Note.max_tags` tags, raise
         `ValueError` instead. Adding a tag that is already present does nothing.
       * Changing `Note.max_tags` must change the limit for every note.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["Define class attributes", "Create independent collections in an instance"]
       concepts: ["a mutable class attribute is shared by all objects", "class attributes as shared settings"]
@@ -1183,6 +1330,9 @@ questions:
               Note.max_tags = 3
           assert "max_tags" not in vars(n)
         hidden: true
+      - code: "def check_0():\n    Note.max_tags = 3\n    a = Note(\"buy milk\"); b = Note(\"call mum\")\n    a.add_tag(\"shopping\")\n    assert a.tags == [\"shopping\"] and b.tags == [], (a.tags, b.tags)\n\ndef check_1():\n    Note.max_tags = 1\n    try:\n        n = Note(\"x\")\n        n.add_tag(\"a\")\n        try:\n            n.add_tag(\"b\")\n        except ValueError:\n            pass\n        else:\n            assert False, \"with max_tags = 1 the 2nd tag should fail\"\n    finally:\n        Note.max_tags = 3\n    assert \"max_tags\" not in vars(n)\n\ndef check_2():\n    Note.max_tags = 3\n    a = Note(\"buy milk\"); b = Note(\"call mum\")\n    a.add_tag(\"shopping\")\n    assert a.tags == [\"shopping\"] and b.tags == [], (a.tags, b.tags)\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: ticket-counter
     topic: class-attributes
@@ -1198,6 +1348,16 @@ questions:
         the first ticket gets 1, the next 2, and so on.
       * `str(ticket)` returns `"#<number> <event>"`, e.g. `"#3 Concert"`.
       * A class method `Ticket.reset()` sets the counter back to 0.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["attributes defined in the class body", "ClassName.attribute", "@classmethod and cls"]
       concepts: ["class attributes are shared by every instance", "self.x = ... creates an instance attribute that hides the class one", "always update shared counters through the class"]
@@ -1255,6 +1415,9 @@ questions:
           t = Ticket("x")
           assert "issued" not in vars(t)
         hidden: true
+      - code: "def check_0():\n    Ticket.reset()\n    a = Ticket(\"Concert\")\n    b = Ticket(\"Concert\")\n    c = Ticket(\"Match\")\n    assert (a.number, b.number, c.number) == (1, 2, 3)\n    assert Ticket.issued == 3\n\ndef check_1():\n    Ticket.reset()\n    t = Ticket(\"x\")\n    assert \"issued\" not in vars(t)\n\ndef check_2():\n    Ticket.reset()\n    a = Ticket(\"Concert\")\n    b = Ticket(\"Concert\")\n    c = Ticket(\"Match\")\n    assert (a.number, b.number, c.number) == (1, 2, 3)\n    assert Ticket.issued == 3\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-person-name
     topic: properties
@@ -1271,6 +1434,16 @@ questions:
 
       Because they are computed, changing `p.first` must update `p.full_name` immediately.
       They are used without parentheses: `p.full_name`, not `p.full_name()`.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["@property", "computed attributes", "str.upper()"]
       concepts: ["don't store the same fact twice", "properties are accessed like attributes"]
@@ -1316,6 +1489,9 @@ questions:
           assert isinstance(Person.full_name, property)
           assert isinstance(Person.initials, property)
         hidden: true
+      - code: "def check_0():\n    p = Person(\"Ada\", \"Lovelace\")\n    assert p.full_name == \"Ada Lovelace\"\n    assert p.initials == \"A.L.\"\n\ndef check_1():\n    assert isinstance(Person.full_name, property)\n    assert isinstance(Person.initials, property)\n\ndef check_2():\n    p = Person(\"Ada\", \"Lovelace\")\n    assert p.full_name == \"Ada Lovelace\"\n    assert p.initials == \"A.L.\"\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: oop-product-price
     topic: properties
@@ -1330,6 +1506,15 @@ questions:
         value is negative, and otherwise stores it rounded to 2 decimals.
       * `apply_discount(percent)` lowers the price by that percentage (0–100) by assigning
         `self.price`, so the rounding rule applies. A percent outside 0–100 raises `ValueError`.
+
+      **Before you code.** Trace two instances side by side. Which operation should
+      change which instance?
+    debrief: |
+      Calls on separate instances should act on their own data. Compare the
+      returned value and state after each call.
+
+      **Try the variation.** Add a read-only summary method and verify that
+      inspecting an instance leaves it unchanged.
     topics:
       syntax: ["@property", "@price.setter", "self._price", "round(x, 2)"]
       math: ["Percentage discounts", "Rounding a price to cents"]
@@ -1407,6 +1592,9 @@ questions:
           assert p.price == 6.69, p.price
           assert isinstance(Product.price, property)
         hidden: true
+      - code: "def check_0():\n    p = Product(\"Pen\", 1.239)\n    assert p.price == 1.24\n\ndef check_1():\n    p = Product(\"Mug\", 9.99)\n    for bad in (-5, 101):\n        try:\n            p.apply_discount(bad)\n        except ValueError:\n            pass\n        else:\n            assert False, f\"apply_discount({bad}) should raise ValueError\"\n    assert p.price == 9.99\n    p.apply_discount(33)\n    assert p.price == 6.69, p.price\n    assert isinstance(Product.price, property)\n\ndef check_2():\n    p = Product(\"Pen\", 1.239)\n    assert p.price == 1.24\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"
 
   - id: temperature-property
     topic: properties
@@ -1422,6 +1610,16 @@ questions:
       * `fahrenheit` is a property computed from Celsius (°F = °C × 9/5 + 32). It also has a
         **setter**: `t.fahrenheit = 212` stores 100 °C (and the same absolute-zero check applies).
       * Store the real value in a "private" attribute such as `self._celsius`.
+
+      **Before you code.** Write a two-step trace. Which data should still belong
+      to the same object after the second operation, and which data should be
+      fresh?
+    debrief: |
+      An operation can return a value and change state. Trace those effects
+      separately and check them with an independent object.
+
+      **Try the variation.** Add a way to inspect the state without changing it,
+      and explain why the next operation should behave as before.
     topics:
       syntax: ["@property", "@celsius.setter", "a leading underscore means \"internal, don't touch\""]
       math: ["°F = °C × 9/5 + 32", "°C = (°F − 32) × 5/9", "absolute zero is −273.15 °C"]
@@ -1493,3 +1691,6 @@ questions:
           assert isinstance(Temperature.celsius, property)
           assert isinstance(Temperature.fahrenheit, property)
         hidden: true
+      - code: "def check_0():\n    t = Temperature(100)\n    assert t.celsius == 100\n    assert abs(t.fahrenheit - 212) < 1e-9\n\ndef check_1():\n    assert isinstance(Temperature.celsius, property)\n    assert isinstance(Temperature.fahrenheit, property)\n\ndef check_2():\n    t = Temperature(100)\n    assert t.celsius == 100\n    assert abs(t.fahrenheit - 212) < 1e-9\n\ncheck_0()\ncheck_1()\ncheck_2()\n"
+        hidden: true
+        label: "Independent checks in the same session"

@@ -72,6 +72,16 @@ questions:
 
       Write `regression_errors(y_true, y_pred)` returning `[mse, mae, rmse]`
       as floats. The lists have the same length (`>= 1`).
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["np.mean", "np.abs", "np.sqrt", "array ** 2"]
       math: ["squared error", "absolute value", "square root"]
@@ -152,6 +162,9 @@ questions:
       - 1.0
       - 1.172604
       hidden: true
+    - args: [[0, -1], [0, -1]]
+      expected: [0.0, 0.0, 0.0]
+      hidden: true
 
   - id: ml-classification-metrics
     topic: measure-prediction-quality
@@ -178,6 +191,16 @@ questions:
       Write `binary_metrics(y_true, y_pred)` (lists of 0s and 1s, same length
       `>= 1`) returning `[accuracy, precision, recall, f1]` as floats. Whenever
       a denominator is 0, that metric is `0.0`.
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["(a == 1) & (b == 0)", "mask.sum()", "guarding against division by zero"]
       math: ["fractions and ratios", "harmonic mean"]
@@ -286,6 +309,9 @@ questions:
       - 0.0
       - 0.0
       hidden: true
+    - args: [[0, 0, 0], [1, 0, 0]]
+      expected: [0.6666666666666666, 0.0, 0.0, 0.0]
+      hidden: true
 
   - id: ml-gradient-step
     topic: fit-a-linear-model
@@ -310,6 +336,16 @@ questions:
 
       Write `gd_step(X, y, w, b, lr)` that performs **one** step and returns
       `[new_w, new_b]` (`new_w` as an array or list, `new_b` as a float).
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["X @ w + b", "X.T @ residual", "len(y)"]
       math: ["partial derivatives", "chain rule", "gradient of mean squared error"]
@@ -416,6 +452,9 @@ questions:
         - 0.15
       - 0.1
       hidden: true
+    - args: [[[0], [0]], [2, -2], [3], 0, 0.1]
+      expected: [[3.0], 0.0]
+      hidden: true
 
   - id: ml-train-linear-regression
     topic: fit-a-linear-model
@@ -435,6 +474,16 @@ questions:
       gradient descent steps with learning rate `lr`, and returns
       `[w, b]`. Compute both gradients from the **same** old parameters before
       updating either.
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["np.zeros(d)", "for _ in range(epochs)", "X.shape"]
       math: ["gradient of mean squared error"]
@@ -544,6 +593,9 @@ questions:
       - - 0.897616
       - 0.360005
       hidden: true
+    - args: [[[0], [1]], [2, 2], 0.1, 2]
+      expected: [[0.33999999999999997], 0.7000000000000001]
+      hidden: true
 
   - id: ml-least-squares
     topic: fit-a-linear-model
@@ -554,6 +606,15 @@ questions:
     packages: [numpy]
     statement: |
       Given a feature matrix X and corresponding numeric targets y, fit a linear model with both weights and an intercept that minimizes squared prediction errors. Return [w, b], with one weight per feature column and one scalar intercept. Every test has a unique best fit.
+
+      **Before you code.** Trace a small input with two equal values in different
+      positions. Does the task treat them as one value or two occurrences?
+    debrief: |
+      Value equality and position identity answer different questions. Verify both
+      the number of results and which positions contributed.
+
+      **Try the variation.** Return counts of qualifying occurrences as well as the
+      original result. Explain what you would have to remember.
     topics:
       syntax: ["Add a constant feature column", "Use NumPy's least-squares routine", "Separate a fitted weight vector from its intercept"]
       math: ["normal equations AᵀAθ = Aᵀy", "minimising a sum of squares"]
@@ -651,6 +712,9 @@ questions:
       - - 0.0
       - 4.0
       hidden: true
+    - args: [[[0], [1], [2]], [-3, -4, -5]]
+      expected: [[-1.0000000000000002], -2.9999999999999996]
+      hidden: true
 
   - id: ml-knn-classifier
     topic: learn-from-nearby-points
@@ -674,6 +738,16 @@ questions:
         **smallest** label.
 
       `1 <= k <= len(X_train)`.
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["Sort distances while retaining original indexes", "Read neighbors in ranked order", "Count labels"]
       math: ["Euclidean distance"]
@@ -724,6 +798,9 @@ questions:
         expected: [1, 1]
         hidden: true
         explain: "From (0, 0), both (3, 4) and (-3, -4) are 5 away; (3, 4) comes first. Votes 1 and 2 tie, so 1 wins. From (3, 4): itself (label 2) and (0, 0) / (6, 8) at distance 5, (0, 0) first: votes 2 and 1 tie, so 1."
+      - args: [[[0], [2], [3]], [0, 1, 1], [[1], [2.1]], 3]
+        expected: [1, 1]
+        hidden: true
 
   - id: ml-kmeans-step
     topic: learn-from-nearby-points
@@ -749,6 +826,16 @@ questions:
 
       Try to compute all point-to-centroid distances at once with
       broadcasting: `X[:, None, :] - C[None, :, :]` has shape `(n, k, d)`.
+
+      **Before you code.** Trace one training example or prediction by hand. Mark
+      which values are inputs, which are predictions, and which are measured
+      against the label.
+    debrief: |
+      Distinguish the model output from the quantity used to update or evaluate it.
+      Verify which values are computed per example and which combine a batch.
+
+      **Try the variation.** Report per-example results as well as the final batch
+      result so you can investigate a surprising aggregate.
     topics:
       syntax: ["Broadcast points against a collection of centers", "Find indexes of smallest values along an axis", "Select cluster members with masks"]
       math: ["Euclidean distance", "centroid = mean of points"]
@@ -792,4 +879,7 @@ questions:
         hidden: true
       - args: [[[1, 1, 1], [2, 2, 2], [9, 9, 9]], [[0, 0, 0], [10, 10, 10]]]
         expected: [[0, 0, 1], [[1.5, 1.5, 1.5], [9.0, 9.0, 9.0]]]
+        hidden: true
+      - args: [[[0, 0], [0, 2]], [[0, 1], [100, 100]]]
+        expected: [[0, 0], [[0.0, 1.0], [100.0, 100.0]]]
         hidden: true
