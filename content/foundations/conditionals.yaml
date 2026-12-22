@@ -539,7 +539,7 @@ questions:
       the tests that would catch an off-by-one error.
     topics:
       syntax: ["or", "== on strings"]
-      concepts: ["each side of or needs its own comparison: ch == \"a\" or ch == \"e\""]
+      concepts: ["Combining equality checks with Boolean OR"]
     starter: |
       ch = input()
       if ch == "a" or "e" or "i" or "o" or "u":

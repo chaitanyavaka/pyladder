@@ -1813,7 +1813,7 @@
          "== on strings"
         ],
         "concepts": [
-         "each side of or needs its own comparison: ch == \"a\" or ch == \"e\""
+         "Combining equality checks with Boolean OR"
         ]
        },
        "starter": "ch = input()\nif ch == \"a\" or \"e\" or \"i\" or \"o\" or \"u\":\n    print(\"Vowel\")\nelse:\n    print(\"Consonant\")\n",
@@ -8016,7 +8016,7 @@
        "title": "The Late-Binding Trap",
        "difficulty": "hard",
        "mode": "assert",
-       "statement": "`make_adders(n)` should return a list of `n` functions where the function at index `i`\nadds `i` to its argument: `make_adders(3)[2](10) == 12`.\n\nThe starter code looks right but every function adds the **same** number, because each\nlambda looks up `i` only when it is called, after the loop has finished. Fix it so each\nfunction remembers its own `i`.\n\n**Before you code.** Write down which values are local to a call and which\nneed to survive it. Predict what changes when a second call is made.",
+       "statement": "`make_adders(n)` should return a list of `n` functions where the function at index `i`\nadds `i` to its argument: `make_adders(3)[2](10) == 12`.\n\nThe functions may be called after `make_adders` returns. Each one must\nremember its own index even after all the other functions are created.\n\n**Before you code.** Write down which values are local to a call and which\nneed to survive it. Predict what changes when a second call is made.",
        "topics": {
         "syntax": [
          "Capture a loop value with a default argument or a function factory"
@@ -8372,7 +8372,7 @@
        "title": "Pre-filled Functions with partial",
        "difficulty": "medium",
        "mode": "assert",
-       "statement": "The starter gives you `power(base, exp)`. Using `functools.partial`, define three new\nfunctions **as variables** (not with `def`):\n\n* `square`: `square(x)` returns x².\n* `cube`: `cube(x)` returns x³.\n* `from_binary`: `from_binary(\"101\")` returns `5`, by pre-filling `int`'s `base`\n  keyword.\n\n**Before you code.** Write down which values are local to a call and which\nneed to survive it. Predict what changes when a second call is made.",
+       "statement": "Write `power(base, exp)` that raises `base` to the power `exp`. Then use\n`functools.partial` to define three functions as variables:\n\n* `square`: `square(x)` returns x².\n* `cube`: `cube(x)` returns x³.\n* `from_binary`: `from_binary(\"101\")` returns `5`, by pre-filling `int`'s `base`\n  keyword.\n\n**Before you code.** Write down which values are local to a call and which\nneed to survive it. Predict what changes when a second call is made.",
        "topics": {
         "syntax": [
          "Use functools.partial to pre-fill arguments",
@@ -14002,7 +14002,7 @@
        "title": "The Shared List Bug",
        "difficulty": "easy",
        "mode": "assert",
-       "statement": "The starter `Note` class has a classic bug: every note shares the same tag list.\nFix it and finish the class.\n\n* `Note(text)` stores `text` and gives **each note its own** list `tags`.\n* The class attribute `max_tags = 3` is a limit shared by all notes.\n* `add_tag(tag)` appends a tag; if the note already has `Note.max_tags` tags, raise\n  `ValueError` instead. Adding a tag that is already present does nothing.\n* Changing `Note.max_tags` must change the limit for every note.\n\n**Before you code.** Trace two instances side by side. Which operation should\nchange which instance?",
+       "statement": "Write a `Note` class for a collection of notes. Adding a tag to one\nnote must leave the other notes' tags alone.\n\n* `Note(text)` stores `text` and gives **each note its own** list `tags`.\n* The class attribute `max_tags = 3` is a limit shared by all notes.\n* `add_tag(tag)` appends a tag; if the note already has `Note.max_tags` tags, raise\n  `ValueError` instead. Adding a tag that is already present does nothing.\n* Changing `Note.max_tags` must change the limit for every note.\n\n**Before you code.** Trace two instances side by side. Which operation should\nchange which instance?",
        "topics": {
         "syntax": [
          "Define class attributes",
@@ -24064,7 +24064,7 @@
        "title": "Reverse a Linked List",
        "difficulty": "easy",
        "mode": "assert",
-       "statement": "Write `reverse_list(head)` that reverses a singly linked list **in place**\nand returns the new head. An empty list is `None`.\n\nKeep the `ListNode` class from the starter: the tests build lists with it.\n\n**Constraints:** `0 <=` number of nodes `<= 5000`\n\n**Goal:** O(n) time and O(1) extra memory (do not copy values into a\nPython list).\n\n**Before you code.** Sketch the input before and after one change. Which\nparts still need their original values to finish the task?",
+       "statement": "Write `reverse_list(head)` that reverses a singly linked list **in place**\nand returns the new head. An empty list is `None`.\n\nPyLadder supplies `ListNode` with `val` and `next` attributes.\n\n**Constraints:** `0 <=` number of nodes `<= 5000`\n\n**Goal:** O(n) time and O(1) extra memory (do not copy values into a\nPython list).\n\n**Before you code.** Sketch the input before and after one change. Which\nparts still need their original values to finish the task?",
        "topics": {
         "syntax": [
          "Track node references",
@@ -24138,7 +24138,8 @@
          "url": "https://leetcode.com/problems/reverse-linked-list/"
         }
        ],
-       "topic": "follow-and-change-links"
+       "topic": "follow-and-change-links",
+       "providedNode": "ListNode"
       },
       {
        "id": "middle-of-linked-list",
@@ -24215,7 +24216,8 @@
          "url": "https://leetcode.com/problems/middle-of-the-linked-list/"
         }
        ],
-       "topic": "follow-and-change-links"
+       "topic": "follow-and-change-links",
+       "providedNode": "ListNode"
       },
       {
        "id": "merge-two-sorted-lists",
@@ -24303,7 +24305,8 @@
          "url": "https://leetcode.com/problems/merge-two-sorted-lists/"
         }
        ],
-       "topic": "follow-and-change-links"
+       "topic": "follow-and-change-links",
+       "providedNode": "ListNode"
       },
       {
        "id": "linked-list-cycle",
@@ -24388,7 +24391,8 @@
          "url": "https://leetcode.com/problems/linked-list-cycle/"
         }
        ],
-       "topic": "advance-pointers-at-different-speeds"
+       "topic": "advance-pointers-at-different-speeds",
+       "providedNode": "ListNode"
       },
       {
        "id": "remove-nth-from-end",
@@ -24469,7 +24473,8 @@
          "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/"
         }
        ],
-       "topic": "advance-pointers-at-different-speeds"
+       "topic": "advance-pointers-at-different-speeds",
+       "providedNode": "ListNode"
       }
      ]
     },
@@ -25670,7 +25675,7 @@
        "title": "Height of a Tree",
        "difficulty": "easy",
        "mode": "assert",
-       "statement": "Write `max_depth(root)` that returns the number of nodes on the **longest\npath from the root down to a leaf**. An empty tree (`None`) has depth 0.\n\nKeep the `TreeNode` class from the starter: the tests build trees with it.\nTrees in the test labels are written level by level, with `None` for a\nmissing child (the way LeetCode shows them).\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`\n\n**Goal:** O(n), one short recursive function.\n\n**Before you code.** Write a two-step trace. Which data should still belong\nto the same object after the second operation, and which data should be\nfresh?",
+       "statement": "Write `max_depth(root)` that returns the number of nodes on the **longest\npath from the root down to a leaf**. An empty tree (`None`) has depth 0.\n\nPyLadder supplies `TreeNode` with `val`, `left` and `right` attributes.\nTrees in the test labels are written level by level, with `None` for a\nmissing child (the way LeetCode shows them).\n\n**Constraints:** `0 <=` number of nodes `<= 10**4`\n\n**Goal:** O(n), one short recursive function.\n\n**Before you code.** Write a two-step trace. Which data should still belong\nto the same object after the second operation, and which data should be\nfresh?",
        "topics": {
         "concepts": [
          "Measure tree depth using subtree results",
@@ -25741,7 +25746,8 @@
          "url": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
         }
        ],
-       "topic": "traverse-a-binary-tree"
+       "topic": "traverse-a-binary-tree",
+       "providedNode": "TreeNode"
       },
       {
        "id": "invert-binary-tree",
@@ -25821,7 +25827,8 @@
          "url": "https://leetcode.com/problems/invert-binary-tree/"
         }
        ],
-       "topic": "traverse-a-binary-tree"
+       "topic": "traverse-a-binary-tree",
+       "providedNode": "TreeNode"
       },
       {
        "id": "same-tree",
@@ -25904,7 +25911,8 @@
          "url": "https://leetcode.com/problems/same-tree/"
         }
        ],
-       "topic": "traverse-a-binary-tree"
+       "topic": "traverse-a-binary-tree",
+       "providedNode": "TreeNode"
       },
       {
        "id": "level-order-traversal",
@@ -25986,7 +25994,8 @@
          "url": "https://leetcode.com/problems/binary-tree-level-order-traversal/"
         }
        ],
-       "topic": "traverse-a-binary-tree"
+       "topic": "traverse-a-binary-tree",
+       "providedNode": "TreeNode"
       },
       {
        "id": "validate-bst",
@@ -26075,7 +26084,8 @@
          "url": "https://leetcode.com/problems/validate-binary-search-tree/"
         }
        ],
-       "topic": "carry-bounds-and-path-totals"
+       "topic": "carry-bounds-and-path-totals",
+       "providedNode": "TreeNode"
       },
       {
        "id": "lca-bst",
@@ -26153,7 +26163,8 @@
          "url": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/"
         }
        ],
-       "topic": "carry-bounds-and-path-totals"
+       "topic": "carry-bounds-and-path-totals",
+       "providedNode": "TreeNode"
       },
       {
        "id": "max-path-sum",
@@ -26236,7 +26247,8 @@
          "url": "https://leetcode.com/problems/binary-tree-maximum-path-sum/"
         }
        ],
-       "topic": "carry-bounds-and-path-totals"
+       "topic": "carry-bounds-and-path-totals",
+       "providedNode": "TreeNode"
       }
      ]
     },

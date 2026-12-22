@@ -1,4 +1,5 @@
 id: linked-list
+providedNode: ListNode
 title: Linked Lists
 summary: |
   A chain of nodes where each node points to the next one. No indexing, so you
@@ -56,7 +57,7 @@ questions:
       Write `reverse_list(head)` that reverses a singly linked list **in place**
       and returns the new head. An empty list is `None`.
 
-      Keep the `ListNode` class from the starter: the tests build lists with it.
+      PyLadder supplies `ListNode` with `val` and `next` attributes.
 
       **Constraints:** `0 <=` number of nodes `<= 5000`
 

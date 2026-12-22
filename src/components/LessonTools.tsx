@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { lessonHref, type ChallengeLink } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
+import { skillDocumentation } from '../lib/skillDocumentation'
 import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
@@ -16,9 +17,10 @@ interface LearningTopicsProps {
   title?: string
   linkSkill?: (skill: string) => StudyLesson
   from?: ChallengeLink
+  moduleId?: string
 }
 
-export function LearningTopics({ topics, title = 'What to learn', linkSkill, from }: LearningTopicsProps) {
+export function LearningTopics({ topics, title = 'What to learn', linkSkill, from, moduleId }: LearningTopicsProps) {
   const listed = new Set<string>()
   const groups = skillGroups.flatMap((group) => {
     const start = listed.size + 1
@@ -36,16 +38,21 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   return (
     <section className="learning-topics" aria-label={title}>
       <h4>{title}</h4>
-      {linkSkill && <p className="learning-help">Select a skill to open its lesson on the roadmap.</p>}
+      {linkSkill && <p className="learning-help">Python skills open documentation in a new tab. Other skills open a lesson.</p>}
       {groups.map(({ key, label, icon, start, items }) => (
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
           <ol start={start}>
             {items.map((item) => {
-              const lesson = linkSkill?.(item)
+              const documentation = key === 'syntax' ? skillDocumentation(item, moduleId) : undefined
+              const lesson = documentation ? undefined : linkSkill?.(item)
               return (
                 <li key={item}>
-                  {lesson ? (
+                  {documentation ? (
+                    <a href={documentation} target="_blank" rel="noopener noreferrer" aria-label={item + ' documentation'}>
+                      {item}
+                    </a>
+                  ) : lesson ? (
                     <a
                       href={lessonHref(lesson, from)}
                       aria-label={item + ', lesson: ' + lesson.title}

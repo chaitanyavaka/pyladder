@@ -175,7 +175,7 @@ export default function Roadmap({ track, progress, lesson, backHref }: RoadmapPr
                                 <ChevronLeft size={16} /> Back to challenge
                               </a>
                             )}
-                            <LearningTopics topics={l.topics} />
+                            <LearningTopics topics={l.topics} moduleId={m.id} />
                             <div className="statement" dangerouslySetInnerHTML={{ __html: markdown(l.learn) }} />
                             {l.example && <TryIt code={l.example} />}
                             <h3 className="rm-practice-heading">Practice this topic</h3>

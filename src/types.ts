@@ -44,6 +44,7 @@ export interface Question {
   function?: string
   compare?: string
   setup?: string
+  providedNode?: 'ListNode' | 'TreeNode'
   packages?: string[]
   practice?: { name: string; url: string }[]
   topic: string

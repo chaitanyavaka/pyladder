@@ -91,7 +91,11 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
   interview?: InterviewEditor
 }) {
   const q = loc.question
-  const [code, setCode] = useState(() => (interview ? interview.draft : savedCode.get(q.id, review)) ?? q.starter)
+  const [code, setCode] = useState(() => {
+    const draft = interview ? interview.draft : savedCode.get(q.id, review)
+    if (draft == null || draft.replace(/\r\n/g, '\n').trimEnd() === q.starter.trimEnd()) return ''
+    return draft
+  })
   const [outcome, setOutcome] = useState<Outcome | null>(null)
   const [busy, setBusy] = useState<TestAction | 'play' | null>(null)
   const [tab, setTab] = useState<'edit' | 'cases' | 'result' | 'play'>(narrow ? 'edit' : 'cases')
@@ -160,7 +164,7 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
     setBusy('play')
     interview?.onActivity(true)
     setTab('play')
-    const r = await runner.runPlayground(code, stdin, q.packages)
+    const r = await runner.runPlayground(code, stdin, q.packages, q.providedNode)
     setPlay({
       stdout: r.stdout,
       error: r.error,
@@ -198,9 +202,9 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
   const selectedTest = outcome?.tests[caseIdx]
 
   function resetCode() {
-    if (code !== q.starter && !window.confirm('Replace your code with the starter code?')) return
-    setCode(q.starter)
-    if (interview) interview.onDraft(q.starter)
+    if (code && !window.confirm('Clear your code?')) return
+    setCode('')
+    if (interview) interview.onDraft('')
     else savedCode.clear(q.id, review)
   }
 
@@ -226,7 +230,7 @@ export default function EditorArea({ loc, theme, narrow, review = false, intervi
           <button
             className="btn btn-ghost btn-sm"
             onClick={resetCode}
-            title="Reset to starter code"
+            title="Clear editor"
           >
             <Reset size={13} /> Reset
           </button>

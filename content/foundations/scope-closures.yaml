@@ -519,9 +519,8 @@ questions:
       `make_adders(n)` should return a list of `n` functions where the function at index `i`
       adds `i` to its argument: `make_adders(3)[2](10) == 12`.
 
-      The starter code looks right but every function adds the **same** number, because each
-      lambda looks up `i` only when it is called, after the loop has finished. Fix it so each
-      function remembers its own `i`.
+      The functions may be called after `make_adders` returns. Each one must
+      remember its own index even after all the other functions are created.
 
       **Before you code.** Write down which values are local to a call and which
       need to survive it. Predict what changes when a second call is made.
@@ -836,8 +835,8 @@ questions:
     difficulty: medium
     mode: assert
     statement: |
-      The starter gives you `power(base, exp)`. Using `functools.partial`, define three new
-      functions **as variables** (not with `def`):
+      Write `power(base, exp)` that raises `base` to the power `exp`. Then use
+      `functools.partial` to define three functions as variables:
 
       * `square`: `square(x)` returns x².
       * `cube`: `cube(x)` returns x³.

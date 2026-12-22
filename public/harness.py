@@ -157,8 +157,25 @@ def _register_source(code):
     linecache.cache[FILENAME] = (len(code), None, code.splitlines(True), FILENAME)
 
 
-def _exec_user(code, sandbox):
+PROVIDED_NODES = {
+    "ListNode": """class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+""",
+    "TreeNode": """class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+""",
+}
+
+
+def _exec_user(code, sandbox, provided_node=None):
     ns = sandbox.namespace()
+    if provided_node in PROVIDED_NODES:
+        exec(compile(PROVIDED_NODES[provided_node], "<provided node>", "exec"), ns)
     exec(compile(code, FILENAME, "exec"), ns)
     return ns
 
@@ -231,7 +248,7 @@ def _run_function_test(code, test, job):
         args, expected = test.get("args", []), test.get("expected")
     with sandbox:
         try:
-            ns = _exec_user(code, sandbox)
+            ns = _exec_user(code, sandbox, job.get("providedNode"))
             fn = ns.get(name)
             if not callable(fn):
                 raise NameError(f"Function '{name}' was not found. Keep the function name from the starter code.")
@@ -265,7 +282,7 @@ def _run_assert_test(code, test, job):
     profile = _case_profile(job)
     with sandbox:
         try:
-            ns = _exec_user(code, sandbox)
+            ns = _exec_user(code, sandbox, job.get("providedNode"))
         except BaseException as exc:  # noqa: BLE001
             error = _format_error(exc)
         else:
@@ -323,14 +340,14 @@ def run_job(job_json):
     return json.dumps({"results": results, "syntaxError": None})
 
 
-def run_playground(code, stdin_text=""):
+def run_playground(code, stdin_text="", provided_node=None):
     """Run code freely (no tests) and return its output."""
     _register_source(code)
     sandbox = _Sandbox(stdin_text)
     error = None
     with sandbox:
         try:
-            _exec_user(code, sandbox)
+            _exec_user(code, sandbox, provided_node)
         except SystemExit:
             pass
         except BaseException as exc:  # noqa: BLE001

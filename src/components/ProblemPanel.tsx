@@ -27,6 +27,7 @@ function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
       <LearningTopics
         title="Skills you need to learn"
         topics={loc.question.topics}
+        moduleId={module.id}
         linkSkill={(skill) => challengeSkillLesson(loc, skill)}
         from={{ id: loc.question.id, review }}
       />
@@ -105,7 +106,7 @@ export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }
   const submission = {
     stdout: hasInput ? 'Read from standard input and print only the requested output.' : 'No input is provided. Print the requested output.',
     function: `Keep the name ${q.function} and return the requested value.`,
-    assert: 'Implement the names shown in the starter code. The sample checks call your code directly.',
+    assert: 'Implement the function or class named in the problem. The sample checks call your code directly.',
   }[q.mode]
 
   return (
@@ -165,6 +166,7 @@ export default function ProblemPanel({ loc, progress, review, onOpenCurriculum }
             <aside className="submission-guide" aria-label="What to submit">
               <strong>What to submit</strong>
               <span>{submission}</span>
+              {q.providedNode && <span>PyLadder supplies <code>{q.providedNode}</code> for this challenge.</span>}
             </aside>
             <ChallengeExamples loc={loc} />
             {hiddenCount > 0 && (

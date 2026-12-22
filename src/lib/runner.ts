@@ -20,6 +20,7 @@ interface TestJob {
   function?: string
   compare: string
   setup?: string
+  providedNode?: Question['providedNode']
 }
 
 interface ExecutionRequest {
@@ -29,7 +30,7 @@ interface ExecutionRequest {
 
 type WorkerRequest = ExecutionRequest & (
   | { kind: 'tests'; job: TestJob }
-  | { kind: 'playground'; stdin: string }
+  | { kind: 'playground'; stdin: string; providedNode?: Question['providedNode'] }
 )
 
 interface PlaygroundOutput {
@@ -99,7 +100,7 @@ class PythonRunner {
     this.setState({ status: 'loading', text: 'Starting Python…' })
 
     try {
-      const worker = new Worker(new URL('py-worker.js?v=2', document.baseURI), { type: 'module' })
+      const worker = new Worker(new URL('py-worker.js?v=3', document.baseURI), { type: 'module' })
       this.worker = worker
       worker.onmessage = (event: MessageEvent<WorkerResponse>) => {
         if (this.worker === worker) this.handleMessage(event.data)
@@ -214,6 +215,7 @@ class PythonRunner {
         function: question.function,
         compare: question.compare ?? 'exact',
         setup: question.setup,
+        providedNode: question.providedNode,
       },
     }, BASE_TEST_TIMEOUT_MS + tests.length * PER_TEST_ALLOWANCE_MS)
 
@@ -223,8 +225,8 @@ class PythonRunner {
     return { results: [], syntaxError: null, crashed: message }
   }
 
-  async runPlayground(code: string, stdin: string, packages: string[] = []): Promise<PlaygroundResult> {
-    const result = await this.execute({ kind: 'playground', code, stdin, packages }, PLAYGROUND_TIMEOUT_MS)
+  async runPlayground(code: string, stdin: string, packages: string[] = [], providedNode?: Question['providedNode']): Promise<PlaygroundResult> {
+    const result = await this.execute({ kind: 'playground', code, stdin, packages, providedNode }, PLAYGROUND_TIMEOUT_MS)
 
     if (result.type === 'playground-result') return result.result
     if (result.type === 'timeout') return { stdout: '', error: null, timedOut: true }

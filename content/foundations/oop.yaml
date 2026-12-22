@@ -1240,8 +1240,8 @@ questions:
     difficulty: easy
     mode: assert
     statement: |
-      The starter `Note` class has a classic bug: every note shares the same tag list.
-      Fix it and finish the class.
+      Write a `Note` class for a collection of notes. Adding a tag to one
+      note must leave the other notes' tags alone.
 
       * `Note(text)` stores `text` and gives **each note its own** list `tags`.
       * The class attribute `max_tags = 3` is a limit shared by all notes.

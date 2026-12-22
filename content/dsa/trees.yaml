@@ -1,4 +1,5 @@
 id: trees
+providedNode: TreeNode
 title: Binary Trees
 summary: |
   Each node has up to two children. Almost every tree problem is a short
@@ -52,7 +53,7 @@ questions:
       Write `max_depth(root)` that returns the number of nodes on the **longest
       path from the root down to a leaf**. An empty tree (`None`) has depth 0.
 
-      Keep the `TreeNode` class from the starter: the tests build trees with it.
+      PyLadder supplies `TreeNode` with `val`, `left` and `right` attributes.
       Trees in the test labels are written level by level, with `None` for a
       missing child (the way LeetCode shows them).
 

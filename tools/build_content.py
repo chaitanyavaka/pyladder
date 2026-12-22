@@ -145,6 +145,7 @@ def build_job(q, code):
         "function": q.get("function"),
         "compare": q.get("compare", "exact"),
         "setup": q.get("setup"),
+        "providedNode": q.get("providedNode"),
     }
 
 
@@ -293,7 +294,7 @@ def validate_question(q, where, p, seen_ids, *, require_complexity=False):
         out["complexity"] = complexity
     if isinstance(debrief, str) and debrief.strip():
         out["debrief"] = debrief.strip()
-    for key in ("function", "compare", "setup", "packages", "practice", "topic"):
+    for key in ("function", "compare", "setup", "packages", "practice", "topic", "providedNode"):
         if q.get(key):
             out[key] = q[key]
     return out
@@ -328,8 +329,17 @@ def build_module(track_id, module_id, args, problems, seen_ids):
         if not document.get(key):
             problems.error(where, f"missing '{key}'")
 
+    provided_node = document.get("providedNode")
+    if provided_node is not None and (
+        not isinstance(provided_node, str) or provided_node not in harness.PROVIDED_NODES
+    ):
+        problems.error(where, "providedNode must be ListNode or TreeNode")
+        provided_node = None
+
     questions = []
     for index, question in enumerate(document.get("questions") or [], 1):
+        if provided_node is not None:
+            question = {**question, "providedNode": provided_node}
         where_question = f"{where} #{index} {question.get('id', '?')}"
         error_count = len(problems.errors)
         built = validate_question(

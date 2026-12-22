@@ -76,7 +76,7 @@ self.onmessage = async ({ data: request }) => {
       const result = JSON.parse(harness.run_job(JSON.stringify(request.job)))
       self.postMessage({ type: 'test-result', id, result })
     } else {
-      const result = JSON.parse(harness.run_playground(code, request.stdin))
+      const result = JSON.parse(harness.run_playground(code, request.stdin, request.providedNode ?? null))
       self.postMessage({ type: 'playground-result', id, result })
     }
   } catch (error) {

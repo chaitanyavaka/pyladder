@@ -65,6 +65,9 @@ valid sizes or challenging values. The browser profiles DSA submissions with
 Python's wall clock and traced allocation peak. Fixture creation, input copying,
 and result comparison are outside those measurements.
 
+Set module-level `providedNode` to `ListNode` or `TreeNode` when the judge
+supplies that constructor to learners.
+
 ## Question
 
 | field | required | notes |
@@ -78,7 +81,7 @@ and result comparison are outside those measurements.
 | `topics` | yes | At least one skill to study in `syntax`, `math`, or `concepts` |
 | `debrief` | no | Markdown shown after solving. Explain why the approach works and include a follow-up that changes one rule. |
 | `complexity` | DSA | Two graded Big-O questions about the reference code. Supply `time` and `space` lists with three formulas each (correct first), `variables` to define the inputs and cost model, and `explanation` to justify both bounds. |
-| `starter` | yes | code shown in the editor at first |
+| `starter` | yes | validation fixture that must fail at least one test. Learners start from a blank editor |
 | `solution` | yes | reference solution, shown after the learner solves it |
 | `hints` | yes | Progressive hints, revealed one at a time |
 | `tests` | yes | at least one visible sample and at least two cases for challenges that accept input. A fixed no-input output can use one case. |
