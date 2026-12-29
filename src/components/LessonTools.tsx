@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { lessonHref, type ChallengeLink } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
 import { skillDocumentation } from '../lib/skillDocumentation'
-import { quickStudyGuide, studyReference } from '../lib/studyReference'
+import { studyGuide } from '../lib/studyGuide'
+import { studyReference } from '../lib/studyReference'
 import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
@@ -19,7 +20,7 @@ interface LearningTopicsProps {
   linkSkill?: (skill: string) => StudyLesson
   from?: ChallengeLink
   moduleId?: string
-  lessonId?: string
+  lessonId: string
 }
 
 export function LearningTopics({ topics, title = 'What to learn', linkSkill, from, moduleId, lessonId }: LearningTopicsProps) {
@@ -48,23 +49,35 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   return (
     <section className="learning-topics" aria-label={title}>
       <h4>{title}</h4>
-      {linkSkill && <p className="learning-help">Some skills expand into a quick explanation. Reference links open in a new tab.</p>}
+      {groups.some(({ key }) => key !== 'syntax') && (
+        <p className="learning-help">Tap or click a Core idea or Math skill for a short explanation and example.</p>
+      )}
       {groups.map(({ key, label, icon, start, items }) => (
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
           <ol start={start}>
             {items.map(({ name: item, documentation }) => {
-              const guide = key === 'syntax' ? undefined : quickStudyGuide(item)
-              const lesson = documentation || guide ? undefined : linkSkill?.(item)
+              const guide = key === 'syntax' ? undefined : studyGuide(item, lessonId)
+              const lesson = documentation ? undefined : linkSkill?.(item)
               return (
                 <li key={item}>
                   {guide ? (
                     <details className="skill-guide">
                       <summary>{item}</summary>
                       <div className="skill-guide-content">
-                        <strong>{guide.title}</strong>
+                        {guide.title && <strong>{guide.title}</strong>}
                         <p>{guide.explanation}</p>
-                        <p>{guide.example}</p>
+                        <p><strong>Example.</strong> {guide.example}</p>
+                        {documentation ? (
+                          <a className="skill-guide-reference" href={documentation} target="_blank" rel="noopener noreferrer"
+                            aria-label={'Read more about ' + item + ' (opens in a new tab)'}>
+                            Read more
+                          </a>
+                        ) : lesson && (
+                          <a className="skill-guide-reference" href={lessonHref(lesson, from)}>
+                            Open lesson
+                          </a>
+                        )}
                       </div>
                     </details>
                   ) : documentation ? (

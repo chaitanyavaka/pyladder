@@ -1,0 +1,690 @@
+{
+  "print-basics": {
+    "explanation": "Printed text is what the reader sees. The quotation marks that enclose a string in Python are usually only part of the source.",
+    "example": "Think of a notice reading Wet paint. The displayed notice need not include the quotation marks used to describe it."
+  },
+  "escape-sequences": {
+    "explanation": "An escape can represent a character that is hard to type directly or that has another meaning in source code.",
+    "example": "A label can show North on one line and Entrance on the next. A line break is one character even though it changes the layout."
+  },
+  "print-options": {
+    "explanation": "Separators go between values. An ending goes after the last one.",
+    "example": "Joining the station names Oak and Elm with a slash gives Oak/Elm. A final period belongs after the combined text."
+  },
+  "vars-input": {
+    "explanation": "Name each piece of information by its role. Two inputs that look similar can mean different things.",
+    "example": "Room 08 is a label where the leading zero matters. Eight occupied rooms is a count you can add to another count."
+  },
+  "type-conversion": {
+    "explanation": "Converting changes how a value behaves. Text that looks numeric stays text until you convert it.",
+    "example": "Putting the text 2 and 3 together gives 23. Adding the numbers two and three gives five."
+  },
+  "arithmetic": {
+    "explanation": "Choose an operation by what the result means. A quotient and a remainder answer different questions.",
+    "example": "With 14 chairs in rows of 4, there are three full rows and two spare chairs. You need a fourth row if all chairs must fit."
+  },
+  "booleans-compare": {
+    "explanation": "A comparison answers a yes-or-no question. Think about exactly what happens when the values are equal.",
+    "example": "Two race times of 12 seconds are equal, so neither is strictly faster."
+  },
+  "formatting": {
+    "explanation": "The same value can be displayed in different ways. Width and precision affect the display.",
+    "example": "A shop can display 8.5 as 8.50. The amount being charged stays the same."
+  },
+  "if-else": {
+    "explanation": "Decide what should happen when a condition is true and when it is false.",
+    "example": "If the library is open, use the main return desk. If it is closed, use the outdoor return box."
+  },
+  "elif-chains": {
+    "explanation": "Check how the branches divide up possible inputs. Overlapping ranges make the order of checks matter.",
+    "example": "Tickets labeled morning, afternoon, or evening should place noon into exactly one group."
+  },
+  "logical-ops": {
+    "explanation": "Work out the yes-or-no answer to each small check before combining them.",
+    "example": "A locker can be opened with a key or with a code. An inventory room might need both a key and a supervisor."
+  },
+  "nested-ternary": {
+    "explanation": "Separate a broad decision from a more specific decision that only makes sense inside it.",
+    "example": "A parcel is domestic or international. For an international parcel only, the next question might be whether a customs form is required."
+  },
+  "for-range": {
+    "explanation": "A counting loop visits a sequence one value at a time. The start and end tell you which visits can happen.",
+    "example": "Numbering five seats from zero uses labels 0 through 4. Label 5 would describe a sixth seat."
+  },
+  "accumulators": {
+    "explanation": "An accumulator holds a summary of the items processed so far. Update it once for each relevant item.",
+    "example": "A collection jar receives 3, then 2, then 5 coins. Its running totals are 3, 5, and 10."
+  },
+  "while-loops": {
+    "explanation": "A loop should make progress toward a condition that eventually becomes false.",
+    "example": "If a shelf holds 17 books and you remove three each round, check what the last round does when fewer than three remain."
+  },
+  "break-continue": {
+    "explanation": "Skipping a step and ending the entire loop have different effects.",
+    "example": "When sorting mail, you can skip a damaged label and keep checking other envelopes. A note saying End of batch tells you to stop."
+  },
+  "nested-loops": {
+    "explanation": "Use an outer step for groups and an inner step for items in each group.",
+    "example": "To label seats in two rows of three, finish all three seat labels in row A before moving to row B."
+  },
+  "index-slice": {
+    "explanation": "An index picks one position. A slice picks a range and usually excludes its stop position.",
+    "example": "In the sequence red, gold, green, blue, index 1 is gold. The slice from 1 up to 3 covers gold and green."
+  },
+  "string-methods": {
+    "explanation": "A string method can produce new text without changing the original value.",
+    "example": "Cleaning the text “  Elm  ” for display can produce “Elm” while you keep the original input for a log."
+  },
+  "iterate-count": {
+    "explanation": "Separate the step of reading an item from the reason you count it.",
+    "example": "When scanning boxes marked R, B, R, only two labels are red, even though you inspect all three boxes."
+  },
+  "build-strings": {
+    "explanation": "Decide which pieces belong in the result and in what order before joining them.",
+    "example": "An address label made from Oak, 7, and West needs separators between pieces. Those separators are distinct from the pieces themselves."
+  },
+  "checks-ascii": {
+    "explanation": "Decide which character category matters. A letter, a digit, punctuation, and whitespace are different categories.",
+    "example": "In B7?, classify B as a letter, 7 as a digit and ? as punctuation before counting any category."
+  },
+  "filter-and-summarize-lists": {
+    "explanation": "Selection chooses which values to keep. A summary describes the values you kept.",
+    "example": "If a tray holds weights 2, 6, and 9 and only weights over 5 qualify, the chosen weights are 6 and 9 and their total is 15."
+  },
+  "reorder-and-combine-lists": {
+    "explanation": "Choose an ordering rule and keep it separate from the item's original value.",
+    "example": "Mix two appointment lists containing times 9, 12 and 10, 11. The time order is 9, 10, 11, 12."
+  },
+  "membership-and-frequencies": {
+    "explanation": "Membership answers whether a value has appeared. Frequency answers how many times it has appeared.",
+    "example": "In red, blue, red, blue is present and red has a frequency of two."
+  },
+  "compare-and-group-values": {
+    "explanation": "Pick a shared key or a membership rule to decide which items belong together.",
+    "example": "Group arrivals by weekday. Two arrivals on Tuesday share a group even if their times differ."
+  },
+  "list-comp-basics": {
+    "explanation": "A comprehension builds one output from each selected input. Separate the output expression from the source sequence.",
+    "example": "Turning labels A and B into shelf labels gives Shelf A and Shelf B in the same order."
+  },
+  "comp-filter": {
+    "explanation": "A filter can remove items without changing those that remain.",
+    "example": "From red, green, red, keep only red. Both red entries remain, because they are separate records."
+  },
+  "comp-ifelse": {
+    "explanation": "A conditional expression can change the value you produce while keeping one output per input.",
+    "example": "Label every temperature either cold or warm. Even a cold reading still gets one label."
+  },
+  "dict-set-comp": {
+    "explanation": "A set puts equal values together. A dictionary stores one value per key.",
+    "example": "Adding the labels east, west, east to a set leaves two labels. A dictionary can keep a count beside each label."
+  },
+  "nested-comp": {
+    "explanation": "When combining groups of items, the order of the loops determines the order of the output.",
+    "example": "For colors red and blue and sizes small and large, listing all red sizes first differs from listing all small colors first."
+  },
+  "def-return": {
+    "explanation": "A function takes inputs and gives a result back to its caller. Displaying a result and returning it are separate actions.",
+    "example": "A distance function can return 8 so the caller can add it to a trip total. Printing 8 alone would only show it."
+  },
+  "params-defaults": {
+    "explanation": "A default supplies a value when the caller leaves an argument out.",
+    "example": "If a reservation defaults to one seat, omitting the seat count means one. Supplying three should still reserve three."
+  },
+  "args-kwargs": {
+    "explanation": "Some callers provide values in order and others name them. Keep each collection of arguments distinct.",
+    "example": "A form can accept two items in order and a separately named priority. The priority should never be mistaken for a third item."
+  },
+  "multiple-returns": {
+    "explanation": "A returned tuple can carry several related values in a fixed order.",
+    "example": "A weather report can return a value for low and a value for high. The caller needs to know which comes first."
+  },
+  "lambda-sort": {
+    "explanation": "A sort key says what part of each item controls the order.",
+    "example": "To sort parcels by weight, compare their weights. You can leave the parcel labels untouched."
+  },
+  "map-filter": {
+    "explanation": "One operation transforms items. The other decides which items pass a test.",
+    "example": "Changing names to uppercase transforms every name. Keeping names that begin with M filters the list."
+  },
+  "scope-rules": {
+    "explanation": "A name can belong to one call, an enclosing function, or the whole module. Check which place you mean to read or update.",
+    "example": "Two runners can each have a variable called lap without sharing their lap count."
+  },
+  "closures": {
+    "explanation": "A returned callable can use information from where it was created, even when it runs later.",
+    "example": "A toll calculator made for a rate of 2 keeps that rate when called tomorrow. A calculator made for a rate of 4 can be independent."
+  },
+  "higher-order": {
+    "explanation": "A function can accept another function as a rule to apply.",
+    "example": "A word sorter can accept a rule that measures length or a rule that reads the first letter."
+  },
+  "functools-tools": {
+    "explanation": "Fixing an argument makes a narrower callable. Combining a sequence uses a result accumulated from earlier items.",
+    "example": "A label maker that accepts a heading and a name can be configured once with Library, then reused with different names."
+  },
+  "dispatch-tables": {
+    "explanation": "Map an action name to the routine responsible for that action. Think about what an unknown name should do.",
+    "example": "A vending machine has choices for Tea and Water. A label for Juice needs a defined response if the machine has no Juice routine."
+  },
+  "base-recursive": {
+    "explanation": "Give recursion a smallest case it can answer directly. Each call must move toward it.",
+    "example": "To total a chain of receipt slips, the last slip has no next slip. After that the remaining total is zero."
+  },
+  "rec-numbers": {
+    "explanation": "A recursive number problem can often be reduced by removing one piece of the number.",
+    "example": "Removing the last digit from 406 leaves 40. The shorter number gives a smaller problem to work on."
+  },
+  "rec-sequences": {
+    "explanation": "A sequence can be handled by solving one item and then a shorter remainder.",
+    "example": "To read a stack of cards from front to back, take the front card and apply the same process to the stack left behind."
+  },
+  "divide-conquer": {
+    "explanation": "Break a large problem into smaller tasks, solve them, and combine their results.",
+    "example": "Count marked pages in the first half and second half of a book. Adding the two counts gives the whole-book total."
+  },
+  "memoization": {
+    "explanation": "If the exact same subproblem appears again, remember and reuse its answer.",
+    "example": "Two travel routes might share the final leg. Its computed travel time can be reused by both routes."
+  },
+  "rec-generate": {
+    "explanation": "Think of generation as a tree of choices. An output corresponds to one complete path.",
+    "example": "To plan meals with two starters and two desserts, draw one branch per starter and one dessert choice below each branch."
+  },
+  "recover-from-invalid-input": {
+    "explanation": "Plan how the caller should learn that a value cannot be used.",
+    "example": "A form can distinguish a blank room number from a room numbered zero. Each can have a different meaning."
+  },
+  "trace-and-raise-exceptions": {
+    "explanation": "An exception reports a problem to the part of the program that can handle it.",
+    "example": "A stock lookup can signal that a product is absent. The checkout screen can then decide what message to display."
+  },
+  "imports-math": {
+    "explanation": "A library exposes operations you can reuse. Check what its inputs and returned values mean.",
+    "example": "A navigation tool can ask a library for the distance of a vector, then decide separately how many decimal places to display."
+  },
+  "dates-times": {
+    "explanation": "A date comparison and a duration calculation answer different questions. Calendar boundaries can change their result.",
+    "example": "One day after February 28 is March 1 in many years, but February 29 in a leap year."
+  },
+  "collections": {
+    "explanation": "Choose a container for the operation you need most often.",
+    "example": "A waiting line cares about order of arrival. An inventory report cares about counts for each stock code."
+  },
+  "itertools-functools": {
+    "explanation": "An iterator can produce values one at a time while a combining operation can accumulate a single result.",
+    "example": "A schedule generator can give one date at a time. A separate total can count how many dates are weekends."
+  },
+  "string-statistics": {
+    "explanation": "Summaries should describe a collection in a way that fits the question.",
+    "example": "For commute times 10, 11, and 49 minutes, the median is 11. It gives a different picture from the average."
+  },
+  "text-and-json-round-trips": {
+    "explanation": "Text storage and in-memory values are different representations of the same information.",
+    "example": "A file can contain a customer record as text. Reading it back should let you recover the customer name and order count."
+  },
+  "matching-and-extracting-text": {
+    "explanation": "A pattern can recognize an entire value or extract one part of it. Decide which job you need.",
+    "example": "On a tag saying Shelf B-12, the full tag and the numeric shelf identifier are different results."
+  },
+  "classes-objects": {
+    "explanation": "A class describes behavior and an object keeps its own data.",
+    "example": "Two library cards use the same checkout rules, but each card tracks its own borrowed books."
+  },
+  "object-state": {
+    "explanation": "Trace the data an object holds before and after each operation.",
+    "example": "For a meter at 10, adding 4 should leave it at 14. A later reading should use the new state."
+  },
+  "dunder-basics": {
+    "explanation": "Python calls special methods for certain operations. Decide what those operations should mean for your own object.",
+    "example": "Converting a calendar event to text might produce its title and day without changing the stored event."
+  },
+  "inheritance": {
+    "explanation": "A subclass can reuse behavior from its parent or provide its own version for a particular operation.",
+    "example": "A bus and a tram can both be public transit vehicles, but each can report a different kind of route identifier."
+  },
+  "class-attributes": {
+    "explanation": "A class attribute is shared by instances unless shadowed. Per-instance data belongs to the individual object.",
+    "example": "Every library card can share the same loan limit. Each card should still keep a separate list of books."
+  },
+  "properties": {
+    "explanation": "A property can expose a value through attribute syntax while computing or checking it behind the scenes.",
+    "example": "A calendar event can report its duration from its two stored times, so duration does not need a second independent value."
+  },
+  "inheritance-and-composition": {
+    "explanation": "Inheritance says what a type is. Composition says what it contains or uses.",
+    "example": "A delivery van is a vehicle. Its route planner is a separate tool the van uses."
+  },
+  "lazy-iteration": {
+    "explanation": "Lazy iteration produces the next item when it is requested.",
+    "example": "A reader can look at just three records from a long log without reading the entire log at once."
+  },
+  "wrapping-calls-and-scopes": {
+    "explanation": "Wrapping adds behavior around work. Decide what happens before the work and what must still happen afterward.",
+    "example": "A checkout process opens a register for a transaction. The register needs to close even when the transaction fails."
+  },
+  "pair-and-unpack-values": {
+    "explanation": "Keep paired values together and unpack them in the order they are stored.",
+    "example": "On a booking, seat B4 and customer Jo belong to one pair. Reading the seat and the person in the wrong order would mix up their roles."
+  },
+  "counting-and-grouping-with-collections": {
+    "explanation": "Counting stores totals. Grouping stores the members of each group.",
+    "example": "For two orders from Elm and one from Oak, a count gives 2 and 1. Grouping keeps the actual order records."
+  },
+  "generators-and-reusable-wrappers": {
+    "explanation": "Lazy streams and wrappers are ways to organize repeated work without copying its whole implementation.",
+    "example": "A report stream can produce one row at a time. A wrapper can record when each row was requested without changing its contents."
+  },
+  "big-o": {
+    "explanation": "Big-O describes how the amount of work grows as the input grows.",
+    "example": "Checking every book once doubles the work when the shelf doubles. Checking every ordered pair gives roughly four times as many pairs."
+  },
+  "digits-bases": {
+    "explanation": "A digit's place tells you how much it contributes in a particular base.",
+    "example": "In base five, two digits written as 12 mean one group of five plus two single units."
+  },
+  "primes-gcd": {
+    "explanation": "Factors divide a number evenly. A common factor works for two numbers at once.",
+    "example": "A ribbon of length 20 and one of length 30 can both be cut into pieces of length 5 with none left over."
+  },
+  "modular-power": {
+    "explanation": "A remainder records where a value lands after wrapping around a period.",
+    "example": "On a dial numbered 0 through 5, moving eight steps clockwise from zero reaches position two."
+  },
+  "prefix-sums": {
+    "explanation": "A running total summarizes everything before a boundary. The difference between two such totals isolates the part between them.",
+    "example": "An odometer shows 12 km at a stop and 19 km at the next stop. The leg between those stops was 7 km."
+  },
+  "simple-sorts": {
+    "explanation": "Sorting moves items into a chosen order. Check how equal items are treated if their original order matters.",
+    "example": "If red and blue parcels both weigh 4 kg, a stable weight sort keeps whichever arrived first ahead of the other."
+  },
+  "merge-sort": {
+    "explanation": "Combining ordered groups can be easier than reordering all items at once.",
+    "example": "Two calendar pages sorted by time can be compared at their earliest unprocessed entries to build one schedule."
+  },
+  "quick-sort": {
+    "explanation": "Partitioning separates items according to a chosen boundary. A partition by itself does not fully order the groups.",
+    "example": "Grouping coats by whether they cost less than 40 leaves the coats within each group unordered."
+  },
+  "counting-sort": {
+    "explanation": "When there are few possible keys, a table of counts can represent many records.",
+    "example": "An event hands out badges in three colors. Three counters describe how many badges of each color remain."
+  },
+  "custom-keys": {
+    "explanation": "A key controls what gets compared. If keys tie, another rule can break the tie.",
+    "example": "A library can order books by year, then compare titles only when the years match."
+  },
+  "lookup-keys-and-complements": {
+    "explanation": "A lookup is useful when a new item needs information about earlier items.",
+    "example": "When checking in a parcel, look up its tracking ID to see whether that ID already has a record."
+  },
+  "grouping-and-range-summaries": {
+    "explanation": "Choose a description of a group that keeps exactly the information you will need later.",
+    "example": "For a set of deliveries, the region can define a group. A total weight can summarize the group, but cannot tell you every package's weight."
+  },
+  "move-pointers-with-a-rule": {
+    "explanation": "Each moving position needs a rule that says why it advances and what is still unprocessed.",
+    "example": "To proofread with two readers, one can start at each end. Once they meet, every page has been assigned to a reader."
+  },
+  "eliminate-candidates": {
+    "explanation": "Discard a choice only when the information you have rules it out.",
+    "example": "If rooms are ordered by seat count, a room too small for 50 people rules out all the earlier, smaller rooms."
+  },
+  "update-a-running-summary": {
+    "explanation": "When a fixed range moves, one item usually leaves and another enters.",
+    "example": "If a three-day rainfall window contains Monday through Wednesday, moving it one day drops Monday and adds Thursday."
+  },
+  "resize-windows": {
+    "explanation": "Sometimes a range needs to expand to consider a candidate and shrink to meet a limit.",
+    "example": "While packing a row of parcels into a shelf, check how removing one parcel at the front affects the remaining width."
+  },
+  "stack-and-queue-operations": {
+    "explanation": "A stack returns the most recent item. A queue preserves the order of arrival.",
+    "example": "A pile of lunch trays is a stack. People waiting to collect their lunch form a queue."
+  },
+  "stack-evaluation-and-ordering": {
+    "explanation": "A stack is useful when the most recently opened item must be resolved first.",
+    "example": "When undoing three edits, the third edit is the first one to be undone."
+  },
+  "find-a-sorted-position": {
+    "explanation": "Use the ordering to rule out positions. Look carefully at ties and missing values.",
+    "example": "If slots are sorted by start time and you need one after 2 pm, a noon slot rules out every earlier slot."
+  },
+  "search-a-boundary-or-answer": {
+    "explanation": "Binary search can find a cutoff in yes-or-no answers when the answers change in only one direction.",
+    "example": "If a box fits on every shelf at least 30 cm deep, the smallest shelf that fits is at the boundary between no and yes."
+  },
+  "follow-and-change-links": {
+    "explanation": "A link tells you where to go next. Keep hold of any link you still need before replacing it.",
+    "example": "When moving a station sign from one walking trail to another, first note where both trails continue."
+  },
+  "advance-pointers-at-different-speeds": {
+    "explanation": "Positions moving at different rates reveal information about the shape or length of a path.",
+    "example": "If two walkers leave together and one moves two tiles for each tile the other moves, the slow walker has gone half as far when the faster one reaches a marker."
+  },
+  "make-and-undo-choices": {
+    "explanation": "When exploring several plans, undo a choice before trying a different branch.",
+    "example": "While choosing a paint scheme, remove the current door color from your sketch before trying the next color."
+  },
+  "prune-invalid-choices": {
+    "explanation": "Stop exploring a partial plan once you know no completion can work.",
+    "example": "A box has a weight limit of 10 kg. If the selected items already weigh 12 kg, adding another item cannot make that branch fit."
+  },
+  "traverse-a-binary-tree": {
+    "explanation": "Give each visit a purpose, and decide whether it happens before or after visiting the children.",
+    "example": "In a family chart, reading one generation at a time differs from following one branch to its end first."
+  },
+  "carry-bounds-and-path-totals": {
+    "explanation": "A path can carry information from ancestors. Local checks may miss restrictions set higher up.",
+    "example": "A company division with a budget limit of 100 cannot spend 120 across teams even if each team individually stays under its own limit."
+  },
+  "prefix-indexes": {
+    "explanation": "A prefix index can share the beginning of several values. A prefix and a complete entry have different meanings.",
+    "example": "Oak and Oat share the opening letters Oa, but Oa is not a stored word by itself."
+  },
+  "heap-basics": {
+    "explanation": "A priority queue gives quick access to its next item. A heap keeps the part of the order needed to find that item.",
+    "example": "An repair desk can choose the most urgent ticket next without producing an alphabetized report of all tickets."
+  },
+  "heap-top-k": {
+    "explanation": "A fixed-size collection can retain just the candidates that still matter for the answer.",
+    "example": "To keep the three highest raffle bids, a fourth bid needs to beat at least one of the current three."
+  },
+  "heap-k-way": {
+    "explanation": "When sources are already sorted, each source's next item is the only one eligible from that source.",
+    "example": "To combine three ordered delivery schedules, compare the first unfinished delivery in each schedule."
+  },
+  "heap-two-heaps": {
+    "explanation": "Keeping two groups balanced can make the middle boundary easy to inspect.",
+    "example": "Split a line of scores into a lower half and an upper half. The largest lower score and smallest upper score sit on either side of the middle."
+  },
+  "heap-scheduling": {
+    "explanation": "Track both what is eligible now and what must wait. An urgent item may still be unavailable.",
+    "example": "A ticket can be high priority and still blocked by a part arriving tomorrow. It cannot compete for today's repair slot."
+  },
+  "graph-adjacency": {
+    "explanation": "A graph represents items as nodes and their relationships as links. A neighbor list tells you what can be reached in one step.",
+    "example": "A trail map can list the paths leaving each junction. You can look up just the paths connected to the junction you are at."
+  },
+  "graph-grids": {
+    "explanation": "A grid can act like a graph. Decide which moves count as neighbors before tracing a route.",
+    "example": "On a checkerboard, two diagonally touching squares are adjacent under a diagonal rule but not under a four-direction rule."
+  },
+  "graph-bfs-shortest": {
+    "explanation": "When all moves cost the same, looking one move farther at a time reveals the first possible distance.",
+    "example": "A hallway one door away is reached before a room that requires crossing three doors."
+  },
+  "graph-topo": {
+    "explanation": "Dependencies limit when steps can begin. A circular chain can make every step in it wait forever.",
+    "example": "If a label needs a packed box and packing needs the label first, those two rules cannot both be satisfied."
+  },
+  "graph-order-and-shortest-paths": {
+    "explanation": "A dependency restricts order, while a weight describes the cost of a move. Those are different graph questions.",
+    "example": "You must pick up a key before entering a room. Separately, the shortest walk to the key depends on the lengths of the hallways."
+  },
+  "greedy-choice": {
+    "explanation": "A locally attractive choice works only if it leaves a suitable way to finish the rest.",
+    "example": "Using a small envelope for a small letter can save a large envelope for a document that would not fit in the smaller one."
+  },
+  "greedy-merge": {
+    "explanation": "A pair of ranges may overlap, touch, or be separate. Choose the rule before merging.",
+    "example": "Office hours 10–11 and 11–12 share an endpoint. Whether to show one session or two depends on the rule for touching intervals."
+  },
+  "greedy-scheduling": {
+    "explanation": "The order of starts and ends can change which choices fit at the same time.",
+    "example": "If a room is released at 2 pm and booked at 2 pm, decide whether the release makes it available to the new booking."
+  },
+  "greedy-reach": {
+    "explanation": "A reach boundary describes what is still possible from the choices made so far.",
+    "example": "A ladder bridge that reaches to plank 8 does not prove plank 9 is accessible. Check what can extend that boundary."
+  },
+  "dp-fib": {
+    "explanation": "A recurrence builds a result from smaller results. Start with cases you can count directly.",
+    "example": "If a route can end at either of two platforms, first count the ways to reach each platform before combining their contributions."
+  },
+  "dp-choices": {
+    "explanation": "State what each stored answer means, then compare the valid choices for the next item.",
+    "example": "When choosing items for a shelf, keeping one item may leave less room for the rest. Compare that with leaving it out."
+  },
+  "dp-unbounded": {
+    "explanation": "A reusable choice can appear more than once in a plan. A state still needs a clear meaning and a stopping point.",
+    "example": "If a sign can be built from reusable letter tiles, using one A tile does not prevent another A later."
+  },
+  "dp-subsequence": {
+    "explanation": "A contiguous range keeps every item between its ends. A subsequence can skip items but preserves order.",
+    "example": "In A, B, C, D, the choice A, C, D is a subsequence. C, D is also a contiguous range."
+  },
+  "dp-partition": {
+    "explanation": "When splitting an input, the boundary between pieces matters. A valid whole can be built from valid pieces.",
+    "example": "For the text sunroom, one possible split is sun and room. A split giving unusable words should not count."
+  },
+  "dp2-grid": {
+    "explanation": "A grid state describes a location or a partial route. Boundary cells can have fewer ways to arrive.",
+    "example": "On the top row of a map where moves go only right or down, there is no square above you."
+  },
+  "dp2-lcs": {
+    "explanation": "A state for two sequences can compare a prefix of the first with a prefix of the second.",
+    "example": "Compare the first two letters of meal and the first three of team before deciding how a later letter changes the match."
+  },
+  "dp2-knapsack": {
+    "explanation": "One dimension can describe the items considered and another the remaining capacity.",
+    "example": "A box with space for five units can fit a three-unit item and leave two. Those two units may change which later items are possible."
+  },
+  "dp2-interval": {
+    "explanation": "An interval state refers to a start and a finish. Make clear whether its endpoints are included.",
+    "example": "The seats from row positions 2 through 4 include three seats when both endpoints count."
+  },
+  "dp2-strings": {
+    "explanation": "For a range of text, check what can be learned from shorter ranges inside it.",
+    "example": "If you are comparing the ends of the word LEVEL, the middle range EVE is a smaller piece to examine separately."
+  },
+  "bit-masks-and-parity": {
+    "explanation": "A mask can store separate yes-or-no states in different bit positions.",
+    "example": "With three switches, a pattern of 101 means the first and third are on and the middle one is off."
+  },
+  "coordinate-transformations": {
+    "explanation": "A grid operation changes where items appear. Keep row and column directions separate.",
+    "example": "On a two-row, three-column board, a quarter turn produces three rows and two columns."
+  },
+  "np-arrays": {
+    "explanation": "An array shape tells you how many positions there are on each axis. The element type tells you what kind of values those positions hold.",
+    "example": "Two shelves with three slots each can be represented as a 2 by 3 array of item counts."
+  },
+  "np-indexing": {
+    "explanation": "Indexing selects a position. Slicing selects a range. A mask selects positions that meet a condition.",
+    "example": "From temperatures 10, 18, 22, and 16, a mask for temperatures above 17 selects 18 and 22."
+  },
+  "np-aggregation": {
+    "explanation": "An aggregation collapses one dimension. Identify what each remaining output value represents.",
+    "example": "From a table of hourly readings with one row per day, a daily total combines the hours within each row."
+  },
+  "np-broadcasting": {
+    "explanation": "Broadcasting applies values across compatible dimensions, as though a length-one side had been repeated.",
+    "example": "A table of three orders with two item types can add one handling fee for each item type across all three orders."
+  },
+  "np-reshape": {
+    "explanation": "Reshaping changes the grouping of values while preserving how many there are.",
+    "example": "Twelve tiles can form a 3 by 4 rectangle or a 2 by 6 rectangle. Both arrangements use all twelve."
+  },
+  "la-vectors": {
+    "explanation": "A vector can describe movement along several directions at once. Each component describes one direction.",
+    "example": "A movement of three blocks east and two north has two components. Two such movements end six blocks east and four north."
+  },
+  "la-norms": {
+    "explanation": "A norm measures size. A unit vector keeps the direction while scaling the length to one.",
+    "example": "A walk of three blocks east and four north has length five on a straight-line grid. Its direction does not depend on doubling the walk."
+  },
+  "la-matmul": {
+    "explanation": "Matrix multiplication combines each row from one table with each column from another. Their shared dimension must match.",
+    "example": "Two shopping carts each contain three product types. Multiplying their quantities by a column of three prices gives one total for each cart."
+  },
+  "la-systems": {
+    "explanation": "A linear system asks for values that satisfy several equations at once. One equation can restrict the choices left by another.",
+    "example": "If adult and child tickets total 10, many pairs fit that fact. A total price gives a second rule to narrow down the pair."
+  },
+  "la-projections": {
+    "explanation": "A projection measures the part of a vector that points along a chosen direction.",
+    "example": "If a plane travels northeast, its eastward projection describes how much of that movement was toward the east."
+  },
+  "st-center-spread": {
+    "explanation": "A typical value and a measure of variation answer different questions.",
+    "example": "Groups with scores 49, 50, 51 and 10, 50, 90 have the same center but different spreads."
+  },
+  "st-scaling": {
+    "explanation": "Scaling changes the units or range so values can be compared on a common basis.",
+    "example": "A reading of 25 sits halfway between limits of 10 and 40. On a zero-to-one scale, that position is 0.5."
+  },
+  "st-probability": {
+    "explanation": "Base the fraction on the cases you are considering. A condition can change which cases count.",
+    "example": "Four of ten books are mysteries. If you only look at five paperback books and three are mysteries, the new fraction is three out of five."
+  },
+  "st-activations": {
+    "explanation": "Scores and probabilities describe different things. A probability must be between zero and one, and a distribution sums to one.",
+    "example": "A model can prefer category A over B with raw scores 4 and 1. A corresponding probability pair could be 0.8 and 0.2."
+  },
+  "st-entropy": {
+    "explanation": "Entropy describes uncertainty in a distribution. A balanced set of possibilities is less predictable than a nearly certain one.",
+    "example": "A fair coin has more uncertainty than a coin that comes up heads 99 times out of 100."
+  },
+  "pd-build-select": {
+    "explanation": "A table has row labels, column labels, and values. Check which labels a selection should follow.",
+    "example": "A sales table may have columns day, shop, and revenue. Asking for revenue returns a different slice from asking for Monday's record."
+  },
+  "pd-filtering": {
+    "explanation": "Filtering keeps rows that meet a rule. Sorting can then place those rows in a chosen order.",
+    "example": "Keep bookings for Tuesday. You can still order only those bookings by start time."
+  },
+  "pd-groupby": {
+    "explanation": "Grouping summarizes rows that share a key. The summary can have fewer rows than the input.",
+    "example": "Three donations from two towns can produce two town totals. The individual donations are still separate entries in the original data."
+  },
+  "pd-missing": {
+    "explanation": "Missing data differs from an observed zero. Decide how each should be handled before summarizing.",
+    "example": "A rainfall reading of zero means there was no rain. A blank reading might mean that nobody checked the gauge."
+  },
+  "pd-combine": {
+    "explanation": "When joining tables, the key decides which rows correspond. One key may match several rows.",
+    "example": "Matching customers to orders can give several order rows for the same customer. Decide whether customers with no orders should appear."
+  },
+  "measure-prediction-quality": {
+    "explanation": "Compare predictions with known answers using a quantity that fits the task.",
+    "example": "Predicting 18 minutes for a trip that took 20 gives an error of two minutes. A category prediction would need a different way to score the mistake."
+  },
+  "fit-a-linear-model": {
+    "explanation": "A linear model uses weights to control how features affect its output. Training changes weights to reduce prediction error.",
+    "example": "If heavier parcels usually cost more to ship, increasing the weight coefficient increases the model's predicted cost for them."
+  },
+  "learn-from-nearby-points": {
+    "explanation": "A nearest-neighbor method uses the most similar known cases. Define how to measure similarity before looking for neighbors.",
+    "example": "Two houses can be close in floor area but far apart in price. The choice of features changes which house is considered nearby."
+  },
+  "classification-thresholds-and-folds": {
+    "explanation": "A cutoff turns scores into labels. A held-out split checks performance on examples that training did not use.",
+    "example": "A screening model can flag scores of at least 0.7. A score of exactly 0.7 tests the cutoff, and held-out examples test the resulting rule."
+  },
+  "split-rules-and-voting": {
+    "explanation": "A split sends records into different groups. A vote combines separate predictions into one choice.",
+    "example": "If three models choose bus, train, and bus, a simple majority favors bus. A weighted vote could give a different result."
+  },
+  "distances-and-cluster-quality": {
+    "explanation": "A cluster tries to put similar points together. How you measure distance controls what counts as similar.",
+    "example": "In a grid, points can be close along streets or close in a straight line. Those two measurements need not rank neighbors in the same order."
+  },
+  "compute-a-forward-pass": {
+    "explanation": "A forward pass takes an input through each layer in order. The output of one layer becomes input to the next.",
+    "example": "A two-step meter conversion can first rescale a reading and then apply a cutoff before displaying a label."
+  },
+  "compute-and-check-gradients": {
+    "explanation": "A gradient describes how a small change in an input or parameter affects a result.",
+    "example": "If raising a setting by a tiny amount raises the cost, the slope in that direction is positive near that setting."
+  },
+  "conv-pool": {
+    "explanation": "A moving window looks at a small neighborhood at a time. Its size and step determine which positions it sees.",
+    "example": "Across eight tiles, a window three tiles wide sees different collections when it moves one tile or two tiles at a time."
+  },
+  "normalization": {
+    "explanation": "Normalization changes the scale of a group of values. What belongs to the group determines the result.",
+    "example": "If two sensors use different units, normalize readings within each sensor's own series rather than mixing the two units."
+  },
+  "optimizers": {
+    "explanation": "An optimizer decides how to turn evidence from the gradient into the next parameter update.",
+    "example": "If a cost rises as a setting increases near the current point, a small move in the opposite direction can reduce it."
+  },
+  "regularization-init": {
+    "explanation": "Training choices can control how freely a model changes and where learning begins.",
+    "example": "A fitted line that tries to match every noisy observation may predict less reliably on new data. A constraint can encourage simpler behavior."
+  },
+  "batching": {
+    "explanation": "A batch is one group of examples processed together. Decide what happens to the last partial batch.",
+    "example": "Ten photos grouped four at a time give two full groups and a last group of two if partial groups are retained."
+  },
+  "turn-text-into-counts": {
+    "explanation": "Choose the units to count before measuring a text. Case and punctuation can affect whether two units match.",
+    "example": "The words Lake, lake, and lake! may count as one word type or as separate types depending on the normalization rule."
+  },
+  "weight-tokens-and-choose-what-comes-next": {
+    "explanation": "A weight can make some tokens more important in a comparison or more likely as a next choice.",
+    "example": "If two names appear in many reports but one rare place name appears in only a few, the place name can be more informative for a search."
+  },
+  "attention": {
+    "explanation": "Attention combines information from several positions with different weights.",
+    "example": "When reading It rolled downhill after The ball fell, the word It has a stronger connection to ball than to a distant place name."
+  },
+  "masking": {
+    "explanation": "A mask controls which values are allowed to contribute. Apply it before computing the result that combines them.",
+    "example": "An answer sheet can cover later questions. Their text exists, but it should not influence the answer to the current question."
+  },
+  "multi-head": {
+    "explanation": "Several heads can compare the same positions in different ways. They produce separate signals that are combined later.",
+    "example": "A report reader can track locations and dates separately. Both notes describe the same report from different views."
+  },
+  "positions": {
+    "explanation": "A position signal helps a model distinguish the same token appearing in different places.",
+    "example": "Putting Tea before cake and Cake before tea uses the same words with different ordering. Position information can distinguish them."
+  },
+  "sampling": {
+    "explanation": "A sampling rule first decides which candidates are eligible and then chooses among them according to weights.",
+    "example": "If three menu items have weights 5, 3, and 2 and only two can remain eligible, the third cannot be selected under that rule."
+  },
+  "kv-cache": {
+    "explanation": "A cache retains results that can be reused when a later step needs the same information.",
+    "example": "If adding one paragraph to a report requires comparing it with earlier paragraphs, keeping the earlier summaries avoids recomputing them."
+  },
+  "chunking": {
+    "explanation": "A chunk is a piece of a longer document. Its boundaries affect which neighboring details stay together.",
+    "example": "Splitting a recipe between an ingredient and its quantity can make both pieces less useful to a reader."
+  },
+  "keyword-search": {
+    "explanation": "An index can record which documents contain a word. Ranking may care about how distinctive that word is.",
+    "example": "A word like recipe appears on many cooking pages, while saffron may identify a much smaller group of pages."
+  },
+  "vector-search": {
+    "explanation": "Represent related items in a numerical space and define what makes two representations similar.",
+    "example": "A search for child seats might retrieve a passage about car seats even when it does not use exactly the same phrase."
+  },
+  "hybrid-rerank": {
+    "explanation": "Different searches can produce different candidate orders. A combined score or reranker decides what to show first.",
+    "example": "A keyword search may favor a page with the exact product name. A semantic search may favor a page that answers the question using different words."
+  },
+  "retrieval-metrics": {
+    "explanation": "A search score can measure what was found and how early it appeared. These measure different user experiences.",
+    "example": "Finding an answer at position 1 is usually more useful than finding the same answer at position 10."
+  },
+  "grounded-prompt": {
+    "explanation": "A grounded answer should rely on the supplied information and show where a claim came from.",
+    "example": "If a guide says returns take three days but does not mention exchanges, the answer can cite the returns rule and leave exchanges uncertain."
+  },
+  "build-and-validate-structured-data": {
+    "explanation": "A structured value must satisfy rules about both shape and contents.",
+    "example": "An object with a city field may parse correctly, but it still fails validation if the city is supposed to be text and the value is a list."
+  },
+  "manage-context-and-model-responses": {
+    "explanation": "Choose what information stays in context and what format the response must follow.",
+    "example": "When keeping only a short conversation history, retaining the user's latest question matters more than retaining every greeting."
+  },
+  "tool-dispatch-and-stopping-rules": {
+    "explanation": "Choose a tool only if it is allowed and its input fits. A stopping rule puts a clear end on the workflow.",
+    "example": "A calculator service can accept a valid addition but decline an unknown operation. A maximum of three actions limits a long chain."
+  }
+}

@@ -229,24 +229,6 @@ const lessonResources: Record<string, string> = {
   'retrieval-metrics': sklearn + 'generated/sklearn.metrics.ndcg_score.html',
 }
 
-const specialCases = {
-  title: 'Check special cases first',
-  explanation: 'Some inputs need their own answer. Identify those cases before applying a rule meant for the usual inputs.',
-  example: 'A delivery app charges for every box. An order with zero boxes needs no delivery at all. Test zero boxes and one box to check where the rule changes.',
-}
-
-const boundaries = {
-  title: 'Test around the cutoff',
-  explanation: 'When a rule changes at a value, try an input just below it, exactly on it, and just above it.',
-  example: 'If a ride requires guests to be at least 120 cm tall, try 119, 120, and 121 cm. Only 119 should be rejected.',
-}
-
-export function quickStudyGuide(skill: string) {
-  if (/special.case|edge cases? (?:first|such)/i.test(skill)) return specialCases
-  if (/boundary value|off.by.one/i.test(skill)) return boundaries
-  return undefined
-}
-
 export function studyReference(skill: string, group: 'concepts' | 'math', moduleId?: string, lessonId?: string) {
   const specific = topics.find(([pattern]) => pattern.test(skill))
   if (specific) return specific[1]
