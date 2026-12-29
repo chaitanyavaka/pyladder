@@ -21,11 +21,19 @@ interface LearningTopicsProps {
 }
 
 export function LearningTopics({ topics, title = 'What to learn', linkSkill, from, moduleId }: LearningTopicsProps) {
+  const syntax = (topics.syntax ?? []).map((name) => ({
+    name,
+    documentation: skillDocumentation(name, moduleId),
+  }))
+  const documented = syntax.filter((item) => item.documentation)
+  const ideas = [...(topics.concepts ?? []), ...syntax.filter((item) => !item.documentation).map((item) => item.name)]
   const listed = new Set<string>()
   const groups = skillGroups.flatMap((group) => {
     const start = listed.size + 1
-    const items = (topics[group.key] ?? []).filter((item) => {
-      const key = skillKey(item)
+    const candidates = group.key === 'syntax' ? documented : (group.key === 'concepts' ? ideas : topics.math ?? [])
+      .map((name) => ({ name, documentation: undefined }))
+    const items = candidates.filter((item) => {
+      const key = skillKey(item.name)
       if (listed.has(key)) return false
       listed.add(key)
       return true
@@ -43,8 +51,7 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
           <ol start={start}>
-            {items.map((item) => {
-              const documentation = key === 'syntax' ? skillDocumentation(item, moduleId) : undefined
+            {items.map(({ name: item, documentation }) => {
               const lesson = documentation ? undefined : linkSkill?.(item)
               return (
                 <li key={item}>
