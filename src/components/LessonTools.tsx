@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { lessonHref, type ChallengeLink } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
 import { skillDocumentation } from '../lib/skillDocumentation'
+import { studyReference } from '../lib/studyReference'
 import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
@@ -31,7 +32,7 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   const groups = skillGroups.flatMap((group) => {
     const start = listed.size + 1
     const candidates = group.key === 'syntax' ? documented : (group.key === 'concepts' ? ideas : topics.math ?? [])
-      .map((name) => ({ name, documentation: undefined }))
+      .map((name) => ({ name, documentation: studyReference(name, group.key === 'math' ? 'math' : 'concepts', moduleId) }))
     const items = candidates.filter((item) => {
       const key = skillKey(item.name)
       if (listed.has(key)) return false
@@ -46,7 +47,7 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   return (
     <section className="learning-topics" aria-label={title}>
       <h4>{title}</h4>
-      {linkSkill && <p className="learning-help">Python skills open documentation in a new tab. Other skills open a lesson.</p>}
+      {linkSkill && <p className="learning-help">Study references open in a new tab. Skills without a matching reference open their PyLadder lesson.</p>}
       {groups.map(({ key, label, icon, start, items }) => (
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
