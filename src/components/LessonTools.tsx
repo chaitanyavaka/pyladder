@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { lessonHref, type ChallengeLink } from '../lib/hooks'
 import { runner, type RunnerState } from '../lib/runner'
 import { skillDocumentation } from '../lib/skillDocumentation'
-import { studyReference } from '../lib/studyReference'
+import { quickStudyGuide, studyReference } from '../lib/studyReference'
 import { skillKey, type StudyLesson } from '../lib/studySkills'
 import type { Topics } from '../types'
 import { Brain, Code, Play, Reset, Sigma, Sparkle, Spinner } from './Icons'
@@ -48,16 +48,26 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   return (
     <section className="learning-topics" aria-label={title}>
       <h4>{title}</h4>
-      {linkSkill && <p className="learning-help">Study references open in a new tab. Skills without a matching reference open their PyLadder lesson.</p>}
+      {linkSkill && <p className="learning-help">Some skills expand into a quick explanation. Reference links open in a new tab.</p>}
       {groups.map(({ key, label, icon, start, items }) => (
         <div className="learning-group" key={key}>
           <h5>{icon} {label}</h5>
           <ol start={start}>
             {items.map(({ name: item, documentation }) => {
-              const lesson = documentation ? undefined : linkSkill?.(item)
+              const guide = key === 'syntax' ? undefined : quickStudyGuide(item)
+              const lesson = documentation || guide ? undefined : linkSkill?.(item)
               return (
                 <li key={item}>
-                  {documentation ? (
+                  {guide ? (
+                    <details className="skill-guide">
+                      <summary>{item}</summary>
+                      <div className="skill-guide-content">
+                        <strong>{guide.title}</strong>
+                        <p>{guide.explanation}</p>
+                        <p>{guide.example}</p>
+                      </div>
+                    </details>
+                  ) : documentation ? (
                     <a href={documentation} target="_blank" rel="noopener noreferrer" aria-label={item + ' documentation'}>
                       {item}
                     </a>

@@ -1023,3 +1023,23 @@ pre.err { color: var(--bad); background: var(--bad-soft) !important; border-colo
 .execution-stats dd { margin: 3px 0 0; font-weight: 650; }
 .execution-stats p { margin: 7px 0 0; font-size: 12px; color: var(--text-2); }
 .execution-stats dl + p { line-height: 1.45; }
+
+.skill-guide summary {
+  cursor: pointer;
+  padding-block: 4px;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.skill-guide summary:hover { color: var(--text); }
+.skill-guide-content {
+  margin: 4px 0 8px;
+  padding: 10px 12px;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 8px 8px 0;
+}
+.skill-guide-content p { margin: 5px 0 0; }
+@media (max-width: 720px) {
+  .skill-guide summary { min-height: 44px; padding-block: 10px; }
+}

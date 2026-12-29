@@ -70,7 +70,6 @@ const topics: [RegExp, string][] = [
 
   [/quadrant|coordinate plane|cartesian coordinates|x.axis|y.axis/i, arithmetic + '11-1-use-the-rectangular-coordinate-system'],
   [/number line/i, arithmetic + '3-1-introduction-to-integers'],
-  [/special cases.*zero|boundary value|edge cases? (?:first|such)|off.by.one/i, 'https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf'],
   [/greatest common divisor|euclid|least common multiple|\bgcd\b|\blcm\b/i, algorithms + 'algebra/euclid-algorithm.html'],
   [/sieve of eratosthenes|sieve.*prime|mark.*multiples/i, algorithms + 'algebra/sieve-of-eratosthenes.html'],
   [/exponentiation by squaring|binary exponentiation|fast power/i, algorithms + 'algebra/binary-exp.html'],
@@ -228,6 +227,24 @@ const lessonResources: Record<string, string> = {
   'vector-search': elastic + 'semantic-search',
   'hybrid-rerank': elastic + 'hybrid-search',
   'retrieval-metrics': sklearn + 'generated/sklearn.metrics.ndcg_score.html',
+}
+
+const specialCases = {
+  title: 'Check special cases first',
+  explanation: 'Some inputs need their own answer. Identify those cases before applying a rule meant for the usual inputs.',
+  example: 'A delivery app charges for every box. An order with zero boxes needs no delivery at all. Test zero boxes and one box to check where the rule changes.',
+}
+
+const boundaries = {
+  title: 'Test around the cutoff',
+  explanation: 'When a rule changes at a value, try an input just below it, exactly on it, and just above it.',
+  example: 'If a ride requires guests to be at least 120 cm tall, try 119, 120, and 121 cm. Only 119 should be rejected.',
+}
+
+export function quickStudyGuide(skill: string) {
+  if (/special.case|edge cases? (?:first|such)/i.test(skill)) return specialCases
+  if (/boundary value|off.by.one/i.test(skill)) return boundaries
+  return undefined
 }
 
 export function studyReference(skill: string, group: 'concepts' | 'math', moduleId?: string, lessonId?: string) {
