@@ -28,6 +28,7 @@ function LessonCard({ loc, review }: { loc: Located; review: boolean }) {
         title="Skills you need to learn"
         topics={loc.question.topics}
         moduleId={module.id}
+        lessonId={lesson.id}
         linkSkill={(skill) => challengeSkillLesson(loc, skill)}
         from={{ id: loc.question.id, review }}
       />

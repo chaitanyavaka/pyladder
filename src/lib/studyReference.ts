@@ -10,8 +10,49 @@ const ml = 'https://developers.google.com/machine-learning/crash-course/'
 const sklearn = 'https://scikit-learn.org/stable/modules/'
 const usaco = 'https://usaco.guide/'
 const course = 'https://huggingface.co/learn/llm-course/'
+const transformers = 'https://huggingface.co/docs/transformers/main/en/'
+const torch = 'https://docs.pytorch.org/docs/stable/'
+const numpy = 'https://numpy.org/doc/stable/'
+const elastic = 'https://www.elastic.co/docs/solutions/search/'
 
 const topics: [RegExp, string][] = [
+  [/decimal places|field width|alignment|^rounding to .+ places/i, python + 'library/string.html#format-specification-mini-language'],
+  [/division by zero|zero denominator/i, python + 'library/exceptions.html#ZeroDivisionError'],
+  [/positive and negative numbers|sign of (?:a|the) number|absolute value/i, arithmetic + '3-1-introduction-to-integers'],
+  [/\b(?:conditional expression|ternary)\b/i, python + 'reference/expressions.html#conditional-expressions'],
+  [/short.circuit|boolean (?:algebra|operators|expressions)|truthiness/i, python + 'reference/expressions.html#boolean-operations'],
+  [/mutable default|defaults are evaluated once/i, python + 'tutorial/controlflow.html#default-argument-values'],
+  [/shared (?:class|list|mutable)|class vs instance|per.instance/i, python + 'tutorial/classes.html#class-and-instance-variables'],
+  [/context manager|cleanup on (?:exit|error)|guaranteed cleanup/i, python + 'reference/compound_stmts.html#the-with-statement'],
+  [/immutab\w* strings?|string immutab/i, python + 'library/stdtypes.html#text-sequence-type-str'],
+  [/stable sort|order of equal keys|sort stability/i, python + 'howto/sorting.html#sort-stability-and-complex-sorts'],
+  [/prefix[- ]sum|running prefix (?:total|sum)/i, usaco + 'silver/prefix-sums'],
+  [/knapsack|unbounded coin|count.*coin combinations/i, algorithms + 'dynamic_programming/knapsack.html'],
+  [/longest increasing subsequence|\blis\b/i, algorithms + 'dynamic_programming/longest_increasing_subsequence.html'],
+  [/window (?:size|stride)|padding.*convolution|\bconvolution\b/i, torch + 'generated/torch.nn.Conv2d.html'],
+  [/\b(?:max pooling|pooling window)\b/i, torch + 'generated/torch.nn.MaxPool2d.html'],
+  [/batch norm(?:alization)?/i, torch + 'generated/torch.nn.BatchNorm1d.html'],
+  [/layer norm(?:alization)?/i, torch + 'generated/torch.nn.LayerNorm.html'],
+  [/rms\s*norm/i, torch + 'generated/torch.nn.RMSNorm.html'],
+  [/\badam\b|bias correction of (?:first|second) moments/i, torch + 'generated/torch.optim.Adam.html'],
+  [/sgd.*momentum|momentum.*gradient/i, torch + 'generated/torch.optim.SGD.html'],
+  [/dropout|inverted scaling/i, torch + 'generated/torch.nn.Dropout.html'],
+  [/batch size|mini.?batch|training examples.*batches/i, 'https://docs.pytorch.org/docs/main/data.html'],
+  [/broadcast(?:ing|able)|trailing dimensions.*match/i, numpy + 'user/basics.broadcasting.html'],
+  [/boolean mask|mask indexing/i, numpy + 'user/basics.indexing.html#boolean-array-indexing'],
+  [/row.major|axis order.*reshap|preserv\w* (?:the )?number of (?:items|elements)/i, numpy + 'reference/generated/numpy.reshape.html'],
+  [/zero vector|unit vector|vector (?:norm|length)|\bl[12] norm/i, numpy + 'reference/generated/numpy.linalg.norm.html'],
+  [/matrix multipli|inner dimensions|batched matrix multiplication/i, numpy + 'reference/generated/numpy.matmul.html'],
+  [/dot product/i, 'https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product'],
+  [/scaling|z.score|standardiz/i, ml + 'numerical-data/normalization'],
+  [/cross.validat|training and validation folds|held.out folds/i, sklearn + 'cross_validation.html'],
+  [/inverse document frequency|term frequency.*document/i, sklearn + 'generated/sklearn.feature_extraction.text.TfidfTransformer.html'],
+  [/reciprocal.rank fusion|\brrf\b/i, 'https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion'],
+  [/semantic rerank|rerank|hybrid search/i, elastic + 'ranking/semantic-reranking'],
+  [/query embedding|document embedding|vector search/i, elastic + 'semantic-search'],
+  [/key.value cache|\bkv.cache\b/i, transformers + 'kv_cache'],
+  [/top.p|temperature scaling.*sampling|greedy decod|repetition penalty|nucleus sampling|top.k sampling/i, transformers + 'generation_strategies'],
+
   [/equivalent fractions/i, arithmetic + '4-1-visualize-fractions'],
   [/circumference|circle formulas|area of a circle|role of pi/i, arithmetic + '9-5-solve-geometry-applications-circles-and-irregular-figures'],
   [/floating.point|rounding errors/i, python + 'tutorial/floatingpoint.html'],
@@ -28,7 +69,7 @@ const topics: [RegExp, string][] = [
   [/growth of nested loops|drop constants|how often the innermost|halve.*log|halv\w*.*log|o\(log n\) loops/i, dataStructures + '1_Introduction.html'],
 
   [/quadrant|coordinate plane|cartesian coordinates|x.axis|y.axis/i, arithmetic + '11-1-use-the-rectangular-coordinate-system'],
-  [/sign of (?:a|the) number|positive and negative (?:values|numbers)|absolute value|number line/i, arithmetic + '3-1-introduction-to-integers'],
+  [/number line/i, arithmetic + '3-1-introduction-to-integers'],
   [/special cases.*zero|boundary value|edge cases? (?:first|such)|off.by.one/i, 'https://istqb.org/wp-content/uploads/2025/10/Boundary-Value-Analysis-white-paper.pdf'],
   [/greatest common divisor|euclid|least common multiple|\bgcd\b|\blcm\b/i, algorithms + 'algebra/euclid-algorithm.html'],
   [/sieve of eratosthenes|sieve.*prime|mark.*multiples/i, algorithms + 'algebra/sieve-of-eratosthenes.html'],
@@ -43,7 +84,7 @@ const topics: [RegExp, string][] = [
   [/count.*combinations|counting outcomes|permutations|choose k|combinatorial/i, algebra + '13-5-counting-principles'],
   [/confusion|false positives?|false negatives?|classification threshold/i, ml + 'classification/thresholding'],
   [/\brecall\b|f1.score|harmonic mean|^(?:precision|accuracy)$/i, ml + 'classification/accuracy-precision-recall'],
-  [/cosine similarity|dot product|direction.*magnitudes?/i, ml + 'embeddings/obtaining-embeddings'],
+  [/cosine similarity|direction.*magnitudes?/i, ml + 'embeddings/obtaining-embeddings'],
   [/cross.entropy|log.loss|softmax|logits/i, ml + 'neural-networks/multi-class'],
   [/gradient descent|learning rate|mean squared error|\bmse\b/i, ml + 'linear-regression/gradient-descent'],
   [/gini impurity|decision tree|information gain/i, sklearn + 'tree.html'],
@@ -55,7 +96,7 @@ const topics: [RegExp, string][] = [
   [/tf.idf|inverse document frequency/i, sklearn + 'generated/sklearn.feature_extraction.text.TfidfTransformer.html'],
   [/bm25/i, 'https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity'],
   [/ndcg/i, sklearn + 'generated/sklearn.metrics.ndcg_score.html'],
-  [/ranking metrics|precision at k/i, sklearn + 'model_evaluation.html#ranking-metrics'],
+  [/ranking metrics|precision at k/i, sklearn + 'generated/sklearn.metrics.ndcg_score.html'],
   [/prefix sum|running sum.*range/i, usaco + 'silver/prefix-sums'],
   [/sliding window|two pointers|opposite ends/i, usaco + 'silver/two-pointers'],
   [/binary search|search interval|monotone predicate/i, algorithms + 'num_methods/binary_search.html'],
@@ -126,9 +167,74 @@ const moduleResources: Record<string, string> = {
   agents: 'https://huggingface.co/learn/agents-course/unit1/tools',
 }
 
-export function studyReference(skill: string, group: 'concepts' | 'math', moduleId?: string) {
+const lessonResources: Record<string, string> = {
+  'print-basics': python + 'library/functions.html#print',
+  'escape-sequences': python + 'reference/lexical_analysis.html#escape-sequences',
+  'print-options': python + 'library/functions.html#print',
+  'type-conversion': python + 'tutorial/introduction.html#numbers',
+  formatting: python + 'library/string.html#format-specification-mini-language',
+  'booleans-compare': python + 'reference/expressions.html#comparisons',
+  'logical-ops': python + 'reference/expressions.html#boolean-operations',
+  'while-loops': python + 'reference/compound_stmts.html#the-while-statement',
+  'break-continue': python + 'tutorial/controlflow.html#break-and-continue-statements',
+  'index-slice': python + 'reference/expressions.html#slicings',
+  'string-methods': python + 'library/stdtypes.html#string-methods',
+  'params-defaults': python + 'tutorial/controlflow.html#default-argument-values',
+  'args-kwargs': python + 'tutorial/controlflow.html#arbitrary-argument-lists',
+  'lambda-sort': python + 'howto/sorting.html',
+  'functools-tools': python + 'library/functools.html',
+  'imports-math': python + 'library/math.html',
+  'dates-times': python + 'library/datetime.html#date-objects',
+  collections: python + 'library/collections.html',
+  'itertools-functools': python + 'library/itertools.html',
+  'string-statistics': python + 'library/statistics.html',
+  'dunder-basics': python + 'reference/datamodel.html#special-method-names',
+  'class-attributes': python + 'tutorial/classes.html#class-and-instance-variables',
+  properties: python + 'library/functions.html#property',
+  'big-o': dataStructures + '1_Introduction.html',
+  'digits-bases': arithmetic + '1-1-introduction-to-whole-numbers',
+  'primes-gcd': arithmetic + '2-5-prime-factorization-and-the-least-common-multiple',
+  'prefix-sums': usaco + 'silver/prefix-sums',
+  'simple-sorts': dataStructures + '11_Sorting_Algorithms.html',
+  'custom-keys': python + 'howto/sorting.html#key-functions',
+  'graph-bfs-shortest': algorithms + 'graph/breadth-first-search.html',
+  'graph-topo': algorithms + 'graph/topological-sort.html',
+  'dp-subsequence': algorithms + 'dynamic_programming/longest_increasing_subsequence.html',
+  'dp-unbounded': algorithms + 'dynamic_programming/knapsack.html',
+  'dp2-knapsack': algorithms + 'dynamic_programming/knapsack.html',
+  'np-indexing': numpy + 'user/basics.indexing.html',
+  'np-broadcasting': numpy + 'user/basics.broadcasting.html',
+  'np-reshape': numpy + 'reference/generated/numpy.reshape.html',
+  'la-vectors': 'https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product',
+  'la-norms': numpy + 'reference/generated/numpy.linalg.norm.html',
+  'la-matmul': numpy + 'reference/generated/numpy.matmul.html',
+  'la-systems': numpy + 'reference/generated/numpy.linalg.solve.html',
+  'st-center-spread': statistics + '2-7-measures-of-the-spread-of-the-data',
+  'st-scaling': ml + 'numerical-data/normalization',
+  'st-probability': statistics + '3-3-two-basic-rules-of-probability',
+  'st-activations': ml + 'neural-networks/multi-class',
+  'st-entropy': 'https://docs.scipy.org/doc/scipy-1.16.0/reference/generated/scipy.stats.entropy.html',
+  'pd-build-select': 'https://pandas.pydata.org/docs/user_guide/indexing.html',
+  'pd-filtering': 'https://pandas.pydata.org/docs/user_guide/indexing.html#boolean-indexing',
+  'pd-groupby': 'https://pandas.pydata.org/docs/user_guide/groupby.html',
+  'pd-missing': 'https://pandas.pydata.org/docs/user_guide/missing_data.html',
+  'pd-combine': 'https://pandas.pydata.org/docs/user_guide/merging.html',
+  'learn-from-nearby-points': sklearn + 'neighbors.html',
+  'compute-and-check-gradients': torch + 'notes/autograd.html',
+  batching: 'https://docs.pytorch.org/docs/main/data.html',
+  sampling: transformers + 'generation_strategies',
+  'kv-cache': transformers + 'kv_cache',
+  'keyword-search': elastic + 'full-text/how-full-text-works',
+  'vector-search': elastic + 'semantic-search',
+  'hybrid-rerank': elastic + 'hybrid-search',
+  'retrieval-metrics': sklearn + 'generated/sklearn.metrics.ndcg_score.html',
+}
+
+export function studyReference(skill: string, group: 'concepts' | 'math', moduleId?: string, lessonId?: string) {
   const specific = topics.find(([pattern]) => pattern.test(skill))
   if (specific) return specific[1]
+  const lessonReference = lessonId ? lessonResources[lessonId] : undefined
+  if (lessonReference) return lessonReference
   if (group === 'concepts') {
     const programmingReference = skillDocumentation(skill, moduleId)
     if (programmingReference) return programmingReference

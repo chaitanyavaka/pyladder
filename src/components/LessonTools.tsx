@@ -19,9 +19,10 @@ interface LearningTopicsProps {
   linkSkill?: (skill: string) => StudyLesson
   from?: ChallengeLink
   moduleId?: string
+  lessonId?: string
 }
 
-export function LearningTopics({ topics, title = 'What to learn', linkSkill, from, moduleId }: LearningTopicsProps) {
+export function LearningTopics({ topics, title = 'What to learn', linkSkill, from, moduleId, lessonId }: LearningTopicsProps) {
   const syntax = (topics.syntax ?? []).map((name) => ({
     name,
     documentation: skillDocumentation(name, moduleId),
@@ -32,7 +33,7 @@ export function LearningTopics({ topics, title = 'What to learn', linkSkill, fro
   const groups = skillGroups.flatMap((group) => {
     const start = listed.size + 1
     const candidates = group.key === 'syntax' ? documented : (group.key === 'concepts' ? ideas : topics.math ?? [])
-      .map((name) => ({ name, documentation: studyReference(name, group.key === 'math' ? 'math' : 'concepts', moduleId) }))
+      .map((name) => ({ name, documentation: studyReference(name, group.key === 'math' ? 'math' : 'concepts', moduleId, lessonId) }))
     const items = candidates.filter((item) => {
       const key = skillKey(item.name)
       if (listed.has(key)) return false
